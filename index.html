@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRFX Jetty — Small Tools &amp; Demos</title>
+<meta name="description" content="CRFX Jetty: small tools and demos in trial, moored before they set sail.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #06202e 0%, #0a3448 55%, #0d4a63 100%);
+    color: #eaf6fb;
+    padding: 48px 20px 64px;
+  }
+  main { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: clamp(34px, 6vw, 54px); margin: 0 0 8px; letter-spacing: .5px; }
+  .sub { color: #b9d9e8; margin: 0 0 6px; font-size: 17px; }
+  .rule { color: #7fb3c9; font-size: 14px; margin: 0 0 36px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 2px; color: #8fd0ea; margin: 34px 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 14px; padding: 18px;
+  }
+  a.card:hover { background: rgba(255,255,255,.11); border-color: rgba(143,208,234,.55); }
+  .card .name { font-weight: 650; font-size: 17px; margin-bottom: 6px; }
+  .card .desc { color: #b9d9e8; font-size: 14px; line-height: 1.45; }
+  .empty { color: #7fb3c9; border: 1px dashed rgba(255,255,255,.25); border-radius: 14px; padding: 22px; font-size: 15px; }
+  footer { margin-top: 48px; color: #7fb3c9; font-size: 14px; }
+  footer a { color: #8fd0ea; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CRFX Jetty</h1>
+  <p class="sub">Small tools and demos in trial — moored at the jetty before they set sail.</p>
+  <p class="rule">Pages for experiments · S3 + crufex.com for official · Games at the Arcade</p>
+
+  <h2>Tools</h2>
+  <div class="grid" id="tools"></div>
+  <h2>Demos</h2>
+  <div class="grid" id="demos"></div>
+
+  <footer>
+    Sister harbour: <a href="https://crfxtech.github.io/exp-crfx-arcade/">CRFX Arcade</a>
+    · Official: <a href="https://crufex.com">crufex.com</a>
+  </footer>
+</main>
+<script src="jetty.js"></script>
+<script>
+  function render(type, elId, emptyText) {
+    const el = document.getElementById(elId);
+    const items = JETTY_ITEMS.filter(i => i.type === type);
+    if (!items.length) { el.innerHTML = '<div class="empty">' + emptyText + '</div>'; return; }
+    el.innerHTML = items.map(i =>
+      '<a class="card" href="' + i.path + '"><div class="name">' + i.name +
+      '</div><div class="desc">' + i.desc + '</div></a>').join('');
+  }
+  render('tool', 'tools', 'No tools moored yet. First one coming soon.');
+  render('demo', 'demos', 'No demos moored yet.');
+</script>
+</body>
+</html>
