@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRFX Demo Site — Mockup／Demo 確認總表</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,'Noto Sans TC','PingFang HK',sans-serif;background:#f6f7f9;color:#16233b;padding:34px 38px 60px;max-width:1180px;margin:0 auto}
+h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:29px;margin:4px 0}
+.kicker{color:#2f72f6;font-weight:800;letter-spacing:.14em;font-size:12px}
+.sub{color:#5a6b84;font-size:14px;margin-bottom:20px;line-height:1.6}
+.flow{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.flow div{background:#0e1c33;color:#fff;border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:600}
+.flow div span{color:#8fb4ff;margin-right:7px;font-family:'Space Grotesk'}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3e9f2;border-radius:12px;overflow:hidden;font-size:13.5px}
+th{text-align:left;background:#eef4ff;color:#0e1c33;padding:11px 13px;font-size:12px;letter-spacing:.05em}
+td{padding:12px 13px;border-top:1px solid #eef1f6;vertical-align:top;line-height:1.55}
+td.name{font-weight:800}
+td a{color:#2f72f6;font-weight:700;text-decoration:none}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.wait{background:#fff3d6;color:#8a6100}.pass{background:#e2f6ec;color:#0d7a44}.fix{background:#fde8e8;color:#a12323}.plan{background:#e3e9f2;color:#44546e}
+.note{margin-top:18px;font-size:12.5px;color:#5a6b84;line-height:1.7}
+</style></head><body>
+<div class="kicker">CRFX DEMO SITE</div>
+<h1>Mockup／Demo 確認總表</h1>
+<div class="sub">SML 2026-12-26 定：所有 mockup／demo 一律上呢度俾 confirm，唔再響 chat 睇 HTML 檔。每件貨有自己嘅紀錄檔（版本／Design review／SML 判定原話／逐項跟進），舊版唔覆蓋、唔刪除。</div>
+<div class="flow">
+<div><span>1</span>上架（版本號入路徑）</div>
+<div><span>2</span>Design team review</div>
+<div><span>3</span>SML 響呢度睇版 confirm</div>
+<div><span>4</span>錯／comments 入紀錄，下一版逐項對返</div>
+</div>
+<table>
+<tr><th>貨品</th><th>版本</th><th>上架</th><th>Design review</th><th>SML 判定</th><th>連結</th><th>紀錄</th></tr>
+<tr>
+<td class="name">Jizo 全盤計劃 Presentation<br><span style="font-weight:400;color:#5a6b84">定位／160 項次序／Mockup 次序／Scenario 對照／Design 標準</span></td>
+<td>v1</td><td>2026-12-26</td>
+<td><span class="chip wait">待 review</span></td>
+<td><span class="chip wait">待 confirm</span></td>
+<td><a href="stage2-full-plan/v1/">開嚟睇 →</a></td>
+<td><a href="https://github.com/CRFXTech/crfx-jetty/blob/main/demos/records/stage2-full-plan.md">record</a></td>
+</tr>
+<tr>
+<td class="name">Workflow Builder Demo — 場景圖<br><span style="font-weight:400;color:#5a6b84">Scenario #1 追擊 flow（互動版排 2027-01-04–05）</span></td>
+<td>v1（場景圖）</td><td>2026-12-26</td>
+<td><span class="chip wait">待 review</span></td>
+<td><span class="chip wait">待 confirm</span></td>
+<td><a href="workflow-demo-scenario1/v1/">開嚟睇 →</a></td>
+<td><a href="https://github.com/CRFXTech/crfx-jetty/blob/main/demos/records/workflow-demo-scenario1.md">record</a></td>
+</tr>
+<tr>
+<td class="name">L1 v2 換殼 Mockup<br><span style="font-weight:400;color:#5a6b84">新導航／設定架構／Org 層 — 第一件正式行新流程嘅貨</span></td>
+<td>v1</td><td>預告：2026-12-27 中午前</td>
+<td><span class="chip plan">未上架</span></td>
+<td><span class="chip plan">—</span></td>
+<td>—</td>
+<td><a href="https://github.com/CRFXTech/crfx-jetty/blob/main/demos/records/l1-v2-shell.md">record</a></td>
+</tr>
+</table>
+<p class="note">規矩：版本號入路徑（v1/v2…），新版另開路徑，舊版保留。SML 嘅判定同 comments 會原話入紀錄檔；下一版上架嗰陣，紀錄檔要逐項寫明每條 comment「改咗未」。Design review 未過嘅貨，唔會俾 SML 睇。</p>
+</body></html>
