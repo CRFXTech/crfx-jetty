@@ -34,3 +34,10 @@
 - 錨點對得返：R13 主色 #2f72f6、底 #f6f7f9、字體同字階（12.5/13px）同 live 一致 — 唔存在「成套另一隻樣」既唔夾，**唔退回**
 - 慢慢調清單（之後版本跟，非阻塞）：(1) R13 文字灰偏海軍藍（#33415c／#3c4656），live 係中性灰階（#101828／#667085）— 之後換返 live tokens；(2) R13 圓角 7–8px，live 卡面 --radius 16px — 殼整合嗰陣對齊
 - 未核實格：同 live 真截圖並排既全視覺對照 — Design 手上未有 SML 貼嗰兩張 live 截圖，已請 PM 總匯將兩張入 Zion Design 庫做恆常對照（之後 R11／R14／R09／R20 嗰關都要用同一對照），到圖即補全視覺格
+
+## Design 全視覺對照（2026-12-26 補完結案，Design）
+- 對照正本：Zion Design 庫 01-Brand-CI `SML-Visual-Reference-20261226-Live-Console-Inbox.png`（ID 1YL6v_bbZlPwdZGnWjbV29zLJLGcZSFlD）+ `SML-Visual-Reference-20261226-Live-Console-Dashboard.png`（ID 1m9EMnBi_kMyYf9DXbozrvIFsV0e6-1zr），同 R13 渲染圖並排
+- 色調／字階／品牌錨點：同 live 一致（CI 藍、淺灰底、Space Grotesk+Inter、13px 級距）— 補判結論維持，**唔翻案、唔退回**
+- ⚠️ 要俾 SML 睇版嗰陣留意既方向格（唔係缺陷，係兩個殼形態既根本分別，留俾 SML 判方向）：**殼形態唔同** — live 係闊身有字標籤 sidebar（約 185px，連 CHANNELS 段 + 用戶卡）+ 頂 breadcrumb bar + 內容用「灰底浮白卡」；R13 跟 Respond.io 底圖係 48px 細 icon rail + 全幅白版面、冇頂 bar。R13 既職責係將 Respond.io 既 views/功能擺位 1:1 入口（SML 14:00 定版），所以殼跟底圖冇錯；但如果之後要同 live 並排做同一產品，殼形態二揀一（保留 Respond.io rail 殼／將 Respond.io 既 views 擺入 live 闊 sidebar 殼）係 SML 睇呢第一張嗰陣既主要決定，唔係 Design 可以代判既格
+- 其餘慢慢調格（文字灰偏海軍藍、radius）維持補判清單不變
+- 本件 Design 嗰關正式結案：忠實度 PASS + tone 補判 + 全視覺對照完成
