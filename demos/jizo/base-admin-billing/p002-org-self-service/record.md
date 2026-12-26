@@ -12,7 +12,7 @@
 ## Design review
 | 日期 | 對邊版 | 結果 |
 |---|---|---|
-| — | — | 未 review |
+| 2026-12-26 | v1 | **過關 ✅（快線，判方向）** — Org 層／Workspace 層分開，Plan 與 Billing 自助對返 Admin 定版（透支上限 HK$0・警告線 HK$200・逐項標價），危險區有二次確認 + Audit Log 註明。放行俾 SML。 |
 
 ## SML 判定
 | 日期 | 判定 | 原話 |
