@@ -15,3 +15,16 @@
 4. Lifecycle 圖標：底圖係細 emoji 式圖標（藍標籤／火焰／錢／紫標籤）；我哋用字母色塊（N／H／P／C）近似 — 未完全跟到
 5. Rail 闊度：底圖係裁切截圖，rail 左邊被裁，未能由呢張圖實證佢哋 rail 全闊；我哋用 48px slim rail（respond.io 常見形態）— 待其他 R 圖核實
 6. 介面語言：視圖名／按鈕跟底圖用英文（All／Mine／Connect Channel 等產品用語），banner 用中文 — 混合處理，待 SML 判要唔要全中文化
+
+## Design review（2026-12-26，圖嗰關：底圖忠實度 + 品牌換入）— PASS（連 fix-list，不阻塞）
+
+- 覆核方法：本地 CDP 1280×800 真渲染（scrollWidth = clientWidth = 1280，無 overflow），同底圖 R13 並排逐格對；證據圖 Zion Design 庫 base 格 `r13-inbox-design-review-1280.png`（ID 1xpn28RdRScR7-UkfFxZdpgkSOdUc9KDY）
+- 忠實度：頂 banner／48px rail／視圖欄（All／Mine／Collaborations／Unassigned／Incoming Calls／Lifecycle／Team／Custom Inbox）／清單欄（Chats・Calls／Open, Newest／Unreplied／No conversations）／主區 empty state — 結構、次序、擺位全部對得返底圖
+- 品牌換入：Koegao 笑樣 mark 已入 rail 頂、主色 CI #2f72f6、banner 換中文示例佔位並標明（示例）、全頁冇 Respond.io 品牌同真數據 — 合格
+- Fix-list（跟進項，唔阻塞功能線）：
+  1. Lifecycle 圖標而家係字母色塊（N／H／P／C），底圖係圖案式小圖標 — 之後一版換返圖案式（用我哋自己畫法，唔好抄佢 emoji）
+  2. Empty state 插圖細節密度低底圖一級（record 已自報）—  polish 項，唔急
+  3. Rail 全闊未能由 R13 底圖實證（record 已自報）— 待其他 R 圖核實嗰陣一併對
+  4. Lifecycle 摺合箭頭方向同底圖相反（底圖 ^ 收合向、我哋 ▾）— 細節 nit，下一版順手改
+  5. 介面語言混合（banner 中文／UI 英文）— record 已標待 SML 判，照留俾 SML
+- 備註：本關按總部指示判底圖忠實度；「版面同現行 live Console 並排夾唔夾」嗰格等總部定案通知確認把尺後，Design 會補判（已向 PM 總匯提出）。
