@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koegao — Workflow Templates（Respond.io 底版 1:1 · R14）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2f72f6;--ink:#1c2430;--mut:#6b7686;--faint:#9aa5b5;--line:#e4e8ef;--sel:#e8effc}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',-apple-system,'PingFang HK','Microsoft JhengHei',sans-serif;color:var(--ink);background:#fff;display:flex;flex-direction:column;font-size:13px}
+svg{display:block}
+.ic{width:18px;height:18px;stroke:#5b6575;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{font:inherit;font-size:12.5px;font-weight:600;border-radius:7px;padding:6px 14px;cursor:pointer;border:1px solid transparent}
+.btn.ghost{background:#fff;border-color:#cfd9ea;color:#33415c}
+.btn.pri{background:var(--blue);color:#fff}
+.banner{height:38px;background:#eef3fe;border-bottom:1px solid #dbe6fd;display:flex;align-items:center;padding:0 14px;gap:8px;flex:none}
+.banner .bic{width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.banner p{font-size:12.5px;color:#33415c}
+.banner .sp{flex:1}
+.app{flex:1;display:flex;min-height:0}
+.rail{width:48px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;flex:none;background:#fff}
+.rail .mark{width:28px;height:28px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.rail button{width:34px;height:34px;border:0;background:transparent;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rail button.on{background:var(--sel)}
+.rail button.on .ic{stroke:var(--blue)}
+.rail .sp{flex:1}
+.rail .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#f2b880,#d97b4f);position:relative;margin-top:4px}
+.rail .avatar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:8px;height:8px;border-radius:50%;background:#31c453;border:2px solid #fff}
+.body{flex:1;display:flex;flex-direction:column;min-width:0}
+.head{display:flex;align-items:flex-start;gap:10px;padding:14px 20px 12px;border-bottom:1px solid var(--line)}
+.head .back{font-size:17px;color:#3c4656;cursor:pointer;line-height:1.4}
+.head h1{font-family:'Space Grotesk';font-size:16.5px;font-weight:700}
+.head p{color:var(--mut);font-size:12.5px;margin-top:3px}
+.head .sp{flex:1}
+.cols{flex:1;display:flex;min-height:0}
+.side{width:232px;flex:none;padding:14px 14px;border-right:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:7px;border:1px solid #cfd9ea;border-radius:8px;padding:7px 10px;color:var(--faint);font-size:12.5px}
+.cat{margin-top:12px}
+.cat div{padding:7px 10px;border-radius:7px;font-size:13px;color:#3c4656;cursor:pointer}
+.cat div.on{background:var(--sel);font-weight:600;color:var(--ink)}
+.gridwrap{flex:1;overflow:auto;padding:16px 18px;background:#fbfcfd}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{height:104px;background:#f4f6fa;background-image:radial-gradient(#dde3ec 1px,transparent 1px);background-size:14px 14px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.card .ct{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:13.5px;font-weight:700;line-height:1.4}
+.card p{font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:6px;flex:1}
+.card .use{margin-top:12px;align-self:flex-start;background:#fff;border:1px solid #cfd9ea;border-radius:7px;font:inherit;font-size:12.5px;font-weight:600;color:#33415c;padding:6px 13px;cursor:pointer}
+.mini{stroke:#8fb0f2;fill:#dbe7fd}
+.mini-l{stroke:#b9cdf5;fill:none;stroke-width:1.4}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <span class="bic">i</span>
+  <p>試用計劃提示（示例）：試用期尚餘數天，升級以免服務中斷。</p>
+  <span class="sp"></span>
+  <button class="btn ghost">開始設定清單</button>
+  <button class="btn pri">升級計劃</button>
+</div>
+
+<div class="app">
+  <nav class="rail">
+    <div class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="8.2" cy="10" r="1.6" fill="#fff"/><circle cx="15.8" cy="10" r="1.6" fill="#fff"/><path d="M6.5 14.5c1.8 2.3 3.6 3.4 5.5 3.4s3.7-1.1 5.5-3.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <button title="Dashboard"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+    <button title="Inbox"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5h16v11H4z"/><path d="M4 13h5l1.5 2.5h3L15 13h5"/></svg></button>
+    <button title="Contacts"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2 2.7 4.2"/></svg></button>
+    <button title="Broadcast"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4.5v-13L7 10H4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6"/></svg></button>
+    <button class="on" title="Workflows"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="12" r="2.3"/><path d="M6 7.8v8.4M8 6.5l7.7 4.2M8 17.5l7.7-4.2"/></svg></button>
+    <button title="Reports"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8.5 16v-5M12.5 16V8M16.5 16v-8"/></svg></button>
+    <button title="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2L18 18M18 6l-1.8 1.8M7.8 16.2L6 18"/></svg></button>
+    <span class="sp"></span>
+    <button title="Search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+    <button title="Help"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3A2.6 2.6 0 0 1 12 7.8c1.4 0 2.5 1 2.5 2.2 0 1.7-2.3 1.9-2.3 3.4"/><circle cx="12.2" cy="16.8" r=".4" fill="#5b6575"/></svg></button>
+    <button title="Notifications"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.2 2.7H4.8L6 16.5z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></button>
+    <div class="avatar"></div>
+  </nav>
+
+  <div class="body">
+    <div class="head">
+      <span class="back">‹</span>
+      <div>
+        <h1>Browse Workflow Templates</h1>
+        <p>Select a template to start creating a workflow</p>
+      </div>
+      <span class="sp"></span>
+      <button class="btn pri">Start From Scratch</button>
+    </div>
+    <div class="cols">
+      <aside class="side">
+        <div class="search"><svg class="ic sm" style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search Templates</div>
+        <div class="cat">
+          <div class="on">All Templates</div>
+          <div>Auto-Responder</div>
+          <div>Routing &amp; Assignment</div>
+          <div>Business Processes</div>
+          <div>Supervision &amp; Reporting</div>
+          <div>Meta Click To Chat Ads</div>
+          <div>TikTok Messaging Ads</div>
+        </div>
+      </aside>
+      <div class="gridwrap">
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const arts = [
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="38" y="4" width="44" height="16" rx="3"/><path class="mini-l" d="M60 20v10"/><rect class="mini" x="38" y="30" width="44" height="16" rx="3"/><path class="mini-l" d="M60 46v8"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="30" y="8" width="60" height="18" rx="3"/><path class="mini-l" d="M60 26v10"/><rect class="mini" x="42" y="36" width="36" height="16" rx="3"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="34" y="10" width="52" height="20" rx="9"/><path class="mini-l" d="M60 30v12"/><circle class="mini" cx="60" cy="50" r="6"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="28" y="12" width="64" height="22" rx="4"/><path class="mini-l" d="M28 20l32 18 32-18"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><text x="60" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#c6d6f7" font-style="italic">HELLO!</text><path class="mini-l" d="M60 32v10"/><rect class="mini" x="46" y="42" width="28" height="14" rx="7"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="36" y="4" width="48" height="15" rx="3"/><path class="mini-l" d="M60 19v8"/><rect class="mini" x="36" y="27" width="48" height="15" rx="3"/><path class="mini-l" d="M60 42v8"/><rect class="mini" x="46" y="50" width="28" height="11" rx="3"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="40" y="4" width="40" height="14" rx="3"/><path class="mini-l" d="M60 18v8M40 34h40"/><circle class="mini" cx="40" cy="42" r="8"/><circle class="mini" cx="80" cy="42" r="8"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="44" y="4" width="32" height="13" rx="3"/><path class="mini-l" d="M60 17v9"/><rect class="mini" x="38" y="26" width="44" height="14" rx="3"/><path class="mini-l" d="M60 40v8"/><circle class="mini" cx="60" cy="54" r="7"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="44" y="4" width="32" height="13" rx="6"/><path class="mini-l" d="M60 17v9M30 34h60"/><circle class="mini" cx="30" cy="44" r="9"/><circle class="mini" cx="60" cy="44" r="9"/><circle class="mini" cx="90" cy="44" r="9"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="44" y="4" width="32" height="13" rx="6"/><path class="mini-l" d="M44 34h32"/><circle class="mini" cx="34" cy="42" r="10"/><circle class="mini" cx="86" cy="42" r="10"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="34" y="6" width="52" height="24" rx="3"/><path class="mini-l" d="M42 14h36M42 21h24"/><path class="mini-l" d="M60 30v8M34 46h52"/><rect class="mini" x="26" y="46" width="20" height="10" rx="2"/><rect class="mini" x="74" y="46" width="20" height="10" rx="2"/></svg>',
+ '<svg width="120" height="64" viewBox="0 0 120 64"><rect class="mini" x="38" y="4" width="44" height="13" rx="3"/><rect class="mini" x="38" y="20" width="44" height="13" rx="3"/><path class="mini-l" d="M60 33v9M32 50h56"/><rect class="mini" x="22" y="50" width="20" height="10" rx="2"/><rect class="mini" x="78" y="50" width="20" height="10" rx="2"/></svg>'
+];
+const cards = [
+ ["TikTok: Report new leads from TikTok Messaging Ads","Automatically send Submit form TikTok Lower Funnel Events to TikTok whenever a new Contact engages with your TikTok Messaging Ad."],
+ ["Unsubscribe from Broadcasts","Identify Contacts who unsubscribe from broadcast messages before sending the Contact a confirmation message and mark the contact as…"],
+ ["Welcome Message","Send a welcome message every time a contact starts a conversation with you."],
+ ["Welcome Message & Ask For Email","Send a welcome message every time a contact starts a conversation with you and ask for the email if you don't have it."],
+ ["Welcome Message & Ask For Phone Number","Send a welcome message every time a contact starts a conversation with you and ask for the phone number if you don't have it."],
+ ["Click to Chat Ads: Assignment","Assign a Contact to a team member with expertise in handling ad inquiries every time a Contact starts a conversation from a Click to Chat ad."],
+ ["Click to Chat Ads: Share Product Information + Route to Sales","Send product information and direct interested contacts to Sales agents for contacts coming from CTC Ads."],
+ ["Contact Routing: Ask Language Preference","Ask for Contact's preferred language, update their language preference on the platform, and connect them with the appropriate team of Agents."],
+ ["Contact Routing: By Language","Identify the preferred language of incoming Contacts automatically and direct them to the suitable team of Agents."],
+ ["Issue Escalation","Create a shortcut button to ensure agents follow the process & provide a summary when escalating issues to 2nd level support teams like Finance an…"],
+ ["Multi-Level Chat Menu: Main Menu","Create an extensive chat menu with a wide range of interactive options for contacts to explore before assigning to an agent. Combine this with the Multi…"],
+ ["Multi-Level Chat Menu: Sub Menu","Show contacts a Sub Menu triggered from the Main Menu to answer FAQs and provide an option for contacts to return to the Main Menu."]
+];
+document.getElementById('grid').innerHTML = cards.map((c,i)=>
+ `<div class="card"><div class="art">${arts[i%arts.length]}</div><div class="ct"><h3>${c[0]}</h3><p>${c[1]}</p><button class="use">Use Template</button></div></div>`).join('');
+</script>
+</body>
+</html>
