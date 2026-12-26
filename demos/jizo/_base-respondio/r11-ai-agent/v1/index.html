@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koegao — AI Agent Editor（Respond.io 底版 1:1 · R11）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2f72f6;--ink:#1c2430;--mut:#6b7686;--faint:#9aa5b5;--line:#e4e8ef;--purple:#7c5dfa}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',-apple-system,'PingFang HK','Microsoft JhengHei',sans-serif;color:var(--ink);background:#fbfcfd;display:flex;flex-direction:column;font-size:13px}
+svg{display:block}
+.ic{width:16px;height:16px;stroke:#5b6575;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{font:inherit;font-size:12.5px;font-weight:600;border-radius:7px;padding:6px 14px;cursor:pointer;border:1px solid transparent}
+.btn.ghost{background:#fff;border-color:#cfd9ea;color:#33415c}
+.btn.pri{background:var(--blue);color:#fff}
+.banner{height:38px;background:#eef3fe;border-bottom:1px solid #dbe6fd;display:flex;align-items:center;padding:0 14px;gap:8px;flex:none}
+.banner .bic{width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.banner p{font-size:12.5px;color:#33415c}
+.banner .sp{flex:1}
+.topbar{height:48px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;padding:0 16px;flex:none}
+.topbar .back{font-size:17px;color:#3c4656;cursor:pointer}
+.topbar .heart{color:#8b5cf6;font-size:15px}
+.topbar .aname{font-family:'Space Grotesk';font-weight:700;font-size:14.5px}
+.topbar .asub{color:var(--mut);font-size:12.5px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sp{flex:1}
+.topbar .stat{color:var(--mut);font-size:12.5px;display:flex;align-items:center;gap:7px}
+.pill{background:#eef0f4;border-radius:5px;padding:2px 8px;font-size:11.5px;color:#3c4656;font-weight:600}
+.cols{flex:1;display:flex;min-height:0}
+.editor{flex:1.25;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+.card h2{font-size:13.5px;font-weight:700}
+.card .d{color:var(--mut);font-size:12.5px;margin-top:4px;line-height:1.5}
+.card .d a{color:var(--blue);text-decoration:none}
+.tbox{border:1px solid #cfd9ea;border-radius:9px;margin-top:12px;padding:12px 14px;font-size:12.8px;line-height:1.65;color:#26303e}
+.tbox .h{font-weight:700;margin-top:8px}
+.tbox .h:first-child{margin-top:0}
+.chipvar{display:inline-block;background:#e8effc;border:1px solid #c9dbfb;color:#2f5fd0;border-radius:5px;padding:0 6px;font-size:11.5px;font-weight:600}
+.tbar{display:flex;align-items:center;gap:13px;margin-top:11px}
+.tbar .sp{flex:1}
+.tbtn{background:#fff;border:1px solid #cfd9ea;border-radius:7px;font:inherit;font-size:12.5px;font-weight:600;color:#33415c;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.tbtn.opt{border-color:#c9bdf5;color:#6a4fe0}
+.learn{margin-top:10px;font-size:12.5px;color:var(--blue);cursor:pointer}
+.amber{margin-top:12px;background:#fdf3e0;border:1px solid #f3ddae;border-radius:9px;padding:11px 13px;display:flex;align-items:center;gap:9px;font-size:12.8px;color:#5c4a1f}
+.amber .add{margin-left:auto;background:#f08c1a;color:#fff;border:0;border-radius:7px;font:inherit;font-weight:700;font-size:12.5px;padding:6px 13px;cursor:pointer;flex:none}
+.skill{border:1px solid var(--line);border-radius:9px;margin-top:12px;padding:13px 15px;position:relative}
+.skill h3{font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
+.skill .x{position:absolute;right:12px;top:11px;color:var(--mut);cursor:pointer;font-size:14px}
+.skill .when{font-weight:600;font-size:12.8px;margin-top:11px}
+.q{display:inline-flex;width:14px;height:14px;border-radius:50%;background:#c3ccd9;color:#fff;font-size:9px;align-items:center;justify-content:center;vertical-align:1px}
+.addskill{margin-left:auto}
+.cardhead{display:flex;align-items:flex-start}
+.testp{flex:1;border-left:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-width:380px}
+.ttabs{display:flex;gap:6px;padding:12px 16px 0}
+.ttab{border:1px solid #cfd9ea;background:#fff;border-radius:8px;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:600;color:#3c4656;cursor:pointer}
+.ttab.on{color:var(--blue);border-color:#b9cdf5;background:#f4f8ff}
+.subtabs{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.subtab{font-size:12.5px;color:var(--mut);cursor:pointer}
+.subtab.on{background:#e8effc;color:var(--blue);font-weight:600;border-radius:6px;padding:3px 9px}
+.subtabs .sp{flex:1}
+.reset{font-size:12.5px;color:var(--mut);display:flex;gap:6px;align-items:center;cursor:pointer}
+.testbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 46px;text-align:center}
+.testbody h2{font-size:15px;font-weight:700}
+.testbody p{color:var(--mut);font-size:12.8px;line-height:1.6;margin-top:9px;max-width:340px}
+.msgbox{margin:0 16px;border:1px solid #cfd9ea;border-radius:10px;padding:11px 13px;color:var(--faint);font-size:13px;min-height:74px;display:flex;flex-direction:column}
+.msgbox .row{margin-top:auto;display:flex;gap:11px;align-items:center}
+.msgbox .send{margin-left:auto;color:#c3ccd9}
+.testfoot{padding:9px 16px 12px;color:var(--faint);font-size:11.3px;line-height:1.5;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <span class="bic">i</span>
+  <p>試用計劃提示（示例）：試用期尚餘數天，升級以免服務中斷。</p>
+  <span class="sp"></span>
+  <button class="btn ghost">開始設定清單</button>
+  <button class="btn pri">升級計劃</button>
+</div>
+
+<div class="topbar">
+  <span class="back">‹</span>
+  <span class="heart">💜</span>
+  <span class="aname">Support Agent</span>
+  <span class="asub">Answers questions using your Knowledge Sources</span>
+  <svg class="ic" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4L8 20H4v-4L14.5 5.5z"/></svg>
+  <span class="sp"></span>
+  <span class="stat">● Unreviewed <span class="pill">Inactive</span> Last updated 3 days ago</span>
+  <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2L18 18M18 6l-1.8 1.8M7.8 16.2L6 18"/></svg>
+  <button class="btn ghost">Cancel</button>
+  <button class="btn ghost">Save</button>
+  <button class="btn pri">Publish</button>
+</div>
+
+<div class="cols">
+  <div class="editor">
+    <div class="card">
+      <h2>Instructions</h2>
+      <p class="d">Describe the AI Agent's role, communication style and the skills it should perform. Give step-by-step instructions using clear, actionable language.</p>
+      <div class="tbox">
+        <div class="h"># CONTEXT</div>
+        - You are the Support Agent for &lt;your company name&gt;, which &lt;what your company does&gt;.<br>
+        - You talk to existing customers who need help, and to leads who are browsing and asking questions.<br>
+        - Your job is to answer them from the attached Knowledge Sources, and to hand over to a human when you can't.
+        <div class="h"># DATA</div>
+        - First name: <span class="chipvar">☺ $First Name</span><br>
+        - Current date &amp; time: <span class="chipvar">☺ $system.current_datetime</span><br>
+        - Email address on file: <span class="chipvar">☺ $Email</span><br>
+        - Business hours: Monday–Friday, 9:00AM – 5:00PM
+      </div>
+      <div class="tbar">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.4 3.4-5 7-5s6.2 1.6 7 5"/></svg>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg>
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="12" r="2.3"/><path d="M6 7.8v8.4M8 6.5l7.7 4.2M8 17.5l7.7-4.2"/></svg>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 4a6 6 0 0 1 6 6c0 2.5-1.2 3.8-2 5l-.7 2H8.7L8 15c-.8-1.2-2-2.5-2-5a6 6 0 0 1 6-6z"/><path d="M9.5 20h5"/></svg>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+        <span class="sp"></span>
+        <button class="tbtn">Add prompt templates ▾</button>
+        <button class="tbtn opt">⚡ Optimize</button>
+      </div>
+      <div class="learn">📖 Learn how to write this</div>
+    </div>
+
+    <div class="card">
+      <h2>Knowledge sources</h2>
+      <p class="d">Add documents, FAQs, and links your AI Agent can use to answer questions. <a href="#">Learn more</a></p>
+      <div class="amber"><span>ⓘ</span> Add a knowledge source to give your AI Agent more context beyond its instructions. <button class="add">+ Add</button></div>
+    </div>
+
+    <div class="card">
+      <div class="cardhead">
+        <div>
+          <h2>AI skills</h2>
+          <p class="d">AI Agents rely on defined skills to know how to respond in different scenarios. Set clear rules to ensure your Agent behaves as expected.</p>
+        </div>
+        <button class="tbtn addskill">+ Add skill</button>
+      </div>
+      <div class="skill">
+        <h3><span style="color:#57a773">👥</span> Assign to agent or team</h3>
+        <span class="x">✕</span>
+        <p class="d">AI Agent can assign the conversation to a human agent, another AI Agent, or a team.</p>
+        <div class="when">When and how should this skill be performed? <span class="q">?</span></div>
+        <div class="tbox">
+          - WHEN the Contact asks for a human → go through # BUSINESS HOURS &amp; ROUTING, then assign to anyone in the workspace.<br>
+          - WHEN you still cannot answer after clarifying → go through # BUSINESS HOURS &amp; ROUTING, then assign to anyone in the workspace.<br>
+          - If the Contact's email address is still empty, ask for it once before you hand over — but never let that hold up the handoff if they decline.
+        </div>
+        <div class="tbar">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.4 3.4-5 7-5s6.2 1.6 7 5"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+          <span class="sp"></span>
+          <button class="tbtn">Add prompt templates ▾</button>
+          <button class="tbtn opt">⚡ Optimize</button>
+        </div>
+      </div>
+      <div class="learn">📖 Learn how to write this</div>
+    </div>
+  </div>
+
+  <aside class="testp">
+    <div class="ttabs">
+      <button class="ttab on">🧪 Test</button>
+      <button class="ttab">✦ Review</button>
+    </div>
+    <div class="subtabs">
+      <span class="subtab on">Chat</span>
+      <span class="subtab">Contact fields</span>
+      <span class="sp"></span>
+      <span class="reset">↺ Reset Chat</span>
+    </div>
+    <div class="testbody">
+      <h2>Test your AI Agent</h2>
+      <p>To begin testing, give your AI Agent a name and some instructions, then send a message to see how it responds and which tools it uses.</p>
+    </div>
+    <div class="msgbox">
+      Enter message here
+      <div class="row">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9.5" cy="9.5" r="1.4"/><path d="M20 15l-4.5-4.5L7 19"/></svg>
+        <span class="send"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12L20 4l-4.5 16-3-6.5L4 12z"/></svg></span>
+      </div>
+    </div>
+    <div class="testfoot">Integration tools make real changes here: bookings are made, emails are sent and CRM records are updated. Other skills are for testing only, and calls won't transfer.</div>
+  </aside>
+</div>
+</body>
+</html>
