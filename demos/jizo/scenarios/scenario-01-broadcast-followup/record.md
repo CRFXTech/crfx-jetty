@@ -2,13 +2,14 @@
 
 - 依據：brief-scenario1-storyboard-20261226（Design 出件；Zion 04-Gen-Packs，ID 16qstw5Bh3Hc6m61Czp5iEiWB1fTkMmxx）
 - 製作方法：現行 Console 真前端（whatsapp-webhook/console-v2，Port 014 線）喺佢自帶既本地測試環境（devserver.py + fake Meta graph）行一次成條 flow，逐格真截圖；資料全 dummy（Demo Store HK、+8529999000x 示範聯絡人、Test 號 +1 555-148-5530）。冇用 Gemini 生成 UI；未起既格用線框
-- Live：v3 https://crfxtech.github.io/crfx-jetty/demos/jizo/scenarios/scenario-01-broadcast-followup/v3/（v1／v2 已被 v3 取代）
-- 狀態：Design 裁決「退回待改（第 1 版）」→ 已照裁決改齊出 v3，等 Design 覆核；覆核過先轉「等 SML 睇版」
+- Live：v4 https://crfxtech.github.io/crfx-jetty/demos/jizo/scenarios/scenario-01-broadcast-followup/v4/（v1–v3 已被 v4 取代）
+- 狀態：Design 裁決「退回待改（第 1 版）」→ v3 改齊 4 格；其後第 7 格對質結果 supersede 改拆半標，出 v4，等 Design 覆核；覆核過先轉「等 SML 睇版」
 
 ## 版本紀錄
 - v1（2026-12-26 23:0x）：初版；狀態標籤按 Product 總部 2026-12-25 差距拆解 + 本地實測落筆
 - v2（2026-12-26 23:16）：生產線事實底經總部交到（brief 同步更新），逐格狀態以事實底為準更正 — 改動：第 2 格 有→部分、第 3 格 部分→有、第 7 格 部分→有、第 8 格 部分→未啟用、第 9 格差距理由換成事實底版本、第 4／5 格註腳換成事實底版本。畫面冇變（全部真截圖照用）
 - v3（2026-12-26 23:20）：Design 對 v1 既裁決到（同 v2 交錯）— 裁決 4 格改標籤（8／2／3／7）v2 已全數對齊；v3 補齊裁決既格內文細節：第 8 格理由改作準版（031 引擎 + 種子規則響度、automation_v0_enabled OFF、零觸發、N1b 未 port；刪走「狀態定版部分」舊句 — v2 已冇）、第 3 格加返「範本純文字+變數、header/按鈕未支援」做深度附註（唔影響標籤）、第 7 格加返「㩒掣 caveat」做深度附註（口徑待對質定版）、第 2 格補 coexistence 字眼、第 9 格補「（N9）」。其餘格 Design 核完冇問題（1／5 有啱、6 披露合格、4／9 部分啱）
+- v4（2026-12-26 23:23）：第 7 格對質結果到 — 係事實底本身要修（Design 已同步修 brief 事實底）：第 7 格 supersede v3 既「有 + 附註」，改拆半標（文字回覆：有，已實測／㩒掣回覆：未驗），鎖版句原文入版；legend 加「未驗」定義。其餘 3 格（8／2／3）照 v3 冇變
 
 ## 逐格狀態 + 證據來源（v2，作準 = 生產線事實底 2026-12-26）
 | 格 | 內容 | 狀態 | 證據／理由 |
@@ -19,7 +20,7 @@
 | 4 | 揀 segment | 部分 | 真截圖：Segment tags + preview 實數 3 人；理由：得 tag／全部，冇 segment 庫同條件 builder |
 | 5 | 試發 → 真發 | 有 | 真截圖：report 面「Send test」掣 + campaign sent（target 3／sent 3／逐人 wamid）；事實底附註：真行過一次全達；排程靠 sweep、冇 Draft |
 | 6 | 客視角收訊 | 有（示意呈現） | 客視角按 brief 要求以真 WhatsApp 樣式重現，內容 = 今次實際發出既已批範本；版面已標明示意 |
-| 7 | 客回覆／㩒掣 | 有 | 真截圖：Inbox 收到回覆（種子 inbound「Hi, I would like to book a facial treatment this weekend.」+ Assign／Resolve 列）|
+| 7 | 客回覆／㩒掣 | **拆半標**：文字回覆 有（已實測）／㩒掣回覆 未驗 | 真截圖：Inbox 收到文字回覆（種子 inbound「Hi, I would like to book a facial treatment this weekend.」+ Assign／Resolve 列），成套驗收實測過；㩒掣嗰半（生產線對質鎖版）：從未響我哋系統發出過掣範本（唯一真發 hello_world 冇掣），接收路同文字共用 webhook 機制上通，但冇 fixture、冇過審掣範本、冇 round-trip 實測 → 未驗（唔標有、唔標部分）|
 | 8 | 自動追擊 | **未啟用** | 線框；事實底：引擎同種子規則起好，但總開關 automation_v0_enabled = OFF，真對話唔會觸發 — 定版寫法「機器起好、開關未開」。真截圖旁證：Automation 頁現只有 Welcome／非辦公時間回覆（見到規則畫面唔等於啟用咗）|
 | 9 | Reports 睇成效 | 部分 | 真截圖：campaign 報告（逐人 sent 狀態表）；理由：計數有紀錄，專門報告頁未 port |
 
