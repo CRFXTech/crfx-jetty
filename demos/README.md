@@ -13,13 +13,14 @@ demos/
   <project>/index.html          該 project 嘅 Demo Page List（keep update，硬要求）
   <project>/<module>/<貨件>/
       record.md                 版本歷史／Design review／SML 判定原話／跟進清單（編號制）
-      review-shots/             Design review 證據截圖（跟貨入檔）
       v1/index.html             第 1 版（唔覆蓋）
       v2/index.html             第 2 版（另開路徑，舊版保留）
 ```
 - Project：`jizo`／`console`／`crfx`
 - Module：`m1-inbox`／`m2-automation`／`m3-minicdp`／`m4-attribution-omo`／`m5-ai-hitl`／`m6-chat-commerce`；基本盤入 `base-<類>`；跨 module 入 `_plan`／`_shell`
 - 貨件編號：`f###` = STAGE2 功能編號、`s##` = Scenario、`p###` = 計劃類、`l#` = 版面殼
+
+證據截圖（Design review 嗰啲）入 Zion Design 資料庫（02-CRFX/Design/）做正本，record.md 寫明 Zion 路徑 + Drive ID 引用 — git 只放文字檔，圖片唔入 git（SOP v1.3）。
 
 ## 流程（每件貨照行）
 1. 上架新版本（新路徑）→ **同一個 commit** 更新：project Demo Page List 嗰行 + 根總表嗰格 + record.md（三處唔同步 = 未交貨）

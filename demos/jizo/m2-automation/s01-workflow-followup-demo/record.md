@@ -14,6 +14,8 @@
 | 日期 | 結果 | 意見 |
 |---|---|---|
 | 2026-12-26 | **v1 唔過（更小修）** | 右欄底部有段對內講話寫入咗 demo 畫面（「呢個就係 SML 要嘅『行得通 demo』，唔係靜態版面」）— 改產品說明文字或刪走。備註三項：390 reflow 可接受；icon 之後換正式 set；分支連線互動版畫返 |
+
+> 證據截圖（Zion Design 資料庫）：Design/02-Product-Mockups/jizo/m2-automation/s01-v1-review-shot.png（Drive ID 1xyTYSUkRwUX5ms9BdcxweOqzF-TAWX7B）
 | 2026-12-26 | **v2 過關 ✅** | Design 驗證 v2：對內講話句已消失，換成產品說明文字（「試行會用測試聯絡人真行一次成條 flow，逐步亮燈顯示行到邊步 — 設定完即刻驗證成條自動化啱唔啱，唔使等真客入嚟先知」），寫法合格。三項備註照紀錄排 v3 互動版。放行俾 SML。 |
 
 ## SML 判定
