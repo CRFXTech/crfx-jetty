@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>CRFX — AI Agent Editor Mockup (v1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2f72f6;
+      --primary-hover: #215fd9;
+      --primary-soft: rgba(47, 114, 246, 0.1);
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f7;
+      --border: #e3e7ee;
+      --border-strong: #cfd6e2;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --success-bg: #ecfdf3;
+      --success-text: #067647;
+      --success-border: #abefc6;
+      --warn-bg: #fffaeb;
+      --warn-text: #b54708;
+      --warn-border: #fedf89;
+      --rail-w: 56px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      min-width: 1280px;
+      max-width: 1280px;
+      height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    .app-shell {
+      display: flex;
+      width: 1280px;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Left Rail (collapsed 56px) */
+    .left-rail {
+      width: var(--rail-w);
+      min-width: var(--rail-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .rail-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .logo-mark-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 4px;
+    }
+
+    .logo-mark-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .logo-text {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .rail-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .rail-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .rail-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .rail-badge {
+      position: absolute;
+      top: 4px;
+      right: 3px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .rail-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .avatar-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--border);
+    }
+
+    /* Main Workspace */
+    .main-area {
+      flex: 1;
+      width: calc(1280px - 56px);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 48px;
+      min-height: 48px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .screen-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .screen-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .screen-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .placeholder-tag {
+      background: #eef2ff;
+      color: #1d4ed8;
+      border: 1px solid #c7d2fe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .content-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 18px 20px 24px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* Common Cards & Buttons */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-published {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .pill-draft {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .pill-test {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(47, 114, 246, 0.25);
+    }
+
+    /* Screen 1: Agent List */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .page-subtitle {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .agent-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .agent-card:hover {
+      border-color: rgba(47, 114, 246, 0.45);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .agent-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .agent-card-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .agent-card-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .agent-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .metric-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .agent-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+
+    /* Screen 2: Agent Editor */
+    .editor-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .editor-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .editor-name-input {
+      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      padding: 3px 6px;
+      border-radius: 6px;
+      width: 210px;
+    }
+
+    .editor-name-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--bg);
+    }
+
+    .segmented-toggle {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .editor-split {
+      display: grid;
+      grid-template-columns: 740px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .subtab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .subtab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(47, 114, 246, 0.28);
+    }
+
+    .subpanel {
+      display: none;
+    }
+
+    .subpanel.active {
+      display: block;
+    }
+
+    /* Prominent Priority Card */
+    .priority-card {
+      background: linear-gradient(135deg, #eef4ff 0%, #f7faff 100%);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .priority-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .priority-title {
+      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1746b5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .priority-flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .priority-step {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid rgba(47, 114, 246, 0.35);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .priority-step small {
+      display: block;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      margin-top: 2px;
+    }
+
+    .priority-arrow {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    textarea.editor-textarea {
+      width: 100%;
+      min-height: 225px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--surface);
+      resize: vertical;
+    }
+
+    textarea.editor-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(47, 114, 246, 0.12);
+    }
+
+    /* KB Tab */
+    .kb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+    }
+
+    .kb-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .empty-kb-box {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fafbfc;
+    }
+
+    .empty-kb-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .empty-kb-quote {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface);
+      border-left: 3px solid var(--warn-text);
+      padding: 8px 10px;
+      border-radius: 4px;
+    }
+
+    /* Skills Tab */
+    .skill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+
+    .skill-price {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .demo-price-tag {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      margin-left: 4px;
+    }
+
+    /* Safety Tab */
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-row:last-child {
+      border-bottom: 0;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+
+    /* Right Test Column */
+    .test-panel {
+      display: flex;
+      flex-direction: column;
+      height: 550px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .test-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      max-width: 85%;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 11px;
+      border-radius: 12px 12px 2px 12px;
+      font-size: 12.5px;
+    }
+
+    .msg-ai-wrap {
+      align-self: flex-start;
+      max-width: 90%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .msg-ai {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 12px 12px 12px 2px;
+      font-size: 12.5px;
+    }
+
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+    }
+
+    .source-badge.kb {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .source-badge.inst {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .source-badge.none {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    .chat-input-row {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Screen 3: Pre-Publish Review */
+    .review-card {
+      max-width: 780px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+
+    .check-status-ok {
+      color: var(--success-text);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .check-status-warn {
+      color: var(--warn-text);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .toast-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Rail Navigation (56px collapsed) -->
+    <aside class="left-rail" aria-label="主導覽列">
+      <div class="rail-top">
+        <button class="logo-mark-btn" title="CRFX (UNDECIDED)" onclick="switchScreen('screen-1')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3A9 9 0 0 1 20.4 9" stroke="#2f72f6" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M20.4 15A9 9 0 0 1 5.6 18.4" stroke="#2f72f6" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M3.6 15A9 9 0 0 1 8.2 4.8" stroke="#2f72f6" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="12" y1="6.5" x2="12" y2="17.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+          <span class="logo-text">CRFX</span>
+        </button>
+
+        <button class="rail-btn" title="Dashboard (示例數據)" onclick="showRailHint('Dashboard')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        </button>
+
+        <button class="rail-btn" title="Inbox (14 未讀 · 示例數據)" onclick="showRailHint('Inbox')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h16v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z"/><path d="m4 13 4.5 0 2 3h3l2-3H20"/></svg>
+          <span class="rail-badge">14</span>
+        </button>
+
+        <button class="rail-btn active" title="Templates / Agents" onclick="switchScreen('screen-1')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="8" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/></svg>
+        </button>
+
+        <button class="rail-btn" title="Cases (示例數據)" onclick="showRailHint('Cases')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        </button>
+
+        <button class="rail-btn" title="Settings (示例數據)" onclick="showRailHint('Settings')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+
+      <div class="rail-bottom">
+        <button class="rail-btn" title="展開側欄 (v1 固定收合)" onclick="showRailHint('Expand Rail')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="avatar-dot" title="HK SME 營運員 (placeholder)">HK</div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="screen-tabs" role="tablist">
+          <button class="screen-tab active" data-screen="screen-1" onclick="switchScreen('screen-1')">1. Agent 列表</button>
+          <button class="screen-tab" data-screen="screen-2" onclick="switchScreen('screen-2')">2. Agent 編輯器</button>
+          <button class="screen-tab" data-screen="screen-3" onclick="switchScreen('screen-3')">3. 發布前檢查</button>
+        </div>
+
+        <div class="topbar-meta">
+          <span id="rail-toast" style="color: var(--primary); font-weight: 600;"></span>
+          <span>Draft v1 · 1280px</span>
+          <span class="placeholder-tag">示例數據 / placeholder</span>
+        </div>
+      </header>
+
+      <main class="content-scroll">
+        <!-- SCREEN 1: AGENT LIST -->
+        <section id="screen-1" class="screen active">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">AI Agents</h1>
+              <p class="page-subtitle">香港中小企客服 Agent 總覽（示例數據 / placeholder — 非真實客戶紀錄）</p>
+            </div>
+            <button class="btn btn-primary" onclick="addDraftAgent()">+ 新增 Agent</button>
+          </div>
+
+          <div class="agent-grid" id="agent-grid">
+            <article class="agent-card">
+              <div class="agent-card-top">
+                <h2 class="agent-card-name">售前諮詢</h2>
+                <span class="pill pill-published">已發布</span>
+              </div>
+              <p class="agent-card-desc">解答茶餐廳外賣套餐、網店現貨查詢、九龍/港島截單與送貨時段。</p>
+              <div class="agent-metrics">
+                <div>
+                  <div class="metric-label">使用模型</div>
+                  <div class="metric-val">GPT-4o mini (placeholder)</div>
+                </div>
+                <div>
+                  <div class="metric-label">本月 Credit 用量</div>
+                  <div class="metric-val">4,280 點 <span class="demo-price-tag">示範價</span></div>
+                </div>
+              </div>
+              <div class="agent-card-footer">
+                <span class="kb-meta">知識庫：2 份文件已掛載</span>
+                <button class="btn" onclick="openEditor('售前諮詢', 'published')">開啟編輯器</button>
+              </div>
+            </article>
+
+            <article class="agent-card">
+              <div class="agent-card-top">
+                <h2 class="agent-card-name">售後支援</h2>
+                <span class="pill pill-draft">草稿</span>
+              </div>
+              <p class="agent-card-desc">處理網店換碼、漏單跟進及真人客服轉接，尚未完成測試對話。</p>
+              <div class="agent-metrics">
+                <div>
+                  <div class="metric-label">使用模型</div>
+                  <div class="metric-val">Claude 3.5 Haiku (placeholder)</div>
+                </div>
+                <div>
+                  <div class="metric-label">本月 Credit 用量</div>
+                  <div class="metric-val">690 點 <span class="demo-price-tag">示範價</span></div>
+                </div>
+              </div>
+              <div class="agent-card-footer">
+                <span class="kb-meta">知識庫：1 份文件已掛載</span>
+                <button class="btn" onclick="openEditor('售後支援', 'draft')">開啟編輯器</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SCREEN 2: AGENT EDITOR -->
+        <section id="screen-2" class="screen">
+          <div class="editor-header">
+            <div class="editor-title-group">
+              <input id="editor-agent-name" class="editor-name-input" type="text" value="售前諮詢" aria-label="Agent 名稱" />
+              <div class="segmented-toggle" role="group" aria-label="發布狀態">
+                <button id="toggle-draft" class="seg-btn" onclick="setAgentStatus('draft')">草稿</button>
+                <button id="toggle-pub" class="seg-btn active" onclick="setAgentStatus('published')">發布</button>
+              </div>
+              <span class="pill pill-test">測試</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="placeholder-tag">示例數據 / placeholder</span>
+              <button class="btn" onclick="switchScreen('screen-3')">前往發布前檢查 →</button>
+            </div>
+          </div>
+
+          <div class="editor-split">
+            <!-- Left Settings Column -->
+            <div class="card">
+              <div class="subtabs" role="tablist">
+                <button class="subtab active" data-subtab="tab-instructions" onclick="switchSubtab('tab-instructions')">Instructions</button>
+                <button class="subtab" data-subtab="tab-kb" onclick="switchSubtab('tab-kb')">知識來源</button>
+                <button class="subtab" data-subtab="tab-skills" onclick="switchSubtab('tab-skills')">Skills</button>
+                <button class="subtab" data-subtab="tab-safety" onclick="switchSubtab('tab-safety')">行為與安全</button>
+              </div>
+
+              <!-- Subtab 1: Instructions -->
+              <div id="tab-instructions" class="subpanel active">
+                <div class="priority-card">
+                  <div class="priority-header">
+                    <div class="priority-title">
+                      <span>📌</span>
+                      <span>資料來源優先序（固定生效）</span>
+                    </div>
+                    <span class="placeholder-tag">核心規則</span>
+                  </div>
+                  <div class="priority-flow">
+                    <div class="priority-step">① 知識庫<small>優先檢索已掛載文件</small></div>
+                    <span class="priority-arrow">→</span>
+                    <div class="priority-step">② Instructions 內資料<small>補充語氣與已知條款</small></div>
+                    <span class="priority-arrow">→</span>
+                    <div class="priority-step">③ 冇資料就明講冇，唔准估<small>絕不作答或捏造</small></div>
+                  </div>
+                </div>
+
+                <div class="field-label">
+                  <span>角色、語氣與回覆規則（茶餐廳／網店客服示例）</span>
+                  <span style="font-weight:400; color:var(--text-muted);">示例數據 / placeholder</span>
+                </div>
+                <textarea class="editor-textarea" id="instructions-textarea">你係香港本地茶餐廳兼網店嘅客服助手，語氣親切、爽快、有禮，用繁體廣東話回覆（必要時可附簡短英文款號）。
+
+- 午市外賣繁忙時段（12:00–14:30）先講清楚預計出餐時間，唔好誇大。
+- 網店查詢尺碼或運費時，只引述知識庫或下方已寫明嘅條款。
+- 遇到食物敏感、退貨爭議或未收貨投訴，主動講明幾時有真人同事跟進。
+- 若資料不足，直接講「暫時未有呢方面資料」，唔准估價、唔准作優惠。</textarea>
+              </div>
+
+              <!-- Subtab 2: 知識來源 -->
+              <div id="tab-kb" class="subpanel">
+                <div class="field-label" style="margin-bottom:8px;">
+                  <span>已掛載知識庫文件（僅供編輯器內參考，不另繪 KB 管理頁）</span>
+                  <span class="placeholder-tag">示例數據</span>
+                </div>
+                <div class="kb-list">
+                  <div class="kb-row">
+                    <div>
+                      <strong>旺角茶餐廳餐牌及外賣條款_2026.pdf</strong>
+                      <div class="kb-meta">48 個分段 · 已索引</div>
+                    </div>
+                    <span class="pill pill-published">已掛載</span>
+                  </div>
+                  <div class="kb-row">
+                    <div>
+                      <strong>網店送貨及換碼政策_v3.docx</strong>
+                      <div class="kb-meta">22 個分段 · 已索引</div>
+                    </div>
+                    <span class="pill pill-published">已掛載</span>
+                  </div>
+                </div>
+
+                <div class="empty-kb-box">
+                  <div class="empty-kb-title">未有知識庫（空狀態示範）</div>
+                  <p class="empty-kb-quote">
+                    「我目前未有知識庫，亦唔可以估任何價錢、存貨或政策；請聯絡店舖同事核實。」
+                  </p>
+                </div>
+              </div>
+
+              <!-- Subtab 3: Skills -->
+              <div id="tab-skills" class="subpanel">
+                <div class="field-label" style="margin-bottom:8px;">
+                  <span>技能開關與逐項 Credit 定價</span>
+                  <span class="demo-price-tag">示範價 · placeholder</span>
+                </div>
+
+                <div class="skill-row">
+                  <div>
+                    <strong>建議回覆草稿</strong>
+                    <div class="kb-meta">為前線同事生成廣東話回覆選項</div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="skill-price">建議回覆草稿 2 點/次 <span class="demo-price-tag">示範價</span></span>
+                    <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+                  </div>
+                </div>
+
+                <div class="skill-row">
+                  <div>
+                    <strong>對話摘要</strong>
+                    <div class="kb-meta">整理 WhatsApp / IG 查詢重點交接</div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="skill-price">對話摘要 3 點/次 <span class="demo-price-tag">示範價</span></span>
+                    <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+                  </div>
+                </div>
+
+                <div class="skill-row">
+                  <div>
+                    <strong>自動回覆</strong>
+                    <div class="kb-meta">符合高信心來源時自動發送回覆</div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="skill-price">自動回覆 5 點/次 <span class="demo-price-tag">示範價</span></span>
+                    <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subtab 4: 行為與安全 -->
+              <div id="tab-safety" class="subpanel">
+                <div class="toggle-row">
+                  <div>
+                    <strong>AI 身份披露</strong>
+                    <div class="kb-meta">AI 回覆會表明身份 + 講明點搵真人</div>
+                  </div>
+                  <label class="switch">
+                    <input id="safety-disclosure" type="checkbox" checked onchange="syncChecklist()" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <strong>真人接管即停 AI</strong>
+                    <div class="kb-meta">客服人員於 Inbox 回覆後，自動暫停此對話的 AI 自動回覆</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div style="margin-top:12px;">
+                  <div class="field-label">
+                    <span>超出範圍 → 轉交真人規則</span>
+                    <span class="placeholder-tag">示例數據</span>
+                  </div>
+                  <textarea class="editor-textarea" style="min-height: 110px;">當客人提及退款金額大於 HK$500、食物安全投訴、或連續兩次表示「搵真人」，立即標記為「需人工跟進」並顯示營業時間（每日 08:00–22:00）。</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Test Column -->
+            <div class="card test-panel">
+              <div class="test-header">
+                <div>
+                  <strong style="font-size:13.5px;">測試對話視窗</strong>
+                  <div class="kb-meta">每次 AI 回覆均標示來源出處</div>
+                </div>
+                <span class="pill pill-test">測試</span>
+              </div>
+
+              <div class="chat-log" id="chat-log">
+                <div class="msg-user">下午茶凍檸茶走甜加幾錢？截單幾點？</div>
+                <div class="msg-ai-wrap">
+                  <div class="msg-ai">（AI 客服・示例）凍檸茶走甜唔加錢；下午茶截單時間為 17:30。如需真人協助可輸入「搵同事」。</div>
+                  <span class="source-badge kb">來源：知識庫第 4 段</span>
+                </div>
+
+                <div class="msg-user">網店買滿幾多免運費？</div>
+                <div class="msg-ai-wrap">
+                  <div class="msg-ai">（AI 客服・示例）請先參考網店結帳頁說明；如需要人手核對可轉交真人跟進。</div>
+                  <span class="source-badge inst">來源：Instructions</span>
+                </div>
+
+                <div class="msg-user">聽日颱風會唔會派特別折扣碼？</div>
+                <div class="msg-ai-wrap">
+                  <div class="msg-ai">（AI 客服・示例）暫時未有相關資料，我唔可以估折扣安排，已為你保留真人轉接選項。</div>
+                  <span class="source-badge none">來源：冇資料</span>
+                </div>
+              </div>
+
+              <form class="chat-input-row" onsubmit="sendTestMessage(event)">
+                <input id="chat-input" class="chat-input" type="text" placeholder="試問：外賣、運費、折扣碼..." />
+                <button class="btn btn-primary" type="submit">發送</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 3: REVIEW / PRE-PUBLISH CHECK -->
+        <section id="screen-3" class="screen">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">發布前檢查（Review）</h1>
+              <p class="page-subtitle">確認合規與來源標示後再發布 Agent（示例數據 / placeholder）</p>
+            </div>
+            <button class="btn" onclick="switchScreen('screen-2')">← 返回編輯器</button>
+          </div>
+
+          <div class="card review-card">
+            <div class="check-item">
+              <div>
+                <strong>身份披露已開</strong>
+                <div class="kb-meta">AI 回覆會表明身份 + 講明點搵真人</div>
+              </div>
+              <span id="chk-disclosure" class="check-status-ok">身份披露已開 ✓</span>
+            </div>
+
+            <div class="check-item">
+              <div>
+                <strong>知識來源已掛</strong>
+                <div class="kb-meta">已掛載 2 份示例文件，並保留「冇資料就明講冇」規則</div>
+              </div>
+              <span class="check-status-ok">知識來源已掛 ✓</span>
+            </div>
+
+            <div class="check-item">
+              <div>
+                <strong>測試對話已跑</strong>
+                <div class="kb-meta">於右側測試視窗送出至少 1 則新測試訊息以完成核對</div>
+              </div>
+              <span id="chk-test" class="check-status-warn">測試對話已跑 ⚠ 未跑</span>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px;">
+              <span class="kb-meta">注意：此為 v1 方向稿骨架，不涵蓋帳單頁或 KB 管理頁。</span>
+              <button class="btn btn-primary" onclick="publishAgent()">發布 Agent</button>
+            </div>
+
+            <div id="publish-toast" class="toast-banner"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      hasTestedChat: false,
+      status: 'published'
+    };
+
+    function switchScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+
+      document.querySelectorAll('.screen-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.screen === screenId);
+      });
+    }
+
+    function switchSubtab(tabId) {
+      document.querySelectorAll('.subtab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.subtab === tabId);
+      });
+      document.querySelectorAll('.subpanel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+    }
+
+    function setAgentStatus(nextStatus) {
+      state.status = nextStatus;
+      document.getElementById('toggle-draft').classList.toggle('active', nextStatus === 'draft');
+      document.getElementById('toggle-pub').classList.toggle('active', nextStatus === 'published');
+    }
+
+    function openEditor(name, status) {
+      document.getElementById('editor-agent-name').value = name;
+      setAgentStatus(status);
+      switchScreen('screen-2');
+    }
+
+    function addDraftAgent() {
+      const grid = document.getElementById('agent-grid');
+      const count = grid.children.length + 1;
+      const card = document.createElement('article');
+      card.className = 'agent-card';
+      card.innerHTML = `
+        <div class="agent-card-top">
+          <h2 class="agent-card-name">預約查詢 #${count}</h2>
+          <span class="pill pill-draft">草稿</span>
+        </div>
+        <p class="agent-card-desc">新建香港中小企客服草稿（示例數據 / placeholder）。</p>
+        <div class="agent-metrics">
+          <div>
+            <div class="metric-label">使用模型</div>
+            <div class="metric-val">GPT-4o mini (placeholder)</div>
+          </div>
+          <div>
+            <div class="metric-label">本月 Credit 用量</div>
+            <div class="metric-val">0 點 <span class="demo-price-tag">示範價</span></div>
+          </div>
+        </div>
+        <div class="agent-card-footer">
+          <span class="kb-meta">知識庫：尚未掛載</span>
+          <button class="btn" onclick="openEditor('預約查詢 #${count}', 'draft')">開啟編輯器</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    }
+
+    function sendTestMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const log = document.getElementById('chat-log');
+      const userEl = document.createElement('div');
+      userEl.className = 'msg-user';
+      userEl.textContent = text;
+      log.appendChild(userEl);
+
+      let replyText = '（AI 客服・示例）暫時未有呢方面資料，唔准估，建議轉交真人跟進。';
+      let badgeClass = 'none';
+      let badgeText = '來源：冇資料';
+
+      if (text.includes('餐牌') || text.includes('外賣') || text.includes('茶')) {
+        replyText = '（AI 客服・示例）午市外賣 12:00–14:30 出餐約 15 分鐘，詳見餐牌條款。';
+        badgeClass = 'kb';
+        badgeText = '來源：知識庫第 2 段';
+      } else if (text.includes('語氣') || text.includes('真人') || text.includes('運費')) {
+        replyText = '（AI 客服・示例）按 Instructions 設定，遇到爭議會講明幾時有真人同事跟進。';
+        badgeClass = 'inst';
+        badgeText = '來源：Instructions';
+      }
+
+      const aiWrap = document.createElement('div');
+      aiWrap.className = 'msg-ai-wrap';
+      aiWrap.innerHTML = `
+        <div class="msg-ai">${replyText}</div>
+        <span class="source-badge ${badgeClass}">${badgeText}</span>
+      `;
+      log.appendChild(aiWrap);
+      log.scrollTop = log.scrollHeight;
+
+      input.value = '';
+      state.hasTestedChat = true;
+      syncChecklist();
+    }
+
+    function syncChecklist() {
+      const disclosureOn = document.getElementById('safety-disclosure').checked;
+      const dEl = document.getElementById('chk-disclosure');
+      if (disclosureOn) {
+        dEl.className = 'check-status-ok';
+        dEl.textContent = '身份披露已開 ✓';
+      } else {
+        dEl.className = 'check-status-warn';
+        dEl.textContent = '身份披露已關 ⚠';
+      }
+
+      const tEl = document.getElementById('chk-test');
+      if (state.hasTestedChat) {
+        tEl.className = 'check-status-ok';
+        tEl.textContent = '測試對話已跑 ✓';
+      } else {
+        tEl.className = 'check-status-warn';
+        tEl.textContent = '測試對話已跑 ⚠ 未跑';
+      }
+    }
+
+    function publishAgent() {
+      setAgentStatus('published');
+      const toast = document.getElementById('publish-toast');
+      const name = document.getElementById('editor-agent-name').value || 'Agent';
+      toast.style.display = 'block';
+      toast.textContent = `已標記「${name}」為已發布（v1 方向稿示範，未連接後端）。`;
+    }
+
+    function showRailHint(section) {
+      const el = document.getElementById('rail-toast');
+      el.textContent = `${section}（v1 僅繪製 Agent 編輯器流程）`;
+    }
+  </script>
+</body>
+</html>
