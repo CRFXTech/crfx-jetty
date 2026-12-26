@@ -2,9 +2,11 @@
 
 - 依據：brief-scenario1-storyboard-20261226（Design 出件；Zion 04-Gen-Packs，ID 16qstw5Bh3Hc6m61Czp5iEiWB1fTkMmxx）
 - 製作方法：現行 Console 真前端（whatsapp-webhook/console-v2，Port 014 線）喺佢自帶既本地測試環境（devserver.py + fake Meta graph）行一次成條 flow，逐格真截圖；資料全 dummy（Demo Store HK、+8529999000x 示範聯絡人、Test 號 +1 555-148-5530）。冇用 Gemini 生成 UI；未起既格用線框
-- Live：v4 https://crfxtech.github.io/crfx-jetty/demos/jizo/scenarios/scenario-01-broadcast-followup/v4/（v1–v3 已被 v4 取代）
-- 狀態：**Design PASS（2026-12-26 23:33，v4）** — 9 格全對齊生產線事實底；demo list 已轉「等 SML 睇版」
-- PASS 結論（Design 原判）：第 7 格完全跟鎖版（拆半標、legend 有「未驗」定義、格內文鎖版句原文 + 事實全寫），其餘 8 格同 v3 一致冇走樣。Design 特別註明：第 7 格來回幾轉，係因為嗰格既事實本身中途被對質修訂過（事實底先後兩次改），唔係製作嗰邊手腳慢 — 照實記錄在案
+- Live：v5 https://crfxtech.github.io/crfx-jetty/demos/jizo/scenarios/scenario-01-broadcast-followup/v5/（v4 保留；標籤口徑以 v4 對齊嗰套為準，v5 只換畫面）
+- 狀態：v4 曾獲 Design PASS，但 **SML 2026-12-26 23:56 判語：flow 收、內容退回**（每格 section 要真・齊全；第 7 格 Inbox 截圖點名 layout 爛：24h 提示俾 Assign 掣壓扁、回覆框直排爆框、右欄 notes 切走一半 — 根因係舊截圖用 1280 闊，版面俾三欄擠壓 + 非全頁截圖切底）。v5 已按判語重出，list 轉返「退回待改（第 2 版）」，等 Design 按新覆核規矩逐格真圖視覺覆核
+- v5 逐格重檢結果（真闊度 1680 重影／覆核）：第 1 格 login 齊（保留）；第 2 格 dashboard 齊（保留）；**第 3 格重出**（舊圖頂部標題切走、底部手機預覽切走 → 全頁版，連埋 Starter pack 12 款種子範本成段入鏡）；第 4 格建 broadcast 表格齊（保留）；第 5 格已發送狀態齊（保留）；第 6 格客視角示意圖（保留，披露不變）；**第 7 格按 SML 處方重出**（見下）；第 8 格頁面本身係線框（不變），旁證截圖換全版（舊圖頂／底切走 → 1680 全版，兩條規則 + 營業時間齊）；**第 9 格重出**（舊圖由表單中段起截 → 新圖成張報告卡連表單完整入鏡）
+- 第 7 格處方落實：必留（客回覆原文、Window closes 23h 05m 一行過、Assign／Resolve／Snooze／More、回覆輸入區完整、Assigned to）全齊；收埋（右欄詳情摺做「▸ Details」accordion、Internal notes 摺成標題列、Channels 淨留 WhatsApp、Quick replies 內部名成行收埋、其他測試對話淡化做背景）；減走（重複大標題 + 副題）。**披露：收埋／淡化係截圖呈現安排（本地測試環境 DOM staging），唔係產品改版；版面本身既擠壓問題嚟自舊截圖闊度，1680 真闊度下原版面已完整**
+- 逐格截圖已入 Zion m1 格俾 Design 逐張視覺覆核：frame1 `1PUTAP4ij8lkhDYel66ifxez1zjmGs35Z`、frame2 `1cbSFt29Wt9ilFlYefwzpPQ93myoyKkli`、frame3 `1qgPZlLABBRA8tvX5fN7cHlOVIdpBYea4`、frame4 `1S85HNS-mTmO7A7BZgBZr3g1cpkU4n1e4`、frame5 `1T6vWYpk9VxkzpffUklvHM_EA-d1sdTtv`、frame7 `1LfGwcggtlwXXFJByA7bSOCpbsSZPPzyz`、frame8 旁證 `1gQsGHjKYlzAvF4EO5aXt3VslBoqyWr-6`、frame9 `1F1xkYf7DuAHsGp_tBNdj0KSUmQfKmD26`（frame6 係頁內繪圖，冇獨立截圖）
 
 ## 版本紀錄
 - v1（2026-12-26 23:0x）：初版；狀態標籤按 Product 總部 2026-12-25 差距拆解 + 本地實測落筆
