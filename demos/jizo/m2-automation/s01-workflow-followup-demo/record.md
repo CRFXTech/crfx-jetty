@@ -1,7 +1,7 @@
 # s01-workflow-followup-demo — Workflow Builder Demo（Scenario #1 追擊）
 
 - 係乜：SML 點名要睇嘅 Workflow Builder demo — 用 Scenario #1「Broadcast 追擊」做場景：步驟庫拖入畫布 → flow（Trigger／Condition／守衛分支／Send／Branch／Assign／End）→ 㩒入一步嘅設定面 → Test Run。底層對返 031 引擎既有能力。
-- 現行版本：v2（場景圖）— https://crfxtech.github.io/crfx-jetty/demos/jizo/m2-automation/s01-workflow-followup-demo/v2/
+- 現行版本：v3 — https://crfxtech.github.io/crfx-jetty/demos/jizo/m2-automation/s01-workflow-followup-demo/v3/
 - 互動版（㩒得郁、真行一次）排：2027-01-04–05 睇版（Mockup 次序表第 4 位），做 v3
 
 ## 版本歷史
@@ -9,6 +9,7 @@
 |---|---|---|---|
 | v1 | 2026-12-26 | 場景圖首版上架；同日照 folder structure 定版搬入 jizo/m2-automation/（舊路徑留 redirect） | Product 總部 |
 | v2 | 2026-12-26 | 照 Design review 修正：右欄底部對內講話句改做產品說明文字 | Product 總部 |
+| v3 | 2026-12-26 | 互動版：頂部試行列 +「試行一次」真行一次成條 flow 逐步亮燈（未回覆→Send→冇回覆→End 路徑，另一分支自動 dim）；㩒任何一步右欄即換嗰步設定面（7 步齊） | Design v1 review 備註 + SML 加速令今日衝刺 |
 
 ## Design review
 | 日期 | 結果 | 意見 |
