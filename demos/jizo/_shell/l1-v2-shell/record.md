@@ -25,7 +25,7 @@
 ## Design review
 | 日期 | 結果 | 意見 |
 |---|---|---|
-| — | 待 Design review（2026-12-26 上架後轉交） | — |
+| 2026-12-26 | **v1 過關 ✅（快線，判方向）** | Design 独立驗證（CDP 逐格㩒 tab 截圖）：5 格齊（Dashboard KPI 4 卡 + Broadcast/AI 用量卡／Inbox 三欄連渠道 pill + 右客戶欄／Settings 雙層 Org+Workspace 樹 + 渠道狀態卡／Cases 四格統計 + 六欄表連 SLA／Templates 清單 + 手機預覽）；1280 無 overflow（scrollWidth=clientWidth=1280）；rail 收起 56／展開 200 兩態實測行到，展開態有 CRFX 字樣 + 用戶卡；CI 色/字型對版；範例數據全標示例；產品名 grep = 0（連正文 innerText 核實）。record 既「未跟」清單（互動接線、內容偏短等）屬草版範圍外、已如實申報，照單全收做下一版範圍，唔計錯項。放行俾 SML。 |
 
 ## SML 判定
 | 日期 | 判定 | comments 原話 |
