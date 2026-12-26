@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koegao — Inbox（Respond.io 底版 1:1 · R13）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2f72f6;--ink:#1c2430;--mut:#6b7686;--faint:#9aa5b5;--line:#e4e8ef;--bg:#f6f7f9;--sel:#e8effc;--radius:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',-apple-system,'PingFang HK','Microsoft JhengHei',sans-serif;color:var(--ink);background:#fff;display:flex;flex-direction:column;font-size:13px}
+svg{display:block}
+.ic{width:18px;height:18px;stroke:#5b6575;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:15px;height:15px}
+.ic.lg{width:20px;height:20px}
+/* trial banner (layout element, neutral placeholder text) */
+.banner{height:38px;background:#eef3fe;border-bottom:1px solid #dbe6fd;display:flex;align-items:center;padding:0 14px;gap:8px;flex:none}
+.banner .bic{width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.banner p{font-size:12.5px;color:#33415c}
+.banner .sp{flex:1}
+.btn{font:inherit;font-size:12.5px;font-weight:600;border-radius:7px;padding:6px 14px;cursor:pointer;border:1px solid transparent}
+.btn.ghost{background:#fff;border-color:#cfd9ea;color:#33415c}
+.btn.pri{background:var(--blue);color:#fff}
+/* app row */
+.app{flex:1;display:flex;min-height:0}
+/* rail */
+.rail{width:48px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;flex:none;background:#fff}
+.rail .mark{width:28px;height:28px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.rail button{width:34px;height:34px;border:0;background:transparent;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rail button.on{background:var(--sel)}
+.rail button.on .ic{stroke:var(--blue)}
+.rail .sp{flex:1}
+.rail .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#f2b880,#d97b4f);position:relative;margin-top:4px}
+.rail .avatar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:8px;height:8px;border-radius:50%;background:#31c453;border:2px solid #fff}
+/* views panel */
+.views{width:222px;border-right:1px solid var(--line);padding:10px 8px;overflow:auto;flex:none;background:#fff}
+.views .vhead{display:flex;align-items:center;padding:2px 8px 10px}
+.views .vhead h2{font-family:'Space Grotesk';font-size:15px;font-weight:600;flex:1}
+.views .vhead .ic{cursor:pointer}
+.views .vhead .ic+.ic{margin-left:10px}
+.vitem{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:7px;color:#3c4656;cursor:pointer;font-size:13px}
+.vitem.on{background:var(--sel);color:var(--ink);font-weight:600}
+.vitem .cnt{margin-left:auto;font-size:11px;color:var(--faint)}
+.vsec{display:flex;align-items:center;padding:12px 8px 5px;font-size:12.5px;font-weight:600;color:#3c4656}
+.vsec .plus{margin-left:auto;color:var(--mut);font-size:15px;font-weight:400;cursor:pointer}
+.vsec .chev{margin-left:6px;color:var(--faint)}
+.vsec .plus+.chev{margin-left:6px}
+.vnone{padding:2px 8px 4px;font-size:12px;color:var(--faint)}
+.tagico{width:16px;height:16px;border-radius:4px;font-size:8.5px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+/* list panel */
+.listp{width:300px;border-right:1px solid var(--line);display:flex;flex-direction:column;flex:none;background:#fff}
+.tabs{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0 12px;height:43px;gap:16px}
+.tab{font-size:13.5px;font-weight:600;color:var(--mut);height:43px;display:flex;align-items:center;position:relative;cursor:pointer}
+.tab.on{color:var(--blue)}
+.tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue)}
+.tabs .sp{flex:1}
+.filt{display:flex;align-items:center;gap:14px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.filt .sort{font-size:12.5px;color:#3c4656;display:flex;align-items:center;gap:4px;cursor:pointer}
+.filt .sort .chev{color:var(--faint)}
+.tgl{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#3c4656;cursor:pointer}
+.sw{width:28px;height:16px;border-radius:99px;background:#d4dae4;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.listbody{flex:1;display:flex;align-items:flex-start;justify-content:center;padding-top:14px}
+.listbody p{font-size:12.5px;color:var(--faint)}
+/* main */
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;padding:24px}
+.main .art{width:250px;opacity:.9}
+.main h1{font-size:19px;font-weight:700;margin-top:26px}
+.main p{font-size:13px;color:var(--mut);margin-top:8px}
+.main .btn{margin-top:16px;font-size:13px;padding:8px 18px}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <span class="bic">i</span>
+  <p>試用計劃提示（示例）：試用期尚餘數天，升級以免服務中斷。</p>
+  <span class="sp"></span>
+  <button class="btn ghost">開始設定清單</button>
+  <button class="btn pri">升級計劃</button>
+</div>
+
+<div class="app">
+  <!-- rail -->
+  <nav class="rail">
+    <div class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="8.2" cy="10" r="1.6" fill="#fff"/><circle cx="15.8" cy="10" r="1.6" fill="#fff"/><path d="M6.5 14.5c1.8 2.3 3.6 3.4 5.5 3.4s3.7-1.1 5.5-3.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <button title="Dashboard"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+    <button class="on" title="Inbox"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5h16v11H4z"/><path d="M4 13h5l1.5 2.5h3L15 13h5"/></svg></button>
+    <button title="Contacts"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2 2.7 4.2"/></svg></button>
+    <button title="Broadcast"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4.5v-13L7 10H4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6"/></svg></button>
+    <button title="Workflows"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="12" r="2.3"/><path d="M6 7.8v8.4M8 6.5l7.7 4.2M8 17.5l7.7-4.2"/></svg></button>
+    <button title="Reports"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8.5 16v-5M12.5 16V8M16.5 16v-8"/></svg></button>
+    <button title="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2L18 18M18 6l-1.8 1.8M7.8 16.2L6 18"/></svg></button>
+    <span class="sp"></span>
+    <button title="Search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+    <button title="Help"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3A2.6 2.6 0 0 1 12 7.8c1.4 0 2.5 1 2.5 2.2 0 1.7-2.3 1.9-2.3 3.4"/><circle cx="12.2" cy="16.8" r=".4" fill="#5b6575"/></svg></button>
+    <button title="Notifications"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.2 2.7H4.8L6 16.5z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></button>
+    <div class="avatar"></div>
+  </nav>
+
+  <!-- views -->
+  <aside class="views">
+    <div class="vhead"><h2>Inbox</h2>
+      <svg class="ic sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <svg class="ic sm" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M14.5 4v16"/></svg>
+    </div>
+    <div class="vitem"><svg class="ic sm" viewBox="0 0 24 24"><path d="M4 5.5h16v11H4z"/><path d="M4 13h5l1.5 2.5h3L15 13h5"/></svg>All</div>
+    <div class="vitem on"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.4 3.4-5 7-5s6.2 1.6 7 5"/></svg>Mine</div>
+    <div class="vitem"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="8" cy="9" r="2.8"/><circle cx="16.5" cy="9" r="2.8"/><path d="M3.5 19c.5-2.6 2.2-4 4.5-4s4 1.4 4.5 4M12.5 15.4c1-.3 2.4-.4 4-.4 2.3 0 4 1.4 4.5 4"/></svg>Collaborations</div>
+    <div class="vitem"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.2"/><path d="M4.5 19.5c.6-3 2.8-4.5 5.5-4.5 1 0 1.9.2 2.7.6M15 18.5h6M18 15.5v6"/></svg>Unassigned</div>
+    <div class="vitem"><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>Incoming Calls</div>
+
+    <div class="vsec">Lifecycle <span class="chev">▾</span></div>
+    <div class="vitem"><span class="tagico" style="background:#5b8def">N</span>New Lead</div>
+    <div class="vitem"><span class="tagico" style="background:#f0762b">H</span>Hot Lead</div>
+    <div class="vitem"><span class="tagico" style="background:#3aa655">P</span>Payment</div>
+    <div class="vitem"><span class="tagico" style="background:#8b5cf6">C</span>Customer</div>
+
+    <div class="vsec">Team Inbox <span class="plus">+</span><span class="chev">▾</span></div>
+    <div class="vnone">No inboxes created</div>
+    <div class="vsec">Custom Inbox <span class="plus">+</span><span class="chev">▾</span></div>
+    <div class="vnone">No inboxes created</div>
+  </aside>
+
+  <!-- list -->
+  <section class="listp">
+    <div class="tabs">
+      <span class="tab on">Chats</span><span class="tab">Calls</span>
+      <span class="sp"></span>
+      <svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.4 3.4-5 7-5s6.2 1.6 7 5"/></svg>
+      <svg class="ic sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </div>
+    <div class="filt">
+      <span class="sort">Open, Newest <span class="chev">▾</span></span>
+      <span class="tgl"><span class="sw"></span>Unreplied</span>
+    </div>
+    <div class="listbody"><p>No conversations to show</p></div>
+  </section>
+
+  <!-- main empty state -->
+  <main class="main">
+    <svg class="art" viewBox="0 0 260 170">
+      <rect x="78" y="34" width="118" height="92" rx="12" fill="#e8ebf1"/>
+      <path d="M118 126l-6 20 24-20z" fill="#e8ebf1"/>
+      <circle cx="52" cy="66" r="34" fill="#eef0f4"/>
+      <rect x="34" y="56" width="36" height="5" rx="2.5" fill="#d5dae3"/>
+      <rect x="34" y="67" width="36" height="5" rx="2.5" fill="#d5dae3"/>
+      <rect x="34" y="78" width="24" height="5" rx="2.5" fill="#d5dae3"/>
+      <rect x="176" y="22" width="66" height="52" rx="9" fill="#e2e6ee"/>
+      <circle cx="193" cy="48" r="7.5" fill="#fff"/><circle cx="209" cy="48" r="7.5" fill="#fff"/><circle cx="225" cy="48" r="7.5" fill="#fff"/>
+      <path d="M226 74l4 14-16-14z" fill="#e2e6ee"/>
+    </svg>
+    <h1>Looks Like Your Inbox Is Empty</h1>
+    <p>You can respond here once new messages arrive</p>
+    <button class="btn pri">Connect Channel</button>
+  </main>
+</div>
+</body>
+</html>
