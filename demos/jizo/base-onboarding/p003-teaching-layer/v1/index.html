@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教學學堂 — 樣版 v1（tone 示範）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,"Noto Sans TC","PingFang HK",sans-serif;background:#f6f7f9;color:#1c2333;display:flex;min-height:100vh}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,"Noto Sans TC",sans-serif}
+.rail{width:56px;background:#fff;border-right:1px solid #e3e7ef;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;flex:none}
+.rail .mark{width:30px;height:30px;border-radius:9px;background:#2f72f6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.rail a{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5a6a86;text-decoration:none;font-size:16px}
+.rail a.on{background:#e8f0fe;color:#2f72f6}.rail .sp{flex:1}.rail .av{width:30px;height:30px;border-radius:50%;background:#dbe4f5}
+.main{flex:1;padding:22px 26px;max-width:1020px}
+.main h1{font-size:21px}.main .desc{font-size:13px;color:#7286a3;margin:4px 0 6px;line-height:1.6}
+.hero{background:linear-gradient(120deg,#2f72f6,#5b93f8);border-radius:16px;color:#fff;padding:22px 24px;display:flex;gap:18px;align-items:center;margin:14px 0}
+.hero .face{width:74px;height:74px;border-radius:50%;background:#ffe1b8;display:flex;align-items:center;justify-content:center;font-size:36px;flex:none;border:3px solid #fff}
+.hero h2{font-size:19px;margin-bottom:5px}.hero p{font-size:13px;opacity:.92;line-height:1.6}
+.hero .prog{margin-top:10px;background:rgba(255,255,255,.25);border-radius:99px;height:9px;max-width:340px}
+.hero .prog i{display:block;height:100%;width:33%;background:#fff;border-radius:99px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lesson{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.lesson .no{font-family:"Space Grotesk";font-weight:700;font-size:12px;color:#2f72f6;background:#eef4ff;border-radius:8px;padding:5px 9px;flex:none}
+.lesson h3{font-size:14.5px;margin-bottom:4px}.lesson p{font-size:12.5px;color:#7286a3;line-height:1.6}
+.lesson .st{font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;margin-top:7px;display:inline-block}
+.st.done{background:#e5f6ec;color:#157347}.st.now{background:#e8f0fe;color:#2f72f6}.st.lock{background:#eef1f6;color:#7286a3}
+.note{font-size:12px;color:#7286a3;margin-top:14px;line-height:1.7}
+</style></head><body>
+<nav class="rail"><div class="mark">C</div><a href="#">▦</a><a href="#">✉</a><a href="#">▤</a><a href="#">⚖</a><a href="#" class="on">⚙</a><div class="sp"></div><a href="#">»</a><div class="av"></div></nav>
+<main class="main"><h1>學堂 — 跟住阿 May 一齊學</h1><div class="desc">樣版 v1 — 只示範 tone 同版式：一條故事線、同一主角、簡單專業。內容跟 script pack 草案（待海獺師傅審），圖未正式出。</div>
+<div class="hero"><div class="face">👩🏻</div><div><h2>阿 May 嘅茶餐廳，唔再漏覆任何一個客</h2><p>六課故事，每課解決一個真痛點。睇住阿 May 由俾訊息淹沒，到自己識派優惠、睇報告。</p><div class="prog"><i></i></div><p style="margin-top:6px;font-size:12px">你嘅進度：2 / 6 課</p></div></div>
+<div class="grid">
+<div class="lesson"><span class="no">第 1 課</span><div><h3>唔再漏覆任何一個訊息</h3><p>朝早開舖，40 幾個未讀點算？識用 Inbox 同指派，唔使自己一個頂晒。</p><span class="st done">✓ 已完成</span></div></div>
+<div class="lesson"><span class="no">第 2 課</span><div><h3>set 好開場白同夜晚自動回覆</h3><p>瞓覺嗰陣都唔怕客搵唔到人 — Welcome 同唔響辦公時間嘅回覆點 set。</p><span class="st done">✓ 已完成</span></div></div>
+<div class="lesson"><span class="no">第 3 課</span><div><h3>第一次群發，唔使逐個打</h3><p>新貨到，想話俾熟客知：揀範本、揀邊班客，一次過 send。</p><span class="st now">▶ 繼續呢課</span></div></div>
+<div class="lesson"><span class="no">第 4 課</span><div><h3>成日問嗰幾句，俾 AI 幫手答</h3><p>掛好資料俾 AI，佢起草、你批准先出 — 唔怕佢亂答。</p><span class="st lock">未開始</span></div></div>
+<div class="lesson"><span class="no">第 5 課</span><div><h3>派張優惠，叫返靜咗嗰班客</h3><p>搵出成個月冇嚟嗰班熟客，派限時優惠，再自動追擊。</p><span class="st lock">未開始</span></div></div>
+<div class="lesson"><span class="no">第 6 課</span><div><h3>睇返自己做成點</h3><p>月尾睇報告：邊樣最有用、下個月點做，一眼睇晒。</p><span class="st lock">未開始</span></div></div>
+</div>
+<div class="note">Tone 規格：同一主角造型／同一舖頭場景／品牌藍 + 暖木色／每課編號做系列感。產品名未定，畫面唔出現產品名。出圖前 script 要先過海獺師傅（SML 2026-12-26 定）。</div>
+</main></body></html>
