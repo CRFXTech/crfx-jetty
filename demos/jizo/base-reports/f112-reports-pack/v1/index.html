@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports 三份 — 草版 v1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,"Noto Sans TC","PingFang HK",sans-serif;background:#f6f7f9;color:#1c2333;display:flex;min-height:100vh}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,"Noto Sans TC",sans-serif}
+.rail{width:56px;background:#fff;border-right:1px solid #e3e7ef;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;flex:none}
+.rail .mark{width:30px;height:30px;border-radius:9px;background:#2f72f6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.rail a{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5a6a86;text-decoration:none;font-size:16px}
+.rail a.on{background:#e8f0fe;color:#2f72f6}.rail .sp{flex:1}.rail .av{width:30px;height:30px;border-radius:50%;background:#dbe4f5}
+.main{flex:1;padding:22px 26px;max-width:1120px}
+.main h1{font-size:21px}.main .desc{font-size:13px;color:#7286a3;margin:4px 0 16px}
+.kpis{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.kpi{flex:1;min-width:170px;background:#fff;border:1px solid #e3e7ef;border-radius:13px;padding:14px 16px}
+.kpi b{font-size:23px;font-family:"Space Grotesk";display:block}.kpi span{font-size:12px;color:#7286a3}
+.kpi .d{font-size:11.5px;margin-top:3px}.up{color:#1f9d55}.dn{color:#e5484d}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{padding:8px 16px;border-radius:99px;border:1.5px solid #d5dce9;background:#fff;font-weight:600;font-size:13px;cursor:pointer}
+.tab.on{border-color:#2f72f6;color:#2f72f6;background:#eef4ff}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:18px;margin-bottom:14px}
+.card h3{font-size:14px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:#7286a3;font-weight:600;font-size:12px;padding:7px 8px;border-bottom:1px solid #e3e7ef}
+td{padding:8px;border-bottom:1px solid #f0f2f6}
+.bar2{height:8px;border-radius:99px;background:#eef1f6;position:relative;min-width:110px}
+.bar2 i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:#2f72f6}
+.pill{font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px}
+.pill.g{background:#e5f6ec;color:#157347}.pill.y{background:#fdf3e0;color:#8a6410}.pill.r{background:#fdecec;color:#b3261e}
+.log{font-size:13px}.log div{padding:8px 0;border-bottom:1px dashed #e3e7ef;display:flex;gap:10px}
+.log div:last-child{border-bottom:none}.log .t{color:#7286a3;font-size:12px;flex:none;width:118px}
+.note{font-size:12px;color:#7286a3}
+</style></head><body>
+<nav class="rail"><div class="mark">C</div><a href="#">▦</a><a href="#">✉</a><a href="#">▤</a><a href="#">⚖</a><a href="#" class="on">⚙</a><div class="sp"></div><a href="#">»</a><div class="av"></div></nav>
+<main class="main"><h1>Reports</h1><div class="desc">草版 v1 — 先行三份（回覆／解決／指派）+ 分派審計 log。數字全部範例佔位；每張卡可下載 + 有上一期間比較（#122 嗰格）。</div>
+<div class="kpis">
+<div class="kpi"><b>4 分 32 秒</b><span>首次回覆時間（中位）</span><div class="d up">▲ 比上期快 18%</div></div>
+<div class="kpi"><b>2 小時 14 分</b><span>平均解決時間</span><div class="d up">▲ 快 9%</div></div>
+<div class="kpi"><b>312</b><span>已解決票（今期）</span><div class="d dn">▼ 少 4%（來量跌）</div></div>
+<div class="kpi"><b>96.1%</b><span>SLA 達標率</span><div class="d up">▲ +1.2 點</div></div></div>
+<div class="tabs"><button class="tab on">回覆時間</button><button class="tab">解決時間</button><button class="tab">指派</button></div>
+<div class="card"><h3>首次回覆時間 — 按同事分桶</h3>
+<table><tr><th>同事</th><th>對話數</th><th>&lt; 5 分鐘</th><th>5–15 分鐘</th><th>15–60 分鐘</th><th>&gt; 60 分鐘</th><th>中位</th></tr>
+<tr><td>同事 A（範例）</td><td>86</td><td colspan="4"><div class="bar2"><i style="width:72%"></i></div></td><td>3 分 40 秒</td></tr>
+<tr><td>同事 B（範例）</td><td>74</td><td colspan="4"><div class="bar2"><i style="width:58%"></i></div></td><td>5 分 12 秒</td></tr>
+<tr><td>同事 C（範例）</td><td>51</td><td colspan="4"><div class="bar2"><i style="width:41%"></i></div></td><td>8 分 03 秒</td></tr></table>
+<div class="note" style="margin-top:10px">FRT 定義：只計真人 agent 首次 outbound，系統自動訊息唔計（006 已定版）。</div></div>
+<div class="card"><h3>指派審計 Log（邊個轉俾邊個・來源・時間）</h3>
+<div class="log">
+<div><span class="t">今日 14:22</span><span>CASE-…-E1B6B9 由 <b>自動分派</b> 派俾 qa-owner@（技能：訂單）</span><span class="pill g">自動</span></div>
+<div><span class="t">今日 13:05</span><span>CASE-…-A3C1 由 <b>同事 A</b> 人手轉派俾 同事 B（原因：跨部門）</span><span class="pill y">人手</span></div>
+<div><span class="t">今日 11:48</span><span>CASE-…-77D2 因 idle 30 分鐘 <b>系統回收</b> 入分派池</span><span class="pill r">系統</span></div></div>
+<div class="note" style="margin-top:8px">補 #35 分派審計 log（160 表 P1）— 轉派要查得返邊個做、點解做。</div></div>
+</main></body></html>
