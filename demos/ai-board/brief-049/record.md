@@ -1,0 +1,38 @@
+# Brief 049 — AI Board Room（AI 董事會評審團）
+
+- 來源：Brief 049 gen pack（2026-12-24 總部備）+ BA 定稿 `docs/ai-board-room-ba-draft-20261224.md` + 逆向規格 `docs/spec-ai-boardroom-reverse-20261224.md`
+- 主 specimen：light-enhanced 版（Zion 01-Inbox `20261224_AIBoard_main-specimen_light-enhanced.html`，Drive `1xvw7IF5nylZgqmYJcTGR8SgVX2QUJDI7`）— 質感/機制/密度跟佢；角色/內容跟 BA 定稿（核心 5 + 魔鬼代言人 + 客人本人 + 對手本人 = 8 位）
+- 生成：Gemini（Samuel Lai Plus）「CRFX 049 Setup」session；code 傳送用「普通 code block 重出 → 匯出至文件 → share johnlai1230 → Docs connector 攞全文抽 code」已驗證流程
+
+## 版本
+
+- pre-Round 3 回收 code（26,490 bytes；Landing + Control Room，未有 Ask/Agents/Result）：Zion 01-Inbox `20261227_AIBoard_049-recovered-code-pre-round3.html`（ID `19Tq6uf9N4nUdmlN_JYosH2X8XiDMfNpE`）；回收來源 Doc `1xxDKkOL1E1Tj9cZ3xidFUIRoU02h5VVASBRyY4NQUIc`
+- **v1 = Round 3（83,762 bytes）**：Ask 正式版（4 步）+ Agents 正式版（8 卡 + profile modal）+ Result 頁（總分 + 7 分項原名 + 證據層 + 最強反對獨立標出 + 驗證第一步 + Assumption Register）+ 副題映射修正（全版面統一）；來源 Doc `13ScDas1IIguASHLKzH9VSbeZQikS5THIvXQYWvaMmGU`
+  - Live：https://crfxtech.github.io/crfx-jetty/demos/ai-board/brief-049/v1/
+  - Zion 正本：01-Inbox `20261227_AIBoard_049-round3-v1.html`（ID `1AwgotOmCjl4H64m9KIaIepDb2DHlqiRJ`）
+
+## H1–H13 自報（對逆向規格 H 表；角色數以 BA 定稿 8 位為準，唔係 specimen 10 位）
+
+- H1 環線型 ✅：實線外圈 + 紫/金 segmented + 綠密 dash + 細圈，≥3 種並存（Landing 截圖實證）
+- H2 Segmented 環 ✅：紫+金交替、段數 ~18、gap 清楚、SVG dasharray
+- H3 Nodes ✅（BA 版）：8 粒角色色 glow nodes + 8 條 dashed spokes + 每粒兩行 label（角色名+副題）
+- H4 Core ✅：halo/disc/rim/菱形 icon/AI BOARD + READY 兩行字 + pulse（corePulse 2.8s）
+- H5 環旋轉 ✅：segmented 60s CW、綠 dash 45s CCW、細圈 120s CW（code 實測值 = 規格 B4 目標值）
+- H6 Hero 卡擺位 ✅：absolute 圍 core、逐張唔同傾斜、overlap、頂/右有卡畀邊裁（Overview 截圖實證）
+- H7 卡漂移 ✅：orbit 120s + 逐卡 drift（code 有逐卡 duration/delay 派法）
+- H8 Role colour ✅：8 角色各一色，badge/glow/chip/grid 全版一致
+- H9 密度 ✅：diagram 直徑約 hero 高 72%，冇大片死空位
+- H10 Ask ✅：4 步齊、chips 有角色色 + ON pill、Select All/Clear All、0/2000 計數、2 粒示例 chips、gradient Activate
+- H11 Analyzing ✅：step-driven — 進度 % = 已完成步驟/總步驟，只喺一步完成嗰陣先更新；feed 完成先 append；同一時間一個 active（code 實查，含註解 "progress & feed only update on real step completion"）；冇假 packets
+- H12 內容 ✅：角色/7 分項名照 BA 定稿原名；Result 分數係示例排版，頁面有黃 banner 明標「示例排版資料（非真分析結果）」
+- H13 交貨形式 ✅：可播放單檔 HTML（animation 本人行到）
+
+## 已知細位（照實記）
+
+- Ask 頁對手本人 chip 副題較長，窄欄位會截尾做「免費替代威脅・競爭…」（ellipsis）；Agents 卡同 Result 頁顯示全文
+- 環速照規格 V3 目標值（刻意快過原站，等肉眼驗到）— gen pack 紅線要求交付註明呢格偏離
+- Result 頁分數為示例數據（已標明），真評分要接後端/LLM 先有
+
+## 交貨紀錄
+
+- 2026-12-27 00:22–00:45：回收 code 入 Zion + Round 3 生成 + H1–H13 渲染 QA（1440 闊截圖 6 張：Landing/Overview/Ask/Agents/Result/modal）+ 上 demo site v1 + Zion 正本
