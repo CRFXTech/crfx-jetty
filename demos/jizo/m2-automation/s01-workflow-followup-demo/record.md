@@ -1,18 +1,20 @@
 # s01-workflow-followup-demo — Workflow Builder Demo（Scenario #1 追擊）
 
 - 係乜：SML 點名要睇嘅 Workflow Builder demo — 用 Scenario #1「Broadcast 追擊」做場景：步驟庫拖入畫布 → flow（Trigger／Condition／守衛分支／Send／Branch／Assign／End）→ 㩒入一步嘅設定面 → Test Run。底層對返 031 引擎既有能力。
-- 現行版本：v1（場景圖）— https://crfxtech.github.io/crfx-jetty/demos/jizo/m2-automation/s01-workflow-followup-demo/v1/
-- 互動版（㩒得郁、真行一次）排：2027-01-04–05 睇版（Mockup 次序表第 4 位），做 v2
+- 現行版本：v2（場景圖）— https://crfxtech.github.io/crfx-jetty/demos/jizo/m2-automation/s01-workflow-followup-demo/v2/
+- 互動版（㩒得郁、真行一次）排：2027-01-04–05 睇版（Mockup 次序表第 4 位），做 v3
 
 ## 版本歷史
 | 版本 | 日期 | 改咗乜 | 來源 |
 |---|---|---|---|
 | v1 | 2026-12-26 | 場景圖首版上架；同日照 folder structure 定版搬入 jizo/m2-automation/（舊路徑留 redirect） | Product 總部 |
+| v2 | 2026-12-26 | 照 Design review 修正：右欄底部對內講話句改做產品說明文字 | Product 總部 |
 
 ## Design review
 | 日期 | 結果 | 意見 |
 |---|---|---|
-| — | 進行中 | — |
+| 2026-12-26 | **v1 唔過（更小修）** | 右欄底部有段對內講話寫入咗 demo 畫面（「呢個就係 SML 要嘅『行得通 demo』，唔係靜態版面」）— 改產品說明文字或刪走。備註三項：390 reflow 可接受；icon 之後換正式 set；分支連線互動版畫返 |
+| 2026-12-26 | v2 覆核中 | — |
 
 ## SML 判定
 | 日期 | 判定 | comments 原話 |
@@ -22,4 +24,7 @@
 ## 跟進清單
 | # | 來源 comment | 改咗未 | 邊版改 |
 |---|---|---|---|
-| — | （未有） | — | — |
+| 1 | 對內講話句入咗 demo 畫面 | ✅ 改咗 — 改做產品說明：「設定完即刻驗證成條自動化啱唔啱，唔使等真客入嚟先知」 | v2 |
+| 2 | 備註：390 reflow 可接受 | 知悉，唔使改 | — |
+| 3 | 備註：icon 之後換正式 set | 排互動版一齊換 | v3（互動版） |
+| 4 | 備註：分支連線互動版畫返 | 排互動版 | v3（互動版） |

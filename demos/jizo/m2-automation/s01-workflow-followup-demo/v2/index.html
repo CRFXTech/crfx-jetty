@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,'Noto Sans TC','PingFang HK',sans-serif;background:#eef1f6;color:#16233b;padding:26px 30px;width:1280px}
+h1{font-family:'Space Grotesk';font-size:22px}
+.sub{color:#5a6b84;font-size:13px;margin:4px 0 16px}
+.wrap{display:grid;grid-template-columns:210px 1fr 300px;gap:14px}
+.panel{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:14px}
+.panel h3{font-size:12px;letter-spacing:.08em;color:#5a6b84;margin-bottom:10px}
+.lib div{border:1.5px dashed #b9cdf3;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600;margin-bottom:8px;background:#f4f8ff;cursor:grab}
+.lib div span{color:#2f72f6;margin-right:6px}
+.canvas{background:#fbfcfe;border:1px solid #e3e9f2;border-radius:12px;padding:18px 14px;display:flex;flex-direction:column;align-items:center}
+.node{width:330px;border-radius:10px;padding:11px 14px;font-size:13.5px;line-height:1.5;box-shadow:0 1px 3px rgba(14,28,51,.08)}
+.node b{display:block;font-size:14px}
+.node small{color:#5a6b84}
+.trig{background:#e2f6ec;border:1.5px solid #22b573}
+.cond{background:#fff3d6;border:1.5px solid #e6a817}
+.act{background:#eef4ff;border:1.5px solid #2f72f6}
+.guard{background:#fde8e8;border:1.5px solid #d64545}
+.end{background:#eef1f6;border:1.5px solid #b6c2d4}
+.arrow{font-size:17px;color:#8fa3c0;line-height:1.15}
+.branch{display:flex;gap:26px}
+.branch .col{display:flex;flex-direction:column;align-items:center}
+.blabel{font-size:11.5px;font-weight:800;color:#5a6b84;margin:2px 0}
+.set h3{color:#0e1c33;font-size:13.5px;letter-spacing:0;margin-bottom:4px}
+.set .step{color:#2f72f6;font-size:11px;font-weight:800;letter-spacing:.08em}
+.f{margin-top:10px}
+.f label{display:block;font-size:11.5px;font-weight:700;color:#5a6b84;margin-bottom:3px}
+.f .v{border:1px solid #d8e0ec;border-radius:7px;padding:7px 9px;font-size:13px;background:#fbfcfe}
+.btn{margin-top:14px;background:#2f72f6;color:#fff;text-align:center;border-radius:8px;padding:9px;font-weight:700;font-size:13.5px}
+.note{margin-top:14px;font-size:12.5px;color:#5a6b84;line-height:1.6}
+</style></head><body>
+<h1>Workflow Builder — 互動 Demo 場景圖</h1>
+<div class="sub">場景：Scenario #1「Broadcast 追擊」｜左：步驟庫拖入｜中：畫布 flow｜右：㩒入一步嘅設定面｜底層對返 031 引擎既有能力</div>
+<div class="wrap">
+  <div class="panel lib"><h3>步驟庫（拖入畫布）</h3>
+    <div><span>⚡</span>Trigger 觸發</div>
+    <div><span>◆</span>Condition 條件</div>
+    <div><span>◷</span>Wait 等候</div>
+    <div><span>✉</span>Send 發送範本</div>
+    <div><span>⑂</span>Branch 分支</div>
+    <div><span>☰</span>Assign 指派真人</div>
+    <div><span>🏷</span>Tag 加標籤</div>
+    <div><span>✓</span>End 完結</div>
+    <p class="note">步驟目錄對 Respond.io 19 步嗰種齊全度（#80），demo 先出最常用 8 步。</p>
+  </div>
+  <div class="canvas">
+    <div class="node trig"><b>⚡ Trigger：Broadcast 已讀</b><small>來源 broadcast 揀邊個 campaign；事件：delivered → read</small></div>
+    <div class="arrow">↓</div>
+    <div class="node cond"><b>◆ Condition：24 小時內未回覆？</b><small>查 Inbox 有冇 inbound；同時查 STOP／退訂（守衛）</small></div>
+    <div class="arrow">↓</div>
+    <div class="branch">
+      <div class="col"><div class="blabel">已回覆／已退訂</div><div class="node guard" style="width:200px"><b>🛡 守衛：唔追</b><small>成條停，入帳本記原因</small></div></div>
+      <div class="col"><div class="blabel">未回覆</div><div class="node act" style="width:230px"><b>✉ Send：追擊範本</b><small>揀範本（帶掣）+ 變數；每人追擊上限（同 #10 共用計數）</small></div></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="node cond"><b>⑂ Branch：追擊後有冇回覆／㩒掣？</b><small>等候 48 小時判定</small></div>
+    <div class="arrow">↓</div>
+    <div class="branch">
+      <div class="col"><div class="blabel">有回覆</div><div class="node act" style="width:200px"><b>☰ Assign：轉真人跟進</b><small>對話入 Inbox + 指派</small></div></div>
+      <div class="col"><div class="blabel">冇回覆</div><div class="node end" style="width:200px"><b>✓ End：完結 + 入報告</b><small>追擊成效寫入 campaign 報告</small></div></div>
+    </div>
+  </div>
+  <div class="panel set"><div class="step">設定面 — 㩒入「Send 追擊範本」嗰步</div><h3>✉ Send Message</h3>
+    <div class="f"><label>範本</label><div class="v">followup_reminder（帶 Quick Reply 掣）</div></div>
+    <div class="f"><label>變數 {{1}}</label><div class="v">$contact.first_name</div></div>
+    <div class="f"><label>發送守衛</label><div class="v">已回覆 → 唔發｜STOP → 唔發｜深夜 22:00–09:00 → 順延</div></div>
+    <div class="f"><label>每人上限</label><div class="v">同一 campaign 最多追 1 次</div></div>
+    <div class="btn">▶ 試行一次（Test Run）</div>
+    <p class="note">試行會用測試聯絡人真行一次成條 flow，逐步亮燈顯示行到邊步 — 設定完即刻驗證成條自動化啱唔啱，唔使等真客入嚟先知。</p>
+  </div>
+</div>
+</body></html>
