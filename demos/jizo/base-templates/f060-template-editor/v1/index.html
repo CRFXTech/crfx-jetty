@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>範本 Editor — 草版 v1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,"Noto Sans TC","PingFang HK",sans-serif;background:#f6f7f9;color:#1c2333;display:flex;min-height:100vh}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,"Noto Sans TC",sans-serif}
+.rail{width:56px;background:#fff;border-right:1px solid #e3e7ef;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;flex:none}
+.rail .mark{width:30px;height:30px;border-radius:9px;background:#2f72f6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.rail a{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5a6a86;text-decoration:none;font-size:16px}
+.rail a.on{background:#e8f0fe;color:#2f72f6}.rail .sp{flex:1}.rail .av{width:30px;height:30px;border-radius:50%;background:#dbe4f5}
+.main{flex:1;padding:22px 26px;max-width:1180px}
+.main h1{font-size:21px}.main .desc{font-size:13px;color:#7286a3;margin:4px 0 16px}
+.wrap{display:flex;gap:16px;align-items:flex-start}
+.ed{flex:1;min-width:0}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h3{font-size:14px;margin-bottom:4px}.card .hint{font-size:12px;color:#7286a3;margin-bottom:10px}
+label.lb{font-size:12.5px;font-weight:600;display:block;margin:10px 0 5px}
+input[type=text],select,textarea{width:100%;padding:9px 11px;border:1px solid #d5dce9;border-radius:8px;font-size:13.5px;font-family:inherit}
+textarea{resize:vertical;min-height:74px}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+.tgl{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #e3e7ef;font-size:13.5px}
+.tgl:last-child{border-bottom:none}
+.sw{width:38px;height:22px;border-radius:99px;background:#2f72f6;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.sw.off{background:#c8d2e2}.sw.off::after{right:auto;left:3px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.cbtn{border:1.5px solid #d5dce9;background:#fff;border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+.cbtn.on{border-color:#2f72f6;color:#2f72f6;background:#eef4ff}
+.var{display:flex;gap:8px;align-items:center;margin-bottom:7px;font-size:13px}
+.var code{background:#eef4ff;color:#2f72f6;border-radius:6px;padding:3px 8px;font-weight:700}
+.var input{flex:1}
+.pv{width:320px;flex:none;position:sticky;top:22px}
+.phone{background:#0b141a;border-radius:28px;padding:12px;box-shadow:0 8px 28px rgba(20,40,80,.18)}
+.scr{background:#e7dfd3;border-radius:18px;padding:14px 10px;min-height:430px}
+.bub{background:#fff;border-radius:10px;padding:9px 10px;font-size:13px;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.bub .hd{font-weight:700;margin-bottom:3px}.bub .ft{color:#7286a3;font-size:11.5px;margin-top:5px;border-top:1px solid #eef1f5;padding-top:5px}
+.bub .tm{text-align:right;font-size:10.5px;color:#8a97ab;margin-top:3px}
+.qb{margin-top:7px;display:flex;flex-direction:column;gap:6px}
+.qb div{background:#fff;border-radius:9px;text-align:center;color:#00a5f4;font-size:12.5px;padding:7px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.pvnote{font-size:12px;color:#7286a3;text-align:center;margin-top:10px}
+.bar{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.btn{padding:10px 20px;border-radius:9px;border:1px solid #d5dce9;background:#fff;font-weight:600;cursor:pointer;font-size:13.5px}
+.btn.pri{background:#2f72f6;color:#fff;border-color:#2f72f6}
+.warn{background:#fdf3e0;border:1px solid #f0dcb2;color:#7a5a16;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-bottom:14px}
+</style></head><body>
+<nav class="rail"><div class="mark">C</div><a href="#">▦</a><a href="#">✉</a><a href="#" class="on">▤</a><a href="#">⚖</a><a href="#">⚙</a><div class="sp"></div><a href="#">»</a><div class="av"></div></nav>
+<main class="main"><h1>範本 Editor</h1><div class="desc">草版 v1 — 補 #56／#60 深度缺口：建立路徑要起得齊 Header／Body／Footer／Buttons，唔再得 BODY 一個。右邊手機預覽即時跟住變。</div>
+<div class="warn">送審預檢：Marketing 類範本要 opt-in 受眾先發得；變數必須俾 example 值，唔俾會俾 Meta 拒審 — 下面已逐格標住。</div>
+<div class="wrap"><div class="ed">
+<div class="card"><h3>基本</h3><div class="row2"><div><label class="lb">範本名</label><input type="text" value="appointment_reminder_v2"></div><div><label class="lb">語言</label><select><option>zh_HK（繁體中文）</option><option>en_US</option></select></div></div>
+<label class="lb">類別</label><div class="btnrow"><button class="cbtn">Utility 實用</button><button class="cbtn on">Marketing 行銷</button><button class="cbtn">Authentication 認證</button></div></div>
+<div class="card"><h3>Header 頁首</h3><div class="hint">可揀：冇／文字／圖片／影片（圖片影片要上載媒體，送審嗰陣一齊交）</div><div class="btnrow"><button class="cbtn">冇</button><button class="cbtn on">文字</button><button class="cbtn">圖片</button><button class="cbtn">影片</button></div><label class="lb">Header 文字</label><input type="text" value="預約提醒"></div>
+<div class="card"><h3>Body 正文</h3><div class="hint">上限 1,024 字 · 而家 46 字 · 變數用 {{名}} 插入，唔使再打 comma 字串</div><textarea>{{customer_name}} 你好，你響 {{shop_name}} 嘅預約已經確認：{{date}} {{time}}。如需改期，請㩒下面回覆。</textarea>
+<label class="lb">變數 example 值（必填，送審用）</label>
+<div class="var"><code>{{customer_name}}</code><input type="text" value="陳小文"></div>
+<div class="var"><code>{{shop_name}}</code><input type="text" value="示範茶餐廳"></div>
+<div class="var"><code>{{date}}</code><input type="text" value="12月28日（六）"></div>
+<div class="var"><code>{{time}}</code><input type="text" value="下午 3:00"></div></div>
+<div class="card"><h3>Footer 頁尾</h3><input type="text" value="回覆 STOP 即退訂行銷訊息"></div>
+<div class="card"><h3>Buttons 按鈕</h3><div class="tgl"><span>Quick Reply：確認出席</span><span class="sw"></span></div><div class="tgl"><span>Quick Reply：改期</span><span class="sw"></span></div><div class="tgl"><span>URL：睇預約詳情（可帶追蹤參數）</span><span class="sw off"></span></div><div class="tgl"><span>打電話：致電門市</span><span class="sw off"></span></div><div class="hint" style="margin-top:8px">Quick Reply 回覆會入返 Inbox 做互動事件 — 追擊規則（Scenario #1）就係靠呢啲事件行。</div></div>
+<div class="bar"><button class="btn">存草稿</button><button class="btn pri">送 Meta 審批</button></div>
+</div>
+<div class="pv"><div class="phone"><div class="scr"><div class="bub"><div class="hd">預約提醒</div>陳小文 你好，你響 示範茶餐廳 嘅預約已經確認：12月28日（六）下午 3:00。如需改期，請㩒下面回覆。<div class="ft">回覆 STOP 即退訂行銷訊息</div><div class="tm">15:02 ✓✓</div></div><div class="qb"><div>確認出席</div><div>改期</div></div></div></div><div class="pvnote">手機預覽（用 example 值渲染）· 送審前最後一眼</div></div>
+</div></main></body></html>
