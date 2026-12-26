@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koegao — Workflow Builder（Respond.io 底版 1:1 · R20）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2f72f6;--ink:#1c2430;--mut:#6b7686;--faint:#9aa5b5;--line:#e4e8ef;--sel:#e8effc}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',-apple-system,'PingFang HK','Microsoft JhengHei',sans-serif;color:var(--ink);background:#fff;display:flex;flex-direction:column;font-size:13px}
+svg{display:block}
+.ic{width:18px;height:18px;stroke:#5b6575;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:15px;height:15px}
+/* top bar */
+.topbar{height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);flex:none}
+.topbar .back{color:#3c4656;cursor:pointer;font-size:16px}
+.topbar .wname{font-family:'Space Grotesk';font-weight:700;font-size:14.5px}
+.topbar .wsub{color:var(--mut);font-size:12.5px;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sp{flex:1}
+.topbar .upd{color:var(--mut);font-size:12.5px}
+.btn{font:inherit;font-size:12.5px;font-weight:600;border-radius:7px;padding:6px 14px;cursor:pointer;border:1px solid transparent}
+.btn.ghost{background:#fff;border-color:#cfd9ea;color:#33415c}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.green{background:#3aa655;color:#fff}
+/* banner */
+.banner{height:38px;background:#eef3fe;border-bottom:1px solid #dbe6fd;display:flex;align-items:center;padding:0 14px;gap:8px;flex:none}
+.banner .bic{width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.banner p{font-size:12.5px;color:#33415c}
+.banner .sp{flex:1}
+/* body */
+.app{flex:1;display:flex;min-height:0}
+.rail{width:48px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;flex:none;background:#fff}
+.rail .mark{width:28px;height:28px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.rail button{width:34px;height:34px;border:0;background:transparent;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rail button.on{background:var(--sel)}
+.rail button.on .ic{stroke:var(--blue)}
+.rail .sp{flex:1}
+.rail .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#f2b880,#d97b4f);position:relative;margin-top:4px}
+.rail .avatar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:8px;height:8px;border-radius:50%;background:#31c453;border:2px solid #fff}
+/* canvas */
+.canvas{flex:1;position:relative;background:#fdfdfe;background-image:radial-gradient(#dde3ec 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
+.zoomcard{position:absolute;left:14px;top:14px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 1px 4px rgba(20,30,50,.06);display:flex;flex-direction:column;align-items:center;padding:5px 0;width:32px;gap:2px}
+.zoomcard span{font-size:15px;color:#3c4656;line-height:1.35;cursor:pointer}
+.undocard{position:absolute;left:14px;top:118px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 1px 4px rgba(20,30,50,.06);display:flex;flex-direction:column;align-items:center;padding:6px 0;width:32px;gap:7px}
+.flow{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:460px;display:flex;flex-direction:column;align-items:center}
+.node{width:196px;background:#fff;border:1px solid #d9dfe9;border-radius:9px;box-shadow:0 1px 3px rgba(20,30,50,.05);overflow:hidden}
+.node .nh{display:flex;align-items:center;gap:7px;padding:8px 11px;font-weight:600;font-size:12.5px}
+.node .nb{border-top:1px solid var(--line);padding:7px 11px;font-size:12px;color:#3c4656}
+.node .nb i{color:var(--mut)}
+.node.trigger{border-color:#e5a3b4}
+.node.trigger .nh{color:#b03a55}
+.conn{width:2px;height:30px;position:relative}
+.conn.red{background:#d96a84}.conn.yellow{background:#e7b93c}.conn.green{background:#57a773}.conn.blue{background:#7aa5e8}.conn.dash{background:repeating-linear-gradient(#c3ccd9 0 4px,transparent 4px 8px);width:2px}
+.plusbtn{width:17px;height:17px;border-radius:50%;background:#fff;border:1.6px solid #b9c4d6;color:#7c8aa0;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+.connwrap{position:relative;display:flex;justify-content:center}
+.lab{font-size:10.5px;font-weight:600;color:#5b83d6;background:#e8effc;border-radius:4px;padding:1px 6px}
+.split{width:340px;height:34px;position:relative}
+.split .bar{position:absolute;top:0;left:70px;right:70px;height:2px;background:#e7b93c}
+.split .drop{position:absolute;top:0;width:2px;height:34px;background:#e7b93c}
+.split .drop.dashr{background:repeating-linear-gradient(#c3ccd9 0 4px,transparent 4px 8px)}
+.split .lab{position:absolute;top:10px;transform:translateX(-50%)}
+/* right panel */
+.panel{width:392px;border-left:1px solid var(--line);padding:16px 18px;flex:none;background:#fff;display:flex;flex-direction:column}
+.panel h2{font-size:16.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+.panel .desc{color:#3c4656;font-size:13px;margin-top:9px;line-height:1.5}
+.panel .sel{margin-top:14px;border:1px solid #cfd9ea;border-radius:8px;padding:9px 12px;display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.panel .sel .chev{margin-left:auto;color:var(--faint)}
+.panel .hint{font-style:italic;color:var(--mut);font-size:12.5px;margin-top:9px}
+.panel .crow{display:flex;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:500;cursor:pointer}
+.panel .crow .chev{margin-left:auto;color:var(--faint)}
+.panel .crow .q{width:14px;height:14px;border-radius:50%;background:#c3ccd9;color:#fff;font-size:9px;display:inline-flex;align-items:center;justify-content:center;margin-left:6px}
+.panel .adv{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.panel .adv h3{font-size:13px;font-weight:600}
+.panel .adv .row{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:13px;color:#3c4656}
+.sw{width:30px;height:17px;border-radius:99px;background:#d4dae4;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="back">‹</span>
+  <span class="wname">新對話自動分派（示例）</span>
+  <span class="wsub">示例流程說明：新對話開立時自動分派俾當值同事…</span>
+  <svg class="ic sm" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4L8 20H4v-4L14.5 5.5z"/></svg>
+  <span class="sp"></span>
+  <span class="upd">Last updated 12 minutes ago</span>
+  <svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2L18 18M18 6l-1.8 1.8M7.8 16.2L6 18"/></svg>
+  <button class="btn ghost">Save</button>
+  <button class="btn green">Test</button>
+  <button class="btn pri">Publish</button>
+</div>
+
+<div class="banner">
+  <span class="bic">i</span>
+  <p>試用計劃提示（示例）：試用期尚餘數天，升級以免服務中斷。</p>
+  <span class="sp"></span>
+  <button class="btn ghost">開始設定清單</button>
+  <button class="btn pri">升級計劃</button>
+</div>
+
+<div class="app">
+  <nav class="rail">
+    <div class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="8.2" cy="10" r="1.6" fill="#fff"/><circle cx="15.8" cy="10" r="1.6" fill="#fff"/><path d="M6.5 14.5c1.8 2.3 3.6 3.4 5.5 3.4s3.7-1.1 5.5-3.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <button title="Dashboard"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+    <button title="Inbox"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5h16v11H4z"/><path d="M4 13h5l1.5 2.5h3L15 13h5"/></svg></button>
+    <button title="Contacts"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2 2.7 4.2"/></svg></button>
+    <button title="Broadcast"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4.5v-13L7 10H4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6"/></svg></button>
+    <button class="on" title="Workflows"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="12" r="2.3"/><path d="M6 7.8v8.4M8 6.5l7.7 4.2M8 17.5l7.7-4.2"/></svg></button>
+    <button title="Reports"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8.5 16v-5M12.5 16V8M16.5 16v-8"/></svg></button>
+    <button title="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2L18 18M18 6l-1.8 1.8M7.8 16.2L6 18"/></svg></button>
+    <span class="sp"></span>
+    <button title="Search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+    <button title="Help"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3A2.6 2.6 0 0 1 12 7.8c1.4 0 2.5 1 2.5 2.2 0 1.7-2.3 1.9-2.3 3.4"/><circle cx="12.2" cy="16.8" r=".4" fill="#5b6575"/></svg></button>
+    <button title="Notifications"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.2 2.7H4.8L6 16.5z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></button>
+    <div class="avatar"></div>
+  </nav>
+
+  <div class="canvas">
+    <div class="zoomcard"><span>＋</span><span>－</span><span style="font-size:13px">◎</span></div>
+    <div class="undocard">
+      <svg class="ic sm" viewBox="0 0 24 24"><path d="M8.5 6.5L5 10l3.5 3.5"/><path d="M5 10h9a5 5 0 0 1 0 10h-3"/></svg>
+      <svg class="ic sm" viewBox="0 0 24 24"><path d="M15.5 6.5L19 10l-3.5 3.5"/><path d="M19 10h-9a5 5 0 0 0 0 10h3"/></svg>
+    </div>
+
+    <div class="flow">
+      <div class="node trigger">
+        <div class="nh">⚡ Trigger</div>
+        <div class="nb">Conversation Opened</div>
+      </div>
+      <div class="connwrap"><div class="conn red"></div><span class="plusbtn">+</span></div>
+      <div class="node">
+        <div class="nh"><span style="color:#d9a62e">⑂</span> Branch #1</div>
+        <div class="nb">1 conditions provided</div>
+      </div>
+      <div class="split">
+        <div class="bar"></div>
+        <div class="drop" style="left:70px"></div>
+        <div class="drop dashr" style="right:70px"></div>
+        <span class="lab" style="left:70px">Branch 1</span>
+        <span class="lab" style="left:calc(100% - 70px)">Else</span>
+      </div>
+      <div style="display:flex;width:340px">
+        <div style="width:70px;display:flex;justify-content:center;position:relative;height:30px"><div class="conn yellow"></div><span class="plusbtn">+</span></div>
+        <div style="flex:1"></div>
+        <div style="width:70px;display:flex;justify-content:center;position:relative;height:30px"><div class="conn dash"></div><span class="plusbtn">+</span></div>
+      </div>
+      <div style="align-self:flex-start;margin-left:2px">
+        <div class="node">
+          <div class="nh"><span style="color:#57a773">👥</span> Assign To #1</div>
+          <div class="nb">Assigned to 示例同事 A</div>
+        </div>
+      </div>
+      <div style="align-self:flex-start;margin-left:70px" class="connwrap"><div class="conn green" style="height:36px"></div><span class="lab" style="position:absolute;top:-7px;left:8px">Success</span><span class="plusbtn">+</span></div>
+      <div style="align-self:flex-start;margin-left:2px">
+        <div class="node">
+          <div class="nh"><span style="color:#7aa5e8">◷</span> Wait #1</div>
+          <div class="nb">Wait for 1 minute</div>
+        </div>
+      </div>
+      <div style="align-self:flex-start;margin-left:70px" class="connwrap"><div class="conn blue"></div><span class="plusbtn">+</span></div>
+      <div style="align-self:flex-start;margin-left:2px">
+        <div class="node">
+          <div class="nh"><span style="color:#57a773">➤</span> Send a Message #1</div>
+          <div class="nb">Message:<br><i>你好！多謝你既查詢，我哋好快會回覆你。（示例訊息）</i></div>
+        </div>
+      </div>
+      <div style="align-self:flex-start;margin-left:70px" class="connwrap"><div class="conn dash"></div><span class="plusbtn">+</span></div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <h2><span style="color:#d9536a">⚡</span> Trigger</h2>
+    <p class="desc">Choose the Trigger that will start this Workflow for your contacts.</p>
+    <div class="sel"><span style="color:var(--blue)">⊕</span> Conversation Opened <span class="chev">▾</span></div>
+    <p class="hint">Triggers for a contact when a conversation is opened.</p>
+    <div class="crow" style="margin-top:6px">Trigger Conditions <span class="q">?</span><span class="chev">▾</span></div>
+    <div class="crow">Trigger Variables <span class="chev">▾</span></div>
+    <div class="adv">
+      <h3>Advanced Settings</h3>
+      <div class="row"><span class="sw"></span> Trigger once per contact <span class="q" style="width:14px;height:14px;border-radius:50%;background:#c3ccd9;color:#fff;font-size:9px;display:inline-flex;align-items:center;justify-content:center">?</span></div>
+    </div>
+  </aside>
+</div>
+</body>
+</html>
