@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segments Builder — 草版 v1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,"Noto Sans TC","PingFang HK",sans-serif;background:#f6f7f9;color:#1c2333;display:flex;min-height:100vh}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,"Noto Sans TC",sans-serif}
+.rail{width:56px;background:#fff;border-right:1px solid #e3e7ef;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;flex:none}
+.rail .mark{width:30px;height:30px;border-radius:9px;background:#2f72f6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:4px}
+.rail a{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#5a6a86;text-decoration:none;font-size:16px;position:relative}
+.rail a.on{background:#e8f0fe;color:#2f72f6}.rail a .bdg{position:absolute;top:2px;right:2px;background:#e5484d;color:#fff;font-size:9px;border-radius:99px;padding:0 4px}
+.rail .sp{flex:1}.rail .av{width:30px;height:30px;border-radius:50%;background:#dbe4f5}
+.side{width:250px;background:#fff;border-right:1px solid #e3e7ef;padding:18px 14px;flex:none}
+.side h2{font-size:15px;margin-bottom:4px}.side .sub{font-size:12px;color:#7286a3;margin-bottom:12px}
+.seg{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;padding:9px 10px;border-radius:10px;cursor:pointer;margin-bottom:4px}
+.seg b{font-size:13px;display:block}.seg span{font-size:11.5px;color:#7286a3}
+.seg.on{background:#eef4ff;border-color:#c9dbfd}.seg .cnt{float:right;font-size:12px;color:#2f72f6;font-weight:600}
+.newseg{width:100%;padding:9px;border:1.5px dashed #b9c8e4;border-radius:10px;background:none;color:#2f72f6;font-weight:600;cursor:pointer;font-size:13px;margin-top:6px}
+.main{flex:1;padding:22px 26px;max-width:1060px}
+.main h1{font-size:21px}.main .desc{font-size:13px;color:#7286a3;margin:4px 0 16px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:18px;margin-bottom:14px}
+.card h3{font-size:14px;margin-bottom:10px}
+.name{width:100%;padding:10px 12px;border:1px solid #d5dce9;border-radius:9px;font-size:14px;margin-bottom:14px}
+.grp{border:1px solid #e3e7ef;border-radius:11px;padding:12px;margin-bottom:10px;background:#fbfcfe}
+.grphead{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.logic{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;border:1.5px solid #2f72f6;color:#2f72f6;background:#fff;cursor:pointer}
+.logic.off{border-color:#d5dce9;color:#7286a3}
+.row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+select,input[type=text],input[type=number]{padding:8px 10px;border:1px solid #d5dce9;border-radius:8px;font-size:13px;background:#fff}
+select:disabled,input:disabled{background:#f0f2f6;color:#9aa8bf}
+.tag{display:inline-block;background:#e8f0fe;color:#2f72f6;border-radius:99px;padding:3px 10px;font-size:12px;margin-right:4px}
+.addrow{font-size:12.5px;color:#2f72f6;background:none;border:none;cursor:pointer;font-weight:600}
+.wait{font-size:11px;color:#b07d2b;background:#fdf3e0;border-radius:6px;padding:2px 7px;margin-left:6px}
+.prev{display:flex;gap:12px}
+.pv{flex:1;text-align:center;border:1px solid #e3e7ef;border-radius:11px;padding:14px 8px}
+.pv b{font-size:24px;display:block;font-family:"Space Grotesk"}.pv span{font-size:12px;color:#7286a3}
+.pv.ok b{color:#1f9d55}.pv.no b{color:#e5484d}
+.bar{display:flex;gap:10px;justify-content:flex-end}
+.btn{padding:10px 20px;border-radius:9px;border:1px solid #d5dce9;background:#fff;font-weight:600;cursor:pointer;font-size:13.5px}
+.btn.pri{background:#2f72f6;color:#fff;border-color:#2f72f6}
+.note{font-size:12px;color:#7286a3;margin-top:10px}
+</style></head><body>
+<nav class="rail"><div class="mark">C</div><a href="#" title="Dashboard">▦</a><a href="#" title="Inbox">✉<span class="bdg">3</span></a><a href="#" title="Templates">▤</a><a href="#" title="Cases">⚖</a><a href="#" class="on" title="Settings">⚙</a><div class="sp"></div><a href="#" title="展開">»</a><div class="av"></div></nav>
+<aside class="side"><h2>Segments 分眾</h2><div class="sub">用條件砌受眾，Broadcast 同自動化共用同一套定義。</div>
+<button class="seg"><span class="cnt">1,284</span><b>全部聯絡人</b><span>預設段</span></button>
+<button class="seg"><span class="cnt">862</span><b>WhatsApp 已訂閱</b><span>預設段 · 渠道+同意</span></button>
+<button class="seg"><span class="cnt">97</span><b>沉睡客戶（90 日冇互動）</b><span>預設段 · Win-back 用</span></button>
+<button class="seg on"><span class="cnt">—</span><b>新自建段（未儲存）</b><span>條件編輯中</span></button>
+<button class="newseg">＋ 新增 Segment</button></aside>
+<main class="main"><h1>Segment Builder</h1><div class="desc">草版 v1 — 判方向用。條件即時計人數；未有數據源嘅欄位會標明等邊個源，唔扮有。</div>
+<div class="card"><h3>段名</h3><input class="name" value="常客・最近 30 日有互動" placeholder="俾呢個段改個名">
+<div class="grp"><div class="grphead"><span style="font-size:12.5px;color:#7286a3">條件組 1 — 符合</span><button class="logic">AND</button><button class="logic off">OR</button><span style="font-size:12px;color:#7286a3">組內點計</span></div>
+<div class="row"><select><option>標籤</option><option>渠道</option><option>Lifecycle 階段</option></select><select><option>包含任何</option><option>包含全部</option><option>唔包含</option></select><span><span class="tag">常客 ✕</span><span class="tag">VIP ✕</span></span></div>
+<div class="row"><select><option>最近互動</option><option>加入日期</option></select><select><option>喺過去</option><option>早過</option></select><input type="number" value="30" style="width:80px"><select><option>日內</option></select></div>
+<div class="row"><select><option>同意狀態（WhatsApp 行銷）</option><option>同意狀態（FB 行銷）</option></select><select><option>已訂閱 opt-in</option></select></div>
+<button class="addrow">＋ 加條件</button></div>
+<div class="grp"><div class="grphead"><span style="font-size:12.5px;color:#7286a3">排除組 — 剔除</span><button class="logic">AND</button><button class="logic off">OR</button></div>
+<div class="row"><select><option>標籤</option></select><select><option>包含任何</option></select><span><span class="tag">已投訴 ✕</span></span></div>
+<div class="row"><select disabled><option>訂單次數（等訂單事件源）</option></select><select disabled><option>大過</option></select><input type="number" disabled placeholder="—"><span class="wait">等 Orders／Shopify 事件源</span></div>
+<button class="addrow">＋ 加排除條件</button></div>
+<div class="note">行為／訂單類條件要等事件源接入（Phase 3 電商線），builder 先出殼同現有欄位，缺嘅逐項標明 — 唔會靜靜俾你揀完當真。</div></div>
+<div class="card"><h3>人數預覽（即時計）</h3><div class="prev">
+<div class="pv"><b>1,284</b><span>符合條件總人數</span></div>
+<div class="pv ok"><b>1,031</b><span>可 send（已 opt-in）</span></div>
+<div class="pv no"><b>253</b><span>已剔除（未訂閱／排除組）</span></div></div>
+<div class="note">Broadcast 出嗰陣會用同一套計法，send 嗰刻再硬閘一次同意狀態。</div></div>
+<div class="bar"><button class="btn">取消</button><button class="btn pri">儲存 Segment</button></div>
+</main></body></html>
