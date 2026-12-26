@@ -3,7 +3,8 @@
 - 依據：brief-scenario1-storyboard-20261226（Design 出件；Zion 04-Gen-Packs，ID 16qstw5Bh3Hc6m61Czp5iEiWB1fTkMmxx）
 - 製作方法：現行 Console 真前端（whatsapp-webhook/console-v2，Port 014 線）喺佢自帶既本地測試環境（devserver.py + fake Meta graph）行一次成條 flow，逐格真截圖；資料全 dummy（Demo Store HK、+8529999000x 示範聯絡人、Test 號 +1 555-148-5530）。冇用 Gemini 生成 UI；未起既格用線框
 - Live：v4 https://crfxtech.github.io/crfx-jetty/demos/jizo/scenarios/scenario-01-broadcast-followup/v4/（v1–v3 已被 v4 取代）
-- 狀態：Design 裁決「退回待改（第 1 版）」→ v3 改齊 4 格；其後第 7 格對質結果 supersede 改拆半標，出 v4，等 Design 覆核；覆核過先轉「等 SML 睇版」
+- 狀態：**Design PASS（2026-12-26 23:33，v4）** — 9 格全對齊生產線事實底；demo list 已轉「等 SML 睇版」
+- PASS 結論（Design 原判）：第 7 格完全跟鎖版（拆半標、legend 有「未驗」定義、格內文鎖版句原文 + 事實全寫），其餘 8 格同 v3 一致冇走樣。Design 特別註明：第 7 格來回幾轉，係因為嗰格既事實本身中途被對質修訂過（事實底先後兩次改），唔係製作嗰邊手腳慢 — 照實記錄在案
 
 ## 版本紀錄
 - v1（2026-12-26 23:0x）：初版；狀態標籤按 Product 總部 2026-12-25 差距拆解 + 本地實測落筆
