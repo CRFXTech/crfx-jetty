@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>CRFX — Desktop App Shell Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary: #2f72f6;
+      --primary-hover: #215fd9;
+      --primary-soft: #eef4ff;
+      --whatsapp: #25D366;
+      --whatsapp-soft: #eafaf0;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f9fafb;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --rail-w: 56px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1280px;
+      min-width: 1280px;
+      max-width: 1280px;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
+      margin: 0;
+    }
+
+    .app-shell {
+      display: flex;
+      width: 1280px;
+      min-height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* Left Rail Navigation */
+    .left-rail {
+      width: 56px;
+      flex: 0 0 56px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 0;
+      transition: width 0.18s ease, flex-basis 0.18s ease;
+      z-index: 20;
+      user-select: none;
+    }
+
+    .app-shell.rail-expanded .left-rail {
+      width: 200px;
+      flex: 0 0 200px;
+    }
+
+    .rail-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 8px;
+    }
+
+    .brand-row {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 6px;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-label {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .app-shell.rail-expanded .brand-label {
+      opacity: 1;
+    }
+
+    .rail-btn {
+      position: relative;
+      width: 100%;
+      height: 38px;
+      border: 0;
+      background: transparent;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 9px;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .rail-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .rail-btn.is-active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .rail-icon-wrap {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-badge {
+      position: absolute;
+      top: -6px;
+      right: -9px;
+      min-width: 17px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 15px;
+      text-align: center;
+    }
+
+    .rail-label {
+      white-space: nowrap;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .app-shell.rail-expanded .rail-label {
+      opacity: 1;
+    }
+
+    .rail-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 8px;
+    }
+
+    .rail-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .avatar-circle {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border-radius: 999px;
+      background: #1f2937;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-meta {
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .app-shell.rail-expanded .avatar-meta {
+      opacity: 1;
+    }
+
+    .avatar-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .avatar-role {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Main Area */
+    .main-area {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .top-tabbar {
+      height: 46px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      flex: 0 0 46px;
+    }
+
+    .screen-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .screen-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .screen-tab:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .screen-tab.is-active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(47, 114, 246, 0.22);
+      font-weight: 600;
+    }
+
+    .sample-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .screen-container {
+      padding: 16px 18px 20px;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.is-active {
+      display: block;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .page-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Shared Cards & Pills */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .pill-wa {
+      background: var(--whatsapp-soft);
+      border-color: rgba(37, 211, 102, 0.35);
+      color: #137a3a;
+    }
+
+    .pill-fb {
+      background: #eff4ff;
+      border-color: rgba(47, 114, 246, 0.25);
+      color: var(--primary);
+    }
+
+    .pill-ig {
+      background: #fdf2f8;
+      border-color: #fbcfe8;
+      color: #9d174d;
+    }
+
+    .pill-open {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .pill-progress {
+      background: #fefce8;
+      border-color: #fde047;
+      color: #854d0e;
+    }
+
+    .pill-resolved {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #15803d;
+    }
+
+    .pill-closed {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+      color: #4b5563;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* 1. Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .kpi-meta {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .kpi-alert {
+      color: #b91c1c;
+    }
+
+    .dash-lower {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
+    }
+
+    .card-pad {
+      padding: 16px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .metric-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 128px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #eef2f6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .bar-fill-wa {
+      background: var(--whatsapp);
+    }
+
+    .credit-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .credit-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* 2. Inbox (3 columns) */
+    .inbox-grid {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr) 300px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .conv-list-card {
+      width: 340px;
+      overflow: hidden;
+    }
+
+    .conv-top {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 12px;
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-pill.is-active {
+      background: var(--primary-soft);
+      border-color: rgba(47, 114, 246, 0.35);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .conv-item {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .conv-item:last-child {
+      border-bottom: 0;
+    }
+
+    .conv-item:hover {
+      background: var(--surface-subtle);
+    }
+
+    .conv-item.is-selected {
+      background: var(--primary-soft);
+    }
+
+    .conv-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .conv-name {
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .conv-time {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .conv-preview {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-column-wrap {
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .chat-card {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      min-height: 500px;
+    }
+
+    .chat-header {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-stream {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      background: var(--surface-subtle);
+    }
+
+    .bubble {
+      max-width: 72%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .bubble-in {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .bubble-out {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .bubble-time {
+      display: block;
+      font-size: 10px;
+      opacity: 0.72;
+      margin-top: 4px;
+    }
+
+    .chat-composer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    .customer-panel {
+      width: 300px;
+      padding: 14px;
+    }
+
+    .field-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 12px;
+    }
+
+    .field-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .field-label {
+      color: var(--text-muted);
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* 3. Settings (Two-tier) */
+    .org-tier-card {
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .org-box {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+    }
+
+    .workspace-settings-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .settings-tree {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tree-item {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .tree-item:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .tree-item.is-active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .channel-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .channel-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .channel-card-wa {
+      border-color: rgba(37, 211, 102, 0.55);
+      background: linear-gradient(180deg, #f3fcf7 0%, #ffffff 42%);
+    }
+
+    .wa-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--whatsapp);
+      display: inline-block;
+    }
+
+    /* 4. Cases */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      padding: 12px 14px;
+    }
+
+    .stat-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* 5. Templates */
+    .templates-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .tpl-row {
+      cursor: pointer;
+    }
+
+    .tpl-row.is-selected {
+      background: var(--primary-soft);
+    }
+
+    .phone-frame {
+      width: 300px;
+      margin: 0 auto;
+      border: 8px solid #1f2937;
+      border-radius: 28px;
+      background: #e9e4dc;
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .phone-top {
+      background: #075e54;
+      color: #ffffff;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .phone-body {
+      padding: 14px 12px;
+      min-height: 300px;
+    }
+
+    .phone-bubble {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
+      border-left: 3px solid var(--whatsapp);
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Left Rail Navigation (Default collapsed 56px) -->
+    <aside class="left-rail" aria-label="Primary Navigation">
+      <div class="rail-top">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3a9 9 0 1 0 7.79 4.5" stroke="#2f72f6" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="14 5" />
+              <line x1="12" y1="5.5" x2="12" y2="18.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-label">CRFX</span>
+        </div>
+
+        <button class="rail-btn is-active" data-screen="dashboard" title="Dashboard">
+          <span class="rail-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="3" width="8" height="8" rx="1.5" />
+              <rect x="13" y="3" width="8" height="5" rx="1.5" />
+              <rect x="13" y="10" width="8" height="11" rx="1.5" />
+              <rect x="3" y="13" width="8" height="8" rx="1.5" />
+            </svg>
+          </span>
+          <span class="rail-label">Dashboard</span>
+        </button>
+
+        <button class="rail-btn" data-screen="inbox" title="Inbox">
+          <span class="rail-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span class="rail-badge">12</span>
+          </span>
+          <span class="rail-label">Inbox</span>
+        </button>
+
+        <button class="rail-btn" data-screen="templates" title="Templates">
+          <span class="rail-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <line x1="8" y1="8" x2="16" y2="8" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+              <line x1="8" y1="16" x2="13" y2="16" />
+            </svg>
+          </span>
+          <span class="rail-label">Templates</span>
+        </button>
+
+        <button class="rail-btn" data-screen="cases" title="Cases">
+          <span class="rail-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+              <line x1="9" y1="12" x2="15" y2="12" />
+              <line x1="9" y1="16" x2="13" y2="16" />
+            </svg>
+          </span>
+          <span class="rail-label">Cases</span>
+        </button>
+
+        <button class="rail-btn" data-screen="settings" title="Settings">
+          <span class="rail-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </span>
+          <span class="rail-label">Settings</span>
+        </button>
+      </div>
+
+      <div class="rail-bottom">
+        <button class="rail-btn" id="railToggleBtn" type="button" title="Toggle Navigation Rail">
+          <span class="rail-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <line x1="9" y1="4" x2="9" y2="20" />
+            </svg>
+          </span>
+          <span class="rail-label">收合 / 展開側欄</span>
+        </button>
+
+        <div class="rail-avatar-row">
+          <span class="avatar-circle">CM</span>
+          <span class="avatar-meta">
+            <span class="avatar-name">Chan Mei</span>
+            <span class="avatar-role">CS Lead · HK</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="top-tabbar">
+        <nav class="screen-tabs" aria-label="Screens">
+          <button class="screen-tab is-active" data-screen="dashboard">Dashboard</button>
+          <button class="screen-tab" data-screen="inbox">Inbox</button>
+          <button class="screen-tab" data-screen="settings">Settings</button>
+          <button class="screen-tab" data-screen="cases">Cases</button>
+          <button class="screen-tab" data-screen="templates">Templates</button>
+        </nav>
+        <span class="sample-note">示例數據 / Placeholder data</span>
+      </header>
+
+      <main class="screen-container">
+        <!-- 1. DASHBOARD -->
+        <section class="screen is-active" id="screen-dashboard">
+          <div class="page-header">
+            <h1 class="page-title">Dashboard</h1>
+            <span class="page-subtitle">Workspace: 旺角門市與網店 · 示例數據 / Placeholder data</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-label">待處理對話</div>
+              <div class="kpi-value">24</div>
+              <div class="kpi-meta">示例數據 · 平均等待 3m 40s</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">未分派</div>
+              <div class="kpi-value">7</div>
+              <div class="kpi-meta">示例數據 · 含 4 宗 WhatsApp</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Overdue 票</div>
+              <div class="kpi-value kpi-alert">3</div>
+              <div class="kpi-meta">示例數據 · SLA 逾時提醒</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">今日新對話</div>
+              <div class="kpi-value">118</div>
+              <div class="kpi-meta">示例數據 · 較昨日 +11%</div>
+            </div>
+          </div>
+
+          <div class="dash-lower">
+            <div class="card card-pad">
+              <div class="card-title-row">
+                <h2 class="card-title">Broadcast 最近表現</h2>
+                <span class="pill pill-wa"><span class="wa-dot"></span>WhatsApp · 示例數據</span>
+              </div>
+              <div class="metric-bars">
+                <div class="bar-row">
+                  <span>送達率 (Delivered)</span>
+                  <div class="bar-track"><div class="bar-fill bar-fill-wa" style="width: 96%;"></div></div>
+                  <span>96.4%</span>
+                </div>
+                <div class="bar-row">
+                  <span>已讀率 (Read)</span>
+                  <div class="bar-track"><div class="bar-fill" style="width: 78%;"></div></div>
+                  <span>78.2%</span>
+                </div>
+                <div class="bar-row">
+                  <span>回覆率 (Replied)</span>
+                  <div class="bar-track"><div class="bar-fill" style="width: 24%;"></div></div>
+                  <span>24.5%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-title-row">
+                <h2 class="card-title">AI 用量</h2>
+                <span class="pill">示例數據</span>
+              </div>
+              <div class="credit-box">
+                <div>
+                  <div class="kpi-label" style="margin-bottom:2px;">剩餘 Credits</div>
+                  <div class="credit-num">14,820</div>
+                </div>
+                <span class="pill">本月配額 20,000</span>
+              </div>
+              <div class="bar-row" style="grid-template-columns: 96px 1fr 56px;">
+                <span>自動回覆耗用</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 74%;"></div></div>
+                <span>74%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. INBOX -->
+        <section class="screen" id="screen-inbox">
+          <div class="page-header">
+            <h1 class="page-title">Inbox</h1>
+            <span class="page-subtitle">香港中小企客服示範 · 示例數據 / Placeholder data</span>
+          </div>
+
+          <div class="inbox-grid">
+            <!-- Left Conversation List (340px) -->
+            <div class="card conv-list-card">
+              <div class="conv-top">
+                <input class="search-input" id="inboxSearch" type="text" placeholder="搜尋客人、茶餐廳訂座、問價..." />
+                <div class="filter-pills" id="inboxFilters">
+                  <button class="filter-pill is-active" data-filter="all">All</button>
+                  <button class="filter-pill" data-filter="unread">Unread</button>
+                  <button class="filter-pill" data-filter="assigned">Assigned</button>
+                </div>
+              </div>
+
+              <div class="conv-item is-selected" data-conv="c1" data-unread="true" data-assigned="true">
+                <div class="conv-row-1">
+                  <span class="conv-name">林生 (茶餐廳訂座)</span>
+                  <span class="conv-time">10:54</span>
+                </div>
+                <div class="conv-preview">今晚 7 點半有冇 6 人卡位？</div>
+                <div><span class="pill pill-wa"><span class="wa-dot"></span>WhatsApp</span></div>
+              </div>
+
+              <div class="conv-item" data-conv="c2" data-unread="true" data-assigned="false">
+                <div class="conv-row-1">
+                  <span class="conv-name">周小姐 (網店問價)</span>
+                  <span class="conv-time">10:41</span>
+                </div>
+                <div class="conv-preview">呢款手沖壺寄九龍灣運費幾錢？</div>
+                <div><span class="pill pill-ig">Instagram</span></div>
+              </div>
+
+              <div class="conv-item" data-conv="c3" data-unread="false" data-assigned="true">
+                <div class="conv-row-1">
+                  <span class="conv-name">何先生 (外賣查詢)</span>
+                  <span class="conv-time">09:58</span>
+                </div>
+                <div class="conv-preview">已收到收據，多謝幫忙。</div>
+                <div><span class="pill pill-fb">Facebook</span></div>
+              </div>
+            </div>
+
+            <!-- Centre Conversation Stream (max 860px) -->
+            <div class="chat-column-wrap">
+              <div class="card chat-card">
+                <div class="chat-header">
+                  <div>
+                    <strong id="chatTitle">林生 (茶餐廳訂座)</strong>
+                    <div class="page-subtitle" id="chatMeta">示例對話 · 旺角分店訂座查詢</div>
+                  </div>
+                  <span class="pill pill-wa" id="chatChannelPill"><span class="wa-dot"></span>WhatsApp</span>
+                </div>
+
+                <div class="chat-stream" id="chatStream">
+                  <div class="bubble bubble-in">
+                    你好，想問今晚 7 點半有冇 6 人卡位？想留定少少凍檸茶。
+                    <span class="bubble-time">10:52</span>
+                  </div>
+                  <div class="bubble bubble-out">
+                    林生你好！今晚 7:30 旺角店仲有 6 人卡位，可為你保留 15 分鐘。請問需要加配餐飲嗎？
+                    <span class="bubble-time">10:53</span>
+                  </div>
+                  <div class="bubble bubble-in">
+                    好呀，幫我留位先，我哋準時到。
+                    <span class="bubble-time">10:54</span>
+                  </div>
+                </div>
+
+                <div class="chat-composer">
+                  <input class="chat-input" type="text" placeholder="輸入回覆（示範用，不會實際送出）..." />
+                  <button class="btn btn-primary" type="button">發送</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Customer Panel (300px) -->
+            <aside class="card customer-panel">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong id="custName">林生</strong>
+                <span class="pill pill-wa" id="custChannel"><span class="wa-dot"></span>WhatsApp</span>
+              </div>
+
+              <div class="field-list">
+                <div class="field-row"><span class="field-label">電話</span><span id="custPhone">+852 9XXX 4120</span></div>
+                <div class="field-row"><span class="field-label">地區</span><span id="custArea">油尖旺 / 旺角</span></div>
+                <div class="field-row"><span class="field-label">負責人</span><span id="custOwner">Chan Mei</span></div>
+                <div class="field-row"><span class="field-label">狀態</span><span id="custStatus">跟進中</span></div>
+              </div>
+
+              <div class="kpi-label">Tags</div>
+              <div class="tag-group" id="custTags">
+                <span class="pill">茶餐廳訂座</span>
+                <span class="pill">晚市熟客</span>
+                <span class="pill">示例數據</span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 3. SETTINGS (Two-tier) -->
+        <section class="screen" id="screen-settings">
+          <div class="page-header">
+            <h1 class="page-title">Settings</h1>
+            <span class="page-subtitle">Two-Tier Settings · 示例數據 / Placeholder data</span>
+          </div>
+
+          <!-- Upper Org Tier -->
+          <div class="card org-tier-card">
+            <div class="card-title-row" style="margin-bottom:4px;">
+              <h2 class="card-title">Organization Tier（跨 Workspace）</h2>
+              <span class="pill">Org Admin</span>
+            </div>
+            <div class="org-grid">
+              <div class="org-box">
+                <div class="kpi-label">Organisation Name</div>
+                <strong>香江中小企營運群組 (示例)</strong>
+              </div>
+              <div class="org-box">
+                <div class="kpi-label">Member Overview</div>
+                <strong>14 位成員 · 3 個 Workspaces</strong>
+              </div>
+              <div class="org-box">
+                <div class="kpi-label">Plan / Billing Entry</div>
+                <strong>Growth HK (Placeholder) · 管理帳單</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lower Workspace Settings Tree + Content -->
+          <div class="workspace-settings-grid">
+            <div class="card settings-tree" id="settingsTree">
+              <button class="tree-item" data-settings-page="general">一般</button>
+              <button class="tree-item is-active" data-settings-page="channels">渠道連接</button>
+              <button class="tree-item" data-settings-page="team">團隊與角色</button>
+              <button class="tree-item" data-settings-page="templates">範本</button>
+              <button class="tree-item" data-settings-page="automation">自動化</button>
+              <button class="tree-item" data-settings-page="ai">AI 設定</button>
+              <button class="tree-item" data-settings-page="billing">用量與 Billing</button>
+            </div>
+
+            <div class="card card-pad" id="settingsContent">
+              <div class="card-title-row">
+                <div>
+                  <h2 class="card-title" id="settingsTitle">渠道連接</h2>
+                  <div class="page-subtitle" id="settingsDesc">管理目前 Workspace 的訊息渠道狀態（示例數據）。</div>
+                </div>
+                <button class="btn btn-primary" type="button">新增連接</button>
+              </div>
+
+              <div class="channel-cards" id="channelCards">
+                <div class="channel-card channel-card-wa">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <strong>WhatsApp Business</strong>
+                    <span class="pill pill-wa"><span class="wa-dot"></span>已連接</span>
+                  </div>
+                  <div class="page-subtitle">+852 5XXX 0192 · 品質評級：高</div>
+                  <button class="btn" type="button" style="border-color:rgba(37,211,102,0.5);color:#137a3a;">設定 Webhook</button>
+                </div>
+
+                <div class="channel-card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <strong>Facebook Messenger</strong>
+                    <span class="pill pill-fb">已連接</span>
+                  </div>
+                  <div class="page-subtitle">專頁：港島生活雜貨 (示例)</div>
+                  <button class="btn" type="button">管理權限</button>
+                </div>
+
+                <div class="channel-card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <strong>Instagram DM</strong>
+                    <span class="pill pill-ig">待重新授權</span>
+                  </div>
+                  <div class="page-subtitle">@hk_craft_store_demo</div>
+                  <button class="btn" type="button">重新連接</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. CASES -->
+        <section class="screen" id="screen-cases">
+          <div class="page-header">
+            <h1 class="page-title">Cases</h1>
+            <span class="page-subtitle">工單追蹤 · 示例數據 / Placeholder data</span>
+          </div>
+
+          <div class="stat-row">
+            <div class="card stat-box">
+              <div class="kpi-label">Open</div>
+              <div class="stat-num">9</div>
+            </div>
+            <div class="card stat-box">
+              <div class="kpi-label">In Progress</div>
+              <div class="stat-num">6</div>
+            </div>
+            <div class="card stat-box">
+              <div class="kpi-label">Resolved</div>
+              <div class="stat-num">31</div>
+            </div>
+            <div class="card stat-box">
+              <div class="kpi-label">Closed</div>
+              <div class="stat-num">84</div>
+            </div>
+          </div>
+
+          <div class="card" style="overflow:hidden;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>編號</th>
+                  <th>客人</th>
+                  <th>標題</th>
+                  <th>狀態</th>
+                  <th>負責人</th>
+                  <th>SLA 剩餘</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CS-1042</td>
+                  <td>林生</td>
+                  <td>晚市 6 人卡位及包場查詢</td>
+                  <td><span class="pill pill-open">Open</span></td>
+                  <td>Chan Mei</td>
+                  <td class="kpi-alert">18 分鐘</td>
+                </tr>
+                <tr>
+                  <td>CS-1041</td>
+                  <td>周小姐</td>
+                  <td>網店手沖壺配送延誤跟進</td>
+                  <td><span class="pill pill-progress">In Progress</span></td>
+                  <td>Ho Kit</td>
+                  <td>1 小時 45 分</td>
+                </tr>
+                <tr>
+                  <td>CS-1038</td>
+                  <td>何先生</td>
+                  <td>發票抬頭修改申請</td>
+                  <td><span class="pill pill-resolved">Resolved</span></td>
+                  <td>Wong Siu</td>
+                  <td>已達標</td>
+                </tr>
+                <tr>
+                  <td>CS-1029</td>
+                  <td>陳太</td>
+                  <td>節日禮盒退換貨查詢</td>
+                  <td><span class="pill pill-closed">Closed</span></td>
+                  <td>Chan Mei</td>
+                  <td>已結案</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. TEMPLATES -->
+        <section class="screen" id="screen-templates">
+          <div class="page-header">
+            <h1 class="page-title">Templates</h1>
+            <span class="page-subtitle">訊息範本與手機預覽 · 示例數據 / Placeholder data</span>
+          </div>
+
+          <div class="templates-grid">
+            <div class="card" style="overflow:hidden;">
+              <table class="data-table" id="templateTable">
+                <thead>
+                  <tr>
+                    <th>名</th>
+                    <th>語言</th>
+                    <th>類別</th>
+                    <th>審批狀態</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="tpl-row is-selected" data-tpl="t1">
+                    <td>booking_confirm_hk</td>
+                    <td>zh_HK</td>
+                    <td>UTILITY</td>
+                    <td><span class="pill pill-wa"><span class="wa-dot"></span>Approved</span></td>
+                  </tr>
+                  <tr class="tpl-row" data-tpl="t2">
+                    <td>order_dispatch_notice</td>
+                    <td>zh_HK</td>
+                    <td>UTILITY</td>
+                    <td><span class="pill pill-wa"><span class="wa-dot"></span>Approved</span></td>
+                  </tr>
+                  <tr class="tpl-row" data-tpl="t3">
+                    <td>weekend_tea_promo</td>
+                    <td>zh_HK</td>
+                    <td>MARKETING</td>
+                    <td><span class="pill pill-progress">Pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-title" style="margin-bottom:10px;">手機預覽 (WhatsApp)</div>
+              <div class="phone-frame">
+                <div class="phone-top">
+                  <span>CRFX Demo Store</span>
+                  <span style="font-size:10px;opacity:0.85;">示例</span>
+                </div>
+                <div class="phone-body">
+                  <div class="phone-bubble" id="phonePreviewText">您好林生！已為您確認今晚 19:30 於旺角分店之 6 人卡位。如需更改時間請直接回覆此訊息。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const shell = document.getElementById("appShell");
+      const toggleBtn = document.getElementById("railToggleBtn");
+      const screens = document.querySelectorAll(".screen");
+      const railButtons = document.querySelectorAll(".rail-btn[data-screen]");
+      const topTabs = document.querySelectorAll(".screen-tab[data-screen]");
+
+      function switchScreen(name) {
+        screens.forEach((el) => el.classList.toggle("is-active", el.id === "screen-" + name));
+        railButtons.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.screen === name));
+        topTabs.forEach((tab) => tab.classList.toggle("is-active", tab.dataset.screen === name));
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        shell.classList.toggle("rail-expanded");
+      });
+
+      railButtons.forEach((btn) => {
+        btn.addEventListener("click", () => switchScreen(btn.dataset.screen));
+      });
+
+      topTabs.forEach((tab) => {
+        tab.addEventListener("click", () => switchScreen(tab.dataset.screen));
+      });
+
+      // Inbox conversation switching + filter
+      const convData = {
+        c1: {
+          title: "林生 (茶餐廳訂座)",
+          meta: "示例對話 · 旺角分店訂座查詢",
+          channelHtml: '<span class="wa-dot"></span>WhatsApp',
+          channelClass: "pill pill-wa",
+          custName: "林生",
+          phone: "+852 9XXX 4120",
+          area: "油尖旺 / 旺角",
+          owner: "Chan Mei",
+          status: "跟進中",
+          tags: ["茶餐廳訂座", "晚市熟客", "示例數據"],
+          messages: [
+            { side: "in", text: "你好，想問今晚 7 點半有冇 6 人卡位？想留定少少凍檸茶。", time: "10:52" },
+            { side: "out", text: "林生你好！今晚 7:30 旺角店仲有 6 人卡位，可為你保留 15 分鐘。請問需要加配餐飲嗎？", time: "10:53" },
+            { side: "in", text: "好呀，幫我留位先，我哋準時到。", time: "10:54" }
+          ]
+        },
+        c2: {
+          title: "周小姐 (網店問價)",
+          meta: "示例對話 · 網店商品及運費查詢",
+          channelHtml: "Instagram",
+          channelClass: "pill pill-ig",
+          custName: "周小姐",
+          phone: "+852 6XXX 8821",
+          area: "觀塘 / 九龍灣",
+          owner: "未分派",
+          status: "待分派",
+          tags: ["網店問價", "家居廚具", "示例數據"],
+          messages: [
+            { side: "in", text: "呢款手沖壺寄九龍灣運費幾錢？有現貨嗎？", time: "10:41" }
+          ]
+        },
+        c3: {
+          title: "何先生 (外賣查詢)",
+          meta: "示例對話 · 午市外賣單據確認",
+          channelHtml: "Facebook",
+          channelClass: "pill pill-fb",
+          custName: "何先生",
+          phone: "+852 5XXX 3319",
+          area: "尖沙咀",
+          owner: "Ho Kit",
+          status: "已回覆",
+          tags: ["外賣查詢", "公司訂餐", "示例數據"],
+          messages: [
+            { side: "in", text: "請問公司午飯單可唔可以開電子收據？", time: "09:50" },
+            { side: "out", text: "可以，已為你補發 PDF 收據至登記電郵。", time: "09:55" },
+            { side: "in", text: "已收到收據，多謝幫忙。", time: "09:58" }
+          ]
+        }
+      };
+
+      const convItems = document.querySelectorAll(".conv-item");
+      convItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          convItems.forEach((i) => i.classList.remove("is-selected"));
+          item.classList.add("is-selected");
+          const d = convData[item.dataset.conv];
+          if (!d) return;
+
+          document.getElementById("chatTitle").textContent = d.title;
+          document.getElementById("chatMeta").textContent = d.meta;
+          const chPill = document.getElementById("chatChannelPill");
+          chPill.className = d.channelClass;
+          chPill.innerHTML = d.channelHtml;
+
+          const custCh = document.getElementById("custChannel");
+          custCh.className = d.channelClass;
+          custCh.innerHTML = d.channelHtml;
+
+          document.getElementById("custName").textContent = d.custName;
+          document.getElementById("custPhone").textContent = d.phone;
+          document.getElementById("custArea").textContent = d.area;
+          document.getElementById("custOwner").textContent = d.owner;
+          document.getElementById("custStatus").textContent = d.status;
+          document.getElementById("custTags").innerHTML = d.tags
+            .map((t) => '<span class="pill">' + t + "</span>")
+            .join("");
+
+          document.getElementById("chatStream").innerHTML = d.messages
+            .map(
+              (m) =>
+                '<div class="bubble bubble-' +
+                m.side +
+                '">' +
+                m.text +
+                '<span class="bubble-time">' +
+                m.time +
+                "</span></div>"
+            )
+            .join("");
+        });
+      });
+
+      const filterPills = document.querySelectorAll("#inboxFilters .filter-pill");
+      filterPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          filterPills.forEach((p) => p.classList.remove("is-active"));
+          pill.classList.add("is-active");
+          const f = pill.dataset.filter;
+          convItems.forEach((item) => {
+            const isUnread = item.dataset.unread === "true";
+            const isAssigned = item.dataset.assigned === "true";
+            const show =
+              f === "all" || (f === "unread" && isUnread) || (f === "assigned" && isAssigned);
+            item.style.display = show ? "flex" : "none";
+          });
+        });
+      });
+
+      // Settings tree switching
+      const settingsMeta = {
+        general: { title: "一般", desc: "Workspace 時區（Asia/Hong_Kong）、語言與基本資料（示例數據）。" },
+        channels: { title: "渠道連接", desc: "管理目前 Workspace 的訊息渠道狀態（示例數據）。" },
+        team: { title: "團隊與角色", desc: "管理客服人員、主管權限與自動分派群組（示例數據）。" },
+        templates: { title: "範本", desc: "同步 WhatsApp 核准範本與變數映射（示例數據）。" },
+        automation: { title: "自動化", desc: "營業時間外自動回覆與關鍵字轉介規則（示例數據）。" },
+        ai: { title: "AI 設定", desc: "設定知識庫範圍、回覆語氣與人工接手門檻（示例數據）。" },
+        billing: { title: "用量與 Billing", desc: "查看 Workspace 月費方案、對話額度與發票紀錄（示例數據）。" }
+      };
+
+      const treeItems = document.querySelectorAll("#settingsTree .tree-item");
+      const channelCards = document.getElementById("channelCards");
+      treeItems.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          treeItems.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const key = btn.dataset.settingsPage;
+          const m = settingsMeta[key];
+          document.getElementById("settingsTitle").textContent = m.title;
+          document.getElementById("settingsDesc").textContent = m.desc;
+          channelCards.style.display = key === "channels" ? "grid" : "none";
+        });
+      });
+
+      // Templates phone preview
+      const tplPreviews = {
+        t1: "您好林生！已為您確認今晚 19:30 於旺角分店之 6 人卡位。如需更改時間請直接回覆此訊息。",
+        t2: "您好周小姐！您的訂單 #HK8821 已交由速遞派送，預計今日下午送達九龍灣。",
+        t3: "【示例草稿】週末下午茶精選套餐現已推出，歡迎回覆「茶餐」索取餐牌。"
+      };
+      const tplRows = document.querySelectorAll("#templateTable .tpl-row");
+      tplRows.forEach((row) => {
+        row.addEventListener("click", () => {
+          tplRows.forEach((r) => r.classList.remove("is-selected"));
+          row.classList.add("is-selected");
+          document.getElementById("phonePreviewText").textContent = tplPreviews[row.dataset.tpl] || "";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
