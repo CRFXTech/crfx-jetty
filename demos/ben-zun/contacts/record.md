@@ -19,3 +19,8 @@
 ## Design 驗收（2026-12-27 12:14）
 - v1 hi-fi：結構 PASS，做內部草稿（唔直接上 SML）；wireframe 已出（見上），SML 拍咗先返嚟對 v1 做 hi-fi 準版
 - Hi-fi 嗰轉先執 2 點（記低，唔使即改）：① View 3 Drawer 提示框米黃底撞 Token Lock → 改全域共用 Alert 底色 ② View 1 主區頁頭「GROUPS／Contacts」同左欄標題重複 → 主區頁頭改用揀中既 group/list 名
+
+## 對照圖組裝 v1（2026-12-27）
+- 右圖 = 生產線代影 live-contacts-list_1512.png（Zion 01-Inbox `1HkLeO73OsUNEUlZAuwzh5fMCnoIUy3CU`)；圖說 ?v=20261227-bcast-seg
+- 標記：格局 5 格 + 非共用 2 格 + 未接 4 項另欄；右欄詳細面本尊未覆蓋部分唔標已對齊
+- 路徑：contacts/compare-v1/；狀態：交 Design 驗收
