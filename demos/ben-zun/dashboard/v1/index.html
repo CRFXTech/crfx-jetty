@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koegao Console — Home (Dashboard 修版 mockup v1)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,'Segoe UI',sans-serif; background:#f6f7f9; color:#1c2430; display:flex; min-height:100vh; }
+  /* ===== Sidebar (CRFX Console shell, unchanged) ===== */
+  .sidebar { width:225px; background:#fff; border-right:1px solid #e6e9ee; display:flex; flex-direction:column; flex:none; }
+  .brand { padding:18px 20px 14px; }
+  .brand .logo { font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:700; letter-spacing:.5px; }
+  .brand .sub { font-size:11px; color:#8a94a3; margin-top:2px; }
+  .nav { padding:6px 12px; display:flex; flex-direction:column; gap:2px; }
+  .nav a { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:#3c4654; text-decoration:none; font-size:13.5px; }
+  .nav a svg { width:17px; height:17px; stroke:#7c8694; fill:none; stroke-width:1.8; flex:none; }
+  .nav a.active { background:#eef3fd; color:#1c2430; font-weight:600; }
+  .nav a.active svg { stroke:#2f72f6; }
+  .nav .sect { font-size:10.5px; letter-spacing:.08em; color:#9aa3b0; margin:14px 10px 4px; font-weight:600; }
+  .nav .chan-dot { width:7px; height:7px; border-radius:50%; background:#22b573; margin-left:auto; }
+  .nav .soon { margin-left:auto; font-size:10.5px; color:#9aa3b0; }
+  .side-foot { margin-top:auto; padding:14px 20px; border-top:1px solid #eef0f3; display:flex; gap:10px; align-items:center; }
+  .avatar { width:32px; height:32px; border-radius:50%; background:#2f72f6; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; }
+  .side-foot .who { font-size:12.5px; font-weight:600; } .side-foot .mail { font-size:11px; color:#8a94a3; }
+  /* ===== Main ===== */
+  .main { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .topbar { height:56px; background:#fff; border-bottom:1px solid #e6e9ee; display:flex; align-items:center; gap:14px; padding:0 22px; }
+  .crumb { font-size:13px; color:#8a94a3; } .crumb b { color:#1c2430; }
+  .top-right { margin-left:auto; display:flex; align-items:center; gap:10px; }
+  .num-pill { display:flex; align-items:center; gap:8px; border:1px solid #e6e9ee; border-radius:9px; padding:6px 12px; font-size:12.5px; font-weight:600; }
+  .num-pill .conn { background:#e5f7ee; color:#12805c; font-size:11px; font-weight:700; border-radius:99px; padding:2px 8px; }
+  .search { border:1px solid #e6e9ee; border-radius:9px; padding:7px 12px; font-size:12.5px; color:#9aa3b0; width:210px; background:#fff; }
+  .icon-btn { width:32px; height:32px; border:1px solid #e6e9ee; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; color:#5b6572; }
+  .content { padding:26px 30px 40px; max-width:1060px; width:100%; margin:0 auto; }
+  .kick { font-size:11px; letter-spacing:.12em; color:#8a94a3; font-weight:700; }
+  h1 { font-size:23px; font-weight:700; margin:5px 0 18px; }
+  /* status strip — key status, one row */
+  .status-strip { background:#fff; border:1px solid #e6e9ee; border-radius:12px; padding:12px 18px; display:flex; align-items:center; gap:22px; margin-bottom:16px; font-size:13px; }
+  .status-strip .it b { font-size:15px; }
+  .status-strip .it span { color:#8a94a3; font-size:12px; display:block; }
+  .status-strip .ok { color:#12805c; font-weight:700; }
+  .status-strip .warn { color:#b97a0c; font-weight:700; }
+  .status-strip a { margin-left:auto; color:#2f72f6; font-weight:600; text-decoration:none; font-size:13px; }
+  /* hero step card (SleekFlow getting-started pattern, CRFX skin) */
+  .hero { background:linear-gradient(120deg,#fdf6ec,#f6f7f9 65%); border:1px solid #eee3cd; border-radius:14px; padding:26px 30px; display:flex; gap:26px; margin-bottom:16px; }
+  .hero .txt { flex:1; }
+  .step-pill { display:inline-block; border:1.5px solid #d9a92c; color:#9a7410; font-size:11px; font-weight:700; letter-spacing:.06em; border-radius:99px; padding:4px 12px; margin-bottom:14px; }
+  .hero h2 { font-size:24px; margin-bottom:8px; }
+  .hero p { color:#5b6572; font-size:14px; line-height:1.55; max-width:420px; }
+  .btn { display:inline-block; background:#2f72f6; color:#fff; border:none; font-weight:600; font-size:13.5px; border-radius:9px; padding:10px 22px; margin-top:18px; cursor:pointer; }
+  .btn.gold { background:#d9a92c; }
+  .hero .art { width:300px; flex:none; background:#fff; border:1px solid #e6e9ee; border-radius:12px; padding:14px; box-shadow:0 8px 24px rgba(28,36,48,.06); }
+  .art .row { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .art .dot { width:22px; height:22px; border-radius:50%; color:#fff; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .art .bar { height:9px; border-radius:5px; background:#eceff3; flex:1; }
+  .art .bar.blue { background:#cfe0fd; } .art .tag { margin-left:auto; background:#e5f7ee; color:#12805c; font-size:10px; font-weight:700; border-radius:99px; padding:2px 8px; }
+  /* two-col row */
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .card { background:#fff; border:1px solid #e6e9ee; border-radius:14px; padding:20px 22px; }
+  .card h3 { font-size:15px; margin-bottom:6px; }
+  .card p { font-size:13px; color:#5b6572; line-height:1.55; }
+  .mini-flow { margin-top:12px; display:flex; flex-direction:column; gap:7px; }
+  .mini-flow .mf { border:1px solid #e6e9ee; border-radius:8px; padding:7px 11px; font-size:12.5px; display:flex; gap:8px; align-items:center; }
+  .mini-flow .mf.live { border-color:#bfd4fb; background:#f2f7ff; }
+  .mini-flow .lv { margin-left:auto; color:#12805c; font-size:10.5px; font-weight:700; }
+  .link { color:#2f72f6; font-weight:600; font-size:13px; text-decoration:none; display:inline-block; margin-top:12px; }
+  .wait-row { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #f0f2f5; font-size:13px; }
+  .wait-row:last-of-type { border-bottom:none; }
+  .wait-row .nm { font-weight:600; } .wait-row .pv { color:#8a94a3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; }
+  .wait-row .tm { color:#9aa3b0; font-size:11.5px; }
+  .lc-dot { width:9px; height:9px; border-radius:3px; flex:none; }
+  /* progress checklist */
+  .prog-head { display:flex; align-items:baseline; gap:14px; }
+  .prog-head .cnt { color:#5b6572; font-size:13px; }
+  .prog-head .pct { margin-left:auto; color:#5b6572; font-size:13px; }
+  .bar-wrap { height:7px; background:#eceff3; border-radius:99px; margin:12px 0 6px; }
+  .bar-fill { height:100%; width:25%; background:#2f72f6; border-radius:99px; }
+  .step { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid #f0f2f5; }
+  .step:last-child { border-bottom:none; }
+  .step .mark { width:30px; height:30px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+  .mark.done { background:#e5f7ee; color:#12805c; }
+  .mark.now { background:#eef3fd; color:#2f72f6; border:1.5px solid #bfd4fb; }
+  .mark.lock { background:#f0f2f5; color:#9aa3b0; }
+  .step .st { font-size:14px; font-weight:600; display:flex; align-items:center; gap:9px; }
+  .step .sd { font-size:12.5px; color:#8a94a3; margin-top:2px; line-height:1.5; }
+  .badge { font-size:10.5px; font-weight:700; border-radius:99px; padding:2px 9px; }
+  .badge.prog { background:#fdf3e0; color:#b97a0c; } .badge.done { background:#e5f7ee; color:#12805c; }
+  .step .go { margin-left:auto; color:#c3cad3; font-size:18px; align-self:center; }
+  /* quick entries */
+  .quick { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .quick a { background:#fff; border:1px solid #e6e9ee; border-radius:12px; padding:15px 16px; text-decoration:none; color:#1c2430; }
+  .quick .qt { font-size:13.5px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .quick .qt svg { width:16px; height:16px; stroke:#2f72f6; fill:none; stroke-width:1.8; }
+  .quick .qd { font-size:11.5px; color:#8a94a3; margin-top:4px; }
+  .foot { text-align:center; color:#9aa3b0; font-size:12px; padding:16px 0 26px; }
+  .note { background:#fff8e6; border:1px solid #f0dfa8; color:#7a5b06; font-size:12px; border-radius:9px; padding:8px 13px; margin-bottom:16px; }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">CRFX</div><div class="sub">WP Console</div></div>
+    <nav class="nav">
+      <a href="#" class="active"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></svg>Dashboard</a>
+      <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Inbox</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Contacts</a>
+      <a href="#"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 15.3c2 .6 3.4 2.1 4 4.7"/></svg>Customers</a>
+      <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>Templates</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>Cases</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 16 0M4 11v5a2 2 0 0 0 2 2h1v-9H6a2 2 0 0 0-2 2zM20 11v5a2 2 0 0 1-2 2h-1v-9h1a2 2 0 0 1 2 2z"/></svg>Broadcast</a>
+      <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2-1.55-2-3.46-2.35.95A7 7 0 0 0 14.1 5.1L13.7 2.6h-3.4L9.9 5.1a7 7 0 0 0-2.4 1.44l-2.36-.95-2 3.46 2 1.55a7 7 0 0 0 0 2.8l-2 1.55 2 3.46 2.36-.95a7 7 0 0 0 2.4 1.44l.4 2.5h3.4l.4-2.5a7 7 0 0 0 2.41-1.44l2.35.95 2-3.46-2-1.55c.1-.46.14-.93.14-1.4z"/></svg>Automation</a>
+      <a href="#"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7l3.5 8M17 7l-3.5 8M7.2 6h9.6"/></svg>Workflows</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>Knowledge Base</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>AI Agents</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15v-4m4 4V8m4 7v-6"/></svg>Usage &amp; Costs</a>
+      <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Settings</a>
+      <div class="sect">CHANNELS</div>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp<span class="chan-dot"></span></a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5A.5.5 0 0 1 14 8z"/></svg>Facebook<span class="chan-dot"></span></a>
+      <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#7c8694"/></svg>Instagram<span class="chan-dot"></span></a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>LINE<span class="soon">Coming soon</span></a>
+    </nav>
+    <div class="side-foot"><div class="avatar">D</div><div><div class="who">demo (Owner)</div><div class="mail">Sign out</div></div></div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="crumb">CRFX / <b>Home</b></div>
+      <div class="top-right">
+        <div class="num-pill">+1 555-148-5530 (CRFX Support) <span class="conn">● Connected</span></div>
+        <div class="search">Search…</div>
+        <div class="icon-btn">🔔</div><div class="icon-btn">?</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="note">修版 mockup v1（兔哥獨立分析 B 表 → 跟 SleekFlow Getting Started 格局、CRFX style/icon）：入口清單行先，數字只做關鍵狀態。入面數字／狀態係跟現況寫既示例（連號 coexistence 未完成、automation 未開），唔係假裝完成。</div>
+
+      <div class="kick">GETTING STARTED</div>
+      <h1>Set up your Koegao workspace</h1>
+
+      <div class="status-strip">
+        <div class="it"><span>WhatsApp</span><b class="warn">Test number connected</b></div>
+        <div class="it"><span>Open conversations</span><b>1</b></div>
+        <div class="it"><span>Unreplied</span><b>1</b></div>
+        <div class="it"><span>Messages today</span><b>1 in · 0 out</b></div>
+        <div class="it"><span>Automation</span><b class="warn">Off</b></div>
+        <a href="#">Open Inbox →</a>
+      </div>
+
+      <div class="hero">
+        <div class="txt">
+          <span class="step-pill">● STEP 3 OF 4</span>
+          <h2>Send your first broadcast</h2>
+          <p>Pick a template, choose who receives it, and send — replies land in your Inbox where your team can follow up.</p>
+          <button class="btn gold">Start a broadcast</button>
+        </div>
+        <div class="art">
+          <div class="row"><div class="dot" style="background:#e4572e">A</div><div class="bar blue"></div><span class="tag">Sent</span></div>
+          <div class="row"><div class="dot" style="background:#2f72f6">B</div><div class="bar"></div><span class="tag">Read</span></div>
+          <div class="row"><div class="dot" style="background:#22b573">C</div><div class="bar"></div><span class="tag">Replied</span></div>
+          <div class="row" style="margin:2px 0 0;font-size:11px;color:#8a94a3">Broadcast → Inbox follow-up</div>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="card">
+          <h3>Waiting for you</h3>
+          <p>Unreplied conversations, newest first.</p>
+          <div class="wait-row"><span class="lc-dot" style="background:#e4572e"></span><span class="nm">+852 9021 4507</span><span class="pv">Hi, I would like to book a facial treatment this weekend.</span><span class="tm">03:41</span></div>
+          <a class="link" href="#">Go to Inbox →</a>
+        </div>
+        <div class="card">
+          <h3>See what Koegao can do for your business</h3>
+          <p>Preview the Inbox with sample conversations — nothing you do there affects real customers.</p>
+          <div class="mini-flow">
+            <div class="mf">✉ New incoming message</div>
+            <div class="mf live">✦ AI agent replies <span class="lv">Preview</span></div>
+            <div class="mf">👤 Assign to your team</div>
+          </div>
+          <a class="link" href="#">Preview Inbox experience</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="prog-head"><h3 style="font-size:16px">Your progress</h3><span class="cnt">1 / 4 completed</span><span class="pct">25%</span></div>
+        <div class="bar-wrap"><div class="bar-fill"></div></div>
+        <div class="step">
+          <div class="mark now">1</div>
+          <div><div class="st">Connect a WhatsApp number <span class="badge prog">In progress</span></div><div class="sd">Test number is live. Your company number (+852 5615 9914) coexistence is still being completed with Meta — nothing is migrated or deregistered.</div></div>
+          <div class="go">›</div>
+        </div>
+        <div class="step">
+          <div class="mark done">✓</div>
+          <div><div class="st">Set up lifecycle stages &amp; templates <span class="badge done">Done</span></div><div class="sd">7 lifecycle stages are on your Inbox tree, and your template library is seeded (text + variables; header/button templates come next).</div></div>
+          <div class="go">›</div>
+        </div>
+        <div class="step">
+          <div class="mark now">3</div>
+          <div><div class="st">Send your first broadcast</div><div class="sd">Choose a template and an audience, send a test to yourself, then send for real.</div></div>
+          <div class="go">›</div>
+        </div>
+        <div class="step">
+          <div class="mark lock">🔒</div>
+          <div><div class="st">Turn on follow-up automation</div><div class="sd">The follow-up engine and seed rules are built; the master switch stays off until your first broadcast flow is proven.</div></div>
+        </div>
+      </div>
+
+      <div class="quick">
+        <a href="#"><div class="qt"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Inbox</div><div class="qd">1 open · 1 unreplied</div></a>
+        <a href="#"><div class="qt"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/></svg>Contacts</div><div class="qd">Lifecycle &amp; labels</div></a>
+        <a href="#"><div class="qt"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 16 0M4 11v5a2 2 0 0 0 2 2h1v-9H6a2 2 0 0 0-2 2z"/></svg>Broadcasts</div><div class="qd">Templates &amp; segments</div></a>
+        <a href="#"><div class="qt"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15v-4m4 4V8m4 7v-6"/></svg>Reports</div><div class="qd">Cases &amp; resolutions</div></a>
+      </div>
+
+      <div class="foot">© 2026 CruFex Limited. All rights reserved.</div>
+    </div>
+  </div>
+</body>
+</html>
