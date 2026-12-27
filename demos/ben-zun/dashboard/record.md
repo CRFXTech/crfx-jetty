@@ -24,3 +24,4 @@
 4. 標題 workspace 名標明動態變數 {{workspace_name}}
 - 結構同 v2 一致（R1–R5 冇郁）；QA 1440 全頁無 overflow
 - 狀態：交 Design 核對 4 點 → SML 睇版
+- v3 補正（跟 SML 逐點版）：狀態 badge 文字改中性色，顏色只留細圓點；標題照寫「Koegao workspace」— **呢格係動態變數（跟登入 workspace 名），正式版唔寫死**，record/交接照此標明
