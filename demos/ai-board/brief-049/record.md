@@ -77,3 +77,21 @@ QA v4 Retest：8 Pass（A01/A02/A03/A04/A05/A08/A09/A10）／2 Partial（A06/A07
 - A07 Partial → 修：頂兩卡（PM/PRD）落位（top 3%→6.5%／2%→6%）+ bob 峰值收窄（bobA −8→−5px、bobB −11→−6px）；最壞情況（峰值+旋轉角位）計返仲有 ~+8px 入界；實測一幀 8 卡相對 hero 頂距離全正數（14,13,54,218,319,311,204,31)
 - 其餘 8 格 Pass 原封不動
 - 狀態：交 QA 淨 Retest A06+A07 兩格，全 Pass 先交 SML
+
+## v6（2026-12-28 00:1x）— SML 深夜親測 3 格 + designer polish 10 格
+SML 原話（00:03，連兩張 desktop 截圖）：「mouse on 有問題.」「另外, 個 result page 係咪可以多啲 animation? 啲答案唔係就咁 show 響度?」「你同兔哥講, 我問過 designer, 佢話至少有10個位置可以做得更好. 叫佢即刻搞好.」
+- H1 Agents hover 疊字：病根 = v4 A09 將 CTA 改 absolute 時冇預留位，CTA 壓住副題行。修法：tile 底部預留 36px CTA 區。逐卡實測（8 張全量）：副題底 ↔ CTA 頂 gap 全部 = +15px，冇一張疊。順手查 grid 出界：1440/1280/1152/1024 四闊 scrollW=clientW，冇出界（SML 截圖右列被裁估計係佢窗口/縮放，實測重現唔到，照實講）
+- H2 Result 動畫：總分 count-up（0→74，950ms ease-out，每次入版重播）＋ 7 分項逐行 stagger 入場（90ms/行）＋ 每行新加分數條 grow 到分數闊 ＋ 底部三卡（最強反對／驗證第一步／Assumption Register）780ms 起逐張 reveal。紅線守住：純呈現動畫，冇扮進度/packets；prefers-reduced-motion 全停兼直接出最終分數
+- Designer polish 10 格（自己以 designer 把尺全版掃，逐格已執）：
+  P1 Sidebar nav 純文字 → 加 outline icon（grid/chat/users/chart，同 sidebar icon 語言）
+  P2 Mobile tab bar 同步加 icon（同 P1 一套，細屏更需要圖像掃讀）
+  P3 Overview 統計卡冇 hover 回饋（全站其他卡都有）→ 補 lift + 陰影
+  P4 Ask chip off 狀態成卡 opacity .55 文字難讀 → 淨 badge 變灰，文字保持可讀
+  P5 Result 證據 badge 三種 grade 同色 → 已查證綠／推斷藍／假設琥珀分色
+  P6 Role modal 硬切出現 → 入場 fade/scale 動畫 + ESC 關閉
+  P7 總分數字冇 tabular-nums，count-up 會跳位 → tabular-nums + 定闊
+  P8 Live 進行中行淨文字標示 → 加 pulse 狀態點，一眼見邊行行緊
+  P9 鍵盤 focus 冇可見狀態 → 全站 :focus-visible 外框
+  P10 細節完成度 → ::selection 品牌藍 tint
+- 自驗：CDP 真 hover 實㩒（PM 卡 hover 截圖 CTA 企正副題下）／Result 動畫中段截圖（總分跳緊 66、行 stagger 到第 4 行、條各自生長中）／落點截圖（74 定版、全條滿）
+- 狀態：交 QA Retest（hover 逐卡、動畫實跑、P1–P10 逐格對）先交 SML
