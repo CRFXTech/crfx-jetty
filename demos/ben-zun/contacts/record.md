@@ -35,3 +35,8 @@
 - Wireframe v2：主骨 respond.io（單一 Filter/Search Bar + 企業級主表 + 右 Detail Drawer 唔跳頁 + Manage Properties 表頭入口 + 詳情四分區）；證據級別逐格標（R05 實證 vs 一般認識・待補影）；清單欄序/批次密度唔估，等 Step 0 補影
 - 驗收加硬：hi-fi 後 Design 拎 respond.io 真截圖逐格並排對
 - 狀態：交 Design 驗 → SML 拍 → 先套皮
+
+## Wireframe v3 定稿（2026-12-27 13:16，照 RC01–RC21 實證）
+- Step 0 證據到（respondio/06-contacts-list-evidence-RC.md）；v2 → v3 改 6 格：窄 panel+4 icon tab／14 欄+Name 釘左／篩選雙軌／批次列照實證（Add to List 標【我哋加既】）／••• 得兩項／Add contact 照常 + 空態 RC20
+- 階段名用我哋 7 種子，唔抄本尊
+- 狀態：交 Design 驗 → 連圖俾 SML 拍（拍板點更新 4 項）

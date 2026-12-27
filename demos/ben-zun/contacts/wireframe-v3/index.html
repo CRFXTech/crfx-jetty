@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Contacts 重做 — Wireframe v3 定稿（RC01–RC21 實證）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,sans-serif; background:#eceff3; color:#3c4654; padding:26px; }
+  h1 { font-size:19px; color:#1c2430; margin-bottom:4px; }
+  .sub { font-size:13px; color:#8a94a3; margin-bottom:18px; line-height:1.7; max-width:1150px; }
+  .wf-label { display:inline-block; background:#3c4654; color:#fff; font-size:11px; font-weight:700; letter-spacing:.05em; border-radius:6px; padding:3px 10px; margin:20px 0 10px; }
+  .frame { background:#fff; border:1.5px solid #9aa3b0; border-radius:6px; overflow:hidden; }
+  .bar { height:9px; background:#d9dee6; border-radius:3px; margin:6px 0; }
+  .bar.short { width:55%; } .bar.mid { width:75%; }
+  .btn { display:inline-block; border:1.5px solid #3c4654; border-radius:4px; padding:5px 13px; font-size:12px; font-weight:700; color:#1c2430; background:#fff; }
+  .btn.main { background:#3c4654; color:#fff; }
+  .chip { display:inline-block; border:1.5px solid #9aa3b0; border-radius:99px; padding:1px 9px; font-size:11px; margin:2px 3px 2px 0; background:#fff; }
+  table { border-collapse:collapse; font-size:11.5px; white-space:nowrap; }
+  th, td { border-right:1px solid #c3cad3; border-bottom:1px solid #c3cad3; padding:7px 9px; text-align:left; }
+  th { background:#eef0f3; }
+  td.sticky, th.sticky { position:sticky; left:0; background:#fff; border-right:1.5px solid #9aa3b0; }
+  th.sticky { background:#eef0f3; }
+  .flow { background:#fff; border:1.5px dashed #9aa3b0; border-radius:6px; padding:12px 16px; font-size:12.5px; margin-top:10px; line-height:1.9; }
+  .note { font-size:12px; color:#8a94a3; margin-top:8px; line-height:1.7; max-width:1150px; }
+  .sect { font-size:11px; font-weight:700; letter-spacing:.05em; color:#1c2430; border-bottom:1.5px solid #9aa3b0; padding-bottom:4px; margin:13px 0 7px; }
+  .own { display:inline-block; border:1.5px dashed #e4572e; color:#e4572e; border-radius:99px; padding:0 8px; font-size:10.5px; font-weight:700; margin-left:6px; }
+  .tree div { padding:5px 10px; font-size:12.5px; border-radius:4px; }
+  .tree .sel { background:#dfe5ee; font-weight:700; color:#1c2430; }
+  .tree .grp { font-size:10.5px; font-weight:700; letter-spacing:.05em; color:#8a94a3; padding-top:12px; }
+</style>
+</head>
+<body>
+  <h1>Contacts 重做 — Wireframe v3 定稿版（照 RC01–RC21 實證改）</h1>
+  <div class="sub">v2 → v3 改咗 6 格：①詳情改窄 panel + 4 icon tab ②主表 14 欄 + Name 釘左 ③篩選雙軌（左 sidebar 篩選器 + 右 Filter panel）④批次列照實證 ⑤右上 ••• 得兩項 ⑥Add contact 照常出、空態照 RC20。階段名用我哋 7 個種子，唔抄本尊嗰套。</div>
+
+  <span class="wf-label">畫面 1 — 清單頁（雙軌篩選 + 14 欄主表 + 窄 Detail Panel）</span>
+  <div class="frame" style="display:flex">
+    <!-- 左篩選 sidebar -->
+    <div style="width:185px;flex:none;border-right:1.5px solid #9aa3b0;padding:10px 8px" class="tree">
+      <div style="font-weight:700;color:#1c2430;font-size:13px;padding:4px 10px">Contacts</div>
+      <div class="sel">All Contacts</div>
+      <div class="grp">LIFECYCLE（我哋 7 種子）</div>
+      <div>New lead</div><div>Contacted</div><div>Qualified</div><div>Pending payment</div><div>Customer</div><div>Lost</div><div>No reply</div>
+      <div class="grp">SEGMENTS</div>
+      <div>（N12 segment 清單・空狀態唔放假數據）</div>
+      <div class="grp">其他</div>
+      <div>Blocked Contacts</div>
+    </div>
+    <!-- 主區 -->
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;gap:8px;align-items:center;padding:11px 12px;border-bottom:1.5px solid #9aa3b0">
+        <div style="flex:1;border:1.5px solid #9aa3b0;border-radius:4px;padding:6px 12px;font-size:12px">🔍 Search contacts…</div>
+        <span class="btn">⧩ Filter（開右 panel）</span>
+        <span class="btn">Manage Properties</span>
+        <span class="btn main">+ Add Contact（照常出）</span>
+        <span class="btn" title="得兩項">•••</span>
+      </div>
+      <div style="padding:5px 12px;font-size:11.5px;color:#8a94a3;border-bottom:1px solid #eef0f3">右上 ••• 展開得兩項：Export to CSV ／ Customize Columns（冇齒輪、冇 view switcher）</div>
+      <div style="padding:7px 12px;font-size:12px;border-bottom:1px solid #c3cad3;background:#f7f8fa"><b>3 selected</b> ｜ Clear selection ｜ Delete ｜ Assign Tags ｜ •••（Export to CSV／Customize Columns）<span class="own">我哋加既：Add to List</span></div>
+      <div style="overflow-x:auto">
+      <table>
+        <tr><th class="sticky">Name (Required) ⇅</th><th>Channel(s)</th><th>Lifecycle</th><th>Email</th><th>Phone</th><th>Tags</th><th>Country</th><th>Language</th><th>Conversation Status</th><th>Assignee</th><th>Collaborators</th><th>Last Message</th><th>Date Added</th><th>Actions</th></tr>
+        <tr><td class="sticky"><div class="bar mid"></div></td><td>WhatsApp</td><td>◉ New lead</td><td><div class="bar short"></div></td><td>+852…</td><td><span class="chip">tag</span></td><td>HK</td><td>zh</td><td>Open</td><td>—</td><td>—</td><td><div class="bar short"></div></td><td>—</td><td>⋯</td></tr>
+        <tr><td class="sticky"><div class="bar mid"></div></td><td>WhatsApp</td><td>◉ Qualified</td><td><div class="bar short"></div></td><td>+852…</td><td><span class="chip">tag</span><span class="chip">tag</span></td><td>HK</td><td>zh</td><td>Open</td><td>—</td><td>—</td><td><div class="bar short"></div></td><td>—</td><td>⋯</td></tr>
+        <tr><td class="sticky"><div class="bar mid"></div></td><td>FB／IG</td><td>◉ Customer</td><td><div class="bar short"></div></td><td>+852…</td><td>—</td><td>HK</td><td>en</td><td>Closed</td><td>—</td><td>—</td><td><div class="bar short"></div></td><td>—</td><td>⋯</td></tr>
+      </table>
+      </div>
+      <div class="note" style="padding:8px 12px">14 欄照 RC07/RC19 實證欄序；橫碌、Name 釘左（sticky）；Customize Columns modal 管邊啲欄出（示意：欄名 + 顯示開關清單）。</div>
+      <div style="margin:0 12px 12px;border:1.5px dashed #9aa3b0;border-radius:6px;padding:10px 12px;font-size:12px"><b>右側 Filter panel（㩒 Filter 開）：</b>欄位清單（Name／Email／Phone／Tags／Lifecycle…）+ 運算子（is equal to 預設嗰套）+［+ Add condition］AND 組合 — 篩選接 N12 條件預覽（UI 合約，唔放假數據）</div>
+    </div>
+    <!-- 窄 Detail Panel + icon tab -->
+    <div style="width:305px;flex:none;border-left:1.5px solid #9aa3b0;display:flex">
+      <div style="width:44px;flex:none;border-right:1px solid #c3cad3;background:#f7f8fa;text-align:center;padding-top:10px;font-size:15px;line-height:2.6">
+        <div style="background:#dfe5ee;border-radius:6px;margin:0 6px" title="Details">▤</div>
+        <div title="Call activities">☎</div>
+        <div title="Attachments">📎</div>
+        <div title="Activities">≡</div>
+      </div>
+      <div style="flex:1;padding:12px">
+        <div style="font-weight:700;color:#1c2430;font-size:12.5px">Details tab（RC08–15）</div>
+        <div class="sect">CORE IDENTITY</div>
+        <div class="bar mid"></div><div class="bar short"></div>
+        <div class="sect">渠道身份 MAP</div>
+        <div style="font-size:12px">WhatsApp — 已連 ｜ FB — 未連 ｜ IG — 未連</div>
+        <div class="sect">CUSTOM PROPERTIES</div>
+        <div style="font-size:12px">Name／Field ID／Description／Type（R05 粒度）</div>
+        <div class="bar mid"></div>
+        <div class="sect">TAGS（最底）</div>
+        <span class="chip">tag</span><span class="chip">+ Add</span>
+        <div class="sect" style="margin-top:16px">其他 tab</div>
+        <div style="font-size:12px;line-height:1.8">Call activities — 通話紀錄<br>Attachments — 空態「No attachments yet」<br>Activities — 活動流 +［Add a comment］</div>
+      </div>
+    </div>
+  </div>
+  <div class="flow"><b>Flow：</b>左 sidebar 篩（All／Lifecycle／Segments／Blocked）或頂 Filter 開右 panel 加條件 → 14 欄表 → 勾選出批次列 → 㩒行開右窄 panel（4 icon tab 唔跳頁）→ ••• 得 Export／Customize Columns 兩項</div>
+
+  <span class="wf-label">畫面 2 — 空狀態（RC20）</span>
+  <div class="frame" style="padding:34px;text-align:center">
+    <div style="font-weight:700;color:#1c2430">No Available Data</div>
+    <div style="font-size:12px;color:#8a94a3;margin:5px 0 14px">（篩選無結果／清單為空嗰陣照呢個形態）</div>
+    <span class="btn">Clear</span>
+  </div>
+
+  <span class="wf-label">畫面 3 — MANAGE PROPERTIES（Contact Fields・R05 實證・同 v2 一致）</span>
+  <div class="frame">
+    <div style="display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1.5px solid #9aa3b0">
+      <span class="btn main">+ Add Custom Field</span>
+      <span class="btn">Customize View</span>
+      <div style="flex:1"></div>
+      <div style="border:1.5px solid #9aa3b0;border-radius:4px;padding:6px 12px;font-size:12px;width:230px">🔍 Search Contact fields</div>
+    </div>
+    <table style="width:100%">
+      <tr><th>Name ⇅</th><th>Field ID ⇅</th><th>Description ⇅</th><th>Type ⇅</th><th>Visibility ⇅</th><th>Date Added ⇅</th><th>Actions</th></tr>
+      <tr><td>Tags</td><td>tags</td><td>N/A</td><td>MultiValue</td><td>Always show</td><td>—</td><td>⋯</td></tr>
+      <tr><td>Phone Number</td><td>phone</td><td>—</td><td>Phone</td><td>Always show</td><td>—</td><td>⋯</td></tr>
+      <tr><td>Email Address</td><td>email</td><td>—</td><td>Email</td><td>Always show</td><td>—</td><td>⋯</td></tr>
+      <tr><td>Country</td><td>countryCode</td><td>—</td><td>Text</td><td>Always show</td><td>—</td><td>⋯</td></tr>
+    </table>
+    <div style="padding:12px;border-top:1.5px solid #9aa3b0;font-size:12px">Add Custom Field 彈窗（R05 實證）：Name／Field ID／Description (Optional)／Type［Text ▾］→ Cancel／Add。同 Data 區共用 Field Schema 底。</div>
+  </div>
+
+  <div class="note" style="margin-top:16px"><b>拍板點（更新）：</b>①窄 panel + 4 icon tab 構造 ②雙軌篩選（左 sidebar + 右 Filter panel）③14 欄 + Name 釘左 ④詳情四分區入 Details tab 既落法（Tags 最底、Activity 獨立 tab）。SML 拍咗先套 Token 出 hi-fi。</div>
+</body>
+</html>
