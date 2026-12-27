@@ -70,3 +70,10 @@ QA 清單正本：Zion QA-049-v2-layout-audit-20261227/defect-list-049-v2-202612
 - 自驗：CDP 1440 + 390 兩闊實行（Overview 全頁／Agents／Result 頁頂／mobile Overview／mobile Ask)，截圖 v4-*.png；mobile tab 實㩒切到 Ask + active 同步
 - funnel 兩格照舊冇撈入
 - 狀態：交 QA 生產線照 A01–A10 逐格 Retest（兩闊），過晒先交 SML
+
+## v5（2026-12-27 23:5x）— Retest 剩餘 2 格 Partial 修正
+QA v4 Retest：8 Pass（A01/A02/A03/A04/A05/A08/A09/A10）／2 Partial（A06/A07），判語正本 Zion retest-verdict-049-v4-20261227.md
+- A06 Partial → 修：tab bar sticky 唔咬 — 病根查明 = body `overflow-x: hidden` 令 body 變 scroll container 食咗 sticky（同 A01 sidebar 舊病同科）。改 `overflow-x: clip`（唔出橫向 scrollbar、唔起 container，sticky 復活）。實測：mobile 碌到 scrollY=600，tab bar rect top = 0 咬實；desktop 橫向 overflow 覆檢 1440=1440 冇回歸
+- A07 Partial → 修：頂兩卡（PM/PRD）落位（top 3%→6.5%／2%→6%）+ bob 峰值收窄（bobA −8→−5px、bobB −11→−6px）；最壞情況（峰值+旋轉角位）計返仲有 ~+8px 入界；實測一幀 8 卡相對 hero 頂距離全正數（14,13,54,218,319,311,204,31)
+- 其餘 8 格 Pass 原封不動
+- 狀態：交 QA 淨 Retest A06+A07 兩格，全 Pass 先交 SML
