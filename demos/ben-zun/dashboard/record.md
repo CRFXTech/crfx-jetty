@@ -10,3 +10,9 @@
 - 狀態：等 Design 驗收 → SML 睇版
 - 全頁長截圖（1440×1420）：直入各區四格（Inbox／Contacts／Broadcasts／Reports）喺 Your progress 之下、fold 之下，已證實存在；Zion `ben-zun-00-dashboard-revised-v1-full.png`
 - Design review PASS（2026-12-27）：骨跟 SF00、工作台格局啱、狀態照實、皮係我哋嗰套；list 狀態改「Design review 過・等 SML 睇版」
+
+## v2（2026-12-27，海獺師傅判讀骨架 5 格 + Design 修訂清單 R1–R5）
+- 骨架：①可關頂橫額（產品 element，真狀態：coexistence 進行中 + View connection status + ✕）→ ②下一步主卡（Step 3 of 4）→ ③營運脈搏列 3 真數（Unreplied 1／Open 1／Latest broadcast「— none sent yet」）→ ④Setup Checklist + Preview 卡並排 → ⑤六模組捷徑（Inbox／Contacts／Broadcasts／Flow Builder／Analytics／AI Chatbot）
+- R1 橫額取代 v1 條 review 註解帶；R2 主卡行先、脈搏列跟後；R3 連號狀態入 checklist 第 1 步文字、Automation Off 入第 4 步文字；R4 Waiting for you 卡摺入脈搏列（未覆格直入 Inbox）、Preview 卡保留並排 checklist；R5 捷徑改六模組 + 全頁長截圖入 record（Zion ben-zun-00-dashboard-revised-v2-full.png）
+- QA：1440 闊全頁渲染無 overflow（sw=cw=1440）
+- 狀態：交 Design 再驗
