@@ -40,3 +40,8 @@
 - Step 0 證據到（respondio/06-contacts-list-evidence-RC.md）；v2 → v3 改 6 格：窄 panel+4 icon tab／14 欄+Name 釘左／篩選雙軌／批次列照實證（Add to List 標【我哋加既】）／••• 得兩項／Add contact 照常 + 空態 RC20
 - 階段名用我哋 7 種子，唔抄本尊
 - 狀態：交 Design 驗 → 連圖俾 SML 拍（拍板點更新 4 項）
+
+## 緊急煞停（2026-12-27 13:20 SML 更正）
+- Contacts 新 layout 已照 SML × Gemini 夾嗰套改好（live 現行版：左樹 GROUP+LISTS/SEGMENTS、工具列 Manage properties/Import CSV/Create contact、Contact/Channels/Tags/Status/Last Active 表、右 Quick Add/Import rail）
+- Wireframe v3 → hi-fi 線煞停，唔照第 31 輪 brief 重砌；v2/v3 留檔做對帳材料
+- 等 Design 對帳（新 Gemini 對話 + live 現行版 vs brief）結果：已做到剔走，淨返真未有先做
