@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Broadcasts 建 broadcast 流程頁 — 定案 Mockup v1</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,sans-serif; background:#f4f6f9; color:#1c2430; }
+  .app { display:flex; width:1512px; height:980px; background:#f6f8fc; }
+  .side { width:232px; flex:none; background:#fff; border-right:1px solid #e6e9ee; display:flex; flex-direction:column; padding:14px 10px; }
+  .brand { display:flex; align-items:center; gap:9px; padding:2px 8px 12px; }
+  .brand img { width:34px; height:34px; }
+  .brand .n { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; line-height:1.15; }
+  .brand .s { font-size:11px; color:#8a94a3; }
+  .nav div { padding:7px 10px; font-size:13.5px; border-radius:8px; color:#3c4654; display:flex; gap:9px; align-items:center; }
+  .nav .on { background:#eef3fe; color:#2f72f6; font-weight:600; }
+  .nav .grp { font-size:10.5px; letter-spacing:.07em; color:#8a94a3; font-weight:700; padding:13px 10px 4px; }
+  .dot { width:8px; height:8px; border-radius:50%; margin-left:auto; } .g { background:#22c55e; }
+  .me { margin-top:auto; border-top:1px solid #eef0f3; padding-top:10px; display:flex; gap:9px; align-items:center; padding-left:8px; }
+  .ava { width:32px; height:32px; border-radius:50%; background:#2f72f6; color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; }
+  .me .n { font-size:12.5px; font-weight:600; } .me .s { font-size:11px; color:#8a94a3; }
+  .main { flex:1; min-width:0; display:flex; flex-direction:column; background:#fff; }
+  .topbar { height:52px; border-bottom:1px solid #e6e9ee; display:flex; align-items:center; gap:12px; padding:0 20px; font-size:13px; color:#8a94a3; }
+  .topbar .chan { margin-left:auto; border:1px solid #e6e9ee; border-radius:99px; padding:5px 13px; color:#1c2430; font-size:12.5px; }
+  .steps { display:flex; gap:0; padding:18px 26px 0; }
+  .step { display:flex; align-items:center; gap:9px; font-size:13.5px; color:#8a94a3; }
+  .step .no { width:26px; height:26px; border-radius:50%; border:1.5px solid #c3cad3; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:700; background:#fff; }
+  .step.on { color:#1c2430; font-weight:700; } .step.on .no { background:#2f72f6; border-color:#2f72f6; color:#fff; }
+  .step .bar { width:52px; height:1.5px; background:#e6e9ee; margin:0 14px; }
+  .work { flex:1; display:flex; gap:0; padding:20px 26px; min-height:0; }
+  .col { flex:1; min-width:0; padding-right:26px; }
+  .col h2 { font-size:17px; margin-bottom:4px; }
+  .col .hint { font-size:12.5px; color:#8a94a3; margin-bottom:14px; }
+  .tpl { border:1px solid #e6e9ee; border-radius:10px; padding:13px 15px; margin-bottom:10px; display:flex; gap:11px; align-items:flex-start; cursor:pointer; }
+  .tpl.sel { border-color:#2f72f6; background:#f5f8ff; }
+  .tpl .nm { font-weight:600; font-size:13.5px; } .tpl .meta { font-size:12px; color:#8a94a3; margin-top:2px; }
+  .tpl .bd { font-size:12.5px; color:#3c4654; margin-top:6px; line-height:1.55; }
+  .st { margin-left:auto; display:flex; align-items:center; gap:6px; font-size:12px; flex:none; } .st i { width:8px; height:8px; border-radius:50%; background:#22c55e; }
+  .radio { width:17px; height:17px; border-radius:50%; border:1.5px solid #c3cad3; flex:none; margin-top:2px; }
+  .sel .radio { border-color:#2f72f6; background:#2f72f6; box-shadow:inset 0 0 0 3px #fff; }
+  .preview { width:330px; flex:none; border-left:1px solid #e6e9ee; padding-left:26px; }
+  .preview .cap { font-size:11.5px; font-weight:700; letter-spacing:.05em; color:#8a94a3; margin-bottom:12px; }
+  .phone { width:280px; border:1.5px solid #d5dae1; border-radius:30px; padding:12px; background:#e9e2d8; margin:0 auto; }
+  .phone .scr { background:#ece5dd; border-radius:20px; padding:14px 10px; min-height:300px; }
+  .bubble { background:#fff; border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.6; box-shadow:0 1px 1px rgba(0,0,0,.08); }
+  .bubble .tm { text-align:right; font-size:10.5px; color:#8a94a3; margin-top:4px; }
+  .pbtns { margin-top:8px; } .pbtns div { background:#fff; color:#2f72f6; text-align:center; font-size:12.5px; padding:8px; border-radius:8px; margin-top:6px; box-shadow:0 1px 1px rgba(0,0,0,.08); }
+  .foot { border-top:1px solid #e6e9ee; padding:14px 26px; display:flex; align-items:center; }
+  .btn { border:1px solid #d5dae1; background:#fff; border-radius:8px; padding:9px 16px; font-size:13px; font-weight:600; }
+  .btn.blue { background:#2f72f6; border-color:#2f72f6; color:#fff; }
+  .foot .dirty { font-size:12px; color:#8a94a3; margin-left:14px; }
+  .minirow { display:flex; gap:12px; padding:0 26px 18px; }
+  .mini { flex:1; border:1.5px dashed #c3cad3; border-radius:10px; padding:11px 13px; font-size:12px; color:#3c4654; line-height:1.65; background:#fbfcfd; }
+  .mini b { color:#1c2430; }
+  .lb { display:inline-block; border:1.5px dashed #e4572e; color:#e4572e; border-radius:6px; padding:0 7px; font-size:10.5px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><img src="../../crfx-branding/brand-materials/logo/svg/crfx-logo-tile-black.svg" alt="CRFX"><div><div class="n">CRFX</div><div class="s">WP Console</div></div></div>
+    <nav class="nav">
+      <div>⌂ Dashboard</div><div>✉ Inbox</div><div>☰ Contacts</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 6"/><path d="M17.8 14.9c1.6.7 2.5 2.2 2.8 4.6"/></svg> Customers</div><div>▦ Templates</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2.8 2.8 0 0 0 0 5.6V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a2.8 2.8 0 0 0 0-5.6z"/><path d="M13.5 6v2M13.5 11v2M13.5 16v2"/></svg> Cases</div><div class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 10.5v3h3l6 4.5v-12L7 10.5H4z"/><path d="M16.5 9.5a4.2 4.2 0 0 1 0 5"/><path d="M8.5 18.5a2.4 2.4 0 0 1-4.6-.9L4 15h3"/></svg> Broadcast</div><div>⚙ Automation</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="14.5" width="6" height="6" rx="1.5"/><path d="M9.5 6.5h5a3 3 0 0 1 3 3v5M14.5 17.5h-5a3 3 0 0 1-3-3v-5"/></svg> Workflows</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19"/></svg> Knowledge Base</div><div>✦ AI Agents</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 4v16h16"/><path d="M8.5 16v-5M12.5 16V8M16.5 16v-8"/></svg> Usage &amp; Costs</div><div>⚙ Settings</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.3"/></svg> Security</div>
+      <div class="grp">CHANNELS</div>
+      <div>WhatsApp <span class="dot g"></span></div><div>Facebook <span class="dot g"></span></div><div>Instagram <span class="dot g"></span></div>
+      <div>LINE <span style="margin-left:auto;font-size:11px;color:#8a94a3">Coming soon</span></div>
+    </nav>
+    <div class="me"><div class="ava">CL</div><div><div class="n">CruFex Limited</div><div class="s">qa@crufex.com</div></div></div>
+  </aside>
+  <section class="main">
+    <div class="topbar"><span>CRFX</span> / <span>Broadcasts</span> / <b style="color:#1c2430">New broadcast</b>
+      <span class="chan">🟢 +1 555-148-5530 (Test Number) · <b>Connected</b></span>
+    </div>
+    <div class="steps">
+      <div class="step on"><span class="no">1</span>揀 Template<span class="bar"></span></div>
+      <div class="step"><span class="no">2</span>揀受眾<span class="bar"></span></div>
+      <div class="step"><span class="no">3</span>變數 + 排程<span class="bar"></span></div>
+      <div class="step"><span class="no">4</span>Review</div>
+    </div>
+    <div class="work">
+      <div class="col">
+        <h2>揀一個已批核既 Template</h2>
+        <div class="hint">只顯示 Approved 既範本（未批既去 Templates 跟進）。揀咗右邊即刻預覽。</div>
+        <div class="tpl sel"><span class="radio"></span><div><div class="nm">hello_world</div><div class="meta">Utility · en_US</div><div class="bd">Hello {{1}}, welcome to our service.</div></div><span class="st"><i></i>Approved</span></div>
+        <div class="tpl"><span class="radio"></span><div><div class="nm">promo_dec</div><div class="meta">Marketing · zh_HK</div><div class="bd">{{1}} 你好！12 月新品已經上架，率先睇：{{2}}</div></div><span class="st"><i></i>Approved</span></div>
+        <div class="tpl"><span class="radio"></span><div><div class="nm">xmas_offer</div><div class="meta">Marketing · zh_HK</div><div class="bd">聖誕優惠嚟啦，{{1}} 專享 {{2}} 折。</div></div><span class="st"><i></i>Approved</span></div>
+        <div class="tpl" style="opacity:.55"><span class="radio"></span><div><div class="nm">new_year_sale</div><div class="meta">Marketing · zh_HK</div><div class="bd">新年大減價…</div></div><span class="st" style="color:#b45309"><i style="background:#f59e0b"></i>Pending — 唔揀得</span></div>
+      </div>
+      <div class="preview">
+        <div class="cap">手機預覽（恆常可見）</div>
+        <div class="phone"><div class="scr">
+          <div class="bubble">Hello <b>Samuel</b>, welcome to our service.<div class="tm">11:02 ✓✓</div></div>
+          <div class="pbtns"><div>Visit website</div><div>Call us</div></div>
+        </div></div>
+        <div style="font-size:12px;color:#8a94a3;margin-top:12px;line-height:1.6">變數 {{1}} 喺第 3 步填／對應聯絡人欄位；預覽用示例值顯示。</div>
+      </div>
+    </div>
+    <div class="minirow">
+      <div class="mini"><b>第 2 步 揀受眾：</b>Segment builder（跟 N12 條件 builder)— Saved segment／Tags／Advanced 條件 + 人數即時估算</div>
+      <div class="mini"><b>第 3 步 變數 + 排程：</b>Personalize variable 對應欄位、Sending pace、即發／排程二揀一</div>
+      <div class="mini"><b>第 4 步 Review：</b>範本 + 受眾人數 + 變數 + 時間一頁總覽 → Send／Schedule 確認（Modal 最後確認）</div>
+    </div>
+    <div class="foot">
+      <button class="btn">← Back</button>
+      <span class="dirty">已改未完成 = 離開前彈 Discard 確認（§4 Dirty Guard）</span>
+      <span style="margin-left:auto;display:flex;gap:10px;align-items:center"><span class="lb">留白</span><span style="font-size:12px;color:#8a94a3">草稿自動儲存有冇 — 決者：SML</span><button class="btn">Save draft</button><button class="btn blue">Continue →</button></span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

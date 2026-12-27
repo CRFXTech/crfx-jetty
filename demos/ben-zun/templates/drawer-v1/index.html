@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Templates 建/編輯 Wide Drawer — 定案 Mockup v1</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,sans-serif; background:#f4f6f9; color:#1c2430; }
+  .app { display:flex; width:1512px; height:950px; background:#f6f8fc; position:relative; }
+  .side { width:232px; flex:none; background:#fff; border-right:1px solid #e6e9ee; display:flex; flex-direction:column; padding:14px 10px; }
+  .brand { display:flex; align-items:center; gap:9px; padding:2px 8px 12px; }
+  .brand img { width:34px; height:34px; }
+  .brand .n { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; line-height:1.15; }
+  .brand .s { font-size:11px; color:#8a94a3; }
+  .nav div { padding:7px 10px; font-size:13.5px; border-radius:8px; color:#3c4654; display:flex; gap:9px; align-items:center; }
+  .nav .on { background:#eef3fe; color:#2f72f6; font-weight:600; }
+  .nav .grp { font-size:10.5px; letter-spacing:.07em; color:#8a94a3; font-weight:700; padding:13px 10px 4px; }
+  .dot { width:8px; height:8px; border-radius:50%; margin-left:auto; } .g { background:#22c55e; }
+  .me { margin-top:auto; border-top:1px solid #eef0f3; padding-top:10px; display:flex; gap:9px; align-items:center; padding-left:8px; }
+  .ava { width:32px; height:32px; border-radius:50%; background:#2f72f6; color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; }
+  .me .n { font-size:12.5px; font-weight:600; } .me .s { font-size:11px; color:#8a94a3; }
+  .main { flex:1; min-width:0; background:#fff; padding:26px; }
+  .main h1 { font-size:24px; } .main .sub { color:#8a94a3; font-size:13px; margin-top:3px; }
+  .ghost { margin-top:26px; border:1px solid #eef0f3; border-radius:10px; padding:16px; color:#c3cad3; font-size:13px; line-height:2.4; }
+  .scrim { position:absolute; inset:0; background:rgba(20,26,34,.38); }
+  .drawer { position:absolute; top:0; right:0; width:620px; height:100%; background:#fff; box-shadow:-14px 0 34px rgba(20,26,34,.16); display:flex; flex-direction:column; }
+  .dhead { display:flex; align-items:center; padding:17px 22px; border-bottom:1px solid #e6e9ee; }
+  .dhead .t { font-size:16.5px; font-weight:700; }
+  .dhead .x { margin-left:auto; color:#8a94a3; font-size:17px; }
+  .dbody { flex:1; display:flex; min-height:0; }
+  .form { flex:1; min-width:0; padding:18px 22px; overflow:hidden; }
+  .fld { margin-bottom:14px; }
+  .fld label { display:block; font-size:12px; font-weight:700; color:#3c4654; margin-bottom:6px; }
+  .fld input, .fld select, .fld textarea { width:100%; border:1px solid #d5dae1; border-radius:8px; padding:9px 12px; font-size:13px; font-family:inherit; }
+  .fld textarea { min-height:86px; line-height:1.6; resize:none; }
+  .fld .hint { font-size:11.5px; color:#8a94a3; margin-top:5px; line-height:1.55; }
+  .var { display:inline-block; background:#e3ecfe; color:#2f72f6; border-radius:5px; padding:0 6px; font-weight:600; }
+  .row2 { display:flex; gap:12px; } .row2 .fld { flex:1; }
+  .secttl { font-size:12px; font-weight:700; letter-spacing:.05em; color:#1c2430; margin:18px 0 10px; }
+  .bbtn { border:1px solid #e6e9ee; border-radius:9px; padding:10px 12px; display:flex; gap:9px; align-items:center; font-size:13px; margin-bottom:8px; }
+  .bbtn .ty { color:#2f72f6; font-weight:600; font-size:12px; border:1px solid #c9dbfe; border-radius:6px; padding:2px 8px; }
+  .bbtn .rm { margin-left:auto; color:#8a94a3; }
+  .addb { border:1.5px dashed #c3cad3; border-radius:9px; padding:9px; text-align:center; font-size:12.5px; color:#5a6b84; font-weight:600; }
+  .preview { width:236px; flex:none; border-left:1px solid #e6e9ee; padding:18px 16px; background:#fbfcfd; }
+  .preview .cap { font-size:11px; font-weight:700; letter-spacing:.05em; color:#8a94a3; margin-bottom:11px; }
+  .phone { border:1.5px solid #d5dae1; border-radius:24px; padding:9px; background:#e9e2d8; }
+  .phone .scr { background:#ece5dd; border-radius:16px; padding:11px 8px; min-height:250px; }
+  .bubble { background:#fff; border-radius:9px; padding:9px 10px; font-size:11.5px; line-height:1.6; box-shadow:0 1px 1px rgba(0,0,0,.08); }
+  .bubble .tm { text-align:right; font-size:9.5px; color:#8a94a3; margin-top:3px; }
+  .pbtns div { background:#fff; color:#2f72f6; text-align:center; font-size:11.5px; padding:7px; border-radius:7px; margin-top:5px; box-shadow:0 1px 1px rgba(0,0,0,.08); }
+  .dfoot { border-top:1px solid #e6e9ee; padding:14px 22px; display:flex; align-items:center; }
+  .btn { border:1px solid #d5dae1; background:#fff; border-radius:8px; padding:9px 16px; font-size:13px; font-weight:600; }
+  .btn.blue { background:#2f72f6; border-color:#2f72f6; color:#fff; }
+  .dirty { font-size:12px; color:#8a94a3; }
+  .lb { display:inline-block; border:1.5px dashed #e4572e; color:#e4572e; border-radius:6px; padding:0 7px; font-size:10.5px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><img src="../../crfx-branding/brand-materials/logo/svg/crfx-logo-tile-black.svg" alt="CRFX"><div><div class="n">CRFX</div><div class="s">WP Console</div></div></div>
+    <nav class="nav">
+      <div>⌂ Dashboard</div><div>✉ Inbox</div><div>☰ Contacts</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 6"/><path d="M17.8 14.9c1.6.7 2.5 2.2 2.8 4.6"/></svg> Customers</div><div class="on">▦ Templates</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2.8 2.8 0 0 0 0 5.6V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a2.8 2.8 0 0 0 0-5.6z"/><path d="M13.5 6v2M13.5 11v2M13.5 16v2"/></svg> Cases</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 10.5v3h3l6 4.5v-12L7 10.5H4z"/><path d="M16.5 9.5a4.2 4.2 0 0 1 0 5"/><path d="M8.5 18.5a2.4 2.4 0 0 1-4.6-.9L4 15h3"/></svg> Broadcast</div><div>⚙ Automation</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="14.5" width="6" height="6" rx="1.5"/><path d="M9.5 6.5h5a3 3 0 0 1 3 3v5M14.5 17.5h-5a3 3 0 0 1-3-3v-5"/></svg> Workflows</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19"/></svg> Knowledge Base</div><div>✦ AI Agents</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 4v16h16"/><path d="M8.5 16v-5M12.5 16V8M16.5 16v-8"/></svg> Usage &amp; Costs</div><div>⚙ Settings</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.3"/></svg> Security</div>
+      <div class="grp">CHANNELS</div>
+      <div>WhatsApp <span class="dot g"></span></div>
+      <div>Facebook <span class="dot g"></span></div>
+      <div>Instagram <span class="dot g"></span></div>
+      <div>LINE <span style="margin-left:auto;font-size:11px;color:#8a94a3">Coming soon</span></div>
+    </nav>
+    <div class="me"><div class="ava">CL</div><div><div class="n">CruFex Limited</div><div class="s">qa@crufex.com</div></div></div>
+  </aside>
+  <section class="main">
+    <h1>Templates</h1><div class="sub">訊息既「款」：起定、等 Meta 批，批咗先喺 Broadcast 用得。</div>
+    <div class="ghost">清單頁內容（上一張圖）— 開咗 Drawer 嗰陣主頁面俾遮罩壓暗，唔俾㩒，專心填表。</div>
+  </section>
+  <div class="scrim"></div>
+  <aside class="drawer">
+    <div class="dhead"><span class="t">Edit Template — promo_dec</span><span class="x">✕</span></div>
+    <div class="dbody">
+      <div class="form">
+        <div class="row2">
+          <div class="fld"><label>Template name</label><input value="promo_dec"><div class="hint">小寫 + 底線，俾系統認既名。</div></div>
+          <div class="fld"><label>Language</label><select><option>zh_HK — 繁體中文（香港）</option></select></div>
+        </div>
+        <div class="fld"><label>Category</label><select><option>Marketing</option><option>Utility</option></select><div class="hint">Marketing 既訊息規矩同收費同 Utility 唔同，揀錯會俾 Meta 改。</div></div>
+        <div class="fld"><label>Body</label><textarea>{{1}} 你好！12 月新品已經上架，率先睇：{{2}}</textarea><div class="hint">變數用 <span class="var">{{1}}</span> <span class="var">{{2}}</span> — 派嗰陣先填真值；呢度填示例俾預覽同審批睇。</div></div>
+        <div class="row2">
+          <div class="fld"><label>{{1}} 示例</label><input value="Samuel"></div>
+          <div class="fld"><label>{{2}} 示例</label><input value="https://crufex.com/new"></div>
+        </div>
+        <div class="secttl">BUTTONS（最多 3 個）</div>
+        <div class="bbtn"><span class="ty">URL</span> 即刻睇新品 → crufex.com/new <span class="rm">✕</span></div>
+        <div class="bbtn"><span class="ty">Quick reply</span> 我想了解更多 <span class="rm">✕</span></div>
+        <div class="addb">+ Add button</div>
+      </div>
+      <div class="preview">
+        <div class="cap">手機預覽（恆常可見）</div>
+        <div class="phone"><div class="scr">
+          <div class="bubble"><b>Samuel</b> 你好！12 月新品已經上架，率先睇：<span style="color:#2f72f6">crufex.com/new</span><div class="tm">11:02 ✓✓</div></div>
+          <div class="pbtns"><div>即刻睇新品 ↗</div><div>我想了解更多</div></div>
+        </div></div>
+        <div style="font-size:11.5px;color:#8a94a3;margin-top:11px;line-height:1.6">改 Body／掣，預覽即刻跟住變 — 未儲已經知派出去係咩樣。</div>
+      </div>
+    </div>
+    <div class="dfoot">
+      <span class="dirty">已改未儲 = 㩒 ✕／遮罩彈 Discard 確認（§4 Dirty Guard）</span>
+      <span style="margin-left:auto;display:flex;gap:10px;align-items:center"><span class="lb">留白</span><span style="font-size:12px;color:#8a94a3">送審前檢查清單 — 決者：Design</span><button class="btn">Cancel</button><button class="btn blue">Save &amp; submit for approval</button></span>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Templates 清單頁 — 定案 Mockup v1</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,sans-serif; background:#f4f6f9; color:#1c2430; }
+  .app { display:flex; width:1512px; height:950px; background:#f6f8fc; }
+  .side { width:232px; flex:none; background:#fff; border-right:1px solid #e6e9ee; display:flex; flex-direction:column; padding:14px 10px; }
+  .brand { display:flex; align-items:center; gap:9px; padding:2px 8px 12px; }
+  .brand img { width:34px; height:34px; }
+  .brand .n { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; line-height:1.15; }
+  .brand .s { font-size:11px; color:#8a94a3; }
+  .nav div { padding:7px 10px; font-size:13.5px; border-radius:8px; color:#3c4654; display:flex; gap:9px; align-items:center; }
+  .nav .on { background:#eef3fe; color:#2f72f6; font-weight:600; }
+  .nav .grp { font-size:10.5px; letter-spacing:.07em; color:#8a94a3; font-weight:700; padding:13px 10px 4px; }
+  .dot { width:8px; height:8px; border-radius:50%; margin-left:auto; } .g { background:#22c55e; }
+  .me { margin-top:auto; border-top:1px solid #eef0f3; padding-top:10px; display:flex; gap:9px; align-items:center; padding-left:8px; }
+  .ava { width:32px; height:32px; border-radius:50%; background:#2f72f6; color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; }
+  .me .n { font-size:12.5px; font-weight:600; } .me .s { font-size:11px; color:#8a94a3; }
+  .main { flex:1; min-width:0; display:flex; flex-direction:column; background:#fff; }
+  .topbar { height:52px; border-bottom:1px solid #e6e9ee; display:flex; align-items:center; gap:12px; padding:0 20px; font-size:13px; color:#8a94a3; }
+  .topbar .chan { margin-left:auto; border:1px solid #e6e9ee; border-radius:99px; padding:5px 13px; color:#1c2430; font-size:12.5px; }
+  .topbar .search { border:1px solid #e6e9ee; border-radius:8px; padding:6px 13px; width:210px; }
+  .head { display:flex; align-items:center; padding:22px 26px 6px; }
+  h1 { font-size:24px; font-weight:700; }
+  .head .sub { color:#8a94a3; font-size:13px; margin-top:3px; }
+  .btn { border:1px solid #d5dae1; background:#fff; border-radius:8px; padding:8px 15px; font-size:13px; font-weight:600; }
+  .btn.blue { background:#2f72f6; border-color:#2f72f6; color:#fff; margin-left:auto; padding:10px 18px; }
+  .tabs { display:flex; gap:4px; padding:12px 26px 0; border-bottom:1px solid #e6e9ee; align-items:center; }
+  .tab { padding:9px 14px; font-size:13.5px; color:#3c4654; border-bottom:2.5px solid transparent; margin-bottom:-1px; }
+  .tab.on { color:#2f72f6; font-weight:700; border-bottom-color:#2f72f6; }
+  .tab .cnt { background:#eef0f3; border-radius:99px; padding:1px 8px; font-size:11.5px; margin-left:5px; color:#3c4654; }
+  .tab.on .cnt { background:#e3ecfe; color:#2f72f6; }
+  .tabs .search { margin-left:auto; border:1px solid #d5dae1; border-radius:8px; padding:7px 13px 7px 32px; font-size:13px; width:260px; margin-bottom:8px; background:#fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%238a94a3" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>') no-repeat 10px center; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; font-size:11.5px; letter-spacing:.04em; color:#8a94a3; padding:11px 14px; border-bottom:1px solid #e6e9ee; background:#fbfcfd; }
+  td { padding:13px 14px; border-bottom:1px solid #eef0f3; vertical-align:middle; }
+  .nm { font-weight:600; } .meta { color:#8a94a3; font-size:12px; margin-top:2px; }
+  .pack { display:inline-block; border:1px solid #d5dae1; border-radius:99px; padding:1px 9px; font-size:11px; color:#5a6b84; margin-left:8px; font-weight:600; }
+  .st { display:flex; align-items:center; gap:7px; font-size:12.5px; } .st i { width:8px; height:8px; border-radius:50%; }
+  .ok i { background:#22c55e; } .pend i { background:#f59e0b; } .rej i { background:#ef4444; }
+  .rej .why { color:#b91c1c; font-size:12px; }
+  .acts { display:flex; gap:6px; }
+  .iconbtn { width:30px; height:30px; border:1px solid #e6e9ee; border-radius:7px; display:flex; align-items:center; justify-content:center; color:#5a6b84; background:#fff; }
+  .foot { padding:12px 26px; font-size:12.5px; color:#8a94a3; }
+  .lb { display:inline-block; border:1.5px dashed #e4572e; color:#e4572e; border-radius:6px; padding:1px 8px; font-size:11px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><img src="../../crfx-branding/brand-materials/logo/svg/crfx-logo-tile-black.svg" alt="CRFX"><div><div class="n">CRFX</div><div class="s">WP Console</div></div></div>
+    <nav class="nav">
+      <div>⌂ Dashboard</div><div>✉ Inbox</div><div>☰ Contacts</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 6"/><path d="M17.8 14.9c1.6.7 2.5 2.2 2.8 4.6"/></svg> Customers</div><div class="on">▦ Templates</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2.8 2.8 0 0 0 0 5.6V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a2.8 2.8 0 0 0 0-5.6z"/><path d="M13.5 6v2M13.5 11v2M13.5 16v2"/></svg> Cases</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5v3h3l6 4.5v-12L7 10.5H4z"/><path d="M16.5 9.5a4.2 4.2 0 0 1 0 5"/><path d="M8.5 18.5a2.4 2.4 0 0 1-4.6-.9L4 15h3"/></svg> Broadcast</div><div>⚙ Automation</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="14.5" width="6" height="6" rx="1.5"/><path d="M9.5 6.5h5a3 3 0 0 1 3 3v5M14.5 17.5h-5a3 3 0 0 1-3-3v-5"/></svg> Workflows</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H19"/></svg> Knowledge Base</div><div>✦ AI Agents</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8.5 16v-5M12.5 16V8M16.5 16v-8"/></svg> Usage &amp; Costs</div><div>⚙ Settings</div><div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.3"/></svg> Security</div>
+      <div class="grp">CHANNELS</div>
+      <div>WhatsApp <span class="dot g"></span></div>
+      <div>Facebook <span class="dot g"></span></div>
+      <div>Instagram <span class="dot g"></span></div>
+      <div>LINE <span style="margin-left:auto;font-size:11px;color:#8a94a3">Coming soon</span></div>
+    </nav>
+    <div class="me"><div class="ava">CL</div><div><div class="n">CruFex Limited</div><div class="s">qa@crufex.com</div></div></div>
+  </aside>
+  <section class="main">
+    <div class="topbar"><span>CRFX</span> / <b style="color:#1c2430">Templates</b>
+      <span class="chan">🟢 +1 555-148-5530 (Test Number) · <b>Connected</b></span>
+      <span class="search">Search…</span><span>🔔</span><span>?</span>
+    </div>
+    <div class="head">
+      <div><h1>Templates</h1><div class="sub">訊息既「款」：起定、等 Meta 批，批咗先喺 Broadcast 用得。</div></div>
+      <button class="btn blue">+ Create Template</button>
+    </div>
+    <div class="tabs">
+      <span class="tab on">All<span class="cnt">6</span></span>
+      <span class="tab">Approved<span class="cnt">3</span></span>
+      <span class="tab">Pending<span class="cnt">2</span></span>
+      <span class="tab">Rejected<span class="cnt">1</span></span>
+      <input class="search" placeholder="Search templates…">
+    </div>
+    <table>
+      <tr><th>Template</th><th>Category</th><th>Language</th><th>Status</th><th>Updated</th><th style="width:110px">Actions</th></tr>
+      <tr><td><span class="nm">hello_world</span><span class="pack">Starter pack</span><div class="meta">Hello {{1}}, welcome to our service.</div></td><td>Utility</td><td>en_US</td><td><span class="st ok"><i></i>Approved</span></td><td>20 Dec</td><td><span class="acts"><span class="iconbtn" title="Edit">✎</span><span class="iconbtn" title="Duplicate">⧉</span><span class="iconbtn" title="Delete">🗑</span></span></td></tr>
+      <tr><td><span class="nm">promo_dec</span><div class="meta">{{1}} 你好！12 月新品已經上架，率先睇：{{2}}</div></td><td>Marketing</td><td>zh_HK</td><td><span class="st ok"><i></i>Approved</span></td><td>22 Dec</td><td><span class="acts"><span class="iconbtn" title="Edit">✎</span><span class="iconbtn" title="Duplicate">⧉</span><span class="iconbtn" title="Delete">🗑</span></span></td></tr>
+      <tr><td><span class="nm">xmas_offer</span><div class="meta">聖誕優惠嚟啦，{{1}} 專享 {{2}} 折。</div></td><td>Marketing</td><td>zh_HK</td><td><span class="st ok"><i></i>Approved</span></td><td>23 Dec</td><td><span class="acts"><span class="iconbtn" title="Edit">✎</span><span class="iconbtn" title="Duplicate">⧉</span><span class="iconbtn" title="Delete">🗑</span></span></td></tr>
+      <tr><td><span class="nm">new_year_sale</span><div class="meta">新年大減價，全場低至 {{1}} 折。</div></td><td>Marketing</td><td>zh_HK</td><td><span class="st pend"><i></i>Pending</span></td><td>26 Dec</td><td><span class="acts"><span class="iconbtn" title="Edit">✎</span><span class="iconbtn" title="Duplicate">⧉</span><span class="iconbtn" title="Delete">🗑</span></span></td></tr>
+      <tr><td><span class="nm">order_update</span><div class="meta">你既訂單 {{1}} 已出貨，追蹤編號 {{2}}。</div></td><td>Utility</td><td>zh_HK</td><td><span class="st pend"><i></i>Pending</span></td><td>26 Dec</td><td><span class="acts"><span class="iconbtn" title="Edit">✎</span><span class="iconbtn" title="Duplicate">⧉</span><span class="iconbtn" title="Delete">🗑</span></span></td></tr>
+      <tr><td><span class="nm">flash_sale_alert</span><div class="meta">限時閃購！！立即搶購…</div></td><td>Marketing</td><td>zh_HK</td><td><span class="st rej"><i></i>Rejected</span> <span class="rej"><span class="why">— 俾 Meta 拒絕原因會顯示喺呢度</span></span></td><td>21 Dec</td><td><span class="acts"><span class="iconbtn" title="Edit">✎</span><span class="iconbtn" title="Duplicate">⧉</span><span class="iconbtn" title="Delete">🗑</span></span></td></tr>
+    </table>
+    <div class="foot">建／編輯唔再 inline 攤喺頁面 — 㩒 Create／Edit 開右邊 Wide Drawer（下一張圖）。<span class="lb" style="margin-left:14px">留白</span> Rejected 原因既確實文案來源（Meta 回傳原文定我哋摘要）— 決者：Design</div>
+  </section>
+</div>
+</body>
+</html>

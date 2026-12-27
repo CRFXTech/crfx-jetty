@@ -8,3 +8,10 @@
 - 逐格結果：格1 部分／格2 仲差／格3 仲差；Y1 部分／Y2 仲差／Y3 已收口；B11/B12【宣稱・未驗】、B14【未驗・等 N2】
 - Flow：主路徑實線；原地迴路 + View in Analytics 分流虛線標待補
 - 狀態：交 Design 驗收
+
+## 定案 Mockup v1（2026-12-27 19:50，Design 裁決 broadcast-templates-container-mapping）
+- 清單頁 mockup：貼滿滿版、深灰黑標題、1 粒藍主掣、filter bar、主表 Counts 五欄數字入欄（冇 pill 堆）、未派顯示「—」
+- 建 broadcast 流程頁 mockup：獨立 route 4 步（1 揀 Template + 手機預覽恆常可見 → 2 Segment builder → 3 變數+排程 → 4 Review)，唔再 inline
+- 留白 1 格：Failed 明細入法（決者 Design）／流程頁草稿自動儲存（決者 SML）
+- 交圖前已同 live 現況並排自對（v1.2 §6)：差異即裁決檔診斷嗰 5 格，逐格已改
+- 狀態：等 SML 拍板，先起版
