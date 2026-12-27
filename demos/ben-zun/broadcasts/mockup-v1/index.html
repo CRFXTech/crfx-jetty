@@ -44,7 +44,7 @@
   .aud { color:#3c4654; }
   .st { display:flex; align-items:center; gap:7px; font-size:12.5px; }
   .st i { width:8px; height:8px; border-radius:50%; display:inline-block; }
-  .sent i { background:#22c55e; } .sched i { background:#2f72f6; } .draft i { background:#c3cad3; } .send2 i { background:#f59e0b; }
+  .sent i { background:#22c55e; } .sched i { background:#c3cad3; } .draft i { background:#c3cad3; } .send2 i { background:#f59e0b; }
   .acts { color:#8a94a3; font-size:15px; letter-spacing:2px; }
   .foot { padding:12px 26px; font-size:12.5px; color:#8a94a3; display:flex; } .foot .r { margin-left:auto; }
   .lb { display:inline-block; border:1.5px dashed #e4572e; color:#e4572e; border-radius:6px; padding:1px 8px; font-size:11px; font-weight:700; }
@@ -80,13 +80,13 @@
       <span class="cnt">4 campaigns</span>
     </div>
     <table>
-      <tr><th>Campaign</th><th>Template</th><th>Audience</th><th>Status</th><th class="num">Target</th><th class="num">Sent</th><th class="num">Delivered</th><th class="num">Read</th><th class="num">Failed</th><th>Created</th><th></th></tr>
+      <tr><th>Campaign</th><th>Template</th><th>Audience</th><th>Status</th><th class="num">Target</th><th class="num">Sent</th><th class="num">Delivered</th><th class="num">Read</th><th class="num">Failed</th><th>Created</th><th>Actions</th></tr>
       <tr><td class="camp">F01 首次廣播測試</td><td class="tpl">hello_world <span class="lang">· en_US</span></td><td class="aud">All contacts</td><td><span class="st sent"><i></i>Sent</span></td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td>27 Dec, 11:02</td><td class="acts">⋯</td></tr>
       <tr><td class="camp">12 月新品預告</td><td class="tpl">promo_dec <span class="lang">· zh_HK</span></td><td class="aud">Segment: VIP 客戶</td><td><span class="st sched"><i></i>Scheduled · 30 Dec 10:00</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>26 Dec, 18:40</td><td class="acts">⋯</td></tr>
       <tr><td class="camp">聖誕優惠提醒</td><td class="tpl">xmas_offer <span class="lang">· zh_HK</span></td><td class="aud">Tag: 已購買</td><td><span class="st send2"><i></i>Sending · 68%</span></td><td class="num">150</td><td class="num">102</td><td class="num">98</td><td class="num">41</td><td class="num">1</td><td>24 Dec, 09:15</td><td class="acts">⋯</td></tr>
       <tr><td class="camp">新年活動（草稿）</td><td class="tpl">—</td><td class="aud">—</td><td><span class="st draft"><i></i>Draft</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>23 Dec, 15:22</td><td class="acts">⋯</td></tr>
     </table>
-    <div class="foot"><span>Counts 入晒表格欄，冇 pill 堆；計唔到／未派顯示「—」。</span><span class="r"><span class="lb">留白</span> 失敗行點入 Failed 明細 — 決者：Design（起版前裁）</span></div>
+    <div class="foot"><span>Counts 入晒表格欄，冇 pill 堆；計唔到／未派顯示「—」。</span><span class="r">Failed 㩒數字/行入 campaign 詳情，逐個收件人列原因（Design 已裁）</span></div>
   </section>
 </div>
 </body>

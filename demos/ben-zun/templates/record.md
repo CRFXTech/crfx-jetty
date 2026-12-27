@@ -8,3 +8,4 @@
 - 留白 1 格：Rejected 原因文案來源（決者 Design）／Drawer 送審前檢查清單（決者 Design）
 - 分工定義（裁決檔）：Templates = 訊息既「款」（起定等批）;Broadcast = 「派」既行動
 - 狀態：等 SML 拍板，先起版
+- 驗收小修（2026-12-27 19:56）：Rejected 原因 = Meta 原文唔准摘要（已裁，註入清單頁）；送審檢查清單要做、內容起版包 Design 寫死（已裁，註入 Drawer)

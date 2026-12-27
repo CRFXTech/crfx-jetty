@@ -15,3 +15,4 @@
 - 留白 1 格：Failed 明細入法（決者 Design）／流程頁草稿自動儲存（決者 SML）
 - 交圖前已同 live 現況並排自對（v1.2 §6)：差異即裁決檔診斷嗰 5 格，逐格已改
 - 狀態：等 SML 拍板，先起版
+- 驗收小修（2026-12-27 19:56 總部 PASS 後）：Scheduled 狀態點藍→灰（Token Lock 藍只准 CTA/label/選中）；主表補 Actions 表頭；Failed 明細裁定註入（㩒數字/行入 campaign 詳情逐收件人列原因）
