@@ -8,3 +8,5 @@
 - 舊版對照：狀態卡 + 5 格 stat 陣 + Release Scope 文字段 + 下半版空白（staging 圖 Zion `ben-zun-00-dashboard-live-staging.png`，內部參考）
 - QA：1440 闊渲染無 overflow（sw=cw=1425）
 - 狀態：等 Design 驗收 → SML 睇版
+- 全頁長截圖（1440×1420）：直入各區四格（Inbox／Contacts／Broadcasts／Reports）喺 Your progress 之下、fold 之下，已證實存在；Zion `ben-zun-00-dashboard-revised-v1-full.png`
+- Design review PASS（2026-12-27）：骨跟 SF00、工作台格局啱、狀態照實、皮係我哋嗰套；list 狀態改「Design review 過・等 SML 睇版」
