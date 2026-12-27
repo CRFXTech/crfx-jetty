@@ -10,3 +10,8 @@
 - QA：1440 闊渲染無 overflow（sw=cw=1425）
 - 狀態：交 Design 驗收
 - 並排對照圖：等我哋 Contacts 真 live 圖（舊 port 殼真樣）到手先組裝 — live 圖提取同 Inbox 同一個阻滯（browser 交唔到圖檔），已報總部
+
+## 次序變更（2026-12-27 12:12，總部定）
+- Contacts 修版改新流程：**先 wireframe 俾 SML 拍板，拍咗先套 token 起 hi-fi**
+- v1 hi-fi 係舊次序產物 — 唔刪，留做之後 hi-fi 既底稿參考；眼前交付 = wireframe 先行
+- Wireframe v1：灰階線框，三畫面（清單／空態／Manage properties【未驗】）+ 每畫面 flow 行 + 拍板點 4 項；狀態：交 Design → SML 拍板
