@@ -16,3 +16,8 @@
 - 交圖前已同 live 現況並排自對（v1.2 §6)：差異即裁決檔診斷嗰 5 格，逐格已改
 - 狀態：等 SML 拍板，先起版
 - 驗收小修（2026-12-27 19:56 總部 PASS 後）：Scheduled 狀態點藍→灰（Token Lock 藍只准 CTA/label/選中）；主表補 Actions 表頭；Failed 明細裁定註入（㩒數字/行入 campaign 詳情逐收件人列原因）
+
+## ⚠️ SUPERSEDED（2026-12-27 19:57）
+- 本 folder 既清單頁 mockup-v1 + 流程頁 flow-v1 已俾 SML × Gemini 新定案取代（正本：broadcast-gemini-agreed-20261227.md，Zion 1OeVk4T_pohvpNcTek52D7IMybzylP2La；四圖 Table／Calendar／Record Drawer／Edit-New 喺 Zion 02-Product-Mockups）
+- 主要分別：清單頁改狀態左欄 + Table/Calendar 切換；建立改單頁 Configuration + Message Content，唔係 stepper
+- 唔好再攞 v1 兩張對版起版；留檔只作歷史對照
