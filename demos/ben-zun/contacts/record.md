@@ -24,3 +24,8 @@
 - 右圖 = 生產線代影 live-contacts-list_1512.png（Zion 01-Inbox `1HkLeO73OsUNEUlZAuwzh5fMCnoIUy3CU`)；圖說 ?v=20261227-bcast-seg
 - 標記：格局 5 格 + 非共用 2 格 + 未接 4 項另欄；右欄詳細面本尊未覆蓋部分唔標已對齊
 - 路徑：contacts/compare-v1/；狀態：交 Design 驗收
+
+## SML 裁決（2026-12-27 13:09）：退回
+- SML 原話：「你個版本根本未有改到，同舊的一樣。你比較一下 respond.io 佢地的樣，差好多！」
+- wireframe v1 + hi-fi v1 唔再係候選版（留檔做調查對照，唔刪）
+- 事實交代已出（三格：貨分工／改法問題／冇跟 respond.io 實樣對）；重做等 PM 調查 + Design 重做 brief，主底改用 respond.io 實樣

@@ -30,3 +30,6 @@
 - 右圖 = 生產線代影 live-dashboard-kpi-full_1512.png（Zion 01-Inbox `1nvpitGwajCOj38nfe2lkDiPgxboJrsgQ`)；圖說 ?v=20261227-bcast-seg；KPI 5 卡 + alerts 5 項全貌入鏡
 - 標記跟鎖表：格局 3 格 + 非共用 1 格（Release Scope 只 cross-note）；修版 v3 對應關係寫明
 - 路徑：dashboard/compare-v1/；狀態：交 Design 驗收
+
+## SML 裁決（2026-12-27 13:09）
+- Dashboard v3 先唔駛改，泊住，唔再出新版；對照圖留 record

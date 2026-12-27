@@ -9,3 +9,7 @@
 - 產品事實：入 Inbox 自動揀第一條對話，冇未揀 landing — 組裝冇標任何圖做未揀畫面
 - Flow 圖：主路徑實線；Preview/Test as customer 虛線；Preview 旁註 Smart Reply 樣本；尾段三掣標明
 - 狀態：交 Design 驗收；格④ A1 + Y1 雙殼收邊套，連圖上 SML 拍
+
+## SML 裁決（2026-12-27 13:09）
+- Inbox 版面改跟 SML × Gemini 夾好嗰個 template 做準；本對照圖 v1 唔再係 build 準（留做差距紀錄）
+- A1/A9 照 template 收口，等 Design 讀完出裁示
