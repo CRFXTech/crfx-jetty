@@ -54,3 +54,19 @@ SML 原話（desktop 親測 v2）：「layout 問題, 我返到去, 試 desktop 
 - 自驗：CDP 全流程實測（Landing→Overview 碌頁→Ask→Activate→Live 25% 進行中→Result 頁頂）5 張截圖；中途捉到自己移位時食咗一個 </div> 令 panels 嵌套，已修 + div 深度逐格驗返（全 panel depth=1)
 - intake/報告 funnel 兩格（free 反對句、gate 渠道）SML 未拍，冇撈入呢版
 - 狀態：交 QA 總部 retest，過晒先俾 SML 再睇
+
+## v4（2026-12-27 23:5x）— QA audit A01–A10 全對應
+QA 清單正本：Zion QA-049-v2-layout-audit-20261227/defect-list-049-v2-20261227.md（對象 v2，1440+390 實測）
+- A01【高】sidebar sticky 失效 → v3 已改 fixed（見 v3 節）
+- A02【中】Overview Roster 重覆 → v3 已成截刪除
+- A03【高】Activate 進度 append 版底 → v3 已改獨立 Live view
+- A04【中】Result 保留舊 scroll → v3 已改 goWorkspace 一律 scrollTo(0,0)
+- A05【中】view 切換冇 scroll 政策 → 同 A04 同一改法（v3)：每次切換明確返頁頂，冇例外
+- A06【中】mobile 冇導航 → v4 新加 mobile tab bar（≤820px，header 下 sticky，Overview/Ask/Agents/Result 四掣，active 同步；Live 嗰陣 Ask 高亮）
+- A07【中】hero 浮動卡被裁 → v4：座標全收返入界（desktop 安全邊距版）+ 取消成組旋轉（旋轉本身會定時推卡出界；保留每卡 bobbing)+ mobile 用緊湊交錯排位 + 卡縮細 148×86 + core 縮細置中
+- A08【中/低】Ask chips 截字 → v4：名/副字取消 ellipsis 改換行；chips ≤820 兩欄、≤600 單欄
+- A09【低】成員卡下半空白 → v4：tile 取消 min-height、改跟內容（實測高 140px）;hover CTA 改 absolute 唔留位
+- A10【低】Result 橫額疊結論卡 → v4：橫額補 margin-bottom 20px（同全站卡間距一致）
+- 自驗：CDP 1440 + 390 兩闊實行（Overview 全頁／Agents／Result 頁頂／mobile Overview／mobile Ask)，截圖 v4-*.png；mobile tab 實㩒切到 Ask + active 同步
+- funnel 兩格照舊冇撈入
+- 狀態：交 QA 生產線照 A01–A10 逐格 Retest（兩闊），過晒先交 SML

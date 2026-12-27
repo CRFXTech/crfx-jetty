@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRFX AI Board Room — 免費 AI 評審團</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20%20viewBox%3D%220%200%20159%20162%22%3E%20%3Cdefs%3E%3Cmask%20id%3D%22m%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22159%22%20height%3D%22162%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%20101.1%2C47.86%20c%20-1.11%2C0.56%20-1.81%2C1.44%20-2.12%2C2.63%20c%20-2.85%2C-0.13%20-13.57%2C12.15%20-15.36%2C14.41%20c%20-0.21%2C0.64%20-0.23%2C1.28%20-0.04%2C1.93%20c%20-0.9%2C-0.15%20-1.77%2C-0.28%20-2.62%2C-0.4%20c%20-0.79%2C1.01%20-1.37%2C2.12%20-1.72%2C3.33%20c%20-2.73%2C1.89%20-9.52%2C8.71%20-11.25%2C11.55%20c%20-2.09%2C-0.4%20-1.82%2C1.44%20-2.38%2C2.72%20c%20-0.84%2C0.46%20-1.35%2C1.14%20-1.54%2C2.06%20c%20-2.59%2C2.01%20-16.03%2C13.35%20-15.46%2C16.76%20c%20-1.3%2C-0.01%20-2.32%2C0.53%20-3.06%2C1.62%20c%20-4.04%2C-6.33%20-22.68%2C-17.09%20-18.17%2C-25.49%20c%202.55%2C-3.05%2013.73%2C-15.32%2017.16%2C-16.66%20c%205.06%2C-0.24%2014.52%2C14.31%2020%2C17.1%20c%201.11%2C-0.61%202.13%2C-1.37%203.08%2C-2.28%20c%202.74%2C-2.94%205.57%2C-5.78%208.5%2C-8.53%20c%200.43%2C-0.9%202.93%2C-2.5%201.89%2C-3.57%20c%20-6.08%2C-6.26%20-12.15%2C-12.52%20-18.21%2C-18.8%20c%200.81%2C-1.05%201.52%2C-2.16%202.11%2C-3.34%20c%206.73%2C-2.61%2013.8%2C-20.46%2023%2C-11.33%20c%205.42%2C5.41%2010.82%2C10.84%2016.19%2C16.29%20Z%20M%20114.27%2C60.17%20c%200.5%2C0.21%201.01%2C0.28%201.54%2C0.22%20c%200%2C1.93%200.96%2C2.82%202.88%2C2.64%20c%200.9%2C7.35%2021.17%2C14.41%2011.86%2C25.02%20c%20-5.14%2C5.03%20-10.22%2C10.12%20-15.24%2C15.29%20c%20-1.44%2C-0.69%20-0.86%2C-2%20-1.77%2C-2.96%20c%20-0.32%2C0.14%20-0.56%2C0.36%20-0.73%2C0.66%20c%20-5.13%2C-4.97%20-10.18%2C-10.04%20-15.15%2C-15.19%20c%20-0.81%2C-0.87%20-1.7%2C-0.97%20-2.66%2C-0.27%20c%20-3.74%2C3.84%20-7.51%2C7.67%20-11.29%2C11.47%20c%20-0.87%2C0.97%20-0.87%2C1.93%20-0.01%2C2.89%20c%203.29%2C3.47%2013.47%2C13%2015.59%2C16.12%20c%200.71%2C0.63%201.08%2C1.41%201.12%2C2.34%20c%20-6.64%2C4.7%20-16.57%2C23%20-25.82%2C14.45%20c%20-5.14%2C-5.34%20-10.48%2C-10.5%20-15.99%2C-15.46%20c%20-0.38%2C-1.94%201.65%2C-0.7%201.55%2C-2.69%20c%200.77%2C0.56%201.55%2C0.6%202.33%2C0.12%20c%204.2%2C-4.08%208.38%2C-8.19%2012.52%2C-12.34%20c%201.19%2C-1.42%203.3%2C-3.09%202%2C-5.13%20c%201.02%2C-0.75%202.05%2C-1.49%203.07%2C-2.23%20c%202.78%2C0.07%2011.77%2C-9.94%2012.91%2C-12.16%20c%202.4%2C0.04%202.12%2C-2.12%202.32%2C-3.85%20c%200.56%2C0.2%201.12%2C0.21%201.68%2C0.03%20c%202.25%2C-1.71%2015.23%2C-13.36%2014.93%2C-16.05%20c%201.27%2C-0.57%202.06%2C-1.55%202.36%2C-2.92%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%200%2C0%20c%2053%2C0%20106%2C0%20159%2C0%20c%200%2C0.66%200%2C1.32%200%2C1.98%20c%20-53%2C-0.04%20-106%2C-0.04%20-159%2C0.03%20c%200%2C-0.67%200%2C-1.34%200%2C-2.01%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%2083.58%2C66.83%20c%203.12%2C3.82%208.14%2C9.2%2011.72%2C12.28%20c%20-0.2%2C1.73%200.08%2C3.89%20-2.32%2C3.85%20c%200.47%2C-3.28%20-7.28%2C-8.63%20-9.15%2C-11.3%20c%20-1.2%2C-1.54%20-2.72%2C-2.17%20-4.59%2C-1.9%20c%200.35%2C-1.21%200.93%2C-2.32%201.72%2C-3.33%20c%200.85%2C0.12%201.72%2C0.25%202.62%2C0.4%20Z%20M%2067.99%2C81.31%20c%20-0.44%2C1.51%20-0.04%2C2.78%201.19%2C3.81%20c%203.08%2C2.66%207.47%2C8.35%2010.89%2C10%20c%20-1.02%2C0.74%20-2.05%2C1.48%20-3.07%2C2.23%20c%20-2.36%2C-2.28%20-9.86%2C-11.71%20-12.93%2C-11.26%20c%200.19%2C-0.92%200.7%2C-1.6%201.54%2C-2.06%20c%200.56%2C-1.28%200.29%2C-3.12%202.38%2C-2.72%20Z%20M%20115.31%2C103.34%20c%20-4.89%2C5.09%20-9.86%2C10.11%20-14.9%2C15.06%20c%20-0.04%2C-0.93%20-0.41%2C-1.71%20-1.12%2C-2.34%20c%202.36%2C-2.39%2013.38%2C-12.55%2013.52%2C-15.02%20c%200.17%2C-0.3%200.41%2C-0.52%200.73%2C-0.66%20c%200.91%2C0.96%200.33%2C2.27%201.77%2C2.96%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%2061.91%2C42.9%20c%20-0.59%2C1.18%20-1.3%2C2.29%20-2.11%2C3.34%20c%20-5.42%2C-5.38%20-11.89%2C-7.41%20-19.39%2C-6.07%20c%20-0.34%2C-0.76%20-0.84%2C-2.4%200.52%2C-2.48%20c%204.9%2C-1.05%209.59%2C-0.43%2014.06%2C1.86%20c%201.9%2C0.84%204.78%2C3.75%206.92%2C3.35%20Z%20M%2048.61%2C102.85%20c%202.43%2C3.78%207.89%2C8.98%2011.54%2C11.85%20c%200.1%2C1.99%20-1.93%2C0.75%20-1.55%2C2.69%20c%20-4.46%2C-4.19%20-8.81%2C-8.5%20-13.05%2C-12.92%20c%200.74%2C-1.09%201.76%2C-1.63%203.06%2C-1.62%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%20124.95%2C42.87%20c%20-0.4%2C0.07%20-0.64%2C0.32%20-0.71%2C0.73%20c%200.28%2C3.2%200.33%2C6.39%200.16%2C9.58%20c%20-1.76%2C3.36%20-3.66%2C6.65%20-5.71%2C9.85%20c%20-1.92%2C0.18%20-2.88%2C-0.71%20-2.88%2C-2.64%20c%205.43%2C-3.89%206.68%2C-10.03%205.94%2C-16.4%20c%200.8%2C-0.46%201.44%2C-1.09%201.94%2C-1.9%20c%200.68%2C-0.16%201.1%2C0.1%201.26%2C0.78%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%20101.1%2C47.86%20c%204.28%2C3.45%208.87%2C9.4%2013.17%2C12.31%20c%20-0.3%2C1.37%20-1.09%2C2.35%20-2.36%2C2.92%20c%20-1.28%2C-2.88%20-9.93%2C-11.44%20-12.93%2C-12.6%20c%200.31%2C-1.19%201.01%2C-2.07%202.12%2C-2.63%20Z%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%20%3Cpath%20fill%3D%22%23010101%22%20mask%3D%22url%28%23m%29%22%20d%3D%22M%20121.75%2C43.99%20c%200.74%2C6.37%20-0.51%2C12.51%20-5.94%2C16.4%20c%20-0.53%2C0.06%20-1.04%2C-0.01%20-1.54%2C-0.22%20c%20-4.3%2C-2.91%20-8.89%2C-8.86%20-13.17%2C-12.31%20c%20-5.37%2C-5.45%20-10.77%2C-10.88%20-16.19%2C-16.29%20c%20-9.2%2C-9.13%20-16.27%2C8.72%20-23%2C11.33%20c%20-2.14%2C0.4%20-5.02%2C-2.51%20-6.92%2C-3.35%20c%20-4.47%2C-2.29%20-9.16%2C-2.91%20-14.06%2C-1.86%20c%20-0.12%2C-0.68%200.06%2C-1.27%200.53%2C-1.79%20c%206.82%2C-6.83%2013.59%2C-13.7%2020.33%2C-20.61%20c%209.99%2C-10.88%2023.93%2C-11.27%2034.57%2C-1.08%20c%206.24%2C7.39%2024.01%2C20.51%2025.39%2C29.78%20Z%20M%2040.41%2C40.17%20c%207.5%2C-1.34%2013.97%2C0.69%2019.39%2C6.07%20c%206.06%2C6.28%2012.13%2C12.54%2018.21%2C18.8%20c%201.04%2C1.07%20-1.46%2C2.67%20-1.89%2C3.57%20c%20-2.93%2C2.75%20-5.76%2C5.59%20-8.5%2C8.53%20c%20-0.95%2C0.91%20-1.97%2C1.67%20-3.08%2C2.28%20c%20-5.48%2C-2.79%20-14.94%2C-17.34%20-20%2C-17.1%20c%20-3.43%2C1.34%20-14.61%2C13.61%20-17.16%2C16.66%20c%20-4.51%2C8.4%2014.13%2C19.16%2018.17%2C25.49%20c%204.24%2C4.42%208.59%2C8.73%2013.05%2C12.92%20c%205.51%2C4.96%2010.85%2C10.12%2015.99%2C15.46%20c%209.25%2C8.55%2019.18%2C-9.75%2025.82%2C-14.45%20c%205.04%2C-4.95%2010.01%2C-9.97%2014.9%2C-15.06%20c%205.02%2C-5.17%2010.1%2C-10.26%2015.24%2C-15.29%20c%209.31%2C-10.61%20-10.96%2C-17.67%20-11.86%2C-25.02%20c%202.05%2C-3.2%203.95%2C-6.49%205.71%2C-9.85%20c%200.17%2C-3.19%200.12%2C-6.38%20-0.16%2C-9.58%20c%200.07%2C-0.41%200.31%2C-0.66%200.71%2C-0.73%20c%208.57%2C10.09%2029.52%2C23.62%2029.92%2C37.63%20c%200.38%2C7.04%20-1.74%2C13.2%20-6.38%2C18.49%20c%20-17.28%2C17.38%20-34.58%2C34.76%20-51.89%2C52.11%20c%20-9.72%2C9.25%20-23.41%2C9.07%20-33.13%2C-0.07%20c%20-17.24%2C-17.09%20-34.43%2C-34.24%20-51.57%2C-51.43%20c%20-12.2%2C-13.01%20-8.64%2C-27.49%203.71%2C-38.49%20c%206.53%2C-5.4%2016.5%2C-19.6%2024.8%2C-20.94%20Z%20M%2098.98%2C50.49%20c%203%2C1.16%2011.65%2C9.72%2012.93%2C12.6%20c%200.3%2C2.69%20-12.68%2C14.34%20-14.93%2C16.05%20c%20-0.56%2C0.18%20-1.12%2C0.17%20-1.68%2C-0.03%20c%20-3.58%2C-3.08%20-8.6%2C-8.46%20-11.72%2C-12.28%20c%20-0.19%2C-0.65%20-0.17%2C-1.29%200.04%2C-1.93%20c%201.79%2C-2.26%2012.51%2C-14.54%2015.36%2C-14.41%20Z%20M%2079.24%2C69.76%20c%201.87%2C-0.27%203.39%2C0.36%204.59%2C1.9%20c%201.87%2C2.67%209.62%2C8.02%209.15%2C11.3%20c%20-1.14%2C2.22%20-10.13%2C12.23%20-12.91%2C12.16%20c%20-3.42%2C-1.65%20-7.81%2C-7.34%20-10.89%2C-10%20c%20-1.23%2C-1.03%20-1.63%2C-2.3%20-1.19%2C-3.81%20c%201.73%2C-2.84%208.52%2C-9.66%2011.25%2C-11.55%20Z%20M%2064.07%2C86.09%20c%203.07%2C-0.45%2010.57%2C8.98%2012.93%2C11.26%20c%201.3%2C2.04%20-0.81%2C3.71%20-2%2C5.13%20c%20-4.14%2C4.15%20-8.32%2C8.26%20-12.52%2C12.34%20c%20-0.78%2C0.48%20-1.56%2C0.44%20-2.33%2C-0.12%20c%20-3.65%2C-2.87%20-9.11%2C-8.07%20-11.54%2C-11.85%20c%20-0.57%2C-3.41%2012.87%2C-14.75%2015.46%2C-16.76%20Z%20M%20112.81%2C101.04%20c%20-0.14%2C2.47%20-11.16%2C12.63%20-13.52%2C15.02%20c%20-2.12%2C-3.12%20-12.3%2C-12.65%20-15.59%2C-16.12%20c%20-0.86%2C-0.96%20-0.86%2C-1.92%200.01%2C-2.89%20c%203.78%2C-3.8%207.55%2C-7.63%2011.29%2C-11.47%20c%200.96%2C-0.7%201.85%2C-0.6%202.66%2C0.27%20c%204.97%2C5.15%2010.02%2C10.22%2015.15%2C15.19%20Z%22%2F%3E%20%3C%2Fsvg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Global Tokens */
+      --bg-canvas: #F6F8FC;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #FFFFFF;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --ink-subtle: #64748B;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --primary: #2F72F6;
+      --primary-hover: #245FD4;
+      --shadow-soft: 0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+
+      /* Fixed 8-Role Colour System */
+      --role-pm: #A855F7;
+      --role-product: #EF4444;
+      --role-finance: #3ED97E;
+      --role-design: #4F7CFF;
+      --role-marketing: #EC4899;
+      --role-devil: #F59E0B;
+      --role-customer: #2DD4BF;
+      --role-competitor: #22D3EE;
+
+      /* Fonts */
+      --font-display: 'Space Grotesk', 'PingFang HK', 'Noto Sans TC', sans-serif;
+      --font-body: 'Inter', 'PingFang HK', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Soft Pastel Architectural Background matching specimen */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #F6F8FC;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.65;
+      animation: driftAurora 24s ease-in-out infinite alternate;
+    }
+
+    .blob-1 { width: 48vw; height: 48vw; background: #E0E7FF; top: -16vw; left: -10vw; }
+    .blob-2 { width: 44vw; height: 44vw; background: #EDE9FE; top: 10vw; right: -12vw; animation-duration: 28s; animation-delay: -6s; }
+    .blob-3 { width: 40vw; height: 40vw; background: #FCE7F3; bottom: -16vw; left: 22vw; animation-duration: 26s; animation-delay: -10s; }
+
+    @keyframes driftAurora {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(3vw, 2vh) scale(1.06); }
+    }
+
+    /* View Routing */
+    .view-section {
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    /* Landing Shell */
+    .landing-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 68px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(246, 248, 252, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* v2: official master logo (crfx-mark-black.svg, brand-materials library), verbatim inline.
+       Light canvas -> mark version, no tile, no gradient box, no effects. */
+    .brand-mark-master svg {
+      width: 30px;
+      height: 31px;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #059669;
+      box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid #10B981;
+      animation: dotPulse 2s ease-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Full-Viewport Hero Grid: 42% Left / 58% Right */
+    .hero-panel {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 36px 24px;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      align-items: center;
+      gap: 12px;
+      min-height: calc(100vh - 68px);
+    }
+
+    /* Left Column */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 20px;
+    }
+
+    .micro-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(47, 114, 246, 0.08);
+      border: 1px solid rgba(47, 114, 246, 0.18);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 22px;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 4.2vw, 62px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .hero-h1 .line {
+      display: block;
+    }
+
+    .gradient-text {
+      background: linear-gradient(92deg, #2F72F6 0%, #A855F7 52%, #EC4899 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 470px;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(47, 114, 246, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(47, 114, 246, 0.6);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(47, 114, 246, 0.45);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Bottom Flow Line */
+    .flow-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+    }
+
+    .flow-step {
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .flow-arrow {
+      color: rgba(15, 23, 42, 0.28);
+      font-size: 12px;
+    }
+
+    /* Right Column: Layered Radial SVG Diagram */
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .radial-wrap {
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 1000 / 760;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .radial-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Ring Animations (only rings rotate — never nodes, spokes, or labels) */
+    .spin-cw-60 {
+      transform-origin: 500px 380px;
+      animation: rotateCW 60s linear infinite;
+    }
+
+    .spin-ccw-45 {
+      transform-origin: 500px 380px;
+      animation: rotateCCW 45s linear infinite;
+    }
+
+    .spin-cw-120 {
+      transform-origin: 500px 380px;
+      animation: rotateCW 120s linear infinite;
+    }
+
+    @keyframes rotateCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rotateCCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    /* Core Glow Pulse */
+    .core-halo-pulse {
+      transform-origin: 500px 380px;
+      animation: corePulse 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes corePulse {
+      0% { transform: scale(1); opacity: 0.72; }
+      100% { transform: scale(1.04); opacity: 1; }
+    }
+
+    /* Node Glow Breathing (staggered) */
+    .node-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nodeBreathe 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes nodeBreathe {
+      0% { transform: scale(0.92); opacity: 0.35; }
+      100% { transform: scale(1.26); opacity: 0.85; }
+    }
+
+    .role-label-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      fill: #0F172A;
+      text-transform: uppercase;
+    }
+
+    .role-label-dim {
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      fill: #64748B;
+      text-transform: uppercase;
+    }
+
+    /* Workspace Shell (Overview / Ask / Agents / Result) */
+    .workspace-shell {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
+      /* v3 fix 1 (SML): sidebar fixed — keep 位, 唔隨主內容碌走/跌落去 */
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 30;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .sidebar-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      padding: 16px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background: rgba(15, 23, 42, 0.04);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: rgba(168, 85, 247, 0.10);
+      color: #6D28D9;
+      border-color: rgba(168, 85, 247, 0.24);
+    }
+
+    .sidebar-footer {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    .workspace-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      margin-left: 230px; /* v3: 讓位俾 fixed sidebar */
+    }
+
+    /* v4 A06: mobile 導航 tab bar（≤820px 先出；sidebar 嗰陣隱藏） */
+    .mobile-tabs {
+      display: none;
+    }
+    @media (max-width: 820px) {
+      .mobile-tabs {
+        display: flex;
+        gap: 6px;
+        padding: 10px 16px;
+        background: rgba(246, 248, 252, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 25;
+        overflow-x: auto;
+      }
+      .mobile-tabs button {
+        flex: 1;
+        padding: 8px 6px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-muted);
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .mobile-tabs button.active {
+        background: rgba(168, 85, 247, 0.10);
+        color: #6D28D9;
+        border-color: rgba(168, 85, 247, 0.24);
+      }
+    }
+
+    .ws-header {
+      height: 68px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(246, 248, 252, 0.8);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .ws-breadcrumb {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .ws-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .ws-body {
+      padding: 24px 28px 44px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Overview Hero Panel */
+    .overview-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 38% 62%;
+      min-height: 450px;
+    }
+
+    .overview-left {
+      padding: 36px 24px 36px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 4;
+    }
+
+    .overview-visual {
+      position: relative;
+      min-height: 450px;
+      overflow: hidden;
+    }
+
+    .overview-core-wrap {
+      position: absolute;
+      left: 54%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 340px;
+      height: 340px;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .overview-core-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .core-pulse-3s {
+      transform-origin: 170px 170px;
+      animation: corePulse3 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes corePulse3 {
+      0% { transform: scale(1); opacity: 0.72; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .orbit-ring-group {
+      position: absolute;
+      inset: 0;
+      /* v4 A07: 取消成組旋轉 — 旋轉會令邊位卡定時跌出 hero 界被裁；保留每張卡自己 bobbing */
+      z-index: 3;
+    }
+
+    @keyframes orbitSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .floating-role-card {
+      position: absolute;
+      width: 170px;
+      height: 95px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .floating-role-card:hover {
+      transform: translateY(-6px) scale(1.02) !important;
+      border-color: var(--role-color);
+      box-shadow: 0 18px 36px -8px var(--role-glow);
+      z-index: 10;
+    }
+
+    .frc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .frc-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--role-color);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .frc-idx {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-subtle);
+    }
+
+    .frc-name {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .frc-sub {
+      font-size: 10px;
+      color: var(--ink-subtle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .frc-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #059669;
+    }
+
+    .frc-status i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #10B981;
+      display: inline-block;
+    }
+
+    @keyframes bobA {
+      0%, 100% { translate: 0 0; rotate: -1.5deg; }
+      50% { translate: 0 -8px; rotate: 1.5deg; }
+    }
+    @keyframes bobB {
+      0%, 100% { translate: 0 0; rotate: 1.2deg; }
+      50% { translate: 0 -11px; rotate: -1.4deg; }
+    }
+    @keyframes bobC {
+      0%, 100% { translate: 0 0; rotate: -1.1deg; }
+      50% { translate: 0 -7px; rotate: 1.3deg; }
+    }
+    @keyframes bobD {
+      0%, 100% { translate: 0 0; rotate: 1.5deg; }
+      50% { translate: 0 -10px; rotate: -1.2deg; }
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2F72F6, #A855F7, #EC4899);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-subtle);
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .stat-foot {
+      font-size: 11px;
+      font-weight: 600;
+      color: #059669;
+      margin-top: 6px;
+    }
+
+    /* Panel Card */
+    .panel-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* 4x2 Team Grid (Overview) & Agents Grid */
+    .team-grid-4x2 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .role-tile {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 16px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start; /* v4 A09: 卡高跟內容，唔再下半空白 */
+      padding-top: 18px;
+      padding-bottom: 14px;
+    }
+
+    .role-tile:hover {
+      border-color: var(--role-color);
+      box-shadow: 0 14px 28px -10px var(--role-glow);
+      transform: translateY(-3px);
+    }
+
+    .role-sq-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--role-color);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 18px -6px var(--role-glow);
+    }
+
+    .role-tile-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .role-tile-sub {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      margin-top: 4px;
+    }
+
+    .role-tile-cta {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--role-color);
+      /* v4 A09: CTA 改 absolute 唔留位 — 平時唔佔高，hover 先現 */
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.2s ease;
+    }
+
+    .role-tile:hover .role-tile-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ask View (4 steps centered single column, max-width ~900px) */
+    .ask-container {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .ask-step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-kicker {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .step-heading {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .picker-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .role-chips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .role-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .role-chip.is-on {
+      border-color: var(--role-color);
+      background: rgba(15, 23, 42, 0.015);
+      box-shadow: 0 6px 18px -8px var(--role-glow);
+    }
+
+    .role-chip.is-off {
+      opacity: 0.55;
+    }
+
+    .chip-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .chip-dot-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--role-color);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* v4 A08: 角色名/副字唔准 ellipsis 截斷 — 准換行，卡高跟內容 */
+    .chip-name {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .chip-sub {
+      font-size: 10px;
+      color: var(--ink-subtle);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .on-pill {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #059669;
+      flex-shrink: 0;
+    }
+
+    .role-chip.is-off .on-pill {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .switch-btn {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: #CBD5E1;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-btn.active {
+      background: var(--primary);
+    }
+
+    .switch-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.2s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    .switch-btn.active::after {
+      transform: translateX(20px);
+    }
+
+    .textarea-wrap {
+      position: relative;
+    }
+
+    .ask-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 16px 16px 34px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-strong);
+      background: #F8FAFC;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+
+    .ask-textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(47, 114, 246, 0.12);
+    }
+
+    .char-counter {
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+    }
+
+    .example-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .example-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .example-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(47, 114, 246, 0.06);
+    }
+
+    .activate-gradient-btn {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(92deg, #2F72F6 0%, #A855F7 52%, #EC4899 100%);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 14px 32px -10px rgba(168, 85, 247, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .activate-gradient-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px -10px rgba(236, 72, 153, 0.5);
+    }
+
+    /* Analyzing Panel inside Ask */
+    .analyze-panel {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .analyze-panel.active {
+      display: block;
+    }
+
+    .analyze-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .orbit-mini-box {
+      background: #F6F8FC;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .orbit-mini-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .orbit-node-group {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .orbit-node-group.dimmed {
+      opacity: 0.45;
+    }
+
+    .orbit-node-group.active-node {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    .step-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-size: 13px;
+    }
+
+    .check-row.done {
+      background: #ECFDF5;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .check-row.running {
+      background: #EEF2FF;
+      border-color: rgba(47, 114, 246, 0.35);
+    }
+
+    .progress-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2F72F6, #A855F7, #EC4899);
+      transition: width 0.35s ease;
+    }
+
+    .activity-feed {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #F8FAFC;
+      padding: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    /* Result View */
+    .result-banner {
+      margin-bottom: 20px; /* v4 A10: 同結論卡補返全站一致間距，唔再疊影 */
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #FEF3C7;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #92400E;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .score-big {
+      font-family: var(--font-display);
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(92deg, #2F72F6 0%, #A855F7 55%, #EC4899 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .dim-table {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .dim-row {
+      display: grid;
+      grid-template-columns: 150px 72px 1fr 96px;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .evidence-badge {
+      display: inline-flex;
+      justify-content: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #EEF2FF;
+      color: #3730A3;
+    }
+
+    .special-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .special-box {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .special-box.dissent {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: #FFFBEB;
+    }
+
+    .special-box.validation {
+      border-color: rgba(62, 217, 126, 0.55);
+      background: #F0FDF4;
+    }
+
+    .special-box.assumptions {
+      border-color: rgba(47, 114, 246, 0.38);
+      background: #F8FAFC;
+    }
+
+    /* Profile Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.38);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 28px 64px -16px rgba(15, 23, 42, 0.28);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-panel,
+      .overview-hero,
+      .analyze-grid {
+        grid-template-columns: 1fr;
+      }
+      .overview-visual {
+        min-height: 430px;
+      }
+      .stats-grid,
+      .team-grid-4x2,
+      .special-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .role-chips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        display: none;
+      }
+      /* v4 A07: mobile hero visual 俾返夠高，浮動卡縮細入界 */
+      .overview-visual {
+        min-height: 430px;
+      }
+      .overview-core-wrap {
+        width: 250px;
+        height: 250px;
+        left: 50%;
+        top: 50%;
+      }
+      .floating-role-card {
+        width: 148px;
+        height: 86px;
+        padding: 8px 10px;
+      }
+      /* v4 A08: chips mobile 兩欄 + 換行（上面已取消 ellipsis） */
+      .role-chips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workspace-main {
+        margin-left: 0;
+      }
+      .ws-header, .ws-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .dim-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 0 18px;
+      }
+      /* v4 A08: 窄屏 chips 單欄，名同副字全見 */
+      .role-chips-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid,
+      .team-grid-4x2,
+      .special-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+
+  <!-- VIEW 1: LANDING -->
+  <section id="view-landing" class="view-section active">
+    <div class="landing-shell">
+      <header class="topbar">
+        <button type="button" class="brand" data-nav="landing" aria-label="CRFX Home">
+          <div class="brand-mark brand-mark-master"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="30" height="31" aria-label="CruFex Limited" viewBox="0 0 159 162">
+<defs><mask id="m"><rect x="0" y="0" width="159" height="162" fill="#fff"/><path fill="#000" d="M 101.1,47.86 c -1.11,0.56 -1.81,1.44 -2.12,2.63 c -2.85,-0.13 -13.57,12.15 -15.36,14.41 c -0.21,0.64 -0.23,1.28 -0.04,1.93 c -0.9,-0.15 -1.77,-0.28 -2.62,-0.4 c -0.79,1.01 -1.37,2.12 -1.72,3.33 c -2.73,1.89 -9.52,8.71 -11.25,11.55 c -2.09,-0.4 -1.82,1.44 -2.38,2.72 c -0.84,0.46 -1.35,1.14 -1.54,2.06 c -2.59,2.01 -16.03,13.35 -15.46,16.76 c -1.3,-0.01 -2.32,0.53 -3.06,1.62 c -4.04,-6.33 -22.68,-17.09 -18.17,-25.49 c 2.55,-3.05 13.73,-15.32 17.16,-16.66 c 5.06,-0.24 14.52,14.31 20,17.1 c 1.11,-0.61 2.13,-1.37 3.08,-2.28 c 2.74,-2.94 5.57,-5.78 8.5,-8.53 c 0.43,-0.9 2.93,-2.5 1.89,-3.57 c -6.08,-6.26 -12.15,-12.52 -18.21,-18.8 c 0.81,-1.05 1.52,-2.16 2.11,-3.34 c 6.73,-2.61 13.8,-20.46 23,-11.33 c 5.42,5.41 10.82,10.84 16.19,16.29 Z M 114.27,60.17 c 0.5,0.21 1.01,0.28 1.54,0.22 c 0,1.93 0.96,2.82 2.88,2.64 c 0.9,7.35 21.17,14.41 11.86,25.02 c -5.14,5.03 -10.22,10.12 -15.24,15.29 c -1.44,-0.69 -0.86,-2 -1.77,-2.96 c -0.32,0.14 -0.56,0.36 -0.73,0.66 c -5.13,-4.97 -10.18,-10.04 -15.15,-15.19 c -0.81,-0.87 -1.7,-0.97 -2.66,-0.27 c -3.74,3.84 -7.51,7.67 -11.29,11.47 c -0.87,0.97 -0.87,1.93 -0.01,2.89 c 3.29,3.47 13.47,13 15.59,16.12 c 0.71,0.63 1.08,1.41 1.12,2.34 c -6.64,4.7 -16.57,23 -25.82,14.45 c -5.14,-5.34 -10.48,-10.5 -15.99,-15.46 c -0.38,-1.94 1.65,-0.7 1.55,-2.69 c 0.77,0.56 1.55,0.6 2.33,0.12 c 4.2,-4.08 8.38,-8.19 12.52,-12.34 c 1.19,-1.42 3.3,-3.09 2,-5.13 c 1.02,-0.75 2.05,-1.49 3.07,-2.23 c 2.78,0.07 11.77,-9.94 12.91,-12.16 c 2.4,0.04 2.12,-2.12 2.32,-3.85 c 0.56,0.2 1.12,0.21 1.68,0.03 c 2.25,-1.71 15.23,-13.36 14.93,-16.05 c 1.27,-0.57 2.06,-1.55 2.36,-2.92 Z"/><path fill="#000" d="M 0,0 c 53,0 106,0 159,0 c 0,0.66 0,1.32 0,1.98 c -53,-0.04 -106,-0.04 -159,0.03 c 0,-0.67 0,-1.34 0,-2.01 Z"/><path fill="#000" d="M 83.58,66.83 c 3.12,3.82 8.14,9.2 11.72,12.28 c -0.2,1.73 0.08,3.89 -2.32,3.85 c 0.47,-3.28 -7.28,-8.63 -9.15,-11.3 c -1.2,-1.54 -2.72,-2.17 -4.59,-1.9 c 0.35,-1.21 0.93,-2.32 1.72,-3.33 c 0.85,0.12 1.72,0.25 2.62,0.4 Z M 67.99,81.31 c -0.44,1.51 -0.04,2.78 1.19,3.81 c 3.08,2.66 7.47,8.35 10.89,10 c -1.02,0.74 -2.05,1.48 -3.07,2.23 c -2.36,-2.28 -9.86,-11.71 -12.93,-11.26 c 0.19,-0.92 0.7,-1.6 1.54,-2.06 c 0.56,-1.28 0.29,-3.12 2.38,-2.72 Z M 115.31,103.34 c -4.89,5.09 -9.86,10.11 -14.9,15.06 c -0.04,-0.93 -0.41,-1.71 -1.12,-2.34 c 2.36,-2.39 13.38,-12.55 13.52,-15.02 c 0.17,-0.3 0.41,-0.52 0.73,-0.66 c 0.91,0.96 0.33,2.27 1.77,2.96 Z"/><path fill="#000" d="M 61.91,42.9 c -0.59,1.18 -1.3,2.29 -2.11,3.34 c -5.42,-5.38 -11.89,-7.41 -19.39,-6.07 c -0.34,-0.76 -0.84,-2.4 0.52,-2.48 c 4.9,-1.05 9.59,-0.43 14.06,1.86 c 1.9,0.84 4.78,3.75 6.92,3.35 Z M 48.61,102.85 c 2.43,3.78 7.89,8.98 11.54,11.85 c 0.1,1.99 -1.93,0.75 -1.55,2.69 c -4.46,-4.19 -8.81,-8.5 -13.05,-12.92 c 0.74,-1.09 1.76,-1.63 3.06,-1.62 Z"/><path fill="#000" d="M 124.95,42.87 c -0.4,0.07 -0.64,0.32 -0.71,0.73 c 0.28,3.2 0.33,6.39 0.16,9.58 c -1.76,3.36 -3.66,6.65 -5.71,9.85 c -1.92,0.18 -2.88,-0.71 -2.88,-2.64 c 5.43,-3.89 6.68,-10.03 5.94,-16.4 c 0.8,-0.46 1.44,-1.09 1.94,-1.9 c 0.68,-0.16 1.1,0.1 1.26,0.78 Z"/><path fill="#000" d="M 101.1,47.86 c 4.28,3.45 8.87,9.4 13.17,12.31 c -0.3,1.37 -1.09,2.35 -2.36,2.92 c -1.28,-2.88 -9.93,-11.44 -12.93,-12.6 c 0.31,-1.19 1.01,-2.07 2.12,-2.63 Z"/></mask></defs>
+<path fill="#010101" mask="url(#m)" d="M 121.75,43.99 c 0.74,6.37 -0.51,12.51 -5.94,16.4 c -0.53,0.06 -1.04,-0.01 -1.54,-0.22 c -4.3,-2.91 -8.89,-8.86 -13.17,-12.31 c -5.37,-5.45 -10.77,-10.88 -16.19,-16.29 c -9.2,-9.13 -16.27,8.72 -23,11.33 c -2.14,0.4 -5.02,-2.51 -6.92,-3.35 c -4.47,-2.29 -9.16,-2.91 -14.06,-1.86 c -0.12,-0.68 0.06,-1.27 0.53,-1.79 c 6.82,-6.83 13.59,-13.7 20.33,-20.61 c 9.99,-10.88 23.93,-11.27 34.57,-1.08 c 6.24,7.39 24.01,20.51 25.39,29.78 Z M 40.41,40.17 c 7.5,-1.34 13.97,0.69 19.39,6.07 c 6.06,6.28 12.13,12.54 18.21,18.8 c 1.04,1.07 -1.46,2.67 -1.89,3.57 c -2.93,2.75 -5.76,5.59 -8.5,8.53 c -0.95,0.91 -1.97,1.67 -3.08,2.28 c -5.48,-2.79 -14.94,-17.34 -20,-17.1 c -3.43,1.34 -14.61,13.61 -17.16,16.66 c -4.51,8.4 14.13,19.16 18.17,25.49 c 4.24,4.42 8.59,8.73 13.05,12.92 c 5.51,4.96 10.85,10.12 15.99,15.46 c 9.25,8.55 19.18,-9.75 25.82,-14.45 c 5.04,-4.95 10.01,-9.97 14.9,-15.06 c 5.02,-5.17 10.1,-10.26 15.24,-15.29 c 9.31,-10.61 -10.96,-17.67 -11.86,-25.02 c 2.05,-3.2 3.95,-6.49 5.71,-9.85 c 0.17,-3.19 0.12,-6.38 -0.16,-9.58 c 0.07,-0.41 0.31,-0.66 0.71,-0.73 c 8.57,10.09 29.52,23.62 29.92,37.63 c 0.38,7.04 -1.74,13.2 -6.38,18.49 c -17.28,17.38 -34.58,34.76 -51.89,52.11 c -9.72,9.25 -23.41,9.07 -33.13,-0.07 c -17.24,-17.09 -34.43,-34.24 -51.57,-51.43 c -12.2,-13.01 -8.64,-27.49 3.71,-38.49 c 6.53,-5.4 16.5,-19.6 24.8,-20.94 Z M 98.98,50.49 c 3,1.16 11.65,9.72 12.93,12.6 c 0.3,2.69 -12.68,14.34 -14.93,16.05 c -0.56,0.18 -1.12,0.17 -1.68,-0.03 c -3.58,-3.08 -8.6,-8.46 -11.72,-12.28 c -0.19,-0.65 -0.17,-1.29 0.04,-1.93 c 1.79,-2.26 12.51,-14.54 15.36,-14.41 Z M 79.24,69.76 c 1.87,-0.27 3.39,0.36 4.59,1.9 c 1.87,2.67 9.62,8.02 9.15,11.3 c -1.14,2.22 -10.13,12.23 -12.91,12.16 c -3.42,-1.65 -7.81,-7.34 -10.89,-10 c -1.23,-1.03 -1.63,-2.3 -1.19,-3.81 c 1.73,-2.84 8.52,-9.66 11.25,-11.55 Z M 64.07,86.09 c 3.07,-0.45 10.57,8.98 12.93,11.26 c 1.3,2.04 -0.81,3.71 -2,5.13 c -4.14,4.15 -8.32,8.26 -12.52,12.34 c -0.78,0.48 -1.56,0.44 -2.33,-0.12 c -3.65,-2.87 -9.11,-8.07 -11.54,-11.85 c -0.57,-3.41 12.87,-14.75 15.46,-16.76 Z M 112.81,101.04 c -0.14,2.47 -11.16,12.63 -13.52,15.02 c -2.12,-3.12 -12.3,-12.65 -15.59,-16.12 c -0.86,-0.96 -0.86,-1.92 0.01,-2.89 c 3.78,-3.8 7.55,-7.63 11.29,-11.47 c 0.96,-0.7 1.85,-0.6 2.66,0.27 c 4.97,5.15 10.02,10.22 15.15,15.19 Z"/>
+</svg></div>
+          <span class="brand-name">CRFX</span>
+        </button>
+
+        <div class="topbar-right">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>PANEL ONLINE</span>
+          </div>
+          <button type="button" id="infoBtn" class="icon-btn" aria-label="System Info" title="評審團狀態">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="hero-panel">
+        <section class="hero-left">
+          <div class="micro-label">CRFX AI BOARD ROOM — 免費 AI 評審團</div>
+
+          <h1 class="hero-h1">
+            <span class="line">一個 <span class="gradient-text">idea</span>，</span>
+            <span class="line"><span class="gradient-text">成個董事會</span></span>
+            <span class="line">幫你諗清楚。</span>
+          </h1>
+
+          <p class="hero-desc">
+            輸入你嘅生意 idea，8 個專業角色即時開會評分、互相質疑、俾你最平嘅驗證第一步。為一人公司而設。
+          </p>
+
+          <div class="cta-row">
+            <button type="button" id="ctaStart" class="btn-primary">
+              <span>免費試一次</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <button type="button" id="ctaHow" class="btn-secondary">睇評審團點運作</button>
+          </div>
+
+          <div class="flow-line" aria-label="Workflow steps">
+            <span class="flow-step">輸入 idea</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">Panel 開會</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">評分報告</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">驗證第一步</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">認識 CRFX Console</span>
+          </div>
+        </section>
+
+        <section class="hero-right" aria-label="CRFX 8-Role AI Board Diagram">
+          <div class="radial-wrap">
+            <svg id="radialSvg" class="radial-svg" viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="coreHaloGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#A855F7" stop-opacity="0.38" />
+                  <stop offset="55%" stop-color="#A855F7" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#A855F7" stop-opacity="0" />
+                </radialGradient>
+                <filter id="nodeGlowFilter" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <g id="ringsLayer"></g>
+              <g id="spokesLayer"></g>
+              <g id="coreLayer">
+                <circle cx="500" cy="380" r="102" fill="url(#coreHaloGrad)" class="core-halo-pulse" />
+                <circle cx="500" cy="380" r="70" fill="#0F172A" />
+                <circle cx="500" cy="380" r="70" fill="none" stroke="#A855F7" stroke-width="1.6" stroke-opacity="0.72" />
+                <circle cx="500" cy="380" r="64" fill="none" stroke="#22D3EE" stroke-width="0.9" stroke-opacity="0.28" />
+                <g transform="translate(500, 355)">
+                  <rect x="-11" y="-11" width="22" height="22" rx="3" transform="rotate(45)" fill="none" stroke="#22D3EE" stroke-width="2.2" />
+                  <circle cx="0" cy="0" r="3" fill="#22D3EE" />
+                </g>
+                <text x="500" y="394" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" letter-spacing="0.1em">AI BOARD</text>
+                <g transform="translate(500, 412)">
+                  <circle cx="-23" cy="-3.5" r="3.5" fill="#10B981" />
+                  <text x="-14" y="0" fill="#94A3B8" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.12em">READY</text>
+                </g>
+              </g>
+              <g id="nodesLayer"></g>
+            </svg>
+          </div>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <!-- WORKSPACE SHELL (Overview / Ask / Agents / Result) -->
+  <section id="view-workspace" class="view-section">
+    <div class="workspace-shell">
+      <aside class="sidebar">
+        <div>
+          <button type="button" class="sidebar-brand" data-nav="landing">
+            <div class="brand-mark brand-mark-master"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="30" height="31" aria-label="CruFex Limited" viewBox="0 0 159 162">
+<defs><mask id="m2"><rect x="0" y="0" width="159" height="162" fill="#fff"/><path fill="#000" d="M 101.1,47.86 c -1.11,0.56 -1.81,1.44 -2.12,2.63 c -2.85,-0.13 -13.57,12.15 -15.36,14.41 c -0.21,0.64 -0.23,1.28 -0.04,1.93 c -0.9,-0.15 -1.77,-0.28 -2.62,-0.4 c -0.79,1.01 -1.37,2.12 -1.72,3.33 c -2.73,1.89 -9.52,8.71 -11.25,11.55 c -2.09,-0.4 -1.82,1.44 -2.38,2.72 c -0.84,0.46 -1.35,1.14 -1.54,2.06 c -2.59,2.01 -16.03,13.35 -15.46,16.76 c -1.3,-0.01 -2.32,0.53 -3.06,1.62 c -4.04,-6.33 -22.68,-17.09 -18.17,-25.49 c 2.55,-3.05 13.73,-15.32 17.16,-16.66 c 5.06,-0.24 14.52,14.31 20,17.1 c 1.11,-0.61 2.13,-1.37 3.08,-2.28 c 2.74,-2.94 5.57,-5.78 8.5,-8.53 c 0.43,-0.9 2.93,-2.5 1.89,-3.57 c -6.08,-6.26 -12.15,-12.52 -18.21,-18.8 c 0.81,-1.05 1.52,-2.16 2.11,-3.34 c 6.73,-2.61 13.8,-20.46 23,-11.33 c 5.42,5.41 10.82,10.84 16.19,16.29 Z M 114.27,60.17 c 0.5,0.21 1.01,0.28 1.54,0.22 c 0,1.93 0.96,2.82 2.88,2.64 c 0.9,7.35 21.17,14.41 11.86,25.02 c -5.14,5.03 -10.22,10.12 -15.24,15.29 c -1.44,-0.69 -0.86,-2 -1.77,-2.96 c -0.32,0.14 -0.56,0.36 -0.73,0.66 c -5.13,-4.97 -10.18,-10.04 -15.15,-15.19 c -0.81,-0.87 -1.7,-0.97 -2.66,-0.27 c -3.74,3.84 -7.51,7.67 -11.29,11.47 c -0.87,0.97 -0.87,1.93 -0.01,2.89 c 3.29,3.47 13.47,13 15.59,16.12 c 0.71,0.63 1.08,1.41 1.12,2.34 c -6.64,4.7 -16.57,23 -25.82,14.45 c -5.14,-5.34 -10.48,-10.5 -15.99,-15.46 c -0.38,-1.94 1.65,-0.7 1.55,-2.69 c 0.77,0.56 1.55,0.6 2.33,0.12 c 4.2,-4.08 8.38,-8.19 12.52,-12.34 c 1.19,-1.42 3.3,-3.09 2,-5.13 c 1.02,-0.75 2.05,-1.49 3.07,-2.23 c 2.78,0.07 11.77,-9.94 12.91,-12.16 c 2.4,0.04 2.12,-2.12 2.32,-3.85 c 0.56,0.2 1.12,0.21 1.68,0.03 c 2.25,-1.71 15.23,-13.36 14.93,-16.05 c 1.27,-0.57 2.06,-1.55 2.36,-2.92 Z"/><path fill="#000" d="M 0,0 c 53,0 106,0 159,0 c 0,0.66 0,1.32 0,1.98 c -53,-0.04 -106,-0.04 -159,0.03 c 0,-0.67 0,-1.34 0,-2.01 Z"/><path fill="#000" d="M 83.58,66.83 c 3.12,3.82 8.14,9.2 11.72,12.28 c -0.2,1.73 0.08,3.89 -2.32,3.85 c 0.47,-3.28 -7.28,-8.63 -9.15,-11.3 c -1.2,-1.54 -2.72,-2.17 -4.59,-1.9 c 0.35,-1.21 0.93,-2.32 1.72,-3.33 c 0.85,0.12 1.72,0.25 2.62,0.4 Z M 67.99,81.31 c -0.44,1.51 -0.04,2.78 1.19,3.81 c 3.08,2.66 7.47,8.35 10.89,10 c -1.02,0.74 -2.05,1.48 -3.07,2.23 c -2.36,-2.28 -9.86,-11.71 -12.93,-11.26 c 0.19,-0.92 0.7,-1.6 1.54,-2.06 c 0.56,-1.28 0.29,-3.12 2.38,-2.72 Z M 115.31,103.34 c -4.89,5.09 -9.86,10.11 -14.9,15.06 c -0.04,-0.93 -0.41,-1.71 -1.12,-2.34 c 2.36,-2.39 13.38,-12.55 13.52,-15.02 c 0.17,-0.3 0.41,-0.52 0.73,-0.66 c 0.91,0.96 0.33,2.27 1.77,2.96 Z"/><path fill="#000" d="M 61.91,42.9 c -0.59,1.18 -1.3,2.29 -2.11,3.34 c -5.42,-5.38 -11.89,-7.41 -19.39,-6.07 c -0.34,-0.76 -0.84,-2.4 0.52,-2.48 c 4.9,-1.05 9.59,-0.43 14.06,1.86 c 1.9,0.84 4.78,3.75 6.92,3.35 Z M 48.61,102.85 c 2.43,3.78 7.89,8.98 11.54,11.85 c 0.1,1.99 -1.93,0.75 -1.55,2.69 c -4.46,-4.19 -8.81,-8.5 -13.05,-12.92 c 0.74,-1.09 1.76,-1.63 3.06,-1.62 Z"/><path fill="#000" d="M 124.95,42.87 c -0.4,0.07 -0.64,0.32 -0.71,0.73 c 0.28,3.2 0.33,6.39 0.16,9.58 c -1.76,3.36 -3.66,6.65 -5.71,9.85 c -1.92,0.18 -2.88,-0.71 -2.88,-2.64 c 5.43,-3.89 6.68,-10.03 5.94,-16.4 c 0.8,-0.46 1.44,-1.09 1.94,-1.9 c 0.68,-0.16 1.1,0.1 1.26,0.78 Z"/><path fill="#000" d="M 101.1,47.86 c 4.28,3.45 8.87,9.4 13.17,12.31 c -0.3,1.37 -1.09,2.35 -2.36,2.92 c -1.28,-2.88 -9.93,-11.44 -12.93,-12.6 c 0.31,-1.19 1.01,-2.07 2.12,-2.63 Z"/></mask></defs>
+<path fill="#010101" mask="url(#m2)" d="M 121.75,43.99 c 0.74,6.37 -0.51,12.51 -5.94,16.4 c -0.53,0.06 -1.04,-0.01 -1.54,-0.22 c -4.3,-2.91 -8.89,-8.86 -13.17,-12.31 c -5.37,-5.45 -10.77,-10.88 -16.19,-16.29 c -9.2,-9.13 -16.27,8.72 -23,11.33 c -2.14,0.4 -5.02,-2.51 -6.92,-3.35 c -4.47,-2.29 -9.16,-2.91 -14.06,-1.86 c -0.12,-0.68 0.06,-1.27 0.53,-1.79 c 6.82,-6.83 13.59,-13.7 20.33,-20.61 c 9.99,-10.88 23.93,-11.27 34.57,-1.08 c 6.24,7.39 24.01,20.51 25.39,29.78 Z M 40.41,40.17 c 7.5,-1.34 13.97,0.69 19.39,6.07 c 6.06,6.28 12.13,12.54 18.21,18.8 c 1.04,1.07 -1.46,2.67 -1.89,3.57 c -2.93,2.75 -5.76,5.59 -8.5,8.53 c -0.95,0.91 -1.97,1.67 -3.08,2.28 c -5.48,-2.79 -14.94,-17.34 -20,-17.1 c -3.43,1.34 -14.61,13.61 -17.16,16.66 c -4.51,8.4 14.13,19.16 18.17,25.49 c 4.24,4.42 8.59,8.73 13.05,12.92 c 5.51,4.96 10.85,10.12 15.99,15.46 c 9.25,8.55 19.18,-9.75 25.82,-14.45 c 5.04,-4.95 10.01,-9.97 14.9,-15.06 c 5.02,-5.17 10.1,-10.26 15.24,-15.29 c 9.31,-10.61 -10.96,-17.67 -11.86,-25.02 c 2.05,-3.2 3.95,-6.49 5.71,-9.85 c 0.17,-3.19 0.12,-6.38 -0.16,-9.58 c 0.07,-0.41 0.31,-0.66 0.71,-0.73 c 8.57,10.09 29.52,23.62 29.92,37.63 c 0.38,7.04 -1.74,13.2 -6.38,18.49 c -17.28,17.38 -34.58,34.76 -51.89,52.11 c -9.72,9.25 -23.41,9.07 -33.13,-0.07 c -17.24,-17.09 -34.43,-34.24 -51.57,-51.43 c -12.2,-13.01 -8.64,-27.49 3.71,-38.49 c 6.53,-5.4 16.5,-19.6 24.8,-20.94 Z M 98.98,50.49 c 3,1.16 11.65,9.72 12.93,12.6 c 0.3,2.69 -12.68,14.34 -14.93,16.05 c -0.56,0.18 -1.12,0.17 -1.68,-0.03 c -3.58,-3.08 -8.6,-8.46 -11.72,-12.28 c -0.19,-0.65 -0.17,-1.29 0.04,-1.93 c 1.79,-2.26 12.51,-14.54 15.36,-14.41 Z M 79.24,69.76 c 1.87,-0.27 3.39,0.36 4.59,1.9 c 1.87,2.67 9.62,8.02 9.15,11.3 c -1.14,2.22 -10.13,12.23 -12.91,12.16 c -3.42,-1.65 -7.81,-7.34 -10.89,-10 c -1.23,-1.03 -1.63,-2.3 -1.19,-3.81 c 1.73,-2.84 8.52,-9.66 11.25,-11.55 Z M 64.07,86.09 c 3.07,-0.45 10.57,8.98 12.93,11.26 c 1.3,2.04 -0.81,3.71 -2,5.13 c -4.14,4.15 -8.32,8.26 -12.52,12.34 c -0.78,0.48 -1.56,0.44 -2.33,-0.12 c -3.65,-2.87 -9.11,-8.07 -11.54,-11.85 c -0.57,-3.41 12.87,-14.75 15.46,-16.76 Z M 112.81,101.04 c -0.14,2.47 -11.16,12.63 -13.52,15.02 c -2.12,-3.12 -12.3,-12.65 -15.59,-16.12 c -0.86,-0.96 -0.86,-1.92 0.01,-2.89 c 3.78,-3.8 7.55,-7.63 11.29,-11.47 c 0.96,-0.7 1.85,-0.6 2.66,0.27 c 4.97,5.15 10.02,10.22 15.15,15.19 Z"/>
+</svg></div>
+            <span class="brand-name">CRFX</span>
+          </button>
+
+          <div class="sidebar-label">WORKSPACE</div>
+          <nav class="nav-list" aria-label="Workspace Navigation">
+            <button type="button" class="nav-item active" data-ws="overview">Overview</button>
+            <button type="button" class="nav-item" data-ws="ask">Ask</button>
+            <button type="button" class="nav-item" data-ws="agents">Agents</button>
+            <button type="button" class="nav-item" data-ws="result">Result</button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:0.08em;color:#059669;">
+            <span class="status-dot"></span>
+            <span>PANEL ONLINE</span>
+          </div>
+          <div style="font-size:11px;color:var(--ink-subtle);margin-top:4px;">8 角色單輪評審就緒</div>
+        </div>
+      </aside>
+
+      <div class="workspace-main">
+        <header class="ws-header">
+          <div>
+            <div id="wsBreadcrumb" class="ws-breadcrumb">CRFX AI BOARD ROOM / CONTROL ROOM</div>
+            <h1 id="wsTitle" class="ws-title">董事會控制台</h1>
+          </div>
+          <div class="topbar-right">
+            <button type="button" id="bellBtn" class="icon-btn" aria-label="Notifications" title="評審狀態通知">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </button>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span>ONLINE</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="mobile-tabs" aria-label="Mobile workspace navigation">
+          <button type="button" data-ws-m="overview" class="active">Overview</button>
+          <button type="button" data-ws-m="ask">Ask</button>
+          <button type="button" data-ws-m="agents">Agents</button>
+          <button type="button" data-ws-m="result">Result</button>
+        </nav>
+
+        <div class="ws-body">
+          <!-- SUBVIEW A: OVERVIEW / CONTROL ROOM -->
+          <div id="ws-overview" class="ws-panel">
+            <div class="overview-hero">
+              <div class="overview-left">
+                <div class="micro-label" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.25);color:#059669;">
+                  <span class="status-dot"></span>
+                  <span>8 位評審 · 已就緒</span>
+                </div>
+                <h2 class="hero-h1" style="font-size:clamp(32px,3.2vw,46px);margin-bottom:16px;">
+                  <span class="line"><span class="gradient-text">成個董事會</span>，</span>
+                  <span class="line">隨時為你<span class="gradient-text">開會</span>。</span>
+                </h2>
+                <p class="hero-desc" style="font-size:15px;margin-bottom:24px;">
+                  揀一個 idea，成個評審團即刻用 7 個維度評分，俾證據、俾反對意見、俾最平嘅驗證第一步。
+                </p>
+                <div class="cta-row" style="margin-bottom:0;">
+                  <button type="button" id="overviewStartBtn" class="btn-primary">開始評審</button>
+                  <button type="button" id="overviewAgentsBtn" class="btn-secondary">認識評審團</button>
+                </div>
+              </div>
+
+              <div class="overview-visual">
+                <div class="overview-core-wrap">
+                  <svg viewBox="0 0 340 340">
+                    <defs>
+                      <radialGradient id="ovHalo" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#A855F7" stop-opacity="0.34" />
+                        <stop offset="55%" stop-color="#EC4899" stop-opacity="0.14" />
+                        <stop offset="100%" stop-color="#A855F7" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <circle cx="170" cy="170" r="154" fill="url(#ovHalo)" class="core-pulse-3s" />
+                    <circle cx="170" cy="170" r="134" fill="none" stroke="rgba(168,85,247,0.22)" stroke-width="1.2" stroke-dasharray="18 12" />
+                    <circle cx="170" cy="170" r="110" fill="none" stroke="rgba(47,114,246,0.16)" stroke-width="1" />
+                    <circle cx="170" cy="170" r="90" fill="#0F172A" />
+                    <circle cx="170" cy="170" r="90" fill="none" stroke="#A855F7" stroke-width="1.8" stroke-opacity="0.75" />
+                    <g transform="translate(170,144)">
+                      <rect x="-11" y="-11" width="22" height="22" rx="3" transform="rotate(45)" fill="none" stroke="#22D3EE" stroke-width="2.2" />
+                      <circle cx="0" cy="0" r="3" fill="#22D3EE" />
+                    </g>
+                    <text x="170" y="186" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" letter-spacing="0.1em">AI BOARD</text>
+                    <g transform="translate(170,206)">
+                      <circle cx="-24" cy="-3.5" r="3.5" fill="#10B981" />
+                      <text x="-15" y="0" fill="#94A3B8" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.12em">READY</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div id="orbitCardGroup" class="orbit-ring-group"></div>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-label">評審角色</div>
+                <div class="stat-val">8 位</div>
+                <div class="stat-foot">● 固定面板全員就位</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">評分維度</div>
+                <div class="stat-val">7 項</div>
+                <div class="stat-foot">● 0–100 總分結構</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">免費層</div>
+                <div class="stat-val">單輪評審</div>
+                <div class="stat-foot">● 核心角色即時開會</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">狀態</div>
+                <div class="stat-val">Panel Online</div>
+                <div class="stat-foot">● 待機可隨時啟動</div>
+              </div>
+            </div>
+
+            </div>
+
+          <!-- SUBVIEW B: ASK -->
+          <div id="ws-ask" class="ws-panel" style="display:none;">
+            <div class="ask-container">
+              <div class="ask-step-card">
+                <div class="step-kicker">STEP 01</div>
+                <div class="step-heading">揀邊個開會</div>
+                <div class="picker-toolbar">
+                  <span id="selectedRolesSummary" style="font-size:12.5px;color:var(--ink-muted);font-weight:600;">已選 8 / 8 位角色</span>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" id="selectAllBtn" class="btn-secondary" style="padding:6px 12px;font-size:12px;">Select All</button>
+                    <button type="button" id="clearAllBtn" class="btn-secondary" style="padding:6px 12px;font-size:12px;">Clear All</button>
+                  </div>
+                </div>
+                <div id="askRoleChips" class="role-chips-grid"></div>
+              </div>
+
+              <div class="ask-step-card">
+                <div class="step-kicker">STEP 02</div>
+                <div class="toggle-row">
+                  <div>
+                    <div class="step-heading" style="margin-bottom:2px;">Add context（optional）</div>
+                    <div style="font-size:12.5px;color:var(--ink-subtle);">補充目標客群、預算上限或現有資源背景</div>
+                  </div>
+                  <button type="button" id="contextToggleBtn" class="switch-btn" aria-pressed="false" aria-label="Toggle context"></button>
+                </div>
+                <div id="contextBox" style="display:none;margin-top:12px;">
+                  <textarea id="contextInput" class="ask-textarea" style="min-height:84px;padding:12px 14px;" placeholder="例如：一人公司、首月預算 $500 HKD、已有 WhatsApp 自動化底子..."></textarea>
+                </div>
+              </div>
+
+              <div class="ask-step-card">
+                <div class="step-kicker">STEP 03</div>
+                <div class="step-heading">Your question</div>
+                <div class="textarea-wrap">
+                  <textarea id="askQuestionInput" class="ask-textarea" maxlength="2000" placeholder="寫低你想交俾董事會評審嘅生意 idea 或問題..."></textarea>
+                  <div id="charCounter" class="char-counter">0/2000</div>
+                </div>
+                <div class="example-chips">
+                  <button type="button" class="example-chip" data-example="為香港小型零售店做 WhatsApp 預約與售後跟進 SaaS，月費 $299，值唔值得做？">示例 1：香港零售 WhatsApp 預約 SaaS</button>
+                  <button type="button" class="example-chip" data-example="推出一人公司用嘅 AI 報價單及合約生成工具，按次收費，會唔會被免費 LLM 取代？">示例 2：一人公司 AI 報價單工具</button>
+                </div>
+              </div>
+
+              <div class="ask-step-card" style="padding:18px 24px;">
+                <div class="step-kicker">STEP 04</div>
+                <button type="button" id="activateBoardBtn" class="activate-gradient-btn">Activate — 啟動董事會評審</button>
+              </div>
+
+              
+            </div>
+          </div>
+
+          <!-- SUBVIEW B2: LIVE — 評審進行中（v3 fix 3 (SML)：Activate 後開新頁，唔喺 Ask 版底續） -->
+          <div id="ws-live" class="ws-panel" style="display:none;">
+            <div class="ask-container">
+              <button type="button" id="liveBackBtn" class="btn-secondary" style="padding:7px 14px;font-size:12.5px;margin-bottom:14px;">← 返回 Ask</button>
+<div id="analyzePanel" class="analyze-panel">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+                  <div>
+                    <div class="ws-breadcrumb">REAL-TIME STEP ORCHESTRATION</div>
+                    <h3 id="analyzeStatusTitle" style="font-family:var(--font-display);font-size:18px;font-weight:700;">開會進行中</h3>
+                  </div>
+                  <div id="analyzePctLabel" style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--primary);">0%</div>
+                </div>
+                <div class="progress-bar-track">
+                  <div id="analyzeProgressFill" class="progress-bar-fill"></div>
+                </div>
+
+                <div class="analyze-grid" style="margin-top:18px;">
+                  <div class="orbit-mini-box">
+                    <svg id="miniOrbitSvg" class="orbit-mini-svg" viewBox="0 0 400 320">
+                      <g id="miniRingsLayer"></g>
+                      <circle cx="200" cy="160" r="44" fill="#0F172A" stroke="#A855F7" stroke-width="1.5" />
+                      <text x="200" y="157" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700">AI BOARD</text>
+                      <text id="miniActiveLabel" x="200" y="172" text-anchor="middle" fill="#22D3EE" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">STANDBY</text>
+                      <g id="miniNodesLayer"></g>
+                    </svg>
+                    <div id="miniCurrentRoleText" style="font-size:12px;font-weight:600;color:var(--ink-muted);margin-top:6px;">等待啟動</div>
+                  </div>
+
+                  <div>
+                    <div style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:0.08em;color:var(--ink-subtle);margin-bottom:6px;">步驟清單（只隨真實完成推進）</div>
+                    <div id="stepChecklist" class="step-checklist"></div>
+                    <div id="activityFeed" class="activity-feed"></div>
+                    <div id="resultJumpRow" style="display:none;margin-top:12px;">
+                      <button type="button" id="viewResultBtn" class="btn-primary" style="width:100%;">查看 Result 結論頁</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBVIEW C: AGENTS -->
+          <div id="ws-agents" class="ws-panel" style="display:none;">
+            <div class="panel-card">
+              <div style="margin-bottom:18px;">
+                <div class="ws-breadcrumb">CRFX FIXED PANEL</div>
+                <h2 style="font-family:var(--font-display);font-size:20px;font-weight:700;">AI Agents 評審團檔案</h2>
+                <p style="font-size:13px;color:var(--ink-subtle);margin-top:4px;">點擊任何角色卡檢視角色介紹（不含 model／prompt／開關設定）。</p>
+              </div>
+              <div id="agentsPageGrid" class="team-grid-4x2"></div>
+            </div>
+          </div>
+
+          <!-- SUBVIEW D: RESULT -->
+          <div id="ws-result" class="ws-panel" style="display:none;">
+            <div class="result-banner">
+              <span>⚠ 示例排版資料（非真分析結果）：以下分數與評語為示範用，實際評審需於 Ask 頁完成步驟。</span>
+              <button type="button" class="btn-secondary" style="padding:6px 12px;font-size:12px;" data-ws-jump="ask">重新輸入 Idea</button>
+            </div>
+
+            <div class="score-hero">
+              <div>
+                <div class="ws-breadcrumb">BOARDROOM VERDICT · 總分 (0–100)</div>
+                <div id="resultQuestionTitle" style="font-family:var(--font-display);font-size:20px;font-weight:700;margin-top:4px;">香港小型零售店 WhatsApp 預約與售後跟進 SaaS</div>
+                <div style="font-size:12.5px;color:var(--ink-subtle);margin-top:6px;">證據層級涵蓋：已查證／推斷／假設</div>
+              </div>
+              <div style="text-align:right;">
+                <div id="resultTotalScore" class="score-big">74</div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--ink-subtle);margin-top:4px;">/ 100 分（示例）</div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="ws-breadcrumb" style="margin-bottom:4px;">7 SCORING DIMENSIONS</div>
+              <h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:14px;">7 個分項評分與證據層</h3>
+              <div id="resultDimensionsList" class="dim-table"></div>
+            </div>
+
+            <div class="special-grid-3">
+              <div class="special-box dissent">
+                <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:0.1em;color:#B45309;margin-bottom:8px;">最強反對（魔鬼代言人 · 獨立標出）</div>
+                <p style="font-size:13.5px;line-height:1.65;color:#78350F;font-weight:600;">
+                  「中小企老闆唔缺多一個 SaaS 登入介面，佢哋最驚 WhatsApp 號被封同埋無人幫手整範本；未證實付費意願前，平均分唔應該掩蓋呢個致命阻力。」
+                </p>
+              </div>
+
+              <div class="special-box validation">
+                <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:0.1em;color:#047857;margin-bottom:8px;">驗證第一步</div>
+                <p style="font-size:13.5px;line-height:1.65;color:#064E3B;">
+                  用 Notion／Google Form 加人手 WhatsApp 幫 5 間本地商戶跑 7 日預約跟進測試，先收 $0–$299 試用意向，唔好先寫完整多租戶後台。
+                </p>
+              </div>
+
+              <div class="special-box assumptions">
+                <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:0.1em;color:#1D4ED8;margin-bottom:8px;">Assumption Register（假設清單）</div>
+                <ul style="padding-left:16px;font-size:12.5px;line-height:1.7;color:#334155;">
+                  <li>假設目標商戶已有穩定每日預約查詢量。</li>
+                  <li>假設單人營運可承擔初期客服 onboarding。</li>
+                  <li>假設定價 $299/月低於現有外判人手成本。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role Profile Modal (Intro only — no model/prompt/toggle settings) -->
+  <div id="roleModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalRoleTitle">
+    <div class="modal-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div id="modalRoleBadge" class="role-sq-badge" style="margin:0;">PM</div>
+          <div>
+            <div id="modalRoleSub" style="font-size:11.5px;font-weight:700;color:var(--ink-subtle);">主持・總分</div>
+            <h3 id="modalRoleTitle" style="font-family:var(--font-display);font-size:20px;font-weight:700;">PM 主席</h3>
+          </div>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div style="margin-top:16px;padding:14px 16px;border-radius:14px;background:#F8FAFC;border:1px solid var(--border);font-size:13.5px;line-height:1.7;color:#1E293B;" id="modalRoleIntro"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      // Fixed 8 roles with exact subtitle mapping & locked colours
+      const ROLES = [
+        {
+          id: 'pm',
+          badge: 'PM',
+          name: 'PM 主席',
+          sub: '主持・總分',
+          color: '#A855F7',
+          glow: 'rgba(168, 85, 247, 0.34)',
+          angleDeg: -90,
+          intro: '負責掌控議程節奏、整合各角色分歧並裁定最終總分與行動次序，確保會議唔會陷入無限空談。'
+        },
+        {
+          id: 'product',
+          badge: 'PRD',
+          name: 'Product',
+          sub: '需求真實度',
+          color: '#EF4444',
+          glow: 'rgba(239, 68, 68, 0.34)',
+          angleDeg: -45,
+          intro: '拆解問題係咪高頻痛點定偽需求，追問用戶現時點解決、願意為邊個核心功能放棄替代方案。'
+        },
+        {
+          id: 'finance',
+          badge: 'FIN',
+          name: 'Finance',
+          sub: '邊個俾錢・回本速度',
+          color: '#3ED97E',
+          glow: 'rgba(62, 217, 126, 0.34)',
+          angleDeg: 0,
+          intro: '核對付費決策者、毛利結構、隱性成本與回本週期，避免只睇流量唔睇現金流。'
+        },
+        {
+          id: 'design',
+          badge: 'DES',
+          name: 'Design',
+          sub: '一人可行性',
+          color: '#4F7CFF',
+          glow: 'rgba(79, 124, 255, 0.34)',
+          angleDeg: 45,
+          intro: '評估一人公司喺有限時間與工具鏈下能否交付、維護同迭代，剔除過度複雜嘅首版設計。'
+        },
+        {
+          id: 'marketing',
+          badge: 'MKT',
+          name: 'Marketing',
+          sub: '獲客難度',
+          color: '#EC4899',
+          glow: 'rgba(236, 72, 153, 0.34)',
+          angleDeg: 90,
+          intro: '檢視第一批客從邊度嚟、渠道成本是否可承受，以及點用一句話講清價值。'
+        },
+        {
+          id: 'devil',
+          badge: 'DEV',
+          name: '魔鬼代言人',
+          sub: '最強反對',
+          color: '#F59E0B',
+          glow: 'rgba(245, 158, 11, 0.34)',
+          angleDeg: 135,
+          intro: '專責提出最尖銳嘅反對論點與失敗劇本，防止集體盲從，亦唔會俾平均分溝淡。'
+        },
+        {
+          id: 'customer',
+          badge: 'CUS',
+          name: '客人本人',
+          sub: '用家視角',
+          color: '#2DD4BF',
+          glow: 'rgba(45, 212, 191, 0.34)',
+          angleDeg: 180,
+          intro: '還原真實買家嘅懶惰、信任門檻同切換成本，測試產品係咪真係值得花時間試。'
+        },
+        {
+          id: 'competitor',
+          badge: 'CMP',
+          name: '對手本人',
+          sub: '免費替代威脅・競爭視角',
+          color: '#22D3EE',
+          glow: 'rgba(34, 211, 238, 0.34)',
+          angleDeg: 225,
+          intro: '從現有工具、免費方案同潛在抄襲者角度出發，指出點解客戶未必需要另買新產品。'
+        }
+      ];
+
+      // Exact 7 scoring dimensions (verbatim)
+      const SAMPLE_DIMENSIONS = [
+        { name: '需求真實度', score: 78, reason: '預約與跟進痛點存在，但現成排程工具已覆蓋部分場景。', grade: '推斷' },
+        { name: '邊個俾錢', score: 72, reason: '店主有預算權，惟需明確綁定營收或慳鐘結果。', grade: '假設' },
+        { name: '免費替代威脅', score: 64, reason: '試算表＋手動回覆仍係主要免費替代。', grade: '已查證' },
+        { name: '一人可行性', score: 82, reason: '範疇可控，可用現成 API 與單頁控制台起步。', grade: '推斷' },
+        { name: '技術難度', score: 76, reason: 'Webhook 與訊息範本整合屬成熟路線。', grade: '已查證' },
+        { name: '獲客難度', score: 69, reason: '冷啟動需靠商會／熟客轉介，單靠廣告成本偏高。', grade: '假設' },
+        { name: '回本速度', score: 79, reason: '低固定成本下若首批成交 10 單可快速回本。', grade: '假設' }
+      ];
+
+      const appState = {
+        selectedRoleIds: ROLES.map(r => r.id),
+        contextEnabled: false,
+        question: '',
+        activeWorkspaceTab: 'overview',
+        isRunning: false
+      };
+
+      function svgEl(tag, attrs = {}) {
+        const node = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+        return node;
+      }
+
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      }
+
+      // Build Landing Radial Diagram
+      (function buildLandingDiagram() {
+        const CX = 500, CY = 380, D = 460, R_OUTER = D / 2;
+        const ringsLayer = document.getElementById('ringsLayer');
+        ringsLayer.appendChild(svgEl('circle', { cx: CX, cy: CY, r: R_OUTER, fill: 'none', stroke: '#2F72F6', 'stroke-width': '1.5', 'stroke-opacity': '0.85' }));
+
+        const rSeg = (0.90 * D) / 2;
+        const cSeg = 2 * Math.PI * rSeg;
+        const pairLen = cSeg / 9;
+        const purpleLen = pairLen * 0.50;
+        const goldLen = pairLen * 0.24;
+        const segGroup = svgEl('g', { class: 'spin-cw-60' });
+        segGroup.appendChild(svgEl('circle', { cx: CX, cy: CY, r: rSeg, fill: 'none', stroke: '#A855F7', 'stroke-opacity': '0.82', 'stroke-width': '12', 'stroke-dasharray': `${purpleLen.toFixed(2)} ${(pairLen - purpleLen).toFixed(2)}` }));
+        segGroup.appendChild(svgEl('circle', { cx: CX, cy: CY, r: rSeg, fill: 'none', stroke: '#F59E0B', 'stroke-opacity': '0.86', 'stroke-width': '12', 'stroke-dasharray': `${goldLen.toFixed(2)} ${(pairLen - goldLen).toFixed(2)}`, 'stroke-dashoffset': (-(purpleLen + (pairLen - purpleLen - goldLen) / 2)).toFixed(2) }));
+        ringsLayer.appendChild(segGroup);
+
+        const purpleThinGroup = svgEl('g', { class: 'spin-cw-120' });
+        purpleThinGroup.appendChild(svgEl('circle', { cx: CX, cy: CY, r: (0.80 * D) / 2, fill: 'none', stroke: '#A855F7', 'stroke-width': '1', 'stroke-opacity': '0.55' }));
+        ringsLayer.appendChild(purpleThinGroup);
+
+        const rGreen = (0.66 * D) / 2;
+        const greenStep = (2 * Math.PI * rGreen) / 44;
+        const greenDashGroup = svgEl('g', { class: 'spin-ccw-45' });
+        greenDashGroup.appendChild(svgEl('circle', { cx: CX, cy: CY, r: rGreen, fill: 'none', stroke: '#3ED97E', 'stroke-width': '3', 'stroke-linecap': 'round', 'stroke-dasharray': `${(greenStep * 0.48).toFixed(2)} ${(greenStep * 0.52).toFixed(2)}` }));
+        ringsLayer.appendChild(greenDashGroup);
+
+        ringsLayer.appendChild(svgEl('circle', { cx: CX, cy: CY, r: (0.54 * D) / 2, fill: 'none', stroke: 'rgba(15, 23, 42, 0.14)', 'stroke-width': '1' }));
+
+        const spokesLayer = document.getElementById('spokesLayer');
+        const nodesLayer = document.getElementById('nodesLayer');
+        const R_NODE = R_OUTER + 42;
+        const R_LABEL = R_OUTER + 68;
+
+        ROLES.forEach((role, idx) => {
+          const rad = (role.angleDeg * Math.PI) / 180;
+          const cos = Math.cos(rad), sin = Math.sin(rad);
+          const outerX = CX + cos * R_OUTER, outerY = CY + sin * R_OUTER;
+          const nodeX = CX + cos * R_NODE, nodeY = CY + sin * R_NODE;
+
+          spokesLayer.appendChild(svgEl('line', { x1: outerX.toFixed(2), y1: outerY.toFixed(2), x2: nodeX.toFixed(2), y2: nodeY.toFixed(2), stroke: role.color, 'stroke-width': '1.4', 'stroke-opacity': '0.55', 'stroke-dasharray': '4 4' }));
+
+          const g = svgEl('g', {});
+          g.appendChild(svgEl('circle', { cx: nodeX.toFixed(2), cy: nodeY.toFixed(2), r: '13', fill: role.color, class: 'node-glow', style: `animation-delay:${(idx * 0.3).toFixed(1)}s;` }));
+          g.appendChild(svgEl('circle', { cx: nodeX.toFixed(2), cy: nodeY.toFixed(2), r: '6.5', fill: role.color, stroke: '#FFFFFF', 'stroke-width': '2', filter: 'url(#nodeGlowFilter)' }));
+          nodesLayer.appendChild(g);
+
+          let anchor = 'middle';
+          let lx = CX + cos * R_LABEL;
+          let ly = CY + sin * R_LABEL;
+          if (role.angleDeg === -90) ly = nodeY - 28;
+          else if (role.angleDeg === 90) ly = nodeY + 26;
+          else if (cos > 0.2) { anchor = 'start'; lx = nodeX + 20; ly = nodeY - 3; }
+          else if (cos < -0.2) { anchor = 'end'; lx = nodeX - 20; ly = nodeY - 3; }
+
+          const txt = svgEl('text', { x: lx.toFixed(2), y: ly.toFixed(2), 'text-anchor': anchor });
+          const t1 = svgEl('tspan', { x: lx.toFixed(2), dy: '0', class: 'role-label-name' });
+          t1.textContent = role.name;
+          const t2 = svgEl('tspan', { x: lx.toFixed(2), dy: '16', class: 'role-label-dim' });
+          t2.textContent = role.sub;
+          txt.appendChild(t1);
+          txt.appendChild(t2);
+          nodesLayer.appendChild(txt);
+        });
+      })();
+
+      // Build Overview Scattered Floating Cards (never grid/flex, tilted -12..+10, clipped edges, varied bobbing)
+      (function buildOverviewFloatingCards() {
+        const container = document.getElementById('orbitCardGroup');
+        /* v4 A07: 座標全部收返入 hero 界內（卡 170x95，留邊距）；mobile 用緊湊排位，唔照搬 desktop 浮動座標 */
+        const coordsDesktop = [
+          { left: '13%', top: '3%', rot: -9, anim: 'bobA', dur: '3.4s', delay: '0s' },
+          { left: '52%', top: '2%', rot: 7, anim: 'bobB', dur: '4.6s', delay: '-1.1s' },
+          { left: '71%', top: '17%', rot: 10, anim: 'bobC', dur: '5.2s', delay: '-2.2s' },
+          { left: '70%', top: '52%', rot: -6, anim: 'bobD', dur: '3.9s', delay: '-0.7s' },
+          { left: '50%', top: '74%', rot: 5, anim: 'bobA', dur: '4.9s', delay: '-1.8s' },
+          { left: '15%', top: '73%', rot: -11, anim: 'bobB', dur: '4.2s', delay: '-2.7s' },
+          { left: '2%', top: '48%', rot: 8, anim: 'bobC', dur: '5.5s', delay: '-0.4s' },
+          { left: '2%', top: '13%', rot: -12, anim: 'bobD', dur: '3.6s', delay: '-1.5s' }
+        ];
+        const coordsMobile = [
+          { left: '3%', top: '2%', rot: -6, anim: 'bobA', dur: '3.4s', delay: '0s' },
+          { left: '52%', top: '9%', rot: 6, anim: 'bobB', dur: '4.6s', delay: '-1.1s' },
+          { left: '3%', top: '27%', rot: 7, anim: 'bobC', dur: '5.2s', delay: '-2.2s' },
+          { left: '52%', top: '34%', rot: -5, anim: 'bobD', dur: '3.9s', delay: '-0.7s' },
+          { left: '3%', top: '52%', rot: 5, anim: 'bobA', dur: '4.9s', delay: '-1.8s' },
+          { left: '52%', top: '59%', rot: -8, anim: 'bobB', dur: '4.2s', delay: '-2.7s' },
+          { left: '3%', top: '73%', rot: 6, anim: 'bobC', dur: '5.5s', delay: '-0.4s' },
+          { left: '52%', top: '75%', rot: -9, anim: 'bobD', dur: '3.6s', delay: '-1.5s' }
+        ];
+        const coords = window.innerWidth <= 820 ? coordsMobile : coordsDesktop;
+
+        ROLES.forEach((role, i) => {
+          const c = coords[i];
+          const card = document.createElement('div');
+          card.className = 'floating-role-card';
+          card.style.setProperty('--role-color', role.color);
+          card.style.setProperty('--role-glow', role.glow);
+          card.style.left = c.left;
+          card.style.top = c.top;
+          card.style.transform = `rotate(${c.rot}deg)`;
+          card.style.animation = `${c.anim} ${c.dur} ease-in-out ${c.delay} infinite`;
+          card.innerHTML = `
+            <div class="frc-top">
+              <span class="frc-badge">${role.badge}</span>
+              <span class="frc-idx">0${i + 1}</span>
+            </div>
+            <div>
+              <div class="frc-name">${role.name}</div>
+              <div class="frc-sub">${role.sub}</div>
+            </div>
+            <div class="frc-status"><i></i>INTELLIGENCE READY</div>
+          `;
+          card.addEventListener('click', () => openRoleModal(role.id));
+          container.appendChild(card);
+        });
+      })();
+
+      // Render 4x2 grids for Overview & Agents
+      function renderRoleGrids() {
+        const html = ROLES.map(role => `
+          <button type="button" class="role-tile" data-open-role="${role.id}" style="--role-color:${role.color};--role-glow:${role.glow};">
+            <div class="role-sq-badge">${role.badge}</div>
+            <div class="role-tile-name">${role.name}</div>
+            <div class="role-tile-sub">${role.sub}</div>
+            <div class="role-tile-cta">VIEW INTELLIGENCE PROFILE →</div>
+          </button>
+        `).join('');
+
+        /* v3 fix 2 (SML): Overview 底部 Board Roster 已攞走（同上面浮動卡重覆），只 render Agents 頁 */
+        document.getElementById('agentsPageGrid').innerHTML = html;
+
+        document.querySelectorAll('[data-open-role]').forEach(btn => {
+          btn.addEventListener('click', () => openRoleModal(btn.dataset.openRole));
+        });
+      }
+
+      // Render Ask Step 01 Chips
+      function renderAskChips() {
+        const wrap = document.getElementById('askRoleChips');
+        wrap.innerHTML = ROLES.map(role => {
+          const on = appState.selectedRoleIds.includes(role.id);
+          return `
+            <button type="button" class="role-chip ${on ? 'is-on' : 'is-off'}" data-role-chip="${role.id}" style="--role-color:${role.color};--role-glow:${role.glow};">
+              <span class="chip-left">
+                <span class="chip-dot-badge">${role.badge}</span>
+                <span style="min-width:0;">
+                  <div class="chip-name">${role.name}</div>
+                  <div class="chip-sub">${role.sub}</div>
+                </span>
+              </span>
+              <span class="on-pill">${on ? 'ON' : 'OFF'}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.getElementById('selectedRolesSummary').textContent = `已選 ${appState.selectedRoleIds.length} / 8 位角色`;
+
+        wrap.querySelectorAll('[data-role-chip]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (appState.isRunning) return;
+            const id = btn.dataset.roleChip;
+            if (appState.selectedRoleIds.includes(id)) {
+              appState.selectedRoleIds = appState.selectedRoleIds.filter(x => x !== id);
+            } else {
+              appState.selectedRoleIds.push(id);
+            }
+            renderAskChips();
+          });
+        });
+      }
+
+      // Render Result Dimensions
+      function renderResultDimensions() {
+        const list = document.getElementById('resultDimensionsList');
+        list.innerHTML = SAMPLE_DIMENSIONS.map(d => `
+          <div class="dim-row">
+            <div style="font-family:var(--font-display);font-weight:700;color:var(--ink);">${d.name}</div>
+            <div style="font-family:var(--font-display);font-weight:700;color:var(--primary);">${d.score} / 100</div>
+            <div style="color:var(--ink-muted);">${d.reason}</div>
+            <div style="text-align:right;"><span class="evidence-badge">${d.grade}</span></div>
+          </div>
+        `).join('');
+      }
+
+      // Modal
+      function openRoleModal(id) {
+        const role = ROLES.find(r => r.id === id) || ROLES[0];
+        const badge = document.getElementById('modalRoleBadge');
+        badge.textContent = role.badge;
+        badge.style.background = role.color;
+        badge.style.boxShadow = `0 8px 18px -6px ${role.glow}`;
+        document.getElementById('modalRoleSub').textContent = role.sub;
+        document.getElementById('modalRoleTitle').textContent = role.name;
+        document.getElementById('modalRoleIntro').textContent = role.intro;
+        document.getElementById('roleModal').classList.add('open');
+      }
+
+      document.getElementById('closeModalBtn').addEventListener('click', () => {
+        document.getElementById('roleModal').classList.remove('open');
+      });
+      document.getElementById('roleModal').addEventListener('click', (e) => {
+        if (e.target.id === 'roleModal') e.target.classList.remove('open');
+      });
+
+      // Navigation
+      function goLanding() {
+        document.getElementById('view-workspace').classList.remove('active');
+        document.getElementById('view-landing').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function goWorkspace(tab) {
+        appState.activeWorkspaceTab = tab;
+        document.getElementById('view-landing').classList.remove('active');
+        document.getElementById('view-workspace').classList.add('active');
+
+        const meta = {
+          overview: { bc: 'CRFX AI BOARD ROOM / CONTROL ROOM', title: '董事會控制台' },
+          ask: { bc: 'CRFX AI BOARD ROOM / ASK', title: '提出 Idea 開會' },
+          live: { bc: 'CRFX AI BOARD ROOM / LIVE', title: '評審進行中' },
+          agents: { bc: 'CRFX AI BOARD ROOM / AGENTS', title: 'AI Agents 評審團' },
+          result: { bc: 'CRFX AI BOARD ROOM / RESULT', title: '評審結論報告' }
+        };
+        const m = meta[tab] || meta.overview;
+        document.getElementById('wsBreadcrumb').textContent = m.bc;
+        document.getElementById('wsTitle').textContent = m.title;
+
+        ['overview', 'ask', 'live', 'agents', 'result'].forEach(key => {
+          document.getElementById(`ws-${key}`).style.display = key === tab ? 'block' : 'none';
+        });
+
+        /* v3 fix 4 (SML): 轉 view 一律返頁頂 — Result/新頁唔再「跌落底」 */
+        window.scrollTo(0, 0);
+
+        const navKey = tab === 'live' ? 'ask' : tab;
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.ws === navKey);
+        });
+        /* v4 A06: mobile tab bar 同步 active */
+        document.querySelectorAll('[data-ws-m]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.wsM === navKey);
+        });
+      }
+
+      document.querySelectorAll('[data-nav="landing"]').forEach(el => el.addEventListener('click', goLanding));
+      document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => goWorkspace(btn.dataset.ws)));
+      document.querySelectorAll('[data-ws-m]').forEach(btn => btn.addEventListener('click', () => goWorkspace(btn.dataset.wsM)));
+      document.querySelectorAll('[data-ws-jump]').forEach(btn => btn.addEventListener('click', () => goWorkspace(btn.dataset.wsJump)));
+
+      document.getElementById('ctaStart').addEventListener('click', () => goWorkspace('overview'));
+      document.getElementById('ctaHow').addEventListener('click', () => goWorkspace('agents'));
+      document.getElementById('infoBtn').addEventListener('click', () => showToast('CRFX AI Board Room · 8 位固定角色已就緒'));
+      document.getElementById('bellBtn').addEventListener('click', () => showToast('Panel Online：免費單輪評審可使用'));
+      document.getElementById('overviewStartBtn').addEventListener('click', () => goWorkspace('ask'));
+      document.getElementById('overviewAgentsBtn').addEventListener('click', () => goWorkspace('agents'));
+
+      // Ask controls
+      document.getElementById('selectAllBtn').addEventListener('click', () => {
+        if (appState.isRunning) return;
+        appState.selectedRoleIds = ROLES.map(r => r.id);
+        renderAskChips();
+      });
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        if (appState.isRunning) return;
+        appState.selectedRoleIds = [];
+        renderAskChips();
+      });
+
+      const ctxBtn = document.getElementById('contextToggleBtn');
+      ctxBtn.addEventListener('click', () => {
+        appState.contextEnabled = !appState.contextEnabled;
+        ctxBtn.classList.toggle('active', appState.contextEnabled);
+        ctxBtn.setAttribute('aria-pressed', String(appState.contextEnabled));
+        document.getElementById('contextBox').style.display = appState.contextEnabled ? 'block' : 'none';
+      });
+
+      const qInput = document.getElementById('askQuestionInput');
+      const charCounter = document.getElementById('charCounter');
+      qInput.addEventListener('input', () => {
+        charCounter.textContent = `${qInput.value.length}/2000`;
+      });
+
+      document.querySelectorAll('.example-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          qInput.value = chip.dataset.example;
+          charCounter.textContent = `${qInput.value.length}/2000`;
+        });
+      });
+
+      // Mini Orbit for Analyzing State (scaled ring system + single active node + green tick on completed)
+      function renderMiniOrbit(participants, activeId, completedIds) {
+        const ringsLayer = document.getElementById('miniRingsLayer');
+        ringsLayer.innerHTML = '';
+        ringsLayer.appendChild(svgEl('circle', { cx: 200, cy: 160, r: 124, fill: 'none', stroke: '#2F72F6', 'stroke-width': '1.2', 'stroke-opacity': '0.45' }));
+        const seg = svgEl('g', { class: 'spin-cw-60', style: 'transform-origin:200px 160px;' });
+        seg.appendChild(svgEl('circle', { cx: 200, cy: 160, r: 108, fill: 'none', stroke: '#A855F7', 'stroke-width': '7', 'stroke-dasharray': '26 16', 'stroke-opacity': '0.6' }));
+        ringsLayer.appendChild(seg);
+        const green = svgEl('g', { class: 'spin-ccw-45', style: 'transform-origin:200px 160px;' });
+        green.appendChild(svgEl('circle', { cx: 200, cy: 160, r: 82, fill: 'none', stroke: '#3ED97E', 'stroke-width': '2.5', 'stroke-dasharray': '6 8', 'stroke-opacity': '0.75' }));
+        ringsLayer.appendChild(green);
+
+        const nodesLayer = document.getElementById('miniNodesLayer');
+        nodesLayer.innerHTML = '';
+        const count = participants.length || 1;
+        participants.forEach((role, idx) => {
+          const rad = ((idx / count) * 360 - 90) * Math.PI / 180;
+          const x = 200 + Math.cos(rad) * 124;
+          const y = 160 + Math.sin(rad) * 124;
+          const isActive = role.id === activeId;
+          const isDone = completedIds.has(role.id);
+
+          const g = svgEl('g', {
+            class: `orbit-node-group ${isActive ? 'active-node' : (isDone ? '' : 'dimmed')}`
+          });
+          if (isActive) {
+            g.appendChild(svgEl('circle', { cx: x, cy: y, r: 19, fill: role.color, opacity: '0.28' }));
+          }
+          g.appendChild(svgEl('circle', {
+            cx: x,
+            cy: y,
+            r: 13,
+            fill: isDone ? '#10B981' : role.color,
+            stroke: '#FFFFFF',
+            'stroke-width': '2'
+          }));
+          const txt = svgEl('text', {
+            x: x,
+            y: y + 3.5,
+            'text-anchor': 'middle',
+            fill: '#FFFFFF',
+            'font-family': 'Space Grotesk, sans-serif',
+            'font-size': '8.5',
+            'font-weight': '700'
+          });
+          txt.textContent = isDone ? '✓' : role.badge;
+          g.appendChild(txt);
+          nodesLayer.appendChild(g);
+        });
+      }
+
+      // Deterministic step-driven execution (progress & feed only update on real step completion)
+      document.getElementById('activateBoardBtn').addEventListener('click', () => {
+        if (appState.isRunning) return;
+        const participants = ROLES.filter(r => appState.selectedRoleIds.includes(r.id));
+        if (participants.length === 0) {
+          showToast('請至少揀 1 位角色開會');
+          return;
+        }
+
+        const qText = qInput.value.trim() || '香港小型零售店 WhatsApp 預約與售後跟進 SaaS，月費 $299，值唔值得做？';
+        appState.question = qText;
+        document.getElementById('resultQuestionTitle').textContent = qText;
+
+        appState.isRunning = true;
+        const panel = document.getElementById('analyzePanel');
+        const checklist = document.getElementById('stepChecklist');
+        const feed = document.getElementById('activityFeed');
+        const fill = document.getElementById('analyzeProgressFill');
+        const pctLabel = document.getElementById('analyzePctLabel');
+        const jumpRow = document.getElementById('resultJumpRow');
+
+        panel.classList.add('active');
+        jumpRow.style.display = 'none';
+        /* v3 fix 3 (SML): Activate 即開獨立 Live 頁，唔喺 Ask 版底續 */
+        goWorkspace('live');
+        feed.innerHTML = '';
+
+        const totalSteps = participants.length;
+        const completedIds = new Set();
+
+        checklist.innerHTML = participants.map((r, idx) => `
+          <div id="step-row-${r.id}" class="check-row">
+            <span><strong>0${idx + 1}</strong> · ${r.name}（${r.sub}）</span>
+            <span id="step-state-${r.id}" style="font-size:11.5px;font-weight:700;color:var(--ink-subtle);">待命</span>
+          </div>
+        `).join('');
+
+        fill.style.width = '0%';
+        pctLabel.textContent = '0%';
+        document.getElementById('analyzeStatusTitle').textContent = '單輪評審進行中';
+
+        let stepIdx = 0;
+
+        function runNextStep() {
+          if (stepIdx >= totalSteps) {
+            appState.isRunning = false;
+            document.getElementById('analyzeStatusTitle').textContent = '評審步驟已完成';
+            document.getElementById('miniActiveLabel').textContent = 'DONE';
+            document.getElementById('miniCurrentRoleText').textContent = '全部已選角色已完成單輪評審';
+            renderMiniOrbit(participants, null, completedIds);
+            jumpRow.style.display = 'block';
+            return;
+          }
+
+          const current = participants[stepIdx];
+          const rowEl = document.getElementById(`step-row-${current.id}`);
+          const stateEl = document.getElementById(`step-state-${current.id}`);
+          rowEl.classList.add('running');
+          stateEl.textContent = '進行中';
+          stateEl.style.color = 'var(--primary)';
+
+          document.getElementById('miniActiveLabel').textContent = current.badge;
+          document.getElementById('miniCurrentRoleText').textContent = `現正發言：${current.name}（${current.sub}）`;
+          renderMiniOrbit(participants, current.id, completedIds);
+
+          setTimeout(() => {
+            completedIds.add(current.id);
+            rowEl.classList.remove('running');
+            rowEl.classList.add('done');
+            stateEl.textContent = '✓ 已完成';
+            stateEl.style.color = '#059669';
+
+            const doneCount = completedIds.size;
+            const pct = Math.round((doneCount / totalSteps) * 100);
+            fill.style.width = `${pct}%`;
+            pctLabel.textContent = `${pct}%`;
+
+            const line = document.createElement('div');
+            line.innerHTML = `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${current.color};margin-right:6px;"></span><strong>${current.name}</strong> 完成「${current.sub}」評核。`;
+            feed.appendChild(line);
+            feed.scrollTop = feed.scrollHeight;
+
+            stepIdx += 1;
+            runNextStep();
+          }, 650);
+        }
+
+        runNextStep();
+      });
+
+      document.getElementById('liveBackBtn').addEventListener('click', () => {
+        if (appState.isRunning) { showToast('評審進行中，完成後先離開'); return; }
+        goWorkspace('ask');
+      });
+
+      document.getElementById('viewResultBtn').addEventListener('click', () => goWorkspace('result'));
+
+      // Initial render
+      renderRoleGrids();
+      renderAskChips();
+      renderResultDimensions();
+      renderMiniOrbit(ROLES, null, new Set());
+    })();
+  </script>
+</body>
+</html>
