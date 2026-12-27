@@ -45,3 +45,9 @@
 - Contacts 新 layout 已照 SML × Gemini 夾嗰套改好（live 現行版：左樹 GROUP+LISTS/SEGMENTS、工具列 Manage properties/Import CSV/Create contact、Contact/Channels/Tags/Status/Last Active 表、右 Quick Add/Import rail）
 - Wireframe v3 → hi-fi 線煞停，唔照第 31 輪 brief 重砌；v2/v3 留檔做對帳材料
 - 等 Design 對帳（新 Gemini 對話 + live 現行版 vs brief）結果：已做到剔走，淨返真未有先做
+
+## 對帳完成（2026-12-27 13:24）
+- 對帳全文：Zion `1nXRJokzqSr1d0cURHfumld4hxKlhLIHh`（contacts-reconciliation-20261227.md)
+- SML × Gemini 定案嗰套已覆蓋 brief 大部分 → Step 1 換骨作廢；wireframe v2/v3（14 欄/RC 批次列等）同定案衝突，唔用，泊住留 record
+- 淨返細項（等 Design 細 brief 先開工）：Manage Properties 欄位頁（照 R05)、Advanced filters 條件 builder（接 N12、UI 合約先）
+- 詳情互動/批次清單等 SML 定；Step 3 接線歸生產線
