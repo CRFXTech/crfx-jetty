@@ -16,3 +16,11 @@
 - R1 橫額取代 v1 條 review 註解帶；R2 主卡行先、脈搏列跟後；R3 連號狀態入 checklist 第 1 步文字、Automation Off 入第 4 步文字；R4 Waiting for you 卡摺入脈搏列（未覆格直入 Inbox）、Preview 卡保留並排 checklist；R5 捷徑改六模組 + 全頁長截圖入 record（Zion ben-zun-00-dashboard-revised-v2-full.png）
 - QA：1440 闊全頁渲染無 overflow（sw=cw=1440）
 - 狀態：交 Design 再驗
+
+## v3（2026-12-27，SML review 4 點視覺修正，以 v2 格局為底）
+1. 主色返品牌藍 #2f72f6（CTA/STEP pill/連結）；狀態改小圓點（綠 Connected、琥珀 In progress、綠 Done），冇成粒掣染色
+2. 卡片一律純白 + 1px 淺灰線，cream tint 全刪（主卡、橫額）
+3. 主卡右示意圖改灰階細線 wireframe + skeleton bar，只 Replied 留微藍
+4. 標題 workspace 名標明動態變數 {{workspace_name}}
+- 結構同 v2 一致（R1–R5 冇郁）；QA 1440 全頁無 overflow
+- 狀態：交 Design 核對 4 點 → SML 睇版
