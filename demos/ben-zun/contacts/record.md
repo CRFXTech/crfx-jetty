@@ -15,3 +15,7 @@
 - Contacts 修版改新流程：**先 wireframe 俾 SML 拍板，拍咗先套 token 起 hi-fi**
 - v1 hi-fi 係舊次序產物 — 唔刪，留做之後 hi-fi 既底稿參考；眼前交付 = wireframe 先行
 - Wireframe v1：灰階線框，三畫面（清單／空態／Manage properties【未驗】）+ 每畫面 flow 行 + 拍板點 4 項；狀態：交 Design → SML 拍板
+
+## Design 驗收（2026-12-27 12:14）
+- v1 hi-fi：結構 PASS，做內部草稿（唔直接上 SML）；wireframe 已出（見上），SML 拍咗先返嚟對 v1 做 hi-fi 準版
+- Hi-fi 嗰轉先執 2 點（記低，唔使即改）：① View 3 Drawer 提示框米黃底撞 Token Lock → 改全域共用 Alert 底色 ② View 1 主區頁頭「GROUPS／Contacts」同左欄標題重複 → 主區頁頭改用揀中既 group/list 名
