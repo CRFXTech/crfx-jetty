@@ -43,3 +43,14 @@
 - v1 嗰個係自創標誌（藍紫漸變方磚 + 旋轉方框線），已成個撤走，冇改兩改當數
 - 用既 master：正本庫 `crfx-mark-black.svg`（~/workspace/crfx-branding/brand-materials/logo/svg/）— 049 係 light theme（canvas #F6F8FC），跟「跟底色轉版本」規矩用淺底 mark 版，唔用黑色方磚、唔加底框/漸變/陰影；demo 自包含需要，正本 SVG 原文 inline（幾何一字不改，第二處 mask id 改 m2 防撞名）
 - 狀態：等 SML 睇 v2
+
+## v3（2026-12-27 23:4x）— SML 親測 layout 4 格修正
+SML 原話（desktop 親測 v2）：「layout 問題, 我返到去, 試 desktop 就遇到問題喇」／總評：「依家有啲簡單, 沒有諗細節. ui/ux 可以再好啲.」
+1. 「left menu, 要 keep 位, 唔應該跌落去」→ sidebar 由 sticky 改 position:fixed（left/top/100dvh)，主區 margin-left 230px 讓位；≤820px 照舊隱藏 + margin 歸零。截圖驗證：碌落去 sidebar 紋風不動
+2. 「overview page, 的下面, 要攞走. 重覆左.」→ Overview 底部 Board Roster 成員格成截刪除（同上面浮動卡重覆）；JS render 改只 render Agents 頁格
+3. 「Step4, start boardroom 後, 要開新頁, 唔係跌落底」→ 評審進度搬去獨立 Live view（ws-live)：Activate 即跳新頁（breadcrumb LIVE／標題「評審進行中」／Ask nav 保持高亮），加「← 返回 Ask」掣（進行中㩒會提示等完成）；Ask 頁 Step 04 之後冇嘢
+4. 「result page, 相同問題.」→ 同源問題：轉 view 冇 reset scroll。goWorkspace 一律 window.scrollTo(0,0)，Result 開頁即喺頁頂
+- QA 清單對應編號：待 QA 總部全面 audit 清單到再對（本 4 格係 SML 點名格，先行修正）
+- 自驗：CDP 全流程實測（Landing→Overview 碌頁→Ask→Activate→Live 25% 進行中→Result 頁頂）5 張截圖；中途捉到自己移位時食咗一個 </div> 令 panels 嵌套，已修 + div 深度逐格驗返（全 panel depth=1)
+- intake/報告 funnel 兩格（free 反對句、gate 渠道）SML 未拍，冇撈入呢版
+- 狀態：交 QA 總部 retest，過晒先俾 SML 再睇
