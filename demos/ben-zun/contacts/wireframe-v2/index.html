@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Contacts 重做 — Wireframe v2（respond.io 主骨）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,sans-serif; background:#eceff3; color:#3c4654; padding:26px; }
+  h1 { font-size:19px; color:#1c2430; margin-bottom:4px; }
+  .sub { font-size:13px; color:#8a94a3; margin-bottom:18px; line-height:1.7; max-width:1100px; }
+  .wf-label { display:inline-block; background:#3c4654; color:#fff; font-size:11px; font-weight:700; letter-spacing:.05em; border-radius:6px; padding:3px 10px; margin:20px 0 10px; }
+  .ev { display:inline-block; border:1.5px solid #3c4654; border-radius:99px; padding:0 8px; font-size:10.5px; font-weight:700; margin-left:8px; vertical-align:2px; }
+  .ev.gen { border-style:dashed; color:#8a94a3; border-color:#9aa3b0; }
+  .frame { background:#fff; border:1.5px solid #9aa3b0; border-radius:6px; }
+  .bar { height:9px; background:#d9dee6; border-radius:3px; margin:6px 0; }
+  .bar.short { width:55%; } .bar.mid { width:75%; }
+  .btn { display:inline-block; border:1.5px solid #3c4654; border-radius:4px; padding:5px 13px; font-size:12px; font-weight:700; color:#1c2430; background:#fff; }
+  .btn.main { background:#3c4654; color:#fff; }
+  .chip { display:inline-block; border:1.5px solid #9aa3b0; border-radius:99px; padding:1px 9px; font-size:11px; margin:2px 3px 2px 0; background:#fff; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { border-right:1px solid #c3cad3; border-bottom:1px solid #c3cad3; padding:8px 10px; text-align:left; }
+  th:last-child, td:last-child { border-right:none; }
+  th { background:#eef0f3; position:sticky; }
+  .flow { background:#fff; border:1.5px dashed #9aa3b0; border-radius:6px; padding:12px 16px; font-size:12.5px; margin-top:10px; line-height:1.9; }
+  .note { font-size:12px; color:#8a94a3; margin-top:8px; line-height:1.7; max-width:1100px; }
+  .sect { font-size:11px; font-weight:700; letter-spacing:.05em; color:#1c2430; border-bottom:1.5px solid #9aa3b0; padding-bottom:4px; margin:14px 0 8px; }
+</style>
+</head>
+<body>
+  <h1>Contacts 重做 — Low-fi Wireframe v2（respond.io 主骨）</h1>
+  <div class="sub">主骨 = respond.io（清單/詳情分層、欄位 Schema 粒度、獨立欄位管理入口）；工具列節奏借 SleekFlow；表格/Badge 用全 Console 共用組件。證據級別逐格標：<span class="ev">實證 R05</span> = respond.io 真截圖有據；<span class="ev gen">一般認識・待補影</span> = 研究庫欠 respond.io Contacts 清單頁截圖（Step 0 補影中），欄序/批次密度未定稿，唔估住落死。</div>
+
+  <span class="wf-label">畫面 1 — 清單頁 + 右側 Detail Drawer</span><span class="ev gen">一般認識・待補影</span>
+  <div class="frame" style="display:flex">
+    <div style="flex:1;padding:0">
+      <div style="display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1.5px solid #9aa3b0">
+        <div style="flex:1;border:1.5px solid #9aa3b0;border-radius:4px;padding:7px 12px;font-size:12px">單一 Filter / Search Bar（搜尋 + 篩選條件同一條；篩選接 N12 Segment 條件預覽 — UI 合約 + 空狀態，唔放假數據）</div>
+        <span class="btn">Manage Properties（表頭入口・唔收埋）</span>
+        <span class="btn main">+ Add Contact</span>
+      </div>
+      <div style="padding:7px 12px;font-size:12px;border-bottom:1px solid #c3cad3;background:#f7f8fa">批次列（勾選後先出）：已選 N 項 ｜ Add to List ｜ Add Tag ｜ Export ｜ ⋯</div>
+      <table>
+        <tr><th style="width:32px">☐</th><th>名（主欄）⇅</th><th>渠道身份</th><th>標籤</th><th>Lifecycle</th><th>最近互動 ⇅</th></tr>
+        <tr><td>☐</td><td><div class="bar mid"></div></td><td>WhatsApp +852…</td><td><span class="chip">tag</span></td><td>◉ 階段</td><td><div class="bar short"></div></td></tr>
+        <tr><td>☐</td><td><div class="bar mid"></div></td><td>WhatsApp +852…</td><td><span class="chip">tag</span><span class="chip">tag</span></td><td>◉ 階段</td><td><div class="bar short"></div></td></tr>
+        <tr><td>☐</td><td><div class="bar mid"></div></td><td>FB / IG</td><td>—</td><td>◉ 階段</td><td><div class="bar short"></div></td></tr>
+      </table>
+      <div class="note" style="padding:8px 12px">企業級主表：固定表頭、欄間 1px 直分隔、冇浮卡。欄序同批次密度【待補影定稿】— 補到 respond.io 清單頁真截圖先鎖。</div>
+    </div>
+    <div style="width:330px;flex:none;border-left:1.5px solid #9aa3b0;padding:14px;background:#fbfcfd">
+      <div style="font-weight:700;color:#1c2430;font-size:13px">Contact Detail Drawer（右側滑出・唔跳頁）<span class="ev">實證 R05 分區</span></div>
+      <div class="sect">1 · CORE IDENTITY</div>
+      <div class="bar mid"></div><div class="bar short"></div>
+      <div class="sect">2 · 渠道身份 MAP</div>
+      <div style="font-size:12px">WhatsApp — 已連 ｜ Facebook — 未連 ｜ Instagram — 未連（每渠道一行身份對應）</div>
+      <div class="sect">3 · CUSTOM PROPERTIES</div>
+      <div style="font-size:12px">逐欄位列：Name／Field ID／Description／Type（跟 R05 Schema 粒度）</div>
+      <div class="bar mid"></div><div class="bar short"></div>
+      <div class="sect">4 · ACTIVITY</div>
+      <div class="bar mid"></div><div class="bar short"></div>
+      <div style="margin-top:12px"><span class="btn main">Edit</span> <span class="btn">Open in Inbox</span></div>
+    </div>
+  </div>
+  <div class="flow"><b>Flow：</b>Filter/Search Bar 篩 → 表格勾選出批次列 → 㩒行右側開 Drawer（唔跳頁）→ Drawer 內 Edit → 返清單（狀態保留）｜表頭 Manage Properties → 畫面 3</div>
+
+  <span class="wf-label">畫面 2 — 空狀態（篩選無結果／零聯絡人）</span><span class="ev gen">一般認識・待補影</span>
+  <div class="frame" style="padding:34px;text-align:center">
+    <div style="font-weight:700;color:#1c2430">No contacts match</div>
+    <div style="font-size:12px;color:#8a94a3;margin:5px 0 14px">篩選狀態：條件預覽顯示「未揀條件」空狀態（N12 UI 合約，唔放假 segment）</div>
+    <span class="btn">Clear filters</span> <span class="btn main">+ Add Contact</span> <span class="btn">Import</span>
+  </div>
+
+  <span class="wf-label">畫面 3 — MANAGE PROPERTIES（Contact Fields）</span><span class="ev">實證 R05</span>
+  <div class="frame" style="padding:0">
+    <div style="display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1.5px solid #9aa3b0">
+      <span class="btn main">+ Add Custom Field</span>
+      <span class="btn">Customize View</span>
+      <div style="flex:1"></div>
+      <div style="border:1.5px solid #9aa3b0;border-radius:4px;padding:6px 12px;font-size:12px;width:230px">🔍 Search Contact fields</div>
+    </div>
+    <table>
+      <tr><th>Name ⇅</th><th>Field ID ⇅</th><th>Description ⇅</th><th>Type ⇅</th><th>Visibility ⇅</th><th>Date Added ⇅</th><th style="width:60px">Actions</th></tr>
+      <tr><td>Tags</td><td>tags</td><td>N/A</td><td>MultiValue</td><td>Always show</td><td>—</td><td>⋯</td></tr>
+      <tr><td>Phone Number</td><td>phone</td><td>—</td><td>Phone</td><td>Always show</td><td>—</td><td>⋯</td></tr>
+      <tr><td>Email Address</td><td>email</td><td>—</td><td>Email</td><td>Always show</td><td>—</td><td>⋯</td></tr>
+      <tr><td>Country</td><td>countryCode</td><td>—</td><td>Text</td><td>Always show</td><td>—</td><td>⋯</td></tr>
+    </table>
+    <div style="padding:12px;border-top:1.5px solid #9aa3b0;display:flex;gap:16px;align-items:flex-start">
+      <div style="flex:1;border:1.5px solid #9aa3b0;border-radius:6px;padding:12px;background:#fbfcfd">
+        <div style="font-weight:700;color:#1c2430;font-size:12.5px;margin-bottom:8px">Add Custom Field 彈窗（R05 實證形態）</div>
+        <div style="font-size:12px;line-height:2">Name［ ］<br>Field ID［ ］<br>Description (Optional)［ ］<br>Type［ Text ▾ ］<br><span class="btn">Cancel</span> <span class="btn main">Add</span></div>
+      </div>
+      <div class="note" style="flex:1">入口跟 R05：Workspace settings 樹入面有獨立「Contact fields」入口；我哋嗰邊同時放表頭入口（brief 定）。呢面同 Data 區共用同一套 Field Schema 底，唔分叉。</div>
+    </div>
+  </div>
+  <div class="flow"><b>Flow：</b>清單表頭 Manage Properties → 欄位表 → + Add Custom Field 彈窗（Name/Field ID/Description/Type）→ 返欄位表；Customize View = 自訂視圖（邊啲欄顯示）</div>
+
+  <div class="note" style="margin-top:16px"><b>拍板點：</b>①主骨換 respond.io 分層（清單 + 右 Drawer 唔跳頁）②Manage Properties 雙入口（表頭 + 設定樹）③詳情四分區 ④清單欄序/批次密度等補影到先定稿（而家唔鎖死）。SML 拍咗先套 Token 起 hi-fi；hi-fi 出圖後 Design 會拎 respond.io 真截圖逐格並排對。</div>
+</body>
+</html>

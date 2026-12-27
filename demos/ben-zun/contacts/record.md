@@ -29,3 +29,9 @@
 - SML 原話：「你個版本根本未有改到，同舊的一樣。你比較一下 respond.io 佢地的樣，差好多！」
 - wireframe v1 + hi-fi v1 唔再係候選版（留檔做調查對照，唔刪）
 - 事實交代已出（三格：貨分工／改法問題／冇跟 respond.io 實樣對）；重做等 PM 調查 + Design 重做 brief，主底改用 respond.io 實樣
+
+## 重做（2026-12-27 13:12 brief：respond.io 主骨）
+- Brief 正本：Zion Gen-Packs `11NH7LiA3X_OuKxMZmp_5x2WzvxyxNqFT`；骨 = 海獺師傅第 31 輪判讀
+- Wireframe v2：主骨 respond.io（單一 Filter/Search Bar + 企業級主表 + 右 Detail Drawer 唔跳頁 + Manage Properties 表頭入口 + 詳情四分區）；證據級別逐格標（R05 實證 vs 一般認識・待補影）；清單欄序/批次密度唔估，等 Step 0 補影
+- 驗收加硬：hi-fi 後 Design 拎 respond.io 真截圖逐格並排對
+- 狀態：交 Design 驗 → SML 拍 → 先套皮
