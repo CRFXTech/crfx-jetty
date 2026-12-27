@@ -36,3 +36,10 @@
 ## 交貨紀錄
 
 - 2026-12-27 00:22–00:45：回收 code 入 Zion + Round 3 生成 + H1–H13 渲染 QA（1440 闊截圖 6 張：Landing/Overview/Ask/Agents/Result/modal）+ 上 demo site v1 + Zion 正本
+
+## v2（2026-12-27）— Logo 更換
+- SML comment 原話：「改番我地公司logo」（睇 v1 demo 後俾）
+- 改既位（3 處）：① Landing topbar 品牌位 ② 內頁 sidebar 品牌位 ③ favicon（v1 冇，v2 新增）
+- v1 嗰個係自創標誌（藍紫漸變方磚 + 旋轉方框線），已成個撤走，冇改兩改當數
+- 用既 master：正本庫 `crfx-mark-black.svg`（~/workspace/crfx-branding/brand-materials/logo/svg/）— 049 係 light theme（canvas #F6F8FC），跟「跟底色轉版本」規矩用淺底 mark 版，唔用黑色方磚、唔加底框/漸變/陰影；demo 自包含需要，正本 SVG 原文 inline（幾何一字不改，第二處 mask id 改 m2 防撞名）
+- 狀態：等 SML 睇 v2
