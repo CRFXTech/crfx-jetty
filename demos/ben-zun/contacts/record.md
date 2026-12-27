@@ -51,3 +51,8 @@
 - SML × Gemini 定案嗰套已覆蓋 brief 大部分 → Step 1 換骨作廢；wireframe v2/v3（14 欄/RC 批次列等）同定案衝突，唔用，泊住留 record
 - 淨返細項（等 Design 細 brief 先開工）：Manage Properties 欄位頁（照 R05)、Advanced filters 條件 builder（接 N12、UI 合約先）
 - 詳情互動/批次清單等 SML 定；Step 3 接線歸生產線
+
+## 對帳更正（2026-12-27 13:24 補影實證）
+- 殼已 live（A9 收口），但 Contacts 內容區仍係舊卡片式 — 定案嗰套未入 live（更正 13:20 嗰句既理解）
+- 淨返既工 = 生產線照定案 mockup（SML × Gemini 嗰張）起版：分組欄/工具列/7 欄表/右 rail；兔哥唔使再畫 mockup，唔照 brief/RC 出圖
+- Design 照定案驗收
