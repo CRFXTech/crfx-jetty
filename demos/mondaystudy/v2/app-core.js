@@ -122,7 +122,7 @@
         },
         {
           id: 'c2', contactId: '612259810', name: 'Miu Chan', initials: 'MC', tone: 'green',
-          phone: '+852 9123 4567', email: 'miu@example.com', country: 'Hong Kong', language: 'Cantonese',
+          phone: '+852 9111 1111', email: 'miu@example.com', country: 'Hong Kong', language: 'Cantonese',
           channel: 'WhatsApp', stage: 'Hot Lead', assignee: 'Samuel Lai', status: 'open',
           windowClosed: false, collaborators: ['John Lai'], tags: ['vip', 'hk-retail'], unread: 0, replied: true,
           lastTime: '10:01', lastTs: 7, openSinceHrs: 4, workflow: { name: 'Lead Routing WF', status: 'Running' },
@@ -160,7 +160,7 @@
         },
         {
           id: 'c5', contactId: '612259944', name: 'Mia Wong', initials: 'MW', tone: 'green',
-          phone: '+852 9876 5432', email: 'mia@example.com', country: 'Hong Kong', language: 'Cantonese',
+          phone: '+852 9111 1111', email: 'mia@example.com', country: 'Hong Kong', language: 'Cantonese',
           channel: 'WhatsApp', stage: 'Payment', assignee: 'John Lai', status: 'open',
           windowClosed: false, collaborators: ['Samuel Lai'], tags: ['vip', 'hk-retail'], unread: 0, replied: true,
           lastTime: 'Yesterday', lastTs: 4, openSinceHrs: 22, workflow: { name: 'FPS Verification', status: 'Running' },
@@ -173,7 +173,7 @@
         },
         {
           id: 'c6', contactId: '612259950', name: 'Samuel Lai', initials: 'SL', tone: 'dark',
-          phone: '+852 9021 4507', email: 'samuel.lai@crufex.com', country: 'Hong Kong', language: 'Cantonese / English',
+          phone: '+852 9111 1111', email: 'samuel.lai@crufex.com', country: 'Hong Kong', language: 'Cantonese / English',
           channel: 'Instagram', stage: 'Customer', assignee: 'Samuel Lai', status: 'open',
           windowClosed: false, collaborators: [], tags: ['livefire-test', 'vip'], unread: 3, replied: false,
           lastTime: 'Thu', lastTs: 3, openSinceHrs: 50, workflow: { name: 'LiveFire WF Test', status: 'Completed' },
@@ -185,7 +185,7 @@
         },
         {
           id: 'c7', contactId: '612259960', name: '295636...6868', initials: '?', tone: 'blue',
-          phone: '+852 2956 3686', email: '', country: 'Hong Kong', language: 'Cantonese',
+          phone: '+852 9111 1111', email: '', country: 'Hong Kong', language: 'Cantonese',
           channel: 'Facebook', stage: 'Cold Lead', assignee: 'Mia Chan', status: 'open',
           windowClosed: false, collaborators: ['John Lai'], tags: ['promo-dec'], unread: 2, replied: false,
           lastTime: 'Thu', lastTs: 2, openSinceHrs: 72, workflow: { name: 'Idle Follow-up', status: 'Idle' },
@@ -196,8 +196,8 @@
           activities: [{ group: 'Lifecycle', text: 'Moved to Cold Lead', time: 'Thu, 11:25' }]
         },
         {
-          id: 'c8', contactId: '612259990', name: '+85270000099', initials: '?', tone: 'green',
-          phone: '+852 7000 0099', email: '', country: 'Hong Kong', language: 'Cantonese',
+          id: 'c8', contactId: '612259990', name: '+85291111111', initials: '?', tone: 'green',
+          phone: '+852 9111 1111', email: '', country: 'Hong Kong', language: 'Cantonese',
           channel: 'WhatsApp', stage: 'New Lead', assignee: 'Unassigned', status: 'open',
           windowClosed: false, collaborators: [], tags: ['qa-test'], unread: 1, replied: false,
           lastTime: 'Thu', lastTs: 1, openSinceHrs: 96, workflow: { name: 'QA Timeout Check', status: 'Running' },
@@ -285,7 +285,7 @@
           segment: 'All Opted-in', recipients: 410, totalMsgs: 410,
           pace: 'Gradual (40/min)', sentBy: 'Samuel Lai',
           deliveries: [
-            { name: '+85270000099', status: 'Sent', reason: 'Awaiting receipt' }
+            { name: '+85291111111', status: 'Sent', reason: 'Awaiting receipt' }
           ]
         },
         {
@@ -301,7 +301,7 @@
           segment: 'Internal QA', recipients: 5, totalMsgs: 5,
           pace: 'Standard', sentBy: 'John Lai',
           deliveries: [
-            { name: '+852 9000 0001', status: 'Failed', reason: '#132001 Template missing approval' }
+            { name: '+852 9111 1111', status: 'Failed', reason: '#132001 Template missing approval' }
           ]
         }
       ],
