@@ -240,7 +240,7 @@
               <thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead>
               <tbody>
                 <tr><td class="mono">#ORD-9041</td><td>Samuel 苗</td><td>待定</td><td>FPS</td><td>Awaiting Check</td></tr>
-                <tr><td class="mono">#ORD-9040</td><td>SML-MUI</td><td>待定</td><td>Card</td><td>Delivered</td></tr>
+                <tr><td class="mono">#ORD-9040</td><td>Miu Chan</td><td>待定</td><td>Card</td><td>Delivered</td></tr>
               </tbody>
             </table></div>` : ''}
           ${tab === 'integrations' ? `

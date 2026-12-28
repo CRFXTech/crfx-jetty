@@ -121,8 +121,8 @@
           activities: [{ group: 'Broadcast', text: 'Send failed (#131030) test allowlist', time: '28 Dec, 10:05' }]
         },
         {
-          id: 'c2', contactId: '612259810', name: 'SML-MUI', initials: 'SM', tone: 'green',
-          phone: '+852 9531 8452', email: 'sml@crufex.com', country: 'Hong Kong', language: 'Cantonese',
+          id: 'c2', contactId: '612259810', name: 'Miu Chan', initials: 'MC', tone: 'green',
+          phone: '+852 9123 4567', email: 'miu@example.com', country: 'Hong Kong', language: 'Cantonese',
           channel: 'WhatsApp', stage: 'Hot Lead', assignee: 'Samuel Lai', status: 'open',
           windowClosed: false, collaborators: ['John Lai'], tags: ['vip', 'hk-retail'], unread: 0, replied: true,
           lastTime: '10:01', lastTs: 7, openSinceHrs: 4, workflow: { name: 'Lead Routing WF', status: 'Running' },
@@ -159,15 +159,15 @@
           activities: [{ group: 'Lifecycle', text: 'Stage set to Qualified by John Lai', time: 'Yesterday' }]
         },
         {
-          id: 'c5', contactId: '612259944', name: 'Samuel 苗', initials: 'S苗', tone: 'green',
-          phone: '+852 9730 6513', email: 'mia@crufex.com', country: 'Hong Kong', language: 'Cantonese',
+          id: 'c5', contactId: '612259944', name: 'Mia Wong', initials: 'MW', tone: 'green',
+          phone: '+852 9876 5432', email: 'mia@example.com', country: 'Hong Kong', language: 'Cantonese',
           channel: 'WhatsApp', stage: 'Payment', assignee: 'John Lai', status: 'open',
           windowClosed: false, collaborators: ['Samuel Lai'], tags: ['vip', 'hk-retail'], unread: 0, replied: true,
           lastTime: 'Yesterday', lastTs: 4, openSinceHrs: 22, workflow: { name: 'FPS Verification', status: 'Running' },
           messages: [
             { type: 'date', text: 'Yesterday' },
-            { type: 'in', text: '已轉數 FPS，請問幾時安排出貨？', time: '17:40' },
-            { type: 'note', author: 'John Lai', text: '交接摘要：已核對轉數截圖，待倉務確認星期一派送。', time: '17:42' }
+            { type: 'in', text: '你好，想查詢訂單幾時出貨？', time: '17:40' },
+            { type: 'note', author: 'John Lai', text: '交接摘要：已回覆客人，待倉務確認派送時間。', time: '17:42' }
           ],
           activities: [{ group: 'Lifecycle', text: 'Stage updated to Payment', time: 'Yesterday, 17:35' }]
         },
@@ -255,7 +255,7 @@
           pace: 'Standard', sentBy: 'Samuel Lai',
           deliveries: [
             { name: '+15550107998', status: 'Failed', reason: '#131030 Not in allowed list' },
-            { name: 'SML-MUI', status: 'Read', reason: '—' },
+            { name: 'Miu Chan', status: 'Read', reason: '—' },
             { name: '+15550107992', status: 'Delivered', reason: '—' },
             { name: '+15550107991', status: 'Delivered', reason: '—' },
             { name: 'Samuel 苗', status: 'Failed', reason: '#131026 Undeliverable' }
@@ -267,7 +267,7 @@
           segment: 'VIP · hk-retail', recipients: 240, totalMsgs: 240,
           pace: 'Gradual (50/min)', sentBy: 'John Lai',
           deliveries: [
-            { name: 'SML-MUI', status: 'Read', reason: '—' },
+            { name: 'Miu Chan', status: 'Read', reason: '—' },
             { name: 'Samuel 苗', status: 'Read', reason: '—' },
             { name: 'Samuel Lai', status: 'Delivered', reason: '—' }
           ]
