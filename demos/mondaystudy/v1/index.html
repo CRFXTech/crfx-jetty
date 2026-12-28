@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRFX Console — 全套 Mockup × 完整流程（165 項對齊正本）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Left Rail (Default collapsed 48px hairline rail) -->
+    <aside class="left-rail" aria-label="Primary Navigation">
+      <div class="rail-top">
+        <div class="brand-row" data-nav="dashboard" title="CRFX Console">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3a9 9 0 1 0 7.79 4.5" stroke="#2f72f6" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="14 5" />
+              <line x1="12" y1="5.5" x2="12" y2="18.5" stroke="#111827" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-label">CRFX</span>
+        </div>
+      </div>
+
+      <nav class="rail-scroll" id="railNav" aria-label="Modules">
+        <div class="rail-section-label">Core</div>
+        <button class="rail-btn is-active" data-nav="dashboard" title="Dashboard 總覽">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="8" height="8" rx="1.5" />
+              <rect x="13" y="3" width="8" height="5" rx="1.5" />
+              <rect x="13" y="10" width="8" height="11" rx="1.5" />
+              <rect x="3" y="13" width="8" height="8" rx="1.5" />
+            </svg>
+          </span>
+          <span class="rail-label">Dashboard</span>
+        </button>
+
+        <button class="rail-btn" data-nav="inbox" title="Inbox 收件匣">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span class="rail-badge">12</span>
+          </span>
+          <span class="rail-label">Inbox</span>
+        </button>
+
+        <button class="rail-btn" data-nav="contacts" title="Contacts 聯絡人">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="9" cy="8" r="3.5" />
+              <path d="M3 19c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5" />
+              <path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3" />
+              <path d="M21 19c0-2.2-1.4-4.1-3.5-4.9" />
+            </svg>
+          </span>
+          <span class="rail-label">Contacts</span>
+        </button>
+
+        <button class="rail-btn" data-nav="broadcasts" title="Broadcasts 廣播與範本">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 11l18-5v12L3 13v-2z" />
+              <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+            </svg>
+          </span>
+          <span class="rail-label">Broadcasts</span>
+        </button>
+
+        <button class="rail-btn" data-nav="flows" title="Flow Builder 自動化">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="6" height="5" rx="1" />
+              <rect x="15" y="4" width="6" height="5" rx="1" />
+              <rect x="9" y="15" width="6" height="5" rx="1" />
+              <path d="M9 6.5h6M18 9v3a3 3 0 0 1-3 3h-3" />
+            </svg>
+          </span>
+          <span class="rail-label">Flow Builder</span>
+        </button>
+
+        <button class="rail-btn" data-nav="ai" title="AI Chatbot / Agents">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="7" width="16" height="12" rx="2.5" />
+              <circle cx="9.5" cy="13" r="1.2" />
+              <circle cx="14.5" cy="13" r="1.2" />
+              <path d="M12 7V4M9 4h6" />
+            </svg>
+          </span>
+          <span class="rail-label">AI Chatbot</span>
+        </button>
+
+        <button class="rail-btn" data-nav="analytics" title="Analytics・Report 報表">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 19h16" />
+              <rect x="6" y="11" width="3" height="6" rx="0.5" />
+              <rect x="11" y="7" width="3" height="10" rx="0.5" />
+              <rect x="16" y="4" width="3" height="13" rx="0.5" />
+            </svg>
+          </span>
+          <span class="rail-label">Analytics・Report</span>
+        </button>
+
+        <div class="rail-divider"></div>
+        <div class="rail-section-label">Support</div>
+
+        <button class="rail-btn" data-nav="onboarding" title="Onboarding 設定流程">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <span class="rail-badge" style="background:#d97706;">10</span>
+          </span>
+          <span class="rail-label">Onboarding</span>
+        </button>
+
+        <button class="rail-btn" data-nav="channels" title="Channels 渠道連接">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1 1" />
+              <path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1-1" />
+            </svg>
+          </span>
+          <span class="rail-label">Channels</span>
+        </button>
+
+        <button class="rail-btn" data-nav="catalog" title="Catalog / 電商">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 7h12l-1 12H7L6 7z" />
+              <path d="M9 7a3 3 0 0 1 6 0" />
+            </svg>
+          </span>
+          <span class="rail-label">Catalog / 電商</span>
+        </button>
+
+        <button class="rail-btn" data-nav="calls_ads" title="通話與廣告">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .8 2.9a2 2 0 0 1-.5 2.1L9.1 11a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.9.7 2.9.8a2 2 0 0 1 1.6 2z" />
+            </svg>
+          </span>
+          <span class="rail-label">Calls & Ads</span>
+        </button>
+
+        <button class="rail-btn" data-nav="settings" title="Settings 設定與管理">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </span>
+          <span class="rail-label">Settings</span>
+        </button>
+
+        <button class="rail-btn" data-nav="academy" title="學堂與教學">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M2 8l10-5 10 5-10 5L2 8z" />
+              <path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" />
+            </svg>
+          </span>
+          <span class="rail-label">Academy / 教學</span>
+        </button>
+
+        <button class="rail-btn" data-nav="auth" title="登入 / 登記 / Invite 兌換">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+              <path d="M10 17l5-5-5-5M15 12H3" />
+            </svg>
+          </span>
+          <span class="rail-label">Auth / 登記</span>
+        </button>
+
+        <button class="rail-btn" data-nav="public_site" title="公開站 / 收費頁預覽">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg>
+          </span>
+          <span class="rail-label">公開站預覽</span>
+        </button>
+      </nav>
+
+      <div class="rail-bottom">
+        <div class="rail-divider"></div>
+        <button class="rail-btn" id="railToggleBtn" type="button" title="展開 / 收合側欄 (48px)">
+          <span class="rail-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <line x1="9" y1="4" x2="9" y2="20" />
+            </svg>
+          </span>
+          <span class="rail-label">收合側欄</span>
+        </button>
+
+        <div class="rail-avatar-row" id="presenceTrigger" title="切換在線狀態 (#42)">
+          <span class="avatar-circle">CM<span class="avatar-presence" id="railPresenceDot"></span></span>
+          <span class="avatar-meta">
+            <span class="avatar-name">Chan Mei</span>
+            <span class="avatar-role" id="railPresenceText">CS Lead · 在線</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Admin Impersonation Audit Banner (#164) -->
+      <div class="impersonate-bar" id="impersonateBar">
+        <div>
+          <span class="status-dot live" style="margin-right:6px;"></span>
+          <strong>Login as 模式 (#164 已 live)</strong> — 正以 Admin 身份檢視 Workspace「旺角門市與網店」(Owner: Chan Mei) · 敏感操作受限並已寫入 audit log
+        </div>
+        <button class="btn btn-sm" id="exitImpersonateBtn" type="button" style="background:#374151;border-color:#4b5563;color:#fff;">退出 Login as</button>
+      </div>
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="breadcrumb-title" id="topbarTitle">Dashboard</span>
+          <span class="breadcrumb-sub" id="topbarSub">總覽與每日開工入口</span>
+          <select class="ws-select" id="wsSelect" title="切換 Workspace (#7)">
+            <option value="ws1">旺角門市與網店 (Primary)</option>
+            <option value="ws2">銅鑼灣旗艦店 (示例)</option>
+            <option value="ws3">B2B 批發查詢 (示例)</option>
+          </select>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-sm" id="toggleFlowBtn" type="button" title="顯示/隱藏 Onboarding 10 + 日常 9 流程列">Flow 導覽</button>
+          <button class="btn btn-sm" id="openRegistryBtn" type="button" title="逐項對照 165 項全功能清單">功能對照 165 項</button>
+          <span class="chip chip-subtle" title="所有數字均為示範示例，狀態照 2026-12-28 核實正本">
+            <span class="status-dot live"></span>已 live
+            <span class="status-dot partial" style="margin-left:4px;"></span>部分
+            <span class="status-dot missing" style="margin-left:4px;"></span>未有
+          </span>
+          <span class="chip chip-subtle">示例數據 / Placeholder</span>
+        </div>
+      </header>
+
+      <!-- Trial Banner (#5 目標形態) -->
+      <div class="trial-bar" id="trialBar">
+        <div class="row-start">
+          <span class="status-inline"><span class="status-dot missing"></span>#5 未有（目標形態）</span>
+          <span>免費試用剩餘 <strong>11 日</strong> · Workspace 尚未正式升級，現以示例環境預覽</span>
+        </div>
+        <div class="row-start">
+          <button class="btn-link" type="button" data-nav="settings" data-subtab="billing">查看方案與加購 (#8–#11)</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="hideTrialBtn" title="關閉提示">✕</button>
+        </div>
+      </div>
+
+      <!-- Flow Stepper Bar (02-onboarding-steps.md: 10 Onboarding + 9 Daily) -->
+      <div class="flow-bar" id="flowBar">
+        <div class="flow-track-tabs">
+          <button class="flow-pill-tab is-active" type="button" data-flow-track="onboarding">註冊設定 10 格</button>
+          <button class="flow-pill-tab" type="button" data-flow-track="daily">商戶日常 9 格</button>
+        </div>
+        <div class="flow-step-info" id="flowStepInfo"></div>
+        <div class="flow-controls">
+          <button class="btn btn-sm" type="button" id="flowPrevBtn">← 上一格</button>
+          <button class="btn btn-sm btn-primary" type="button" id="flowNextBtn">下一格 →</button>
+          <button class="btn btn-sm" type="button" id="flowMatrixBtn">全部步驟表</button>
+        </div>
+      </div>
+
+      <!-- Full-bleed Workspace Root -->
+      <main class="workspace-root" id="workspaceRoot"></main>
+    </div>
+  </div>
+
+  <!-- Floating Support Widget (#146) -->
+  <button class="support-fab" id="supportFab" type="button">
+    <span class="status-dot missing"></span>支援 Widget (#146)
+  </button>
+  <div class="support-popup" id="supportPopup">
+    <div class="pane-head">
+      <div>
+        <strong style="font-size:13px;">CRFX 支援助手</strong>
+        <div class="text-xs muted">#146 未有（目標形態：AI 答 + 轉真人）</div>
+      </div>
+      <button class="btn btn-sm btn-ghost" id="closeSupportBtn" type="button">✕</button>
+    </div>
+    <div class="chat-stream" id="supportStream" style="padding:12px;">
+      <div class="bubble bubble-in" style="max-width:90%;">
+        你好！可以問「點連 WhatsApp 號？」、「點匯入聯絡人 CSV？」或直接撳轉真人客服。
+      </div>
+    </div>
+    <div class="composer-box">
+      <div class="row-start">
+        <button class="btn btn-sm" type="button" data-support-q="coexist">App 共存得唔得？</button>
+        <button class="btn btn-sm" type="button" data-support-q="human">轉真人客服</button>
+      </div>
+      <div class="row-between" style="gap:6px;">
+        <input class="input input-sm w-full" id="supportInput" type="text" placeholder="輸入問題..." />
+        <button class="btn btn-sm btn-primary" id="supportSendBtn" type="button">送出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Right Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <div class="drawer-panel" id="drawerPanel">
+      <div class="drawer-head">
+        <div>
+          <h3 id="drawerTitle" style="font-size:14px;">詳情</h3>
+          <div class="text-xs muted" id="drawerSub"></div>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="drawerCloseBtn" type="button">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </div>
+  </div>
+
+  <!-- Global Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalCard">
+      <div class="drawer-head">
+        <div>
+          <h3 id="modalTitle" style="font-size:14px;">視窗</h3>
+          <div class="text-xs muted" id="modalSub"></div>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="modalCloseBtn" type="button">✕</button>
+      </div>
+      <div class="drawer-body" id="modalBody"></div>
+      <div class="drawer-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="data-functions.js"></script>
+  <script src="app-core.js"></script>
+  <script src="screens-core.js"></script>
+  <script src="screens-support.js"></script>
+</body>
+</html>
