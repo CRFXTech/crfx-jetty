@@ -57,10 +57,9 @@
     { key: 'workflows', label: 'Workflows', icon: 'workflow', page: 'workflows', sub: 'builder' },
     { key: 'kb', label: 'Knowledge Base', icon: 'book', page: 'ai', sub: 'kb' },
     { key: 'ai', label: 'AI Agents', icon: 'spark', page: 'ai', sub: 'main' },
-    { key: 'analytics', label: 'Usage & Costs', icon: 'chart', page: 'analytics', sub: 'kpi' },
+    { key: 'usage', label: 'Usage & Costs', icon: 'chart', page: 'settings', sub: 'ledger' },
     { key: 'settings', label: 'Settings', icon: 'sliders', page: 'settings', sub: 'org' },
-    { key: 'security', label: 'Security', icon: 'shield', page: 'settings', sub: 'security' },
-    { key: 'admin', label: 'Admin', icon: 'lock', page: 'settings', sub: 'admin' }
+    { key: 'admin', label: 'Admin', icon: 'lock', page: 'settings', sub: 'orgacct' }
   ];
 
   // Supporting pages reachable via Workspace / Channels / Flow Bar / Help
@@ -588,9 +587,8 @@
       if (sub && window.CRFX_SEED.analyticsReports11.some(r => r.key === sub)) state.analytics.reportKey = sub;
     } else if (page === 'settings') {
       if (sub) state.settings.tab = sub;
-      if (state.settings.tab === 'security') state.navKey = 'security';
-      else if (state.settings.tab === 'admin') state.navKey = 'admin';
-      else state.navKey = 'settings';
+      const ADMIN_TABS = ['orgacct', 'billing', 'ledger', 'developer', 'security', 'admin'];
+      state.navKey = state.settings.tab === 'ledger' ? 'usage' : (ADMIN_TABS.includes(state.settings.tab) ? 'admin' : 'settings');
     } else if (page === 'academy') {
       if (sub) state.academy.tab = sub;
       state.navKey = state.academy.tab === 'cases' ? 'cases' : state.navKey;
@@ -614,7 +612,7 @@
       ai: state.ai.view === 'kb' ? 'Knowledge Base' : 'AI Agents',
       analytics: 'Analytics & Reports', channels: 'Channels', catalog: 'Catalog & Ecommerce',
       'calls-ads': 'Calls & Ads', onboarding: 'Onboarding',
-      settings: state.settings.tab === 'security' ? 'Security' : (state.settings.tab === 'admin' ? 'Admin' : 'Settings'),
+      settings: ['orgacct', 'billing', 'ledger', 'developer', 'security', 'admin'].includes(state.settings.tab) ? 'Admin' : 'Settings',
       academy: state.academy.tab === 'cases' ? 'Cases' : 'Academy & Help',
       auth: 'Sign in', public: 'Public Site'
     };

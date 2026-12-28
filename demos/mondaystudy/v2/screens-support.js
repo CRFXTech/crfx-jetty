@@ -314,24 +314,34 @@
   /* ---------------- 13. SETTINGS / SECURITY / ADMIN ---------------- */
   window.CRFX_SCREENS.settings = function (root) {
     const tab = C.state.settings.tab || 'org';
-    const menu = [
-      ['org', 'Organization'], ['billing', 'Plan & Billing'], ['users', 'Users & Invites'],
+    // P-1..P-6 grouping: Workspace (tenant daily) vs Admin / Security (account & platform layer)
+    const menuWS = [
+      ['org', 'Workspace'], ['users', 'Users & Invites'],
       ['roles', 'Roles Matrix'], ['teams', 'Teams'], ['notifications', 'Notifications'],
-      ['profile', 'Profile'], ['developer', 'API Keys & Ref'], ['webhooks', 'Webhooks & Log'],
+      ['profile', 'Profile'], ['webhooks', 'Webhooks & Log'],
       ['integrations', 'Integrations (8)'], ['widgets', 'Growth Widgets'], ['export', 'Data Export'],
-      ['files', 'Files Library'], ['security', 'Security (2FA / SSO)'], ['admin', 'Admin (Login as)']
+      ['files', 'Files Library']
     ];
+    const menuAdmin = [
+      ['orgacct', 'Organization Account'], ['billing', 'Plan & Billing'], ['ledger', 'Usage & Costs (Ledger)'],
+      ['developer', 'API Keys & BYOK'], ['security', 'Security (2FA / SSO)'], ['admin', 'Admin (Login as)']
+    ];
+    const menu = [...menuWS, ...menuAdmin];
+    const grpHdr = t => `<div style="padding:10px 8px 6px;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;">${t}</div>`;
+    const navBtn = ([k, lbl]) => `<button class="sub-nav-item ${tab === k ? 'active' : ''}" style="margin:0;width:100%;" onclick="window.CRFX.state.settings.tab='${k}';window.CRFX.renderScreen()"><span>${lbl}</span></button>`;
     root.innerHTML = `
       <div class="split-shell">
         <aside class="bc-status-rail" style="width:210px;overflow-y:auto;">
-          <div style="padding:4px 8px 8px;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;">Settings</div>
-          ${menu.map(([k, lbl]) => `<button class="sub-nav-item ${tab === k ? 'active' : ''}" style="margin:0;width:100%;" onclick="window.CRFX.state.settings.tab='${k}';window.CRFX.renderScreen()"><span>${lbl}</span></button>`).join('')}
+          ${grpHdr('Workspace')}
+          ${menuWS.map(navBtn).join('')}
+          ${grpHdr('Admin / Security')}
+          ${menuAdmin.map(navBtn).join('')}
         </aside>
 
         <section class="page-scroll" style="flex:1;">
           <div class="page-inner">
             ${tab === 'org' ? `
-              <div class="page-head"><div><p class="page-kicker">ORGANIZATION ${fn(7)}</p><h1 class="page-title">Organization Settings</h1></div>${stLbl('missing')}</div>
+              <div class="page-head"><div><p class="page-kicker">WORKSPACE</p><h1 class="page-title">Workspace Settings</h1></div></div>
               <div class="card"><div class="form-grid-2">
                 <div class="field"><label>Workspace Name</label><input value="Crufex Limited (Koegao)" /></div>
                 <div class="field"><label>Default Timezone</label><input value="Asia/Hong_Kong (UTC+8)" /></div>
@@ -342,7 +352,30 @@
               <div class="grid-3">
                 ${['Starter', 'Growth', 'Enterprise'].map(p => `<div class="card"><strong>${p}</strong><div class="heading-font" style="font-size:22px;font-weight:700;margin:8px 0;">待定</div><div class="muted" style="font-size:11.5px;margin-bottom:10px;">季付/年付折扣：待定 ${fn(10)}</div><button class="btn btn-sm" onclick="window.CRFX.toast('Self-serve billing 未有，現由 CRFX 代辦')">Select</button></div>`).join('')}
               </div>
-              <div class="card"><strong>Add-ons &amp; Billing Profile ${fn(9)} ${fn(11)}</strong><div class="muted" style="font-size:12px;margin-top:4px;">AI Credits 加購：待定 &middot; 自動化觸發加購：待定 &middot; 公司/個人帳單資料表單目標形態已預留。</div></div>` : ''}
+              <div class="card"><strong>Add-ons &amp; Billing Profile ${fn(9)} ${fn(11)}</strong><div class="muted" style="font-size:12px;margin-top:4px;">AI Credits 加購：待定 &middot; 自動化觸發加購：待定 &middot; 公司/個人帳單資料表單目標形態已預留。</div></div>
+              <div class="notice-bar warn" style="margin-top:10px;font-size:11.5px;"><span><strong>計費未接通</strong> — 自助付款未上線，現由 CRFX 代辦；上面價錢一律「待定」，唔好當已可購買。用量數字去 Ledger 睇（嗰邊係用量記錄，唔係帳單）。</span></div>` : ''}
+
+            ${tab === 'orgacct' ? `
+              <div class="page-head"><div><p class="page-kicker">ORGANIZATION ACCOUNT ${fn(7)}</p><h1 class="page-title">Organization Account</h1></div>${stLbl('missing')}</div>
+              <div class="card"><p class="sec" style="font-size:12.5px;margin:0;">帳戶層（一個帳戶管多個 Workspace、管理員總管）— <strong>未有</strong>。按 P-4 定版：而家唔起全套，只做 data 預留（用戶 = 帳戶級實體、角色 = Workspace 級授權），有真需求先升層。現時一個帳戶 = 一個 Workspace，設定去 Workspace 分區。</p></div>` : ''}
+
+            ${tab === 'ledger' ? `
+              <div class="page-head"><div><p class="page-kicker">USAGE &amp; COSTS — SINGLE LEDGER (P-1)</p><h1 class="page-title">Usage &amp; Costs</h1></div></div>
+              <div class="notice-bar info" style="margin-bottom:10px;font-size:11.5px;"><span>同一 ledger：呢度、Analytics 同 Admin/Tenants 讀同一來源（usage_events），唔起兩套數。WABA 訊息費屬 Meta 帳單，標 Est./Final；BYOK 用量照記但唔入平台 credits。</span></div>
+              <div class="grid-3">
+                <div class="card"><div class="muted" style="font-size:11px;font-weight:600;">AI Credits — 本月已用</div><div class="heading-font" style="font-size:22px;font-weight:700;margin:6px 0;">12,480</div><div class="muted" style="font-size:11.5px;">Rate card v3 · 對話 61% / KB 22% / 工具 17%</div></div>
+                <div class="card"><div class="muted" style="font-size:11px;font-weight:600;">AI Credits — 餘額</div><div class="heading-font" style="font-size:22px;font-weight:700;margin:6px 0;">37,520</div><div class="muted" style="font-size:11.5px;">加購去 Plan &amp; Billing（待定，CRFX 代辦）</div></div>
+                <div class="card"><div class="muted" style="font-size:11px;font-weight:600;">異常帳單</div><div class="heading-font" style="font-size:22px;font-weight:700;margin:6px 0;">0</div><div class="muted" style="font-size:11.5px;">異常先標 ANOMALY REVIEW，唔靜默剔除</div></div>
+              </div>
+              <div class="table-wrap"><table class="data-table">
+                <thead><tr><th>Time</th><th>Category</th><th>Model</th><th>Tokens (in / cached / out)</th><th>Credits</th><th>Ref</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">12-28 14:03</td><td>Agent 對話</td><td class="mono">gemini-3.8-flash</td><td class="num">1,240 / 860 / 312</td><td class="num">18</td><td class="mono">req_9f2c</td></tr>
+                  <tr><td class="num">12-28 14:01</td><td>KB (rerank)</td><td class="mono">rerank (pool 120)</td><td class="num">—</td><td class="num">2</td><td class="mono">req_9f1a</td></tr>
+                  <tr><td class="num">12-28 13:58</td><td>AI 工具 (Optimize)</td><td class="mono">gemini-3.8-flash</td><td class="num">2,105 / 0 / 940</td><td class="num">31</td><td class="mono">req_9e77</td></tr>
+                  <tr><td class="num">12-28 13:52</td><td>失敗 / 重試</td><td class="mono">gemini-3.8-flash</td><td class="num">—</td><td class="num">0（冇重覆扣）</td><td class="mono">req_9e51 · idem</td></tr>
+                </tbody>
+              </table></div>` : ''}
 
             ${tab === 'users' ? `
               <div class="page-head"><div><p class="page-kicker">USERS &amp; INVITES ${fn(129)}</p><h1 class="page-title">Team Members</h1></div><button class="btn btn-primary btn-sm" onclick="window.CRFX.toast('Invite email sent (#105 live)')">+ Invite User</button></div>
@@ -363,10 +396,39 @@
                   <tr><td>View &amp; reply Inbox</td><td>Yes</td><td>Yes</td><td>Assigned / Team</td><td>Configurable</td></tr>
                   <tr><td>Export Contacts CSV</td><td>Yes</td><td>Yes</td><td>Restricted</td><td>Configurable</td></tr>
                   <tr><td>Send Broadcasts</td><td>Yes</td><td>Yes</td><td>No</td><td>Configurable</td></tr>
-                  <tr><td>Manage Roles &amp; Billing</td><td>Yes</td><td>Limited</td><td>No</td><td>Configurable</td></tr>
-                  <tr><td>Admin Login As (#164)</td><td>Platform Admin</td><td>No</td><td>No</td><td>No</td></tr>
+                  <tr><td>Manage users &amp; roles</td><td>Yes</td><td>Yes</td><td>No</td><td>Configurable</td></tr>
+                  <tr><td>Admin area (account management)</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+                  <tr><td>Plan &amp; Billing changes</td><td>Yes</td><td>Limited (view + add-ons)</td><td>No</td><td>No</td></tr>
+                  <tr><td>API Keys &amp; BYOK keys</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+                  <tr><td>Login as / impersonation (#164)</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
                 </tbody>
-              </table></div>` : ''}
+              </table></div>
+              <div class="notice-bar" style="margin-top:10px;font-size:11.5px;"><span><strong>Guard (P-3):</strong> Login as is a <strong>Platform Admin</strong> capability, not a tenant role — no tenant role (incl. Owner) can use it. Every use requires a reason, writes an audit entry and shows a banner in the tenant workspace. The Admin area is visible to Owner / Admin only; members do not see the Admin entry.</span></div>` : ''}
+
+            ${tab === 'developer' ? `
+              <div class="page-head"><div><p class="page-kicker">API KEYS &amp; BYOK (P-6) ${fn(134)}</p><h1 class="page-title">API Keys &amp; BYOK</h1></div>${stLbl('partial')}</div>
+              <div class="notice-bar info" style="margin-bottom:10px;font-size:11.5px;"><span>金鑰收埋一面管理（P-6）：對外 API 金鑰 + BYOK provider 金鑰同位；AI Agents 頁只揀 provider／模型，唔再存金鑰。金鑰只顯示一次；撤銷即時生效並入 Audit。</span></div>
+              <div class="card" style="margin-bottom:12px;">
+                <div class="card-head"><h2 class="card-title">API Keys</h2><button class="btn btn-sm" onclick="window.CRFX.toast('New API key created — shown once only (demo)')">+ Create Key</button></div>
+                <div class="table-wrap"><table class="data-table">
+                  <thead><tr><th>Name</th><th>Key</th><th>Scope</th><th>Created</th><th>Expires</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td>Website widget</td><td class="mono">crfx_live_••••••••4f2a</td><td>Read-only</td><td>12 Dec 2026</td><td>—</td><td><button class="link-btn" onclick="window.CRFX.toast('Key revoked + audit entry written (demo)')">Revoke</button></td></tr>
+                    <tr><td>Partner integration</td><td class="mono">crfx_live_••••••••9c1e</td><td>Read / Write</td><td>20 Dec 2026</td><td>31 Mar 2027</td><td><button class="link-btn" onclick="window.CRFX.toast('Key revoked + audit entry written (demo)')">Revoke</button></td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h2 class="card-title">BYOK Provider Keys ${fn(109)}</h2><button class="btn btn-sm" onclick="window.CRFX.toast('Add BYOK key — encrypted at rest (demo)')">+ Add Provider Key</button></div>
+                <div class="table-wrap"><table class="data-table">
+                  <thead><tr><th>Provider</th><th>Key</th><th>Status</th><th>Last Test</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td>Google Vertex AI</td><td class="mono">sa-json •••• (Secrets Manager)</td><td>${stLbl('live')}</td><td>28 Dec 2026 · pass</td><td><button class="link-btn" onclick="window.CRFX.toast('BYOK revoked — retrieval on this key stops immediately (KB Spec v2)')">Revoke</button></td></tr>
+                    <tr><td>OpenAI (BYOK)</td><td class="mono">sk-••••••••••</td><td>${stLbl('missing')}</td><td>—</td><td><button class="link-btn" onclick="window.CRFX.toast('Test connection (demo)')">Test</button></td></tr>
+                  </tbody>
+                </table></div>
+                <p class="muted" style="font-size:11.5px;margin:8px 0 0;">撤銷 BYOK = 即時停用該 key 嘅檢索（KB Spec v2 已簽）；重連要先過 test connection + index 完整性核實先恢復。</p>
+              </div>` : ''}
 
             ${tab === 'webhooks' ? `
               <div class="page-head"><div><p class="page-kicker">DEVELOPER WEBHOOKS ${fn(136)}</p><h1 class="page-title">Webhooks &amp; Delivery Log</h1></div>${stLbl('partial')}</div>
@@ -405,7 +467,7 @@
                 <button class="btn btn-primary btn-sm" onclick="window.CRFX.toast('Impersonation audit entry logged (demo)')">Simulate Login as Owner</button>
               </div>` : ''}
 
-            ${['teams','notifications','profile','developer','widgets','export','files'].includes(tab) ? `
+            ${['teams','notifications','profile','widgets','export','files'].includes(tab) ? `
               <div class="page-head"><div><p class="page-kicker">SETTINGS</p><h1 class="page-title">${esc(menu.find(x => x[0] === tab)?.[1] || tab)}</h1></div></div>
               <div class="card"><div class="muted" style="font-size:12.5px;">已納入完整功能註冊表落點（請開右上「165 項註冊表」核對對應編號與狀態：Teams #131、Notifications #132、Profile #133、API Keys #134/#135、Growth Widgets #138、Data Export #139、Files Library #140）。</div></div>` : ''}
           </div>
