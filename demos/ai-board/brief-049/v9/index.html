@@ -1,0 +1,3552 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRFX AI Board Room — 免費 AI 評審團</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20%20viewBox%3D%220%200%20159%20162%22%3E%20%3Cdefs%3E%3Cmask%20id%3D%22m%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22159%22%20height%3D%22162%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%20101.1%2C47.86%20c%20-1.11%2C0.56%20-1.81%2C1.44%20-2.12%2C2.63%20c%20-2.85%2C-0.13%20-13.57%2C12.15%20-15.36%2C14.41%20c%20-0.21%2C0.64%20-0.23%2C1.28%20-0.04%2C1.93%20c%20-0.9%2C-0.15%20-1.77%2C-0.28%20-2.62%2C-0.4%20c%20-0.79%2C1.01%20-1.37%2C2.12%20-1.72%2C3.33%20c%20-2.73%2C1.89%20-9.52%2C8.71%20-11.25%2C11.55%20c%20-2.09%2C-0.4%20-1.82%2C1.44%20-2.38%2C2.72%20c%20-0.84%2C0.46%20-1.35%2C1.14%20-1.54%2C2.06%20c%20-2.59%2C2.01%20-16.03%2C13.35%20-15.46%2C16.76%20c%20-1.3%2C-0.01%20-2.32%2C0.53%20-3.06%2C1.62%20c%20-4.04%2C-6.33%20-22.68%2C-17.09%20-18.17%2C-25.49%20c%202.55%2C-3.05%2013.73%2C-15.32%2017.16%2C-16.66%20c%205.06%2C-0.24%2014.52%2C14.31%2020%2C17.1%20c%201.11%2C-0.61%202.13%2C-1.37%203.08%2C-2.28%20c%202.74%2C-2.94%205.57%2C-5.78%208.5%2C-8.53%20c%200.43%2C-0.9%202.93%2C-2.5%201.89%2C-3.57%20c%20-6.08%2C-6.26%20-12.15%2C-12.52%20-18.21%2C-18.8%20c%200.81%2C-1.05%201.52%2C-2.16%202.11%2C-3.34%20c%206.73%2C-2.61%2013.8%2C-20.46%2023%2C-11.33%20c%205.42%2C5.41%2010.82%2C10.84%2016.19%2C16.29%20Z%20M%20114.27%2C60.17%20c%200.5%2C0.21%201.01%2C0.28%201.54%2C0.22%20c%200%2C1.93%200.96%2C2.82%202.88%2C2.64%20c%200.9%2C7.35%2021.17%2C14.41%2011.86%2C25.02%20c%20-5.14%2C5.03%20-10.22%2C10.12%20-15.24%2C15.29%20c%20-1.44%2C-0.69%20-0.86%2C-2%20-1.77%2C-2.96%20c%20-0.32%2C0.14%20-0.56%2C0.36%20-0.73%2C0.66%20c%20-5.13%2C-4.97%20-10.18%2C-10.04%20-15.15%2C-15.19%20c%20-0.81%2C-0.87%20-1.7%2C-0.97%20-2.66%2C-0.27%20c%20-3.74%2C3.84%20-7.51%2C7.67%20-11.29%2C11.47%20c%20-0.87%2C0.97%20-0.87%2C1.93%20-0.01%2C2.89%20c%203.29%2C3.47%2013.47%2C13%2015.59%2C16.12%20c%200.71%2C0.63%201.08%2C1.41%201.12%2C2.34%20c%20-6.64%2C4.7%20-16.57%2C23%20-25.82%2C14.45%20c%20-5.14%2C-5.34%20-10.48%2C-10.5%20-15.99%2C-15.46%20c%20-0.38%2C-1.94%201.65%2C-0.7%201.55%2C-2.69%20c%200.77%2C0.56%201.55%2C0.6%202.33%2C0.12%20c%204.2%2C-4.08%208.38%2C-8.19%2012.52%2C-12.34%20c%201.19%2C-1.42%203.3%2C-3.09%202%2C-5.13%20c%201.02%2C-0.75%202.05%2C-1.49%203.07%2C-2.23%20c%202.78%2C0.07%2011.77%2C-9.94%2012.91%2C-12.16%20c%202.4%2C0.04%202.12%2C-2.12%202.32%2C-3.85%20c%200.56%2C0.2%201.12%2C0.21%201.68%2C0.03%20c%202.25%2C-1.71%2015.23%2C-13.36%2014.93%2C-16.05%20c%201.27%2C-0.57%202.06%2C-1.55%202.36%2C-2.92%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%200%2C0%20c%2053%2C0%20106%2C0%20159%2C0%20c%200%2C0.66%200%2C1.32%200%2C1.98%20c%20-53%2C-0.04%20-106%2C-0.04%20-159%2C0.03%20c%200%2C-0.67%200%2C-1.34%200%2C-2.01%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%2083.58%2C66.83%20c%203.12%2C3.82%208.14%2C9.2%2011.72%2C12.28%20c%20-0.2%2C1.73%200.08%2C3.89%20-2.32%2C3.85%20c%200.47%2C-3.28%20-7.28%2C-8.63%20-9.15%2C-11.3%20c%20-1.2%2C-1.54%20-2.72%2C-2.17%20-4.59%2C-1.9%20c%200.35%2C-1.21%200.93%2C-2.32%201.72%2C-3.33%20c%200.85%2C0.12%201.72%2C0.25%202.62%2C0.4%20Z%20M%2067.99%2C81.31%20c%20-0.44%2C1.51%20-0.04%2C2.78%201.19%2C3.81%20c%203.08%2C2.66%207.47%2C8.35%2010.89%2C10%20c%20-1.02%2C0.74%20-2.05%2C1.48%20-3.07%2C2.23%20c%20-2.36%2C-2.28%20-9.86%2C-11.71%20-12.93%2C-11.26%20c%200.19%2C-0.92%200.7%2C-1.6%201.54%2C-2.06%20c%200.56%2C-1.28%200.29%2C-3.12%202.38%2C-2.72%20Z%20M%20115.31%2C103.34%20c%20-4.89%2C5.09%20-9.86%2C10.11%20-14.9%2C15.06%20c%20-0.04%2C-0.93%20-0.41%2C-1.71%20-1.12%2C-2.34%20c%202.36%2C-2.39%2013.38%2C-12.55%2013.52%2C-15.02%20c%200.17%2C-0.3%200.41%2C-0.52%200.73%2C-0.66%20c%200.91%2C0.96%200.33%2C2.27%201.77%2C2.96%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%2061.91%2C42.9%20c%20-0.59%2C1.18%20-1.3%2C2.29%20-2.11%2C3.34%20c%20-5.42%2C-5.38%20-11.89%2C-7.41%20-19.39%2C-6.07%20c%20-0.34%2C-0.76%20-0.84%2C-2.4%200.52%2C-2.48%20c%204.9%2C-1.05%209.59%2C-0.43%2014.06%2C1.86%20c%201.9%2C0.84%204.78%2C3.75%206.92%2C3.35%20Z%20M%2048.61%2C102.85%20c%202.43%2C3.78%207.89%2C8.98%2011.54%2C11.85%20c%200.1%2C1.99%20-1.93%2C0.75%20-1.55%2C2.69%20c%20-4.46%2C-4.19%20-8.81%2C-8.5%20-13.05%2C-12.92%20c%200.74%2C-1.09%201.76%2C-1.63%203.06%2C-1.62%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%20124.95%2C42.87%20c%20-0.4%2C0.07%20-0.64%2C0.32%20-0.71%2C0.73%20c%200.28%2C3.2%200.33%2C6.39%200.16%2C9.58%20c%20-1.76%2C3.36%20-3.66%2C6.65%20-5.71%2C9.85%20c%20-1.92%2C0.18%20-2.88%2C-0.71%20-2.88%2C-2.64%20c%205.43%2C-3.89%206.68%2C-10.03%205.94%2C-16.4%20c%200.8%2C-0.46%201.44%2C-1.09%201.94%2C-1.9%20c%200.68%2C-0.16%201.1%2C0.1%201.26%2C0.78%20Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M%20101.1%2C47.86%20c%204.28%2C3.45%208.87%2C9.4%2013.17%2C12.31%20c%20-0.3%2C1.37%20-1.09%2C2.35%20-2.36%2C2.92%20c%20-1.28%2C-2.88%20-9.93%2C-11.44%20-12.93%2C-12.6%20c%200.31%2C-1.19%201.01%2C-2.07%202.12%2C-2.63%20Z%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%20%3Cpath%20fill%3D%22%23010101%22%20mask%3D%22url%28%23m%29%22%20d%3D%22M%20121.75%2C43.99%20c%200.74%2C6.37%20-0.51%2C12.51%20-5.94%2C16.4%20c%20-0.53%2C0.06%20-1.04%2C-0.01%20-1.54%2C-0.22%20c%20-4.3%2C-2.91%20-8.89%2C-8.86%20-13.17%2C-12.31%20c%20-5.37%2C-5.45%20-10.77%2C-10.88%20-16.19%2C-16.29%20c%20-9.2%2C-9.13%20-16.27%2C8.72%20-23%2C11.33%20c%20-2.14%2C0.4%20-5.02%2C-2.51%20-6.92%2C-3.35%20c%20-4.47%2C-2.29%20-9.16%2C-2.91%20-14.06%2C-1.86%20c%20-0.12%2C-0.68%200.06%2C-1.27%200.53%2C-1.79%20c%206.82%2C-6.83%2013.59%2C-13.7%2020.33%2C-20.61%20c%209.99%2C-10.88%2023.93%2C-11.27%2034.57%2C-1.08%20c%206.24%2C7.39%2024.01%2C20.51%2025.39%2C29.78%20Z%20M%2040.41%2C40.17%20c%207.5%2C-1.34%2013.97%2C0.69%2019.39%2C6.07%20c%206.06%2C6.28%2012.13%2C12.54%2018.21%2C18.8%20c%201.04%2C1.07%20-1.46%2C2.67%20-1.89%2C3.57%20c%20-2.93%2C2.75%20-5.76%2C5.59%20-8.5%2C8.53%20c%20-0.95%2C0.91%20-1.97%2C1.67%20-3.08%2C2.28%20c%20-5.48%2C-2.79%20-14.94%2C-17.34%20-20%2C-17.1%20c%20-3.43%2C1.34%20-14.61%2C13.61%20-17.16%2C16.66%20c%20-4.51%2C8.4%2014.13%2C19.16%2018.17%2C25.49%20c%204.24%2C4.42%208.59%2C8.73%2013.05%2C12.92%20c%205.51%2C4.96%2010.85%2C10.12%2015.99%2C15.46%20c%209.25%2C8.55%2019.18%2C-9.75%2025.82%2C-14.45%20c%205.04%2C-4.95%2010.01%2C-9.97%2014.9%2C-15.06%20c%205.02%2C-5.17%2010.1%2C-10.26%2015.24%2C-15.29%20c%209.31%2C-10.61%20-10.96%2C-17.67%20-11.86%2C-25.02%20c%202.05%2C-3.2%203.95%2C-6.49%205.71%2C-9.85%20c%200.17%2C-3.19%200.12%2C-6.38%20-0.16%2C-9.58%20c%200.07%2C-0.41%200.31%2C-0.66%200.71%2C-0.73%20c%208.57%2C10.09%2029.52%2C23.62%2029.92%2C37.63%20c%200.38%2C7.04%20-1.74%2C13.2%20-6.38%2C18.49%20c%20-17.28%2C17.38%20-34.58%2C34.76%20-51.89%2C52.11%20c%20-9.72%2C9.25%20-23.41%2C9.07%20-33.13%2C-0.07%20c%20-17.24%2C-17.09%20-34.43%2C-34.24%20-51.57%2C-51.43%20c%20-12.2%2C-13.01%20-8.64%2C-27.49%203.71%2C-38.49%20c%206.53%2C-5.4%2016.5%2C-19.6%2024.8%2C-20.94%20Z%20M%2098.98%2C50.49%20c%203%2C1.16%2011.65%2C9.72%2012.93%2C12.6%20c%200.3%2C2.69%20-12.68%2C14.34%20-14.93%2C16.05%20c%20-0.56%2C0.18%20-1.12%2C0.17%20-1.68%2C-0.03%20c%20-3.58%2C-3.08%20-8.6%2C-8.46%20-11.72%2C-12.28%20c%20-0.19%2C-0.65%20-0.17%2C-1.29%200.04%2C-1.93%20c%201.79%2C-2.26%2012.51%2C-14.54%2015.36%2C-14.41%20Z%20M%2079.24%2C69.76%20c%201.87%2C-0.27%203.39%2C0.36%204.59%2C1.9%20c%201.87%2C2.67%209.62%2C8.02%209.15%2C11.3%20c%20-1.14%2C2.22%20-10.13%2C12.23%20-12.91%2C12.16%20c%20-3.42%2C-1.65%20-7.81%2C-7.34%20-10.89%2C-10%20c%20-1.23%2C-1.03%20-1.63%2C-2.3%20-1.19%2C-3.81%20c%201.73%2C-2.84%208.52%2C-9.66%2011.25%2C-11.55%20Z%20M%2064.07%2C86.09%20c%203.07%2C-0.45%2010.57%2C8.98%2012.93%2C11.26%20c%201.3%2C2.04%20-0.81%2C3.71%20-2%2C5.13%20c%20-4.14%2C4.15%20-8.32%2C8.26%20-12.52%2C12.34%20c%20-0.78%2C0.48%20-1.56%2C0.44%20-2.33%2C-0.12%20c%20-3.65%2C-2.87%20-9.11%2C-8.07%20-11.54%2C-11.85%20c%20-0.57%2C-3.41%2012.87%2C-14.75%2015.46%2C-16.76%20Z%20M%20112.81%2C101.04%20c%20-0.14%2C2.47%20-11.16%2C12.63%20-13.52%2C15.02%20c%20-2.12%2C-3.12%20-12.3%2C-12.65%20-15.59%2C-16.12%20c%20-0.86%2C-0.96%20-0.86%2C-1.92%200.01%2C-2.89%20c%203.78%2C-3.8%207.55%2C-7.63%2011.29%2C-11.47%20c%200.96%2C-0.7%201.85%2C-0.6%202.66%2C0.27%20c%204.97%2C5.15%2010.02%2C10.22%2015.15%2C15.19%20Z%22%2F%3E%20%3C%2Fsvg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Global Tokens */
+      --bg-canvas: #F6F8FC;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #FFFFFF;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --ink-subtle: #64748B;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --primary: #2F72F6;
+      --primary-hover: #245FD4;
+      --shadow-soft: 0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+
+      /* Fixed 8-Role Colour System */
+      --role-pm: #A855F7;
+      --role-product: #EF4444;
+      --role-finance: #3ED97E;
+      --role-design: #4F7CFF;
+      --role-marketing: #EC4899;
+      --role-devil: #F59E0B;
+      --role-customer: #2DD4BF;
+      --role-competitor: #22D3EE;
+
+      /* Fonts */
+      --font-display: 'Space Grotesk', 'PingFang HK', 'Noto Sans TC', sans-serif;
+      --font-body: 'Inter', 'PingFang HK', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      /* v5 A06: overflow-x 由 hidden 改 clip — hidden 會令 body 變 scroll container，
+         食咗 position:sticky（A01 sidebar 同科舊病）；clip 一樣唔出橫向 scrollbar 但唔起 container */
+      overflow-x: clip;
+    }
+
+    /* Soft Pastel Architectural Background matching specimen */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #F6F8FC;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.65;
+      animation: driftAurora 24s ease-in-out infinite alternate;
+    }
+
+    .blob-1 { width: 48vw; height: 48vw; background: #E0E7FF; top: -16vw; left: -10vw; }
+    .blob-2 { width: 44vw; height: 44vw; background: #EDE9FE; top: 10vw; right: -12vw; animation-duration: 28s; animation-delay: -6s; }
+    .blob-3 { width: 40vw; height: 40vw; background: #FCE7F3; bottom: -16vw; left: 22vw; animation-duration: 26s; animation-delay: -10s; }
+
+    @keyframes driftAurora {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(3vw, 2vh) scale(1.06); }
+    }
+
+    /* View Routing */
+    .view-section {
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    /* Landing Shell */
+    .landing-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 68px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(246, 248, 252, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* v2: official master logo (crfx-mark-black.svg, brand-materials library), verbatim inline.
+       Light canvas -> mark version, no tile, no gradient box, no effects. */
+    .brand-mark-master svg {
+      width: 30px;
+      height: 31px;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #059669;
+      box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid #10B981;
+      animation: dotPulse 2s ease-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Full-Viewport Hero Grid: 42% Left / 58% Right */
+    .hero-panel {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 36px 24px;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      align-items: center;
+      gap: 12px;
+      min-height: calc(100vh - 68px);
+    }
+
+    /* Left Column */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 20px;
+    }
+
+    .micro-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(47, 114, 246, 0.08);
+      border: 1px solid rgba(47, 114, 246, 0.18);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 22px;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 4.2vw, 62px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .hero-h1 .line {
+      display: block;
+    }
+
+    .gradient-text {
+      background: linear-gradient(92deg, #2F72F6 0%, #A855F7 52%, #EC4899 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 470px;
+      margin-bottom: 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(47, 114, 246, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(47, 114, 246, 0.6);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(47, 114, 246, 0.45);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Bottom Flow Line */
+    .flow-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-subtle);
+    }
+
+    .flow-step {
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .flow-arrow {
+      color: rgba(15, 23, 42, 0.28);
+      font-size: 12px;
+    }
+
+    /* Right Column: Layered Radial SVG Diagram */
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .radial-wrap {
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 1000 / 760;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .radial-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Ring Animations (only rings rotate — never nodes, spokes, or labels) */
+    .spin-cw-60 {
+      transform-origin: 500px 380px;
+      animation: rotateCW 60s linear infinite;
+    }
+
+    .spin-ccw-45 {
+      transform-origin: 500px 380px;
+      animation: rotateCCW 45s linear infinite;
+    }
+
+    .spin-cw-120 {
+      transform-origin: 500px 380px;
+      animation: rotateCW 120s linear infinite;
+    }
+
+    @keyframes rotateCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rotateCCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    /* Core Glow Pulse */
+    .core-halo-pulse {
+      transform-origin: 500px 380px;
+      animation: corePulse 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes corePulse {
+      0% { transform: scale(1); opacity: 0.72; }
+      100% { transform: scale(1.04); opacity: 1; }
+    }
+
+    /* Node Glow Breathing (staggered) */
+    .node-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nodeBreathe 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes nodeBreathe {
+      0% { transform: scale(0.92); opacity: 0.35; }
+      100% { transform: scale(1.26); opacity: 0.85; }
+    }
+
+    .role-label-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      fill: #0F172A;
+      text-transform: uppercase;
+    }
+
+    .role-label-dim {
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      fill: #64748B;
+      text-transform: uppercase;
+    }
+
+    /* Workspace Shell (Overview / Ask / Agents / Result) */
+    .workspace-shell {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sidebar {
+      width: 230px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
+      /* v3 fix 1 (SML): sidebar fixed — keep 位, 唔隨主內容碌走/跌落去 */
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 30;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .sidebar-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      padding: 16px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background: rgba(15, 23, 42, 0.04);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: rgba(168, 85, 247, 0.10);
+      color: #6D28D9;
+      border-color: rgba(168, 85, 247, 0.24);
+    }
+
+    .sidebar-footer {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    .workspace-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      margin-left: 230px; /* v3: 讓位俾 fixed sidebar */
+    }
+
+    /* v4 A06: mobile 導航 tab bar（≤820px 先出；sidebar 嗰陣隱藏） */
+    .mobile-tabs {
+      display: none;
+    }
+    @media (max-width: 820px) {
+      .mobile-tabs {
+        display: flex;
+        gap: 6px;
+        padding: 10px 16px;
+        background: rgba(246, 248, 252, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 25;
+        overflow-x: auto;
+      }
+      .mobile-tabs button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex: 1;
+        padding: 8px 6px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-muted);
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .mobile-tabs button.active {
+        background: rgba(168, 85, 247, 0.10);
+        color: #6D28D9;
+        border-color: rgba(168, 85, 247, 0.24);
+      }
+    }
+
+    .ws-header {
+      height: 68px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(246, 248, 252, 0.8);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .ws-breadcrumb {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .ws-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .ws-body {
+      padding: 24px 28px 44px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Overview Hero Panel */
+    .overview-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 38% 62%;
+      min-height: 450px;
+    }
+
+    .overview-left {
+      padding: 36px 24px 36px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 4;
+    }
+
+    .overview-visual {
+      position: relative;
+      min-height: 450px;
+      overflow: hidden;
+    }
+
+    .overview-core-wrap {
+      position: absolute;
+      left: 54%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 340px;
+      height: 340px;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .overview-core-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .core-pulse-3s {
+      transform-origin: 170px 170px;
+      animation: corePulse3 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes corePulse3 {
+      0% { transform: scale(1); opacity: 0.72; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .orbit-ring-group {
+      position: absolute;
+      inset: 0;
+      /* v4 A07: 取消成組旋轉 — 旋轉會令邊位卡定時跌出 hero 界被裁；保留每張卡自己 bobbing */
+      z-index: 3;
+    }
+
+    @keyframes orbitSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .floating-role-card {
+      position: absolute;
+      width: 170px;
+      height: 95px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .floating-role-card:hover {
+      transform: translateY(-6px) scale(1.02) !important;
+      border-color: var(--role-color);
+      box-shadow: 0 18px 36px -8px var(--role-glow);
+      z-index: 10;
+    }
+
+    .frc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .frc-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--role-color);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .frc-idx {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-subtle);
+    }
+
+    .frc-name {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .frc-sub {
+      font-size: 10px;
+      color: var(--ink-subtle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .frc-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #059669;
+    }
+
+    .frc-status i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #10B981;
+      display: inline-block;
+    }
+
+    /* v5 A07: bob 峰值收窄（-8/-11 → -5/-6），連同頂兩卡落位，峰值都唔凸出 hero 頂 */
+    @keyframes bobA {
+      0%, 100% { translate: 0 0; rotate: -1.5deg; }
+      50% { translate: 0 -5px; rotate: 1.5deg; }
+    }
+    @keyframes bobB {
+      0%, 100% { translate: 0 0; rotate: 1.2deg; }
+      50% { translate: 0 -6px; rotate: -1.4deg; }
+    }
+    @keyframes bobC {
+      0%, 100% { translate: 0 0; rotate: -1.1deg; }
+      50% { translate: 0 -7px; rotate: 1.3deg; }
+    }
+    @keyframes bobD {
+      0%, 100% { translate: 0 0; rotate: 1.5deg; }
+      50% { translate: 0 -10px; rotate: -1.2deg; }
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease; /* v6 P3 */
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -14px rgba(15, 23, 42, 0.16);
+    }
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2F72F6, #A855F7, #EC4899);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-subtle);
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .stat-foot {
+      font-size: 11px;
+      font-weight: 600;
+      color: #059669;
+      margin-top: 6px;
+    }
+
+    /* Panel Card */
+    .panel-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* 4x2 Team Grid (Overview) & Agents Grid */
+    .team-grid-4x2 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .role-tile {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 16px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start; /* v4 A09: 卡高跟內容，唔再下半空白 */
+      padding-top: 18px;
+      /* v6 H1: 底部預留 CTA 區 — hover CTA (absolute) 唔再疊住副題 */
+      padding-bottom: 36px;
+    }
+
+    .role-tile:hover {
+      border-color: var(--role-color);
+      box-shadow: 0 14px 28px -10px var(--role-glow);
+      transform: translateY(-3px);
+    }
+
+    .role-sq-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--role-color);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 18px -6px var(--role-glow);
+    }
+
+    .role-tile-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .role-tile-sub {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      margin-top: 4px;
+    }
+
+    .role-tile-cta {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--role-color);
+      /* v4 A09: CTA 改 absolute 唔留位 — 平時唔佔高，hover 先現 */
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.2s ease;
+    }
+
+    .role-tile:hover .role-tile-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ask View (4 steps centered single column, max-width ~900px) */
+    .ask-container {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .ask-step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-kicker {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .step-heading {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .picker-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .role-chips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .role-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .role-chip.is-on {
+      border-color: var(--role-color);
+      background: rgba(15, 23, 42, 0.015);
+      box-shadow: 0 6px 18px -8px var(--role-glow);
+    }
+
+    /* v6 P4: off 狀態淨係 badge 變灰，文字保持可讀（以前成卡 opacity .55） */
+    .role-chip.is-off .chip-dot-badge {
+      background: #94A3B8 !important;
+    }
+    .role-chip.is-off {
+      background: #F8FAFC;
+    }
+
+    .chip-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .chip-dot-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--role-color);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* v4 A08: 角色名/副字唔准 ellipsis 截斷 — 准換行，卡高跟內容 */
+    .chip-name {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .chip-sub {
+      font-size: 10px;
+      color: var(--ink-subtle);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .on-pill {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #059669;
+      flex-shrink: 0;
+    }
+
+    .role-chip.is-off .on-pill {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .switch-btn {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: #CBD5E1;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-btn.active {
+      background: var(--primary);
+    }
+
+    .switch-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.2s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    .switch-btn.active::after {
+      transform: translateX(20px);
+    }
+
+    .textarea-wrap {
+      position: relative;
+    }
+
+    .ask-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 16px 16px 34px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-strong);
+      background: #F8FAFC;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+
+    .ask-textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(47, 114, 246, 0.12);
+    }
+
+    .char-counter {
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+    }
+
+    .example-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .example-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .example-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(47, 114, 246, 0.06);
+    }
+
+    .activate-gradient-btn {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(92deg, #2F72F6 0%, #A855F7 52%, #EC4899 100%);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 14px 32px -10px rgba(168, 85, 247, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .activate-gradient-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px -10px rgba(236, 72, 153, 0.5);
+    }
+
+    /* Analyzing Panel inside Ask */
+    .analyze-panel {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .analyze-panel.active {
+      display: block;
+    }
+
+    .analyze-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .orbit-mini-box {
+      background: #F6F8FC;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .orbit-mini-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .orbit-node-group {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .orbit-node-group.dimmed {
+      opacity: 0.45;
+    }
+
+    .orbit-node-group.active-node {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    .step-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-size: 13px;
+    }
+
+    .check-row.done {
+      background: #ECFDF5;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    /* v6 P8: 進行中嗰行加 pulse 狀態點，一眼見到邊行行緊 */
+    .check-row.running .row-state::before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-right: 6px;
+      animation: statePulse 1s ease-in-out infinite;
+      vertical-align: 1px;
+    }
+    @keyframes statePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .check-row.running {
+      background: #EEF2FF;
+      border-color: rgba(47, 114, 246, 0.35);
+    }
+
+    .progress-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2F72F6, #A855F7, #EC4899);
+      transition: width 0.35s ease;
+    }
+
+    .activity-feed {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #F8FAFC;
+      padding: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    /* Result View */
+    .result-banner {
+      margin-bottom: 20px; /* v4 A10: 同結論卡補返全站一致間距，唔再疊影 */
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #FEF3C7;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #92400E;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* v6 H2: Result 入場動畫 — 純呈現，唔扮進度；reduced-motion 會全停 */
+    @keyframes rowIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes barGrow {
+      from { width: 0; }
+      to { width: var(--w); }
+    }
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.995); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #ws-result.anim-in .score-hero { animation: heroIn 0.5s ease both; }
+    #ws-result.anim-in .dim-row { animation: rowIn 0.5s ease both; animation-delay: calc(var(--i) * 90ms + 120ms); }
+    #ws-result.anim-in .dim-bar i { animation: barGrow 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both; animation-delay: calc(var(--i) * 90ms + 270ms); }
+    #ws-result.anim-in .special-box { animation: rowIn 0.55s ease both; animation-delay: calc(780ms + var(--i) * 140ms); }
+    .dim-bar {
+      grid-column: 1 / -1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      overflow: hidden;
+    }
+    .dim-bar i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2F72F6, #A855F7);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ws-result.anim-in .score-hero,
+      #ws-result.anim-in .dim-row,
+      #ws-result.anim-in .special-box { animation: none; }
+      #ws-result.anim-in .dim-bar i { animation: none; }
+    }
+
+    .score-big {
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums; /* v6 P7: count-up 時數字唔跳位 */
+      min-width: 2ch;
+      text-align: right;
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(92deg, #2F72F6 0%, #A855F7 55%, #EC4899 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .dim-table {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .dim-row {
+      display: grid;
+      grid-template-columns: 150px 72px 1fr 96px;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    /* v6 P5: 證據層分色 — 已查證綠／推斷藍／假設琥珀，掃讀唔使逐個睇字 */
+    .evidence-badge.grade-已查證 { background: #DCFCE7; color: #047857; }
+    .evidence-badge.grade-推斷 { background: #DBEAFE; color: #1D4ED8; }
+    .evidence-badge.grade-假設 { background: #FEF3C7; color: #B45309; }
+
+    .evidence-badge {
+      display: inline-flex;
+      justify-content: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #EEF2FF;
+      color: #3730A3;
+    }
+
+    .special-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .special-box {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .special-box.dissent {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: #FFFBEB;
+    }
+
+    .special-box.validation {
+      border-color: rgba(62, 217, 126, 0.55);
+      background: #F0FDF4;
+    }
+
+    .special-box.assumptions {
+      border-color: rgba(47, 114, 246, 0.38);
+      background: #F8FAFC;
+    }
+
+    /* Profile Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.38);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+    /* v6 P6: modal 入場動畫，唔再硬切 */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-backdrop.open .modal-card {
+      animation: modalIn 0.25s ease both;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 28px 64px -16px rgba(15, 23, 42, 0.28);
+    }
+
+    /* v6 P9: 鍵盤 focus 可見狀態 */
+    :focus-visible {
+      outline: 2px solid rgba(47, 114, 246, 0.55);
+      outline-offset: 2px;
+    }
+    /* v6 P10: 選字品牌色 */
+    ::selection {
+      background: rgba(47, 114, 246, 0.22);
+    }
+
+    /* v7: 開會進行式 */
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-chip {
+      padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--border-strong);
+      background: #FFFFFF; font-family: var(--font-display); font-size: 13px; font-weight: 600;
+      color: var(--ink-muted); cursor: pointer; transition: all 0.15s ease;
+    }
+    .cat-chip:hover { border-color: var(--primary); color: var(--ink); }
+    .cat-chip.sel { background: rgba(47,114,246,0.08); border-color: var(--primary); color: var(--primary); }
+    .meeting-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .meeting-stream { display: flex; flex-direction: column; gap: 14px; }
+    .m-comment { display: flex; gap: 10px; animation: rowIn 0.4s ease both; }
+    .m-badge {
+      width: 38px; height: 38px; border-radius: 12px; flex: none; display: grid; place-items: center;
+      color: #fff; font-family: var(--font-display); font-size: 10.5px; font-weight: 700;
+    }
+    .m-body {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 4px 16px 16px 16px;
+      padding: 12px 15px; font-size: 13.5px; line-height: 1.65; color: var(--ink); max-width: 640px;
+      box-shadow: 0 4px 14px -8px rgba(15,23,42,0.10);
+    }
+    .m-name { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 3px; }
+    .m-answer {
+      align-self: flex-end; background: rgba(47,114,246,0.08); border: 1px solid rgba(47,114,246,0.25);
+      color: var(--ink); border-radius: 16px 4px 16px 16px; padding: 9px 14px; font-size: 13px;
+      max-width: 480px; animation: rowIn 0.3s ease both;
+    }
+    .m-answer .who { font-size: 10.5px; font-weight: 700; color: var(--primary); font-family: var(--font-display); margin-bottom: 2px; }
+    .m-summary {
+      border: 1.5px solid rgba(168,85,247,0.35); background: linear-gradient(180deg, rgba(168,85,247,0.06), rgba(47,114,246,0.04));
+      border-radius: 18px; padding: 16px 18px; animation: rowIn 0.45s ease both;
+    }
+    .m-summary .k { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.09em; color: #6D28D9; margin-bottom: 5px; }
+    .m-summary .tx { font-size: 13.5px; line-height: 1.7; }
+    .meeting-dock { margin-top: 16px; }
+    .q-card {
+      background: #FFFFFF; border: 1.5px solid var(--primary); border-radius: 18px; padding: 18px;
+      box-shadow: 0 18px 38px -16px rgba(47,114,246,0.35); animation: rowIn 0.4s ease both;
+    }
+    .q-asker { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+    .q-text { font-family: var(--font-display); font-size: 15.5px; font-weight: 700; line-height: 1.5; margin-bottom: 12px; }
+    .q-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .q-opt {
+      padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: #F8FAFC;
+      font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; transition: all 0.13s ease;
+    }
+    .q-opt:hover { border-color: var(--primary); background: rgba(47,114,246,0.06); }
+    .q-opt.sel { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .q-scale { display: flex; gap: 6px; align-items: stretch; }
+    .q-scale button {
+      flex: 1; padding: 10px 4px; border-radius: 12px; border: 1.5px solid var(--border-strong);
+      background: #F8FAFC; font-family: var(--font-display); font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .q-scale button:hover { border-color: var(--primary); background: rgba(47,114,246,0.06); }
+    .q-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-subtle); margin-top: 6px; font-weight: 600; }
+    .q-spectrum { display: flex; gap: 5px; }
+    .q-spectrum button {
+      flex: 1; height: 40px; border-radius: 10px; border: 1.5px solid var(--border-strong); cursor: pointer;
+      background: linear-gradient(90deg, rgba(47,114,246,0.10), rgba(168,85,247,0.10));
+      font-size: 11px; font-weight: 700; color: var(--ink-muted); padding: 2px;
+    }
+    .q-spectrum button:hover { border-color: var(--primary); color: var(--ink); }
+    .q-foot { display: flex; align-items: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+    .q-skip { background: none; border: none; color: var(--ink-subtle); font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: underline; }
+    .q-supp {
+      width: 100%; margin-top: 12px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+      font-family: var(--font-body); font-size: 13px;
+    }
+    .q-confirm {
+      padding: 10px 20px; border-radius: 12px; border: none; background: var(--primary); color: #fff;
+      font-family: var(--font-display); font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .m-typing { display: flex; gap: 10px; animation: rowIn 0.3s ease both; }
+    .m-typing .dots {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 4px 16px 16px 16px;
+      padding: 14px 16px; display: flex; gap: 5px; align-items: center;
+    }
+    .m-typing .dots i {
+      width: 7px; height: 7px; border-radius: 50%; background: #94A3B8; display: block;
+      animation: dotBounce 1s infinite ease-in-out;
+    }
+    .m-typing .dots i:nth-child(2) { animation-delay: 0.15s; }
+    .m-typing .dots i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes dotBounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+    .q-leadin {
+      display: flex; align-items: center; gap: 9px; padding: 10px 4px;
+      font-size: 13px; font-weight: 600; color: var(--ink-muted); animation: rowIn 0.3s ease both;
+    }
+    .q-leadin .dots { display: inline-flex; gap: 4px; }
+    .q-leadin .dots i { width: 6px; height: 6px; border-radius: 50%; background: #94A3B8; animation: dotBounce 1s infinite ease-in-out; }
+    .q-leadin .dots i:nth-child(2) { animation-delay: 0.15s; }
+    .q-leadin .dots i:nth-child(3) { animation-delay: 0.3s; }
+    .to-latest {
+      position: fixed; right: 22px; bottom: 22px; z-index: 60;
+      padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--border-strong);
+      background: #FFFFFF; color: var(--ink); font-family: var(--font-display);
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 12px 28px -10px rgba(15,23,42,0.30);
+    }
+    .to-latest.alert { background: var(--primary); border-color: var(--primary); color: #fff; animation: pulseGlow 1.2s infinite; }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(47,114,246,0.45); } 50% { box-shadow: 0 0 0 8px rgba(47,114,246,0); } }
+    .m-tap-hint { text-align: center; font-size: 11.5px; color: var(--ink-subtle); padding: 4px; cursor: pointer; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-panel,
+      .overview-hero,
+      .analyze-grid {
+        grid-template-columns: 1fr;
+      }
+      .overview-visual {
+        min-height: 430px;
+      }
+      .stats-grid,
+      .team-grid-4x2,
+      .special-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .role-chips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        display: none;
+      }
+      /* v4 A07: mobile hero visual 俾返夠高，浮動卡縮細入界 */
+      .overview-visual {
+        min-height: 430px;
+      }
+      .overview-core-wrap {
+        width: 250px;
+        height: 250px;
+        left: 50%;
+        top: 50%;
+      }
+      .floating-role-card {
+        width: 148px;
+        height: 86px;
+        padding: 8px 10px;
+      }
+      /* v4 A08: chips mobile 兩欄 + 換行（上面已取消 ellipsis） */
+      .role-chips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workspace-main {
+        margin-left: 0;
+      }
+      .ws-header, .ws-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .dim-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 0 18px;
+      }
+      /* v4 A08: 窄屏 chips 單欄，名同副字全見 */
+      .role-chips-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid,
+      .team-grid-4x2,
+      .special-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+      /* v9 report page — 一頁三層 */
+    .rpt-sec { margin-bottom: 20px; }
+    .rpt-sec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    .rpt-sec-no { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--primary); }
+    .rpt-sec-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+    .rpt-sec-intro { font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+    .tl { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #F8FAFC; border: 1px solid var(--border); white-space: nowrap; }
+    .tl i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .tl.red i { background: #EF4444; } .tl.amber i { background: #F59E0B; } .tl.green i { background: #10B981; }
+    .rpt-tier { position: relative; border: 1px dashed var(--border); border-radius: 14px; padding: 14px 16px; margin-top: 12px; background: #FFFFFF; }
+    .rpt-tier-label { font-family: var(--font-display); font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; color: var(--ink-subtle); margin-bottom: 8px; }
+    .rpt-locked .rpt-tier-body { filter: blur(5px); user-select: none; pointer-events: none; max-height: 92px; overflow: hidden; }
+    .rpt-locktag { display: none; }
+    .rpt-locked .rpt-locktag { display: flex; align-items: center; justify-content: center; gap: 8px; position: absolute; inset: auto 12px 12px 12px; background: rgba(255,255,255,0.92); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink); text-align: center; }
+    .rpt-body { font-size: 13.5px; line-height: 1.75; color: #1E293B; }
+    .rpt-body p { margin-bottom: 8px; }
+    .rpt-body ul { padding-left: 18px; margin-bottom: 8px; }
+    .rpt-body li { margin-bottom: 4px; }
+    .rpt-sub { font-family: var(--font-display); font-size: 13px; font-weight: 700; margin: 12px 0 4px; color: var(--ink); }
+    .rpt-quote { border-left: 3px solid var(--primary); background: #F8FAFC; border-radius: 0 10px 10px 0; padding: 10px 14px; margin-bottom: 10px; font-size: 13.5px; line-height: 1.7; }
+    .rpt-quote b { font-family: var(--font-display); }
+    .grade-chip { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+    .grade-chip.ok { background: #ECFDF5; color: #047857; } .grade-chip.mid { background: #FFFBEB; color: #B45309; } .grade-chip.bad { background: #FEF2F2; color: #B91C1C; }
+    .toc-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .toc-row:last-child { border-bottom: none; }
+    .gate-panel { border: 1.5px solid var(--primary); background: linear-gradient(135deg, #EFF6FF, #F5F3FF); border-radius: 18px; padding: 20px; margin-bottom: 20px; }
+    .gate-input { flex: 1; min-width: 200px; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 14px; font-family: inherit; background: #fff; }
+    .gate-input:focus { outline: none; border-color: var(--primary); }
+    .idx-hero { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .idx-big { font-family: var(--font-display); font-size: 76px; font-weight: 800; line-height: 1; background: linear-gradient(90deg, #2F72F6, #A855F7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .level-chip { display: inline-block; font-family: var(--font-display); font-size: 13px; font-weight: 700; color: #92400E; background: #FEF3C7; border: 1px solid #FDE68A; padding: 5px 12px; border-radius: 999px; }
+    .ba-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; }
+    .ba-table th, .ba-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; line-height: 1.55; }
+    .ba-table th { background: #F8FAFC; font-family: var(--font-display); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+
+  <!-- VIEW 1: LANDING -->
+  <section id="view-landing" class="view-section active">
+    <div class="landing-shell">
+      <header class="topbar">
+        <button type="button" class="brand" data-nav="landing" aria-label="CRFX Home">
+          <div class="brand-mark brand-mark-master"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="30" height="31" aria-label="CruFex Limited" viewBox="0 0 159 162">
+<defs><mask id="m"><rect x="0" y="0" width="159" height="162" fill="#fff"/><path fill="#000" d="M 101.1,47.86 c -1.11,0.56 -1.81,1.44 -2.12,2.63 c -2.85,-0.13 -13.57,12.15 -15.36,14.41 c -0.21,0.64 -0.23,1.28 -0.04,1.93 c -0.9,-0.15 -1.77,-0.28 -2.62,-0.4 c -0.79,1.01 -1.37,2.12 -1.72,3.33 c -2.73,1.89 -9.52,8.71 -11.25,11.55 c -2.09,-0.4 -1.82,1.44 -2.38,2.72 c -0.84,0.46 -1.35,1.14 -1.54,2.06 c -2.59,2.01 -16.03,13.35 -15.46,16.76 c -1.3,-0.01 -2.32,0.53 -3.06,1.62 c -4.04,-6.33 -22.68,-17.09 -18.17,-25.49 c 2.55,-3.05 13.73,-15.32 17.16,-16.66 c 5.06,-0.24 14.52,14.31 20,17.1 c 1.11,-0.61 2.13,-1.37 3.08,-2.28 c 2.74,-2.94 5.57,-5.78 8.5,-8.53 c 0.43,-0.9 2.93,-2.5 1.89,-3.57 c -6.08,-6.26 -12.15,-12.52 -18.21,-18.8 c 0.81,-1.05 1.52,-2.16 2.11,-3.34 c 6.73,-2.61 13.8,-20.46 23,-11.33 c 5.42,5.41 10.82,10.84 16.19,16.29 Z M 114.27,60.17 c 0.5,0.21 1.01,0.28 1.54,0.22 c 0,1.93 0.96,2.82 2.88,2.64 c 0.9,7.35 21.17,14.41 11.86,25.02 c -5.14,5.03 -10.22,10.12 -15.24,15.29 c -1.44,-0.69 -0.86,-2 -1.77,-2.96 c -0.32,0.14 -0.56,0.36 -0.73,0.66 c -5.13,-4.97 -10.18,-10.04 -15.15,-15.19 c -0.81,-0.87 -1.7,-0.97 -2.66,-0.27 c -3.74,3.84 -7.51,7.67 -11.29,11.47 c -0.87,0.97 -0.87,1.93 -0.01,2.89 c 3.29,3.47 13.47,13 15.59,16.12 c 0.71,0.63 1.08,1.41 1.12,2.34 c -6.64,4.7 -16.57,23 -25.82,14.45 c -5.14,-5.34 -10.48,-10.5 -15.99,-15.46 c -0.38,-1.94 1.65,-0.7 1.55,-2.69 c 0.77,0.56 1.55,0.6 2.33,0.12 c 4.2,-4.08 8.38,-8.19 12.52,-12.34 c 1.19,-1.42 3.3,-3.09 2,-5.13 c 1.02,-0.75 2.05,-1.49 3.07,-2.23 c 2.78,0.07 11.77,-9.94 12.91,-12.16 c 2.4,0.04 2.12,-2.12 2.32,-3.85 c 0.56,0.2 1.12,0.21 1.68,0.03 c 2.25,-1.71 15.23,-13.36 14.93,-16.05 c 1.27,-0.57 2.06,-1.55 2.36,-2.92 Z"/><path fill="#000" d="M 0,0 c 53,0 106,0 159,0 c 0,0.66 0,1.32 0,1.98 c -53,-0.04 -106,-0.04 -159,0.03 c 0,-0.67 0,-1.34 0,-2.01 Z"/><path fill="#000" d="M 83.58,66.83 c 3.12,3.82 8.14,9.2 11.72,12.28 c -0.2,1.73 0.08,3.89 -2.32,3.85 c 0.47,-3.28 -7.28,-8.63 -9.15,-11.3 c -1.2,-1.54 -2.72,-2.17 -4.59,-1.9 c 0.35,-1.21 0.93,-2.32 1.72,-3.33 c 0.85,0.12 1.72,0.25 2.62,0.4 Z M 67.99,81.31 c -0.44,1.51 -0.04,2.78 1.19,3.81 c 3.08,2.66 7.47,8.35 10.89,10 c -1.02,0.74 -2.05,1.48 -3.07,2.23 c -2.36,-2.28 -9.86,-11.71 -12.93,-11.26 c 0.19,-0.92 0.7,-1.6 1.54,-2.06 c 0.56,-1.28 0.29,-3.12 2.38,-2.72 Z M 115.31,103.34 c -4.89,5.09 -9.86,10.11 -14.9,15.06 c -0.04,-0.93 -0.41,-1.71 -1.12,-2.34 c 2.36,-2.39 13.38,-12.55 13.52,-15.02 c 0.17,-0.3 0.41,-0.52 0.73,-0.66 c 0.91,0.96 0.33,2.27 1.77,2.96 Z"/><path fill="#000" d="M 61.91,42.9 c -0.59,1.18 -1.3,2.29 -2.11,3.34 c -5.42,-5.38 -11.89,-7.41 -19.39,-6.07 c -0.34,-0.76 -0.84,-2.4 0.52,-2.48 c 4.9,-1.05 9.59,-0.43 14.06,1.86 c 1.9,0.84 4.78,3.75 6.92,3.35 Z M 48.61,102.85 c 2.43,3.78 7.89,8.98 11.54,11.85 c 0.1,1.99 -1.93,0.75 -1.55,2.69 c -4.46,-4.19 -8.81,-8.5 -13.05,-12.92 c 0.74,-1.09 1.76,-1.63 3.06,-1.62 Z"/><path fill="#000" d="M 124.95,42.87 c -0.4,0.07 -0.64,0.32 -0.71,0.73 c 0.28,3.2 0.33,6.39 0.16,9.58 c -1.76,3.36 -3.66,6.65 -5.71,9.85 c -1.92,0.18 -2.88,-0.71 -2.88,-2.64 c 5.43,-3.89 6.68,-10.03 5.94,-16.4 c 0.8,-0.46 1.44,-1.09 1.94,-1.9 c 0.68,-0.16 1.1,0.1 1.26,0.78 Z"/><path fill="#000" d="M 101.1,47.86 c 4.28,3.45 8.87,9.4 13.17,12.31 c -0.3,1.37 -1.09,2.35 -2.36,2.92 c -1.28,-2.88 -9.93,-11.44 -12.93,-12.6 c 0.31,-1.19 1.01,-2.07 2.12,-2.63 Z"/></mask></defs>
+<path fill="#010101" mask="url(#m)" d="M 121.75,43.99 c 0.74,6.37 -0.51,12.51 -5.94,16.4 c -0.53,0.06 -1.04,-0.01 -1.54,-0.22 c -4.3,-2.91 -8.89,-8.86 -13.17,-12.31 c -5.37,-5.45 -10.77,-10.88 -16.19,-16.29 c -9.2,-9.13 -16.27,8.72 -23,11.33 c -2.14,0.4 -5.02,-2.51 -6.92,-3.35 c -4.47,-2.29 -9.16,-2.91 -14.06,-1.86 c -0.12,-0.68 0.06,-1.27 0.53,-1.79 c 6.82,-6.83 13.59,-13.7 20.33,-20.61 c 9.99,-10.88 23.93,-11.27 34.57,-1.08 c 6.24,7.39 24.01,20.51 25.39,29.78 Z M 40.41,40.17 c 7.5,-1.34 13.97,0.69 19.39,6.07 c 6.06,6.28 12.13,12.54 18.21,18.8 c 1.04,1.07 -1.46,2.67 -1.89,3.57 c -2.93,2.75 -5.76,5.59 -8.5,8.53 c -0.95,0.91 -1.97,1.67 -3.08,2.28 c -5.48,-2.79 -14.94,-17.34 -20,-17.1 c -3.43,1.34 -14.61,13.61 -17.16,16.66 c -4.51,8.4 14.13,19.16 18.17,25.49 c 4.24,4.42 8.59,8.73 13.05,12.92 c 5.51,4.96 10.85,10.12 15.99,15.46 c 9.25,8.55 19.18,-9.75 25.82,-14.45 c 5.04,-4.95 10.01,-9.97 14.9,-15.06 c 5.02,-5.17 10.1,-10.26 15.24,-15.29 c 9.31,-10.61 -10.96,-17.67 -11.86,-25.02 c 2.05,-3.2 3.95,-6.49 5.71,-9.85 c 0.17,-3.19 0.12,-6.38 -0.16,-9.58 c 0.07,-0.41 0.31,-0.66 0.71,-0.73 c 8.57,10.09 29.52,23.62 29.92,37.63 c 0.38,7.04 -1.74,13.2 -6.38,18.49 c -17.28,17.38 -34.58,34.76 -51.89,52.11 c -9.72,9.25 -23.41,9.07 -33.13,-0.07 c -17.24,-17.09 -34.43,-34.24 -51.57,-51.43 c -12.2,-13.01 -8.64,-27.49 3.71,-38.49 c 6.53,-5.4 16.5,-19.6 24.8,-20.94 Z M 98.98,50.49 c 3,1.16 11.65,9.72 12.93,12.6 c 0.3,2.69 -12.68,14.34 -14.93,16.05 c -0.56,0.18 -1.12,0.17 -1.68,-0.03 c -3.58,-3.08 -8.6,-8.46 -11.72,-12.28 c -0.19,-0.65 -0.17,-1.29 0.04,-1.93 c 1.79,-2.26 12.51,-14.54 15.36,-14.41 Z M 79.24,69.76 c 1.87,-0.27 3.39,0.36 4.59,1.9 c 1.87,2.67 9.62,8.02 9.15,11.3 c -1.14,2.22 -10.13,12.23 -12.91,12.16 c -3.42,-1.65 -7.81,-7.34 -10.89,-10 c -1.23,-1.03 -1.63,-2.3 -1.19,-3.81 c 1.73,-2.84 8.52,-9.66 11.25,-11.55 Z M 64.07,86.09 c 3.07,-0.45 10.57,8.98 12.93,11.26 c 1.3,2.04 -0.81,3.71 -2,5.13 c -4.14,4.15 -8.32,8.26 -12.52,12.34 c -0.78,0.48 -1.56,0.44 -2.33,-0.12 c -3.65,-2.87 -9.11,-8.07 -11.54,-11.85 c -0.57,-3.41 12.87,-14.75 15.46,-16.76 Z M 112.81,101.04 c -0.14,2.47 -11.16,12.63 -13.52,15.02 c -2.12,-3.12 -12.3,-12.65 -15.59,-16.12 c -0.86,-0.96 -0.86,-1.92 0.01,-2.89 c 3.78,-3.8 7.55,-7.63 11.29,-11.47 c 0.96,-0.7 1.85,-0.6 2.66,0.27 c 4.97,5.15 10.02,10.22 15.15,15.19 Z"/>
+</svg></div>
+          <span class="brand-name">CRFX</span>
+        </button>
+
+        <div class="topbar-right">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>PANEL ONLINE</span>
+          </div>
+          <button type="button" id="infoBtn" class="icon-btn" aria-label="System Info" title="評審團狀態">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="hero-panel">
+        <section class="hero-left">
+          <div class="micro-label">CRFX AI BOARD ROOM — 免費 AI 評審團</div>
+
+          <h1 class="hero-h1">
+            <span class="line">一個 <span class="gradient-text">創業構想</span>，</span>
+            <span class="line"><span class="gradient-text">成個董事會</span></span>
+            <span class="line">幫你諗清楚。</span>
+          </h1>
+
+          <p class="hero-desc">
+            輸入你嘅創業構想，8 個專業角色即時開會評分、互相質疑、俾你最平嘅驗證第一步。為一人公司而設。
+          </p>
+
+          <div class="cta-row">
+            <button type="button" id="ctaStart" class="btn-primary">
+              <span>免費試一次</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <button type="button" id="ctaHow" class="btn-secondary">睇評審團點運作</button>
+          </div>
+
+          <div class="flow-line" aria-label="Workflow steps">
+            <span class="flow-step">輸入創業構想</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">Panel 開會</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">評分報告</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">驗證第一步</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">認識 CRFX Console</span>
+          </div>
+        </section>
+
+        <section class="hero-right" aria-label="CRFX 8-Role AI Board Diagram">
+          <div class="radial-wrap">
+            <svg id="radialSvg" class="radial-svg" viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="coreHaloGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#A855F7" stop-opacity="0.38" />
+                  <stop offset="55%" stop-color="#A855F7" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#A855F7" stop-opacity="0" />
+                </radialGradient>
+                <filter id="nodeGlowFilter" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <g id="ringsLayer"></g>
+              <g id="spokesLayer"></g>
+              <g id="coreLayer">
+                <circle cx="500" cy="380" r="102" fill="url(#coreHaloGrad)" class="core-halo-pulse" />
+                <circle cx="500" cy="380" r="70" fill="#0F172A" />
+                <circle cx="500" cy="380" r="70" fill="none" stroke="#A855F7" stroke-width="1.6" stroke-opacity="0.72" />
+                <circle cx="500" cy="380" r="64" fill="none" stroke="#22D3EE" stroke-width="0.9" stroke-opacity="0.28" />
+                <g transform="translate(500, 355)">
+                  <rect x="-11" y="-11" width="22" height="22" rx="3" transform="rotate(45)" fill="none" stroke="#22D3EE" stroke-width="2.2" />
+                  <circle cx="0" cy="0" r="3" fill="#22D3EE" />
+                </g>
+                <text x="500" y="394" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" letter-spacing="0.1em">AI BOARD</text>
+                <g transform="translate(500, 412)">
+                  <circle cx="-23" cy="-3.5" r="3.5" fill="#10B981" />
+                  <text x="-14" y="0" fill="#94A3B8" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.12em">READY</text>
+                </g>
+              </g>
+              <g id="nodesLayer"></g>
+            </svg>
+          </div>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <!-- WORKSPACE SHELL (Overview / Ask / Agents / Result) -->
+  <section id="view-workspace" class="view-section">
+    <div class="workspace-shell">
+      <aside class="sidebar">
+        <div>
+          <button type="button" class="sidebar-brand" data-nav="landing">
+            <div class="brand-mark brand-mark-master"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="30" height="31" aria-label="CruFex Limited" viewBox="0 0 159 162">
+<defs><mask id="m2"><rect x="0" y="0" width="159" height="162" fill="#fff"/><path fill="#000" d="M 101.1,47.86 c -1.11,0.56 -1.81,1.44 -2.12,2.63 c -2.85,-0.13 -13.57,12.15 -15.36,14.41 c -0.21,0.64 -0.23,1.28 -0.04,1.93 c -0.9,-0.15 -1.77,-0.28 -2.62,-0.4 c -0.79,1.01 -1.37,2.12 -1.72,3.33 c -2.73,1.89 -9.52,8.71 -11.25,11.55 c -2.09,-0.4 -1.82,1.44 -2.38,2.72 c -0.84,0.46 -1.35,1.14 -1.54,2.06 c -2.59,2.01 -16.03,13.35 -15.46,16.76 c -1.3,-0.01 -2.32,0.53 -3.06,1.62 c -4.04,-6.33 -22.68,-17.09 -18.17,-25.49 c 2.55,-3.05 13.73,-15.32 17.16,-16.66 c 5.06,-0.24 14.52,14.31 20,17.1 c 1.11,-0.61 2.13,-1.37 3.08,-2.28 c 2.74,-2.94 5.57,-5.78 8.5,-8.53 c 0.43,-0.9 2.93,-2.5 1.89,-3.57 c -6.08,-6.26 -12.15,-12.52 -18.21,-18.8 c 0.81,-1.05 1.52,-2.16 2.11,-3.34 c 6.73,-2.61 13.8,-20.46 23,-11.33 c 5.42,5.41 10.82,10.84 16.19,16.29 Z M 114.27,60.17 c 0.5,0.21 1.01,0.28 1.54,0.22 c 0,1.93 0.96,2.82 2.88,2.64 c 0.9,7.35 21.17,14.41 11.86,25.02 c -5.14,5.03 -10.22,10.12 -15.24,15.29 c -1.44,-0.69 -0.86,-2 -1.77,-2.96 c -0.32,0.14 -0.56,0.36 -0.73,0.66 c -5.13,-4.97 -10.18,-10.04 -15.15,-15.19 c -0.81,-0.87 -1.7,-0.97 -2.66,-0.27 c -3.74,3.84 -7.51,7.67 -11.29,11.47 c -0.87,0.97 -0.87,1.93 -0.01,2.89 c 3.29,3.47 13.47,13 15.59,16.12 c 0.71,0.63 1.08,1.41 1.12,2.34 c -6.64,4.7 -16.57,23 -25.82,14.45 c -5.14,-5.34 -10.48,-10.5 -15.99,-15.46 c -0.38,-1.94 1.65,-0.7 1.55,-2.69 c 0.77,0.56 1.55,0.6 2.33,0.12 c 4.2,-4.08 8.38,-8.19 12.52,-12.34 c 1.19,-1.42 3.3,-3.09 2,-5.13 c 1.02,-0.75 2.05,-1.49 3.07,-2.23 c 2.78,0.07 11.77,-9.94 12.91,-12.16 c 2.4,0.04 2.12,-2.12 2.32,-3.85 c 0.56,0.2 1.12,0.21 1.68,0.03 c 2.25,-1.71 15.23,-13.36 14.93,-16.05 c 1.27,-0.57 2.06,-1.55 2.36,-2.92 Z"/><path fill="#000" d="M 0,0 c 53,0 106,0 159,0 c 0,0.66 0,1.32 0,1.98 c -53,-0.04 -106,-0.04 -159,0.03 c 0,-0.67 0,-1.34 0,-2.01 Z"/><path fill="#000" d="M 83.58,66.83 c 3.12,3.82 8.14,9.2 11.72,12.28 c -0.2,1.73 0.08,3.89 -2.32,3.85 c 0.47,-3.28 -7.28,-8.63 -9.15,-11.3 c -1.2,-1.54 -2.72,-2.17 -4.59,-1.9 c 0.35,-1.21 0.93,-2.32 1.72,-3.33 c 0.85,0.12 1.72,0.25 2.62,0.4 Z M 67.99,81.31 c -0.44,1.51 -0.04,2.78 1.19,3.81 c 3.08,2.66 7.47,8.35 10.89,10 c -1.02,0.74 -2.05,1.48 -3.07,2.23 c -2.36,-2.28 -9.86,-11.71 -12.93,-11.26 c 0.19,-0.92 0.7,-1.6 1.54,-2.06 c 0.56,-1.28 0.29,-3.12 2.38,-2.72 Z M 115.31,103.34 c -4.89,5.09 -9.86,10.11 -14.9,15.06 c -0.04,-0.93 -0.41,-1.71 -1.12,-2.34 c 2.36,-2.39 13.38,-12.55 13.52,-15.02 c 0.17,-0.3 0.41,-0.52 0.73,-0.66 c 0.91,0.96 0.33,2.27 1.77,2.96 Z"/><path fill="#000" d="M 61.91,42.9 c -0.59,1.18 -1.3,2.29 -2.11,3.34 c -5.42,-5.38 -11.89,-7.41 -19.39,-6.07 c -0.34,-0.76 -0.84,-2.4 0.52,-2.48 c 4.9,-1.05 9.59,-0.43 14.06,1.86 c 1.9,0.84 4.78,3.75 6.92,3.35 Z M 48.61,102.85 c 2.43,3.78 7.89,8.98 11.54,11.85 c 0.1,1.99 -1.93,0.75 -1.55,2.69 c -4.46,-4.19 -8.81,-8.5 -13.05,-12.92 c 0.74,-1.09 1.76,-1.63 3.06,-1.62 Z"/><path fill="#000" d="M 124.95,42.87 c -0.4,0.07 -0.64,0.32 -0.71,0.73 c 0.28,3.2 0.33,6.39 0.16,9.58 c -1.76,3.36 -3.66,6.65 -5.71,9.85 c -1.92,0.18 -2.88,-0.71 -2.88,-2.64 c 5.43,-3.89 6.68,-10.03 5.94,-16.4 c 0.8,-0.46 1.44,-1.09 1.94,-1.9 c 0.68,-0.16 1.1,0.1 1.26,0.78 Z"/><path fill="#000" d="M 101.1,47.86 c 4.28,3.45 8.87,9.4 13.17,12.31 c -0.3,1.37 -1.09,2.35 -2.36,2.92 c -1.28,-2.88 -9.93,-11.44 -12.93,-12.6 c 0.31,-1.19 1.01,-2.07 2.12,-2.63 Z"/></mask></defs>
+<path fill="#010101" mask="url(#m2)" d="M 121.75,43.99 c 0.74,6.37 -0.51,12.51 -5.94,16.4 c -0.53,0.06 -1.04,-0.01 -1.54,-0.22 c -4.3,-2.91 -8.89,-8.86 -13.17,-12.31 c -5.37,-5.45 -10.77,-10.88 -16.19,-16.29 c -9.2,-9.13 -16.27,8.72 -23,11.33 c -2.14,0.4 -5.02,-2.51 -6.92,-3.35 c -4.47,-2.29 -9.16,-2.91 -14.06,-1.86 c -0.12,-0.68 0.06,-1.27 0.53,-1.79 c 6.82,-6.83 13.59,-13.7 20.33,-20.61 c 9.99,-10.88 23.93,-11.27 34.57,-1.08 c 6.24,7.39 24.01,20.51 25.39,29.78 Z M 40.41,40.17 c 7.5,-1.34 13.97,0.69 19.39,6.07 c 6.06,6.28 12.13,12.54 18.21,18.8 c 1.04,1.07 -1.46,2.67 -1.89,3.57 c -2.93,2.75 -5.76,5.59 -8.5,8.53 c -0.95,0.91 -1.97,1.67 -3.08,2.28 c -5.48,-2.79 -14.94,-17.34 -20,-17.1 c -3.43,1.34 -14.61,13.61 -17.16,16.66 c -4.51,8.4 14.13,19.16 18.17,25.49 c 4.24,4.42 8.59,8.73 13.05,12.92 c 5.51,4.96 10.85,10.12 15.99,15.46 c 9.25,8.55 19.18,-9.75 25.82,-14.45 c 5.04,-4.95 10.01,-9.97 14.9,-15.06 c 5.02,-5.17 10.1,-10.26 15.24,-15.29 c 9.31,-10.61 -10.96,-17.67 -11.86,-25.02 c 2.05,-3.2 3.95,-6.49 5.71,-9.85 c 0.17,-3.19 0.12,-6.38 -0.16,-9.58 c 0.07,-0.41 0.31,-0.66 0.71,-0.73 c 8.57,10.09 29.52,23.62 29.92,37.63 c 0.38,7.04 -1.74,13.2 -6.38,18.49 c -17.28,17.38 -34.58,34.76 -51.89,52.11 c -9.72,9.25 -23.41,9.07 -33.13,-0.07 c -17.24,-17.09 -34.43,-34.24 -51.57,-51.43 c -12.2,-13.01 -8.64,-27.49 3.71,-38.49 c 6.53,-5.4 16.5,-19.6 24.8,-20.94 Z M 98.98,50.49 c 3,1.16 11.65,9.72 12.93,12.6 c 0.3,2.69 -12.68,14.34 -14.93,16.05 c -0.56,0.18 -1.12,0.17 -1.68,-0.03 c -3.58,-3.08 -8.6,-8.46 -11.72,-12.28 c -0.19,-0.65 -0.17,-1.29 0.04,-1.93 c 1.79,-2.26 12.51,-14.54 15.36,-14.41 Z M 79.24,69.76 c 1.87,-0.27 3.39,0.36 4.59,1.9 c 1.87,2.67 9.62,8.02 9.15,11.3 c -1.14,2.22 -10.13,12.23 -12.91,12.16 c -3.42,-1.65 -7.81,-7.34 -10.89,-10 c -1.23,-1.03 -1.63,-2.3 -1.19,-3.81 c 1.73,-2.84 8.52,-9.66 11.25,-11.55 Z M 64.07,86.09 c 3.07,-0.45 10.57,8.98 12.93,11.26 c 1.3,2.04 -0.81,3.71 -2,5.13 c -4.14,4.15 -8.32,8.26 -12.52,12.34 c -0.78,0.48 -1.56,0.44 -2.33,-0.12 c -3.65,-2.87 -9.11,-8.07 -11.54,-11.85 c -0.57,-3.41 12.87,-14.75 15.46,-16.76 Z M 112.81,101.04 c -0.14,2.47 -11.16,12.63 -13.52,15.02 c -2.12,-3.12 -12.3,-12.65 -15.59,-16.12 c -0.86,-0.96 -0.86,-1.92 0.01,-2.89 c 3.78,-3.8 7.55,-7.63 11.29,-11.47 c 0.96,-0.7 1.85,-0.6 2.66,0.27 c 4.97,5.15 10.02,10.22 15.15,15.19 Z"/>
+</svg></div>
+            <span class="brand-name">CRFX</span>
+          </button>
+
+          <div class="sidebar-label">WORKSPACE</div>
+          <nav class="nav-list" aria-label="Workspace Navigation">
+            <button type="button" class="nav-item active" data-ws="overview"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
+            <button type="button" class="nav-item" data-ws="ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Ask</button>
+            <button type="button" class="nav-item" data-ws="agents"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Agents</button>
+            <button type="button" class="nav-item" data-ws="result"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Result</button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:0.08em;color:#059669;">
+            <span class="status-dot"></span>
+            <span>PANEL ONLINE</span>
+          </div>
+          <div style="font-size:11px;color:var(--ink-subtle);margin-top:4px;">8 角色單輪評審就緒</div>
+        </div>
+      </aside>
+
+      <div class="workspace-main">
+        <header class="ws-header">
+          <div>
+            <div id="wsBreadcrumb" class="ws-breadcrumb">CRFX AI BOARD ROOM / CONTROL ROOM</div>
+            <h1 id="wsTitle" class="ws-title">董事會控制台</h1>
+          </div>
+          <div class="topbar-right">
+            <button type="button" id="bellBtn" class="icon-btn" aria-label="Notifications" title="評審狀態通知">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </button>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span>ONLINE</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="mobile-tabs" aria-label="Mobile workspace navigation">
+          <button type="button" data-ws-m="overview" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
+          <button type="button" data-ws-m="ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Ask</button>
+          <button type="button" data-ws-m="agents"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Agents</button>
+          <button type="button" data-ws-m="result"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Result</button>
+        </nav>
+
+        <div class="ws-body">
+          <!-- SUBVIEW A: OVERVIEW / CONTROL ROOM -->
+          <div id="ws-overview" class="ws-panel">
+            <div class="overview-hero">
+              <div class="overview-left">
+                <div class="micro-label" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.25);color:#059669;">
+                  <span class="status-dot"></span>
+                  <span>8 位評審 · 已就緒</span>
+                </div>
+                <h2 class="hero-h1" style="font-size:clamp(32px,3.2vw,46px);margin-bottom:16px;">
+                  <span class="line"><span class="gradient-text">成個董事會</span>，</span>
+                  <span class="line">隨時為你<span class="gradient-text">開會</span>。</span>
+                </h2>
+                <p class="hero-desc" style="font-size:15px;margin-bottom:24px;">
+                  交出你嘅創業構想，成個評審團即刻用 7 個維度評分，俾證據、俾反對意見、俾最平嘅驗證第一步。
+                </p>
+                <div class="cta-row" style="margin-bottom:0;">
+                  <button type="button" id="overviewStartBtn" class="btn-primary">開始評審</button>
+                  <button type="button" id="overviewAgentsBtn" class="btn-secondary">認識評審團</button>
+                </div>
+              </div>
+
+              <div class="overview-visual">
+                <div class="overview-core-wrap">
+                  <svg viewBox="0 0 340 340">
+                    <defs>
+                      <radialGradient id="ovHalo" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#A855F7" stop-opacity="0.34" />
+                        <stop offset="55%" stop-color="#EC4899" stop-opacity="0.14" />
+                        <stop offset="100%" stop-color="#A855F7" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <circle cx="170" cy="170" r="154" fill="url(#ovHalo)" class="core-pulse-3s" />
+                    <circle cx="170" cy="170" r="134" fill="none" stroke="rgba(168,85,247,0.22)" stroke-width="1.2" stroke-dasharray="18 12" />
+                    <circle cx="170" cy="170" r="110" fill="none" stroke="rgba(47,114,246,0.16)" stroke-width="1" />
+                    <circle cx="170" cy="170" r="90" fill="#0F172A" />
+                    <circle cx="170" cy="170" r="90" fill="none" stroke="#A855F7" stroke-width="1.8" stroke-opacity="0.75" />
+                    <g transform="translate(170,144)">
+                      <rect x="-11" y="-11" width="22" height="22" rx="3" transform="rotate(45)" fill="none" stroke="#22D3EE" stroke-width="2.2" />
+                      <circle cx="0" cy="0" r="3" fill="#22D3EE" />
+                    </g>
+                    <text x="170" y="186" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" letter-spacing="0.1em">AI BOARD</text>
+                    <g transform="translate(170,206)">
+                      <circle cx="-24" cy="-3.5" r="3.5" fill="#10B981" />
+                      <text x="-15" y="0" fill="#94A3B8" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.12em">READY</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div id="orbitCardGroup" class="orbit-ring-group"></div>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-label">評審角色</div>
+                <div class="stat-val">8 位</div>
+                <div class="stat-foot">● 固定面板全員就位</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">評分維度</div>
+                <div class="stat-val">7 項</div>
+                <div class="stat-foot">● 0–100 總分結構</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">免費層</div>
+                <div class="stat-val">單輪評審</div>
+                <div class="stat-foot">● 核心角色即時開會</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">狀態</div>
+                <div class="stat-val">Panel Online</div>
+                <div class="stat-foot">● 待機可隨時啟動</div>
+              </div>
+            </div>
+
+            </div>
+
+          <!-- SUBVIEW B: ASK -->
+          <div id="ws-ask" class="ws-panel" style="display:none;">
+            <div class="ask-container">
+              <div class="ask-step-card">
+                <div class="step-kicker">STEP 01</div>
+                <div class="step-heading">揀邊個開會</div>
+                <div class="picker-toolbar">
+                  <span id="selectedRolesSummary" style="font-size:12.5px;color:var(--ink-muted);font-weight:600;">已選 8 / 8 位角色</span>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" id="selectAllBtn" class="btn-secondary" style="padding:6px 12px;font-size:12px;">Select All</button>
+                    <button type="button" id="clearAllBtn" class="btn-secondary" style="padding:6px 12px;font-size:12px;">Clear All</button>
+                  </div>
+                </div>
+                <div id="askRoleChips" class="role-chips-grid"></div>
+              </div>
+
+              <div class="ask-step-card">
+                <div class="step-kicker">STEP 02</div>
+                <div class="step-heading">你盤嘢係邊一類？</div>
+                <div id="catChips" class="cat-chips"></div>
+                <div class="step-heading" style="margin-top:20px;">一句講晒你個創業構想</div>
+                <div class="textarea-wrap">
+                  <textarea id="ideaInput" class="ask-textarea" style="min-height:84px;padding:12px 14px;" maxlength="300" placeholder="例如：為香港小型零售店做 WhatsApp 預約與售後跟進 SaaS，月費 $299"></textarea>
+                </div>
+                <div class="example-chips">
+                  <button type="button" class="example-chip" data-example="為香港小型零售店做 WhatsApp 預約與售後跟進 SaaS，月費 $299" data-cat="saas">示例 1：香港零售 WhatsApp 預約 SaaS</button>
+                  <button type="button" class="example-chip" data-example="開一間主打自家設計嘅寵物用品網店，內地貼牌，客單價 $200–$800" data-cat="estore">示例 2：寵物用品 eStore</button>
+                </div>
+              </div>
+
+              <div class="ask-step-card">
+                <div class="step-kicker">續會</div>
+                <div class="step-heading" style="margin-bottom:4px;">之前開過會？</div>
+                <div style="font-size:12.5px;color:var(--ink-subtle);margin-bottom:12px;">輸入會議編號（BR-XXXX），即刻返返去嗰個 round 嗰個位，答案唔會唔見。</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input id="resumeCodeInput" type="text" placeholder="BR-XXXX" style="flex:1;min-width:160px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--border-strong);font-family:var(--font-display);font-size:14px;text-transform:uppercase;">
+                  <button type="button" id="resumeBtn" class="btn-secondary" style="padding:10px 18px;">續會 →</button>
+                </div>
+              </div>
+
+              <div class="ask-step-card" style="padding:18px 24px;">
+                <div class="step-kicker">STEP 04</div>
+                <button type="button" id="activateBoardBtn" class="activate-gradient-btn">開始開會 — 同董事會傾你盤嘢 →</button>
+              </div>
+
+              
+            </div>
+          </div>
+
+          <!-- SUBVIEW B2: LIVE — 評審進行中（v3 fix 3 (SML)：Activate 後開新頁，唔喺 Ask 版底續） -->
+          <div id="ws-live" class="ws-panel" style="display:none;">
+            <div class="ask-container">
+              <button type="button" id="liveBackBtn" class="btn-secondary" style="padding:7px 14px;font-size:12.5px;margin-bottom:14px;">← 返回 Ask</button>
+<div id="analyzePanel" class="analyze-panel">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+                  <div>
+                    <div class="ws-breadcrumb">REAL-TIME STEP ORCHESTRATION</div>
+                    <h3 id="analyzeStatusTitle" style="font-family:var(--font-display);font-size:18px;font-weight:700;">開會進行中</h3>
+                  </div>
+                  <div id="analyzePctLabel" style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--primary);">0%</div>
+                </div>
+                <div class="progress-bar-track">
+                  <div id="analyzeProgressFill" class="progress-bar-fill"></div>
+                </div>
+
+                <div class="analyze-grid" style="margin-top:18px;">
+                  <div class="orbit-mini-box">
+                    <svg id="miniOrbitSvg" class="orbit-mini-svg" viewBox="0 0 400 320">
+                      <g id="miniRingsLayer"></g>
+                      <circle cx="200" cy="160" r="44" fill="#0F172A" stroke="#A855F7" stroke-width="1.5" />
+                      <text x="200" y="157" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700">AI BOARD</text>
+                      <text id="miniActiveLabel" x="200" y="172" text-anchor="middle" fill="#22D3EE" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">STANDBY</text>
+                      <g id="miniNodesLayer"></g>
+                    </svg>
+                    <div id="miniCurrentRoleText" style="font-size:12px;font-weight:600;color:var(--ink-muted);margin-top:6px;">等待啟動</div>
+                  </div>
+
+                  <div>
+                    <div style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:0.08em;color:var(--ink-subtle);margin-bottom:6px;">步驟清單（只隨真實完成推進）</div>
+                    <div id="stepChecklist" class="step-checklist"></div>
+                    <div id="activityFeed" class="activity-feed"></div>
+                    <div id="resultJumpRow" style="display:none;margin-top:12px;">
+                      <button type="button" id="viewResultBtn" class="btn-primary" style="width:100%;">查看 Result 結論頁</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBVIEW B3: MEETING — v7 開會進行式 intake 試版 -->
+          <div id="ws-meeting" class="ws-panel" style="display:none;">
+            <div class="ask-container" style="max-width:760px;margin:0 auto;">
+              <div class="meeting-head">
+                <div>
+                  <div class="ws-breadcrumb" id="meetingRoundLabel">ROUND 1 · 識下盤嘢</div>
+                  <div style="font-size:12.5px;color:var(--ink-subtle);margin-top:2px;">會議編號 <strong id="meetingCode" style="font-family:var(--font-display);color:var(--ink);">BR-····</strong> · 中途走開，用呢個編號返嚟續返嗰個位</div>
+                </div>
+                <button type="button" id="meetingLeaveBtn" class="btn-secondary" style="padding:7px 14px;font-size:12.5px;">存檔離開</button>
+              </div>
+              <div id="meetingStream" class="meeting-stream"></div>
+              <div id="meetingDock" class="meeting-dock"></div>
+              <button type="button" id="toLatestBtn" class="to-latest" style="display:none;">↓ 最新</button>
+            </div>
+          </div>
+
+          <!-- SUBVIEW C: AGENTS -->
+          <div id="ws-agents" class="ws-panel" style="display:none;">
+            <div class="panel-card">
+              <div style="margin-bottom:18px;">
+                <div class="ws-breadcrumb">CRFX FIXED PANEL</div>
+                <h2 style="font-family:var(--font-display);font-size:20px;font-weight:700;">AI Agents 評審團檔案</h2>
+                <p style="font-size:13px;color:var(--ink-subtle);margin-top:4px;">點擊任何角色卡檢視角色介紹（不含 model／prompt／開關設定）。</p>
+              </div>
+              <div id="agentsPageGrid" class="team-grid-4x2"></div>
+            </div>
+          </div>
+
+          <!-- SUBVIEW D: RESULT -->
+          <div id="ws-result" class="ws-panel" style="display:none;">
+            <div class="result-banner">
+              <span>⚠ 示例報告（非真分析結果）：內容為示範用，實際評審需於 Ask 頁完成會議。</span>
+              <button type="button" class="btn-secondary" style="padding:6px 12px;font-size:12px;" data-ws-jump="ask">重新輸入創業構想</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+              <span style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:0.06em;color:var(--ink-subtle);">報告編號 BR-K7M2</span>
+              <span id="rptStateChip" class="tl amber"><i></i>而家睇緊：公開層</span>
+              <span style="font-size:12px;color:var(--ink-subtle);">用返報告編號入嚟，解鎖狀態會跟住份報告，唔使次次入碼。</span>
+            </div>
+
+            <!-- 第 1 節 總覽（公開層，全開） -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div>
+                  <div class="rpt-sec-no">第 1 節 · 公開層</div>
+                  <div class="rpt-sec-title">總覽 — 可行性指數與全份目錄</div>
+                </div>
+              </div>
+              <div class="idx-hero">
+                <div style="text-align:center;min-width:150px;">
+                  <div id="resultTotalScore" class="idx-big">74</div>
+                  <div style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:0.08em;color:var(--ink-subtle);margin-top:2px;">可行性指數（0–100）</div>
+                </div>
+                <div style="flex:1;min-width:240px;">
+                  <span class="level-chip">五級評語：值得試</span>
+                  <div id="resultQuestionTitle" style="font-family:var(--font-display);font-size:19px;font-weight:700;margin-top:10px;">為香港小型零售店做 WhatsApp 預約與售後跟進 SaaS，月費 $299</div>
+                  <p style="font-size:14px;line-height:1.7;color:#1E293B;margin-top:8px;"><strong>總判：</strong>痛點真、肯俾錢嗰班客存在，但免費替代多 — 先用零成本方法驗證「肯唔肯預付」，先好寫 code。</p>
+                </div>
+              </div>
+
+              <div id="answerSummaryCard" class="panel-card" style="display:none;margin:18px 0 4px;background:#F8FAFC;">
+                <div class="ws-breadcrumb" style="margin-bottom:4px;">MEETING ANSWERS</div>
+                <h3 style="font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:10px;">你喺會入面答過嘅嘢（報告跟呢啲答案出）</h3>
+                <div id="answerSummaryList" style="display:grid;gap:6px;font-size:13px;"></div>
+              </div>
+
+              <div class="rpt-sub" style="margin-top:18px;">7 個分項評分（全開）</div>
+              <div id="resultDimensionsList" class="dim-table"></div>
+
+              <div class="rpt-sub" style="margin-top:18px;">全份報告目錄（第 2–7 節 — 鎖嘅係內容，目錄全開）</div>
+              <div>
+                <div class="toc-row"><span><strong>第 2 節</strong> 董事局判決書</span><span style="color:var(--ink-muted);">點判、幾有信心、邊句一跌穿就轉判</span></div>
+                <div class="toc-row"><span><strong>第 3 節</strong> 核心假設拆解</span><span style="color:var(--ink-muted);">成盤嘢企喺邊幾句假設上面，邊句最危險</span></div>
+                <div class="toc-row"><span><strong>第 4 節</strong> 正反交鋒實錄</span><span style="color:var(--ink-muted);">邊幾場交鋒最關鍵，最後企邊邊、代價係咩</span></div>
+                <div class="toc-row"><span><strong>第 5 節</strong> 致命死穴</span><span style="color:var(--ink-muted);">最可能嗰三種死法，同最早出現嘅紅燈</span></div>
+                <div class="toc-row"><span><strong>第 6 節</strong> 破局點</span><span style="color:var(--ink-muted);">唔使推倒重來 — 改邊個玩法，成盤數點變</span></div>
+                <div class="toc-row"><span><strong>第 7 節</strong> 30 日驗證方案</span><span style="color:var(--ink-muted);">用最平方法，30 日內驗證生死</span></div>
+              </div>
+            </div>
+
+            <!-- 門 1：免費報告 gate -->
+            <div class="gate-panel" id="gatePanel">
+              <div style="font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:6px;">免費報告 — 留低聯絡方法，開第 2–7 節摘要</div>
+              <p style="font-size:13px;line-height:1.65;color:var(--ink-muted);margin-bottom:14px;">每節開到：該節結論 + 最狠 1–2 段會議原話 + 紅黃綠燈。唔使俾錢，留 Email <strong>或</strong> WhatsApp 其中一樣就得。</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input id="gateInput" class="gate-input" type="text" placeholder="Email 或 WhatsApp 號碼">
+                <button type="button" class="btn-primary" id="gateSubmitBtn" style="padding:11px 22px;">解鎖免費報告</button>
+              </div>
+              <div id="gateDoneMsg" style="display:none;font-size:13.5px;font-weight:700;color:#047857;">✓ 免費報告已解鎖 — 第 2–7 節摘要開晒，碌落去睇。</div>
+            </div>
+
+            <!-- 門 2：完整版（示例購買 + 入碼） -->
+            <div class="gate-panel" id="fullPanel" style="border-color:#A855F7;background:linear-gradient(135deg,#FAF5FF,#EFF6FF);">
+              <div style="font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:6px;">完整版 — 第 2–7 節全文 + PDF</div>
+              <p style="font-size:13px;line-height:1.65;color:var(--ink-muted);margin-bottom:14px;">俾錢之後會出一個<strong>解鎖碼</strong>，同報告編號 BR-K7M2 一齊保存；之後用返 BR 編號入嚟，份報告會自動係完整版狀態，唔使再入碼。（以下購買係<strong>示例流程</strong>，唔會真扣錢；正式定價未定。）</p>
+              <div id="buyRow" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn-primary" id="buyDemoBtn" style="padding:11px 22px;background:#7C3AED;">示例購買完整版</button>
+                <span style="font-size:12px;color:var(--ink-subtle);">㩒完會即刻出解鎖碼俾你試入。</span>
+              </div>
+              <div id="codeIssued" style="display:none;margin-top:12px;font-size:13.5px;line-height:1.7;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
+                付款完成（示例）— 你嘅解鎖碼係 <strong style="font-family:var(--font-display);font-size:16px;letter-spacing:0.04em;">CRFX-K7M2</strong>，同報告編號 <strong>BR-K7M2</strong> 一齊保存好。
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+                <input id="codeInput" class="gate-input" type="text" placeholder="輸入解鎖碼（示例碼：CRFX-K7M2）" style="text-transform:uppercase;">
+                <button type="button" class="btn-primary" id="codeSubmitBtn" style="padding:11px 22px;background:#7C3AED;">開啟完整版</button>
+              </div>
+              <div id="fullDoneMsg" style="display:none;font-size:13.5px;font-weight:700;color:#6D28D9;margin-top:10px;">✓ 完整版已開啟 — 第 2–7 節全文開晒，PDF 可以下載（示例）。 <button type="button" class="btn-secondary" id="pdfBtn" style="padding:6px 14px;font-size:12.5px;margin-left:8px;">下載 PDF（示例）</button></div>
+            </div>
+            <!-- 第 2 節 B1 判決書 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 2 節</div><div class="rpt-sec-title">董事局判決書</div></div>
+                <span class="tl amber"><i></i>黃燈 — 有條件先行</span>
+              </div>
+              <p class="rpt-sec-intro">董事局點判、幾有信心、邊句說話一跌穿就轉判。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要</div>
+                <div class="rpt-tier-body rpt-body">
+                  <p><strong>判決：Pivot or Test（先試後做）</strong> · 信心指數 55% · 評審級別：標準版董事局（涉及金額 ≤ HK$500 萬）</p>
+                  <div class="rpt-quote"><b>PM 主席（最狠一句）：</b>「結論建基於一個假設：『客唔會格價、肯為省時間俾錢』。呢個假設一跌穿，判決即轉 Kill — 唔係降級，係直 Kill。」</div>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">1.1 判決展開</div>
+                  <p>信心 55% 點嚟：撐住判決嘅證據有三格 — 痛點有真實場景（預約改期、售後追問係店主每日實痛）、付費方清晰（店主本人有預算權）、起步成本低（現成 API 可行）。拖低信心嘅有兩格 — 「肯唔肯預付」零證據、免費替代（試算表＋人手回覆）而家就頂得住大部分場景。條件式轉向：實驗一（第 7 節）如果 5 間目標店入面少過 3 間肯預付 $299，判決即轉 Kill，唔使再傾落去。</p>
+                  <div class="rpt-sub">1.2 商業原型標籤</div>
+                  <p><strong>高摩擦重交付型</strong> — 呢類模型嘅典型通病：賣嗰陣好易應承，交付嗰陣先知每間店都要人手跟，毛利俾服務時間食晒。</p>
+                  <div class="rpt-sub">1.4 前置 Gate 結果（唔計分）</div>
+                  <ul>
+                    <li>WhatsApp Business 平台政策：<strong>已過</strong>（用官方 API 路線，唔用非官方爬蟲）</li>
+                    <li>Meta 訊息範本審批要求：<strong>未查</strong>（要實測一個範本先知時限）</li>
+                    <li>個人資料（私隱）條例 — 客人電話/預約資料處理：<strong>未查</strong></li>
+                  </ul>
+                  <p style="color:var(--ink-muted);font-size:12.5px;">Gate 查證以香港本地為準，其他地區只講大路原則；以上內容只供參考，唔構成法律意見，落實前請自行尋求專業法律意見。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+
+            <!-- 第 3 節 B2 假設拆解 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 3 節</div><div class="rpt-sec-title">核心假設拆解</div></div>
+                <span class="tl red"><i></i>紅燈 — 有極度危險假設</span>
+              </div>
+              <p class="rpt-sec-intro">成盤嘢企喺邊幾句假設上面，邊句最危險、錯咗死幾多。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要</div>
+                <div class="rpt-tier-body rpt-body">
+                  <ul>
+                    <li>假設① 店主每日有穩定預約查詢量<span class="grade-chip mid">一廂情願</span></li>
+                    <li>假設② 客唔會用免費方法（試算表＋人手）頂住<span class="grade-chip bad">極度危險</span></li>
+                    <li>假設③ $299/月低過現有外判人手成本<span class="grade-chip ok">已有證據</span></li>
+                    <li>假設④ 一個人承擔到初期 onboarding<span class="grade-chip mid">一廂情願</span></li>
+                    <li>假設⑤ 店主肯俾月費，而唔係想一次過買斷<span class="grade-chip bad">極度危險</span></li>
+                  </ul>
+                  <p>本節已引用 <strong>2 個外部數據</strong>（Carta 2025、WordStream 2025）撐證據級別。</p>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">2.1 假設全表（錯誤代價 + 邊位質疑）</div>
+                  <ul>
+                    <li>① 查詢量 — 錯咗：成個使用場景唔成立，冇量就冇跟進價值。（Product 提出、魔鬼代言人質疑）</li>
+                    <li>② 免費替代 — 錯咗：一出收費即流失，係即死級。（對手本人提出、Finance 質疑）</li>
+                    <li>③ 價格對位 — 證據：會議入面你確認咗現行外判人手時薪高過呢個數；行情數據 WordStream 2025 撐獲客成本嗰邊。（Finance 提出）</li>
+                    <li>④ 一人 onboarding — 錯咗：唔係即死，係慢死 — 每間店食 2 小時，一個月食晒你嘅開發時間。（Design 質疑）</li>
+                    <li>⑤ 月費意願 — 錯咗：定價模型要推倒，改買斷即刻變外判生意。（Finance 提出、客人本人質疑）</li>
+                  </ul>
+                  <div class="rpt-sub">2.3 最危險假設專節</div>
+                  <p><strong>假設②（免費替代）</strong>：現有反證強 — 你自己喺會入面都講咗客源靠已有名單，嗰批店而家正正用緊人手回覆而且冇投訴。最平驗法：實驗二用 $500 廣告量撳入率差距（第 7 節）。<strong>假設⑤（月費意願）</strong>：零證據，錯咗唔係蝕錢，係成個收費模式唔成立；最平驗法：實驗一直接問預付，唔好問「有冇興趣」。</p>
+                  <div class="rpt-sub">2.4 待人工驗證清單</div>
+                  <p>精確 CAC（要真跑廣告先有數）、Meta 範本審批實際時限（要實測）— 呢兩格標明「需人工驗證」，董事局唔會估數俾你。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+
+            <!-- 第 4 節 B3 交鋒實錄 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 4 節</div><div class="rpt-sec-title">正反交鋒實錄</div></div>
+                <span class="tl amber"><i></i>黃燈 — 兩場未完全收斂</span>
+              </div>
+              <p class="rpt-sec-intro">邊幾場交鋒最關鍵，董事局最後企邊邊、代價係咩。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要（每格最狠一段）</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-quote"><b>Finance：</b>「未有任何轉化證據之前講擴張，係燒錢買幻想。第一筆錢只准買數據，唔准買希望。」</div>
+                  <div class="rpt-quote"><b>Design：</b>「$299 嗰種價，客預期係『㩒個掣就得』；你要佢學三個畫面，佢即刻覺得自己俾貴咗。」</div>
+                  <div class="rpt-quote"><b>客人本人：</b>「我唔缺多一個登入介面。我缺嘅係：唔好再半夜俾客追問改期。」</div>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">3.1 燒錢買數據 vs 未有證據唔准擴張（Finance × Marketing）</div>
+                  <p>正方（Marketing)：唔跑廣告永遠冇 CAC 數。反方（Finance)：冇 landing、冇預付機制，跑嚟嘅數冇決策價值。董事局權衡：企 Finance — 第一筆錢只准用喺實驗二嗰種有對照嘅細額測試，代價係 CAC 數字遲兩星期先有。</p>
+                  <div class="rpt-sub">3.2 中價質感路線 vs 平價走量（Design × Finance）</div>
+                  <p>權衡：企中價 — $299 配「代管」感覺（第 6 節破局點），唔打平價量戰；代價係客群收窄到肯俾服務錢嗰班。</p>
+                  <div class="rpt-sub">3.3 自助系統 vs 代管服務（客人本人 × Product）</div>
+                  <p>權衡：企客人 — 先代管、後系統；代價係早期毛利俾人手工時食住，要喺第 7 節實驗量到每間店實際食幾多分鐘先准擴。</p>
+                  <div class="rpt-sub">3.4 未解分歧</div>
+                  <p>Meta 範本審批實際要幾耐 — 會入面冇共識。解法：實驗三實測一個範本（見第 7 節），有數即解。</p>
+                  <div class="rpt-sub">3.5 少數派意見（被收斂但保留）</div>
+                  <p>客人本人嗰句「老闆唔想學新系統」喺主席第一次收斂嗰陣俾壓低咗，但佢係成份報告最重要嘅一句 — 破局點（第 6 節）正正係跟佢嚟改，所以保留原文喺度。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+
+            <!-- 第 5 節 B4 死穴 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 5 節</div><div class="rpt-sec-title">致命死穴</div></div>
+                <span class="tl red"><i></i>紅燈 — 死法一最近</span>
+              </div>
+              <p class="rpt-sec-intro">最可能嗰三種死法，同每種死法最早出現嘅紅燈訊號。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要</div>
+                <div class="rpt-tier-body rpt-body">
+                  <p><strong>最強死穴：</strong>唔係冇客 — 係客用完一次唔續費，但獲客成本要第 4 個月先回本；現金流喺第 2 個月先斷，唔係冇生意斷。</p>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">4.1 死法一：續費斷崖（最近）</div>
+                  <p>劇本：第一個月新鮮感撐住，第二個月店主發現自己人手都做到，續費嗰日靜靜走。觸發：首月用唔夠 10 次跟進。紅燈：第二週使用次數跌穿第一週一半。預防掣：onboarding 第一日就幫佢入晒真預約資料，令「唔用」都有轉移成本。</p>
+                  <div class="rpt-sub">4.2 死法二：格價截圖</div>
+                  <p>劇本：客喺群組貼出免費工具/平價替代截圖，「使乜俾月費」一句食晒你成個定位。紅燈：第一個客問「同 XX 有咩分別」。預防掣：賣點唔好企喺功能，企喺「代管結果」。</p>
+                  <div class="rpt-sub">4.3 死法三：帳號/範本被封被拒</div>
+                  <p>劇本：WhatsApp 號俾人投訴或範本被拒，成個服務即日停擺。紅燈：範本審批超過 48 小時未過。預防掣：第一日就實測範本 + 準備後備號流程。</p>
+                  <div class="rpt-sub">4.4 Gate 連動死法</div>
+                  <p>同第 2 節 Gate 對返：號一封，B2 假設①③同時作廢、現金流即時歸零 — 呢格唔係機會率問題，係單點問題，所以排喺驗證方案第一週就要實測。</p>
+                  <div class="rpt-sub">4.5 魔鬼代言人收聲總表</div>
+                  <ul>
+                    <li>「冇人肯預付」— 未解除，要實驗一先收聲。</li>
+                    <li>「免費替代夠用」— 未解除，要實驗二數據先收聲。</li>
+                    <li>「一人做唔切」— 部分解除：代管模式量到每店分鐘數先全解。</li>
+                  </ul>
+                  <p>未解除嗰兩條，就係你要自己承擔嘅風險，寫明喺度，唔會扮冇。</p>
+                  <div class="rpt-sub">4.6 創辦人自身死法（一人公司適用）</div>
+                  <p>限制位：你同時係開發、客服、銷售。觸發嗰陣點停：你病一星期，onboarding 同客服即停，新客即流失。後備：<strong>冇 — 單點故障，明文標示。</strong>預防掣：代管流程要寫成手冊， cheap 到可以臨時請 part-time 跟住做。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+
+            <!-- 第 6 節 B5 破局點 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 6 節</div><div class="rpt-sec-title">破局點</div></div>
+                <span class="tl green"><i></i>綠燈 — 有清晰改法</span>
+              </div>
+              <p class="rpt-sec-intro">唔使推倒重來 — 改邊個玩法，成盤數點變。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要</div>
+                <div class="rpt-tier-body rpt-body">
+                  <p><strong>破局方向：</strong>唔賣系統，賣「代管預約」— 店主零學習、零登入，你收服務費；系統留返喺你自己手入面做工具。</p>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">5.1 重組方案（Before vs After）</div>
+                  <table class="ba-table">
+                    <tr><th style="width:22%;">格</th><th style="width:39%;">原方案</th><th>董事局改法</th></tr>
+                    <tr><td>賣咩</td><td>自助 SaaS 系統，店主自己學</td><td>代管服務：你幫佢跑，佢只收結果通知</td></tr>
+                    <tr><td>收費</td><td>$299/月系統費</td><td>$299/月服務費（同價，感覺完全唔同）</td></tr>
+                    <tr><td>獲客</td><td>廣告冷啟動</td><td>用你已有名單/群組逐間傾（會議答案原文）</td></tr>
+                  </table>
+                  <p><strong>資金申報（硬規則）：</strong>重組要預嘅資金 = HK$0–3,000（試跑期人手時間 + 實驗二廣告），來源：創辦人現有現金，唔使借、唔使籌。Finance 重跑數：代管每間店每月食約 90 分鐘，10 間店 = 15 小時，$299 × 10 = $2,990 月入對 15 小時 — 計得過，但 30 間店就係樽頸位，要喺嗰陣先決定請人定產品化。</p>
+                  <div class="rpt-sub">5.2 隱藏資產位</div>
+                  <p>你最大優勢唔係個系統 — 係你喺會入面提過嗰句「已有名單／群組」：你有一批可以直接傾嘅店主關係，呢樣嘢係你對手買唔到嘅獲客位。</p>
+                  <div class="rpt-sub">5.3 Kill 殘值</div>
+                  <p>不適用 — 今次判決唔係 Kill。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+
+            <!-- 第 7 節 B6 驗證方案 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 7 節</div><div class="rpt-sec-title">30 日驗證方案</div></div>
+                <span class="tl green"><i></i>綠燈 — 第一步零成本</span>
+              </div>
+              <p class="rpt-sec-intro">用最平方法，30 日內驗證生死 — 每步寫死成本同 Pass/Fail 線。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要</div>
+                <div class="rpt-tier-body rpt-body">
+                  <p><strong>第一步方向：</strong>唔寫 code — 人手幫 5 間店跑 7 日預約跟進，直接量肯唔肯預付 $299。</p>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">6.1 實驗卡一：預付意向（測假設⑤）</div>
+                  <p>做咩：用現有工具人手幫 5 間店跑 7 日預約跟進，第 7 日開口收 $299 預付。成本上限：$0（只用你嘅時間）。Pass：≥3 間肯預付。Fail：&lt;3 間 — 判決轉 Kill，唔好再說服自己。</p>
+                  <div class="rpt-sub">6.2 實驗卡二：格價死法有幾真（測假設②）</div>
+                  <p>做咩：同一個服務，兩版文案（功能版 vs 代管版）各跑 $250 廣告，量撳入率同查詢質素差距。成本上限：$500。Pass：代管版查詢成本低過功能版三成。Fail：冇差距 — 定位要再諗。</p>
+                  <div class="rpt-sub">6.3 實驗卡三：範本審批實測（解 3.4 分歧）</div>
+                  <p>做咩：真係提交一個預約提醒範本俾 Meta 審，計時。成本上限：$0。Pass：48 小時內過。Fail：被拒/超時 — 第 4 節死法三要即刻做後備方案。</p>
+                  <div class="rpt-sub">6.4 順序與總預算</div>
+                  <p>次序：一 → 三（同週並行）→ 二。總預算上限 <strong>HK$1,500</strong>、總日數上限 <strong>21 日</strong>。Kill Criteria：實驗一 Fail 即停全部，唔准用「再試多幾間」拖。</p>
+                  <div class="rpt-sub">6.5 驗完點返嚟</div>
+                  <p>帶住三張實驗卡嘅結果，用返報告編號 <strong>BR-K7M2</strong> 入嚟覆審 — 董事局會用新證據重判，唔使由頭講多次你個創業構想。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role Profile Modal (Intro only — no model/prompt/toggle settings) -->
+  <div id="roleModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalRoleTitle">
+    <div class="modal-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div id="modalRoleBadge" class="role-sq-badge" style="margin:0;">PM</div>
+          <div>
+            <div id="modalRoleSub" style="font-size:11.5px;font-weight:700;color:var(--ink-subtle);">主持・總分</div>
+            <h3 id="modalRoleTitle" style="font-family:var(--font-display);font-size:20px;font-weight:700;">PM 主席</h3>
+          </div>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div style="margin-top:16px;padding:14px 16px;border-radius:14px;background:#F8FAFC;border:1px solid var(--border);font-size:13.5px;line-height:1.7;color:#1E293B;" id="modalRoleIntro"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      // Fixed 8 roles with exact subtitle mapping & locked colours
+      const ROLES = [
+        {
+          id: 'pm',
+          badge: 'PM',
+          name: 'PM 主席',
+          sub: '主持・總分',
+          color: '#A855F7',
+          glow: 'rgba(168, 85, 247, 0.34)',
+          angleDeg: -90,
+          intro: '負責掌控議程節奏、整合各角色分歧並裁定最終總分與行動次序，確保會議唔會陷入無限空談。'
+        },
+        {
+          id: 'product',
+          badge: 'PRD',
+          name: 'Product',
+          sub: '需求真實度',
+          color: '#EF4444',
+          glow: 'rgba(239, 68, 68, 0.34)',
+          angleDeg: -45,
+          intro: '拆解問題係咪高頻痛點定偽需求，追問用戶現時點解決、願意為邊個核心功能放棄替代方案。'
+        },
+        {
+          id: 'finance',
+          badge: 'FIN',
+          name: 'Finance',
+          sub: '邊個俾錢・回本速度',
+          color: '#3ED97E',
+          glow: 'rgba(62, 217, 126, 0.34)',
+          angleDeg: 0,
+          intro: '核對付費決策者、毛利結構、隱性成本與回本週期，避免只睇流量唔睇現金流。'
+        },
+        {
+          id: 'design',
+          badge: 'DES',
+          name: 'Design',
+          sub: '一人可行性',
+          color: '#4F7CFF',
+          glow: 'rgba(79, 124, 255, 0.34)',
+          angleDeg: 45,
+          intro: '評估一人公司喺有限時間與工具鏈下能否交付、維護同迭代，剔除過度複雜嘅首版設計。'
+        },
+        {
+          id: 'marketing',
+          badge: 'MKT',
+          name: 'Marketing',
+          sub: '獲客難度',
+          color: '#EC4899',
+          glow: 'rgba(236, 72, 153, 0.34)',
+          angleDeg: 90,
+          intro: '檢視第一批客從邊度嚟、渠道成本是否可承受，以及點用一句話講清價值。'
+        },
+        {
+          id: 'devil',
+          badge: 'DEV',
+          name: '魔鬼代言人',
+          sub: '最強反對',
+          color: '#F59E0B',
+          glow: 'rgba(245, 158, 11, 0.34)',
+          angleDeg: 135,
+          intro: '專責提出最尖銳嘅反對論點與失敗劇本，防止集體盲從，亦唔會俾平均分溝淡。'
+        },
+        {
+          id: 'customer',
+          badge: 'CUS',
+          name: '客人本人',
+          sub: '用家視角',
+          color: '#2DD4BF',
+          glow: 'rgba(45, 212, 191, 0.34)',
+          angleDeg: 180,
+          intro: '還原真實買家嘅懶惰、信任門檻同切換成本，測試產品係咪真係值得花時間試。'
+        },
+        {
+          id: 'competitor',
+          badge: 'CMP',
+          name: '對手本人',
+          sub: '免費替代威脅・競爭視角',
+          color: '#22D3EE',
+          glow: 'rgba(34, 211, 238, 0.34)',
+          angleDeg: 225,
+          intro: '從現有工具、免費方案同潛在抄襲者角度出發，指出點解客戶未必需要另買新產品。'
+        }
+      ];
+
+      // Exact 7 scoring dimensions (verbatim)
+      const SAMPLE_DIMENSIONS = [
+        { name: '需求真實度', score: 78, reason: '預約與跟進痛點存在，但現成排程工具已覆蓋部分場景。', grade: '推斷' },
+        { name: '邊個俾錢', score: 72, reason: '店主有預算權，惟需明確綁定營收或慳鐘結果。', grade: '假設' },
+        { name: '免費替代威脅', score: 64, reason: '試算表＋手動回覆仍係主要免費替代。', grade: '已查證' },
+        { name: '一人可行性', score: 82, reason: '範疇可控，可用現成 API 與單頁控制台起步。', grade: '推斷' },
+        { name: '技術難度', score: 76, reason: 'Webhook 與訊息範本整合屬成熟路線。', grade: '已查證' },
+        { name: '獲客難度', score: 69, reason: '冷啟動需靠商會／熟客轉介，單靠廣告成本偏高。', grade: '假設' },
+        { name: '回本速度', score: 79, reason: '低固定成本下若首批成交 10 單可快速回本。', grade: '假設' }
+      ];
+
+      const appState = {
+        selectedRoleIds: ROLES.map(r => r.id),
+        contextEnabled: false,
+        question: '',
+        activeWorkspaceTab: 'overview',
+        isRunning: false
+      };
+
+      function svgEl(tag, attrs = {}) {
+        const node = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+        return node;
+      }
+
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      }
+
+      // Build Landing Radial Diagram
+      (function buildLandingDiagram() {
+        const CX = 500, CY = 380, D = 460, R_OUTER = D / 2;
+        const ringsLayer = document.getElementById('ringsLayer');
+        ringsLayer.appendChild(svgEl('circle', { cx: CX, cy: CY, r: R_OUTER, fill: 'none', stroke: '#2F72F6', 'stroke-width': '1.5', 'stroke-opacity': '0.85' }));
+
+        const rSeg = (0.90 * D) / 2;
+        const cSeg = 2 * Math.PI * rSeg;
+        const pairLen = cSeg / 9;
+        const purpleLen = pairLen * 0.50;
+        const goldLen = pairLen * 0.24;
+        const segGroup = svgEl('g', { class: 'spin-cw-60' });
+        segGroup.appendChild(svgEl('circle', { cx: CX, cy: CY, r: rSeg, fill: 'none', stroke: '#A855F7', 'stroke-opacity': '0.82', 'stroke-width': '12', 'stroke-dasharray': `${purpleLen.toFixed(2)} ${(pairLen - purpleLen).toFixed(2)}` }));
+        segGroup.appendChild(svgEl('circle', { cx: CX, cy: CY, r: rSeg, fill: 'none', stroke: '#F59E0B', 'stroke-opacity': '0.86', 'stroke-width': '12', 'stroke-dasharray': `${goldLen.toFixed(2)} ${(pairLen - goldLen).toFixed(2)}`, 'stroke-dashoffset': (-(purpleLen + (pairLen - purpleLen - goldLen) / 2)).toFixed(2) }));
+        ringsLayer.appendChild(segGroup);
+
+        const purpleThinGroup = svgEl('g', { class: 'spin-cw-120' });
+        purpleThinGroup.appendChild(svgEl('circle', { cx: CX, cy: CY, r: (0.80 * D) / 2, fill: 'none', stroke: '#A855F7', 'stroke-width': '1', 'stroke-opacity': '0.55' }));
+        ringsLayer.appendChild(purpleThinGroup);
+
+        const rGreen = (0.66 * D) / 2;
+        const greenStep = (2 * Math.PI * rGreen) / 44;
+        const greenDashGroup = svgEl('g', { class: 'spin-ccw-45' });
+        greenDashGroup.appendChild(svgEl('circle', { cx: CX, cy: CY, r: rGreen, fill: 'none', stroke: '#3ED97E', 'stroke-width': '3', 'stroke-linecap': 'round', 'stroke-dasharray': `${(greenStep * 0.48).toFixed(2)} ${(greenStep * 0.52).toFixed(2)}` }));
+        ringsLayer.appendChild(greenDashGroup);
+
+        ringsLayer.appendChild(svgEl('circle', { cx: CX, cy: CY, r: (0.54 * D) / 2, fill: 'none', stroke: 'rgba(15, 23, 42, 0.14)', 'stroke-width': '1' }));
+
+        const spokesLayer = document.getElementById('spokesLayer');
+        const nodesLayer = document.getElementById('nodesLayer');
+        const R_NODE = R_OUTER + 42;
+        const R_LABEL = R_OUTER + 68;
+
+        ROLES.forEach((role, idx) => {
+          const rad = (role.angleDeg * Math.PI) / 180;
+          const cos = Math.cos(rad), sin = Math.sin(rad);
+          const outerX = CX + cos * R_OUTER, outerY = CY + sin * R_OUTER;
+          const nodeX = CX + cos * R_NODE, nodeY = CY + sin * R_NODE;
+
+          spokesLayer.appendChild(svgEl('line', { x1: outerX.toFixed(2), y1: outerY.toFixed(2), x2: nodeX.toFixed(2), y2: nodeY.toFixed(2), stroke: role.color, 'stroke-width': '1.4', 'stroke-opacity': '0.55', 'stroke-dasharray': '4 4' }));
+
+          const g = svgEl('g', {});
+          g.appendChild(svgEl('circle', { cx: nodeX.toFixed(2), cy: nodeY.toFixed(2), r: '13', fill: role.color, class: 'node-glow', style: `animation-delay:${(idx * 0.3).toFixed(1)}s;` }));
+          g.appendChild(svgEl('circle', { cx: nodeX.toFixed(2), cy: nodeY.toFixed(2), r: '6.5', fill: role.color, stroke: '#FFFFFF', 'stroke-width': '2', filter: 'url(#nodeGlowFilter)' }));
+          nodesLayer.appendChild(g);
+
+          let anchor = 'middle';
+          let lx = CX + cos * R_LABEL;
+          let ly = CY + sin * R_LABEL;
+          if (role.angleDeg === -90) ly = nodeY - 28;
+          else if (role.angleDeg === 90) ly = nodeY + 26;
+          else if (cos > 0.2) { anchor = 'start'; lx = nodeX + 20; ly = nodeY - 3; }
+          else if (cos < -0.2) { anchor = 'end'; lx = nodeX - 20; ly = nodeY - 3; }
+
+          const txt = svgEl('text', { x: lx.toFixed(2), y: ly.toFixed(2), 'text-anchor': anchor });
+          const t1 = svgEl('tspan', { x: lx.toFixed(2), dy: '0', class: 'role-label-name' });
+          t1.textContent = role.name;
+          const t2 = svgEl('tspan', { x: lx.toFixed(2), dy: '16', class: 'role-label-dim' });
+          t2.textContent = role.sub;
+          txt.appendChild(t1);
+          txt.appendChild(t2);
+          nodesLayer.appendChild(txt);
+        });
+      })();
+
+      // Build Overview Scattered Floating Cards (never grid/flex, tilted -12..+10, clipped edges, varied bobbing)
+      (function buildOverviewFloatingCards() {
+        const container = document.getElementById('orbitCardGroup');
+        /* v4 A07: 座標全部收返入 hero 界內（卡 170x95，留邊距）；mobile 用緊湊排位，唔照搬 desktop 浮動座標 */
+        const coordsDesktop = [
+          { left: '13%', top: '6.5%', rot: -9, anim: 'bobA', dur: '3.4s', delay: '0s' },
+          { left: '52%', top: '6%', rot: 7, anim: 'bobB', dur: '4.6s', delay: '-1.1s' },
+          { left: '71%', top: '17%', rot: 10, anim: 'bobC', dur: '5.2s', delay: '-2.2s' },
+          { left: '70%', top: '52%', rot: -6, anim: 'bobD', dur: '3.9s', delay: '-0.7s' },
+          { left: '50%', top: '74%', rot: 5, anim: 'bobA', dur: '4.9s', delay: '-1.8s' },
+          { left: '15%', top: '73%', rot: -11, anim: 'bobB', dur: '4.2s', delay: '-2.7s' },
+          { left: '2%', top: '48%', rot: 8, anim: 'bobC', dur: '5.5s', delay: '-0.4s' },
+          { left: '2%', top: '13%', rot: -12, anim: 'bobD', dur: '3.6s', delay: '-1.5s' }
+        ];
+        const coordsMobile = [
+          { left: '3%', top: '2%', rot: -6, anim: 'bobA', dur: '3.4s', delay: '0s' },
+          { left: '52%', top: '9%', rot: 6, anim: 'bobB', dur: '4.6s', delay: '-1.1s' },
+          { left: '3%', top: '27%', rot: 7, anim: 'bobC', dur: '5.2s', delay: '-2.2s' },
+          { left: '52%', top: '34%', rot: -5, anim: 'bobD', dur: '3.9s', delay: '-0.7s' },
+          { left: '3%', top: '52%', rot: 5, anim: 'bobA', dur: '4.9s', delay: '-1.8s' },
+          { left: '52%', top: '59%', rot: -8, anim: 'bobB', dur: '4.2s', delay: '-2.7s' },
+          { left: '3%', top: '73%', rot: 6, anim: 'bobC', dur: '5.5s', delay: '-0.4s' },
+          { left: '52%', top: '75%', rot: -9, anim: 'bobD', dur: '3.6s', delay: '-1.5s' }
+        ];
+        const coords = window.innerWidth <= 820 ? coordsMobile : coordsDesktop;
+
+        ROLES.forEach((role, i) => {
+          const c = coords[i];
+          const card = document.createElement('div');
+          card.className = 'floating-role-card';
+          card.style.setProperty('--role-color', role.color);
+          card.style.setProperty('--role-glow', role.glow);
+          card.style.left = c.left;
+          card.style.top = c.top;
+          card.style.transform = `rotate(${c.rot}deg)`;
+          card.style.animation = `${c.anim} ${c.dur} ease-in-out ${c.delay} infinite`;
+          card.innerHTML = `
+            <div class="frc-top">
+              <span class="frc-badge">${role.badge}</span>
+              <span class="frc-idx">0${i + 1}</span>
+            </div>
+            <div>
+              <div class="frc-name">${role.name}</div>
+              <div class="frc-sub">${role.sub}</div>
+            </div>
+            <div class="frc-status"><i></i>INTELLIGENCE READY</div>
+          `;
+          card.addEventListener('click', () => openRoleModal(role.id));
+          container.appendChild(card);
+        });
+      })();
+
+      // Render 4x2 grids for Overview & Agents
+      function renderRoleGrids() {
+        const html = ROLES.map(role => `
+          <button type="button" class="role-tile" data-open-role="${role.id}" style="--role-color:${role.color};--role-glow:${role.glow};">
+            <div class="role-sq-badge">${role.badge}</div>
+            <div class="role-tile-name">${role.name}</div>
+            <div class="role-tile-sub">${role.sub}</div>
+            <div class="role-tile-cta">VIEW INTELLIGENCE PROFILE →</div>
+          </button>
+        `).join('');
+
+        /* v3 fix 2 (SML): Overview 底部 Board Roster 已攞走（同上面浮動卡重覆），只 render Agents 頁 */
+        document.getElementById('agentsPageGrid').innerHTML = html;
+
+        document.querySelectorAll('[data-open-role]').forEach(btn => {
+          btn.addEventListener('click', () => openRoleModal(btn.dataset.openRole));
+        });
+      }
+
+      // Render Ask Step 01 Chips
+      function renderAskChips() {
+        const wrap = document.getElementById('askRoleChips');
+        wrap.innerHTML = ROLES.map(role => {
+          const on = appState.selectedRoleIds.includes(role.id);
+          return `
+            <button type="button" class="role-chip ${on ? 'is-on' : 'is-off'}" data-role-chip="${role.id}" style="--role-color:${role.color};--role-glow:${role.glow};">
+              <span class="chip-left">
+                <span class="chip-dot-badge">${role.badge}</span>
+                <span style="min-width:0;">
+                  <div class="chip-name">${role.name}</div>
+                  <div class="chip-sub">${role.sub}</div>
+                </span>
+              </span>
+              <span class="on-pill">${on ? 'ON' : 'OFF'}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.getElementById('selectedRolesSummary').textContent = `已選 ${appState.selectedRoleIds.length} / 8 位角色`;
+
+        wrap.querySelectorAll('[data-role-chip]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (appState.isRunning) return;
+            const id = btn.dataset.roleChip;
+            if (appState.selectedRoleIds.includes(id)) {
+              appState.selectedRoleIds = appState.selectedRoleIds.filter(x => x !== id);
+            } else {
+              appState.selectedRoleIds.push(id);
+            }
+            renderAskChips();
+          });
+        });
+      }
+
+      // Render Result Dimensions
+      function renderResultDimensions() {
+        const list = document.getElementById('resultDimensionsList');
+        list.innerHTML = SAMPLE_DIMENSIONS.map((d, i) => `
+          <div class="dim-row" style="--i:${i};">
+            <div style="font-family:var(--font-display);font-weight:700;color:var(--ink);">${d.name}</div>
+            <div style="font-family:var(--font-display);font-weight:700;color:var(--primary);">${d.score} / 100</div>
+            <div style="color:var(--ink-muted);">${d.reason}</div>
+            <div style="text-align:right;"><span class="evidence-badge grade-${d.grade}">${d.grade}</span></div>
+            <div class="dim-bar"><i style="--w:${d.score}%;"></i></div>
+          </div>
+        `).join('');
+      }
+
+      // Modal
+      function openRoleModal(id) {
+        const role = ROLES.find(r => r.id === id) || ROLES[0];
+        const badge = document.getElementById('modalRoleBadge');
+        badge.textContent = role.badge;
+        badge.style.background = role.color;
+        badge.style.boxShadow = `0 8px 18px -6px ${role.glow}`;
+        document.getElementById('modalRoleSub').textContent = role.sub;
+        document.getElementById('modalRoleTitle').textContent = role.name;
+        document.getElementById('modalRoleIntro').textContent = role.intro;
+        document.getElementById('roleModal').classList.add('open');
+      }
+
+      document.getElementById('closeModalBtn').addEventListener('click', () => {
+        document.getElementById('roleModal').classList.remove('open');
+      });
+      /* v6 P6: ESC 關 modal */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') document.getElementById('roleModal').classList.remove('open');
+      });
+      document.getElementById('roleModal').addEventListener('click', (e) => {
+        if (e.target.id === 'roleModal') e.target.classList.remove('open');
+      });
+
+      // Navigation
+      function goLanding() {
+        document.getElementById('view-workspace').classList.remove('active');
+        document.getElementById('view-landing').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function goWorkspace(tab) {
+        appState.activeWorkspaceTab = tab;
+        document.getElementById('view-landing').classList.remove('active');
+        document.getElementById('view-workspace').classList.add('active');
+
+        const meta = {
+          overview: { bc: 'CRFX AI BOARD ROOM / CONTROL ROOM', title: '董事會控制台' },
+          ask: { bc: 'CRFX AI BOARD ROOM / ASK', title: '提出創業構想開會' },
+          live: { bc: 'CRFX AI BOARD ROOM / LIVE', title: '評審進行中' },
+          meeting: { bc: 'CRFX AI BOARD ROOM / MEETING', title: '開會中 — 董事會傾緊你盤嘢' },
+          agents: { bc: 'CRFX AI BOARD ROOM / AGENTS', title: 'AI Agents 評審團' },
+          result: { bc: 'CRFX AI BOARD ROOM / RESULT', title: '評審結論報告' }
+        };
+        const m = meta[tab] || meta.overview;
+        document.getElementById('wsBreadcrumb').textContent = m.bc;
+        document.getElementById('wsTitle').textContent = m.title;
+
+        ['overview', 'ask', 'live', 'meeting', 'agents', 'result'].forEach(key => {
+          document.getElementById(`ws-${key}`).style.display = key === tab ? 'block' : 'none';
+        });
+
+        /* v3 fix 4 (SML): 轉 view 一律返頁頂 — Result/新頁唔再「跌落底」 */
+        window.scrollTo(0, 0);
+
+        /* v6 H2: 入 Result 重播入場動畫 + 總分 count-up（呈現動畫，唔係進度） */
+        if (tab === 'result') playResultIntro();
+
+        const navKey = (tab === 'live' || tab === 'meeting') ? 'ask' : tab;
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.ws === navKey);
+        });
+        /* v4 A06: mobile tab bar 同步 active */
+        document.querySelectorAll('[data-ws-m]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.wsM === navKey);
+        });
+      }
+
+      // Result intro: restart CSS animations + count the total up once per entry
+      const resultScoreEl = document.getElementById('resultTotalScore');
+      const resultTarget = parseInt(resultScoreEl.textContent, 10) || 0;
+      let resultRaf = null;
+      function playResultIntro() {
+        const panel = document.getElementById('ws-result');
+        panel.classList.remove('anim-in');
+        void panel.offsetWidth;
+        panel.classList.add('anim-in');
+        if (resultRaf) cancelAnimationFrame(resultRaf);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          resultScoreEl.textContent = resultTarget;
+          return;
+        }
+        const dur = 950;
+        const t0 = performance.now();
+        const tick = (now) => {
+          const k = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - k, 3);
+          resultScoreEl.textContent = Math.round(resultTarget * eased);
+          if (k < 1) resultRaf = requestAnimationFrame(tick);
+        };
+        resultRaf = requestAnimationFrame(tick);
+      }
+
+      document.querySelectorAll('[data-nav="landing"]').forEach(el => el.addEventListener('click', goLanding));
+      document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => goWorkspace(btn.dataset.ws)));
+      document.querySelectorAll('[data-ws-m]').forEach(btn => btn.addEventListener('click', () => goWorkspace(btn.dataset.wsM)));
+      document.querySelectorAll('[data-ws-jump]').forEach(btn => btn.addEventListener('click', () => goWorkspace(btn.dataset.wsJump)));
+
+      document.getElementById('ctaStart').addEventListener('click', () => goWorkspace('overview'));
+      document.getElementById('ctaHow').addEventListener('click', () => goWorkspace('agents'));
+      document.getElementById('infoBtn').addEventListener('click', () => showToast('CRFX AI Board Room · 8 位固定角色已就緒'));
+      document.getElementById('bellBtn').addEventListener('click', () => showToast('Panel Online：免費單輪評審可使用'));
+      document.getElementById('overviewStartBtn').addEventListener('click', () => goWorkspace('ask'));
+      document.getElementById('overviewAgentsBtn').addEventListener('click', () => goWorkspace('agents'));
+
+      // Ask controls
+      document.getElementById('selectAllBtn').addEventListener('click', () => {
+        if (appState.isRunning) return;
+        appState.selectedRoleIds = ROLES.map(r => r.id);
+        renderAskChips();
+      });
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        if (appState.isRunning) return;
+        appState.selectedRoleIds = [];
+        renderAskChips();
+      });
+
+      // Mini Orbit for Analyzing State (scaled ring system + single active node + green tick on completed)
+      function renderMiniOrbit(participants, activeId, completedIds) {
+        const ringsLayer = document.getElementById('miniRingsLayer');
+        ringsLayer.innerHTML = '';
+        ringsLayer.appendChild(svgEl('circle', { cx: 200, cy: 160, r: 124, fill: 'none', stroke: '#2F72F6', 'stroke-width': '1.2', 'stroke-opacity': '0.45' }));
+        const seg = svgEl('g', { class: 'spin-cw-60', style: 'transform-origin:200px 160px;' });
+        seg.appendChild(svgEl('circle', { cx: 200, cy: 160, r: 108, fill: 'none', stroke: '#A855F7', 'stroke-width': '7', 'stroke-dasharray': '26 16', 'stroke-opacity': '0.6' }));
+        ringsLayer.appendChild(seg);
+        const green = svgEl('g', { class: 'spin-ccw-45', style: 'transform-origin:200px 160px;' });
+        green.appendChild(svgEl('circle', { cx: 200, cy: 160, r: 82, fill: 'none', stroke: '#3ED97E', 'stroke-width': '2.5', 'stroke-dasharray': '6 8', 'stroke-opacity': '0.75' }));
+        ringsLayer.appendChild(green);
+
+        const nodesLayer = document.getElementById('miniNodesLayer');
+        nodesLayer.innerHTML = '';
+        const count = participants.length || 1;
+        participants.forEach((role, idx) => {
+          const rad = ((idx / count) * 360 - 90) * Math.PI / 180;
+          const x = 200 + Math.cos(rad) * 124;
+          const y = 160 + Math.sin(rad) * 124;
+          const isActive = role.id === activeId;
+          const isDone = completedIds.has(role.id);
+
+          const g = svgEl('g', {
+            class: `orbit-node-group ${isActive ? 'active-node' : (isDone ? '' : 'dimmed')}`
+          });
+          if (isActive) {
+            g.appendChild(svgEl('circle', { cx: x, cy: y, r: 19, fill: role.color, opacity: '0.28' }));
+          }
+          g.appendChild(svgEl('circle', {
+            cx: x,
+            cy: y,
+            r: 13,
+            fill: isDone ? '#10B981' : role.color,
+            stroke: '#FFFFFF',
+            'stroke-width': '2'
+          }));
+          const txt = svgEl('text', {
+            x: x,
+            y: y + 3.5,
+            'text-anchor': 'middle',
+            fill: '#FFFFFF',
+            'font-family': 'Space Grotesk, sans-serif',
+            'font-size': '8.5',
+            'font-weight': '700'
+          });
+          txt.textContent = isDone ? '✓' : role.badge;
+          g.appendChild(txt);
+          nodesLayer.appendChild(g);
+        });
+      }
+
+      document.getElementById('liveBackBtn').addEventListener('click', () => {
+        if (appState.isRunning) { showToast('評審進行中，完成後先離開'); return; }
+        goWorkspace('ask');
+      });
+
+      document.getElementById('viewResultBtn').addEventListener('click', () => goWorkspace('result'));
+
+
+      /* ================================================================
+         v7 開會進行式 intake（試版）— gen pack v2 (20261228)
+         形狀：comments 逐段出 → 彈問題卡一㩒即答 → 反應 comment 接住答案
+         Round 制 + 小結論；BR-XXXX 存檔續會（localStorage）；冇假進度
+         ================================================================ */
+      const roleById = (id) => ROLES.find(r => r.id === id) || ROLES[0];
+
+      const CATS = {
+        estore: { label: 'eStore／電商零售', asker: 'product',
+          quick: [
+            { key: 'cat_q1', asker: 'product', q: '你賣邊類產品？', type: 'chips', opts: ['美妝', '服飾', '家居', '寵物', '食品保健', '3C 電子', '其他'] },
+            { key: 'cat_q2', asker: 'customer', q: '主要客人係邊班？（最多揀 2 個）', type: 'chips', multi: 2, opts: ['HK B2C', '海外 B2C', 'B2B 批發', '小眾社群'] },
+            { key: 'cat_q3', asker: 'finance', q: '客單價同毛利大概係邊格？', type: 'chips', opts: ['<$200 薄利', '$200–$800', '>$800', '未知'] }
+          ],
+          r2: [ { key: 'cat_e1', asker: 'product', q: '主推 SKU 有幾款？貨邊度入？', type: 'chips', opts: ['1–3 款・本地批發', '1–3 款・內地貼牌', '多款・自家設計生產', '多款・一件代發', '未定'] } ],
+          r3: [ { key: 'cat_e3', asker: 'design', q: '出貨點行？', type: 'chips', opts: ['自己倉自己出', '一件代發', '第三方物流', '未諗'] } ] },
+        saas: { label: 'SaaS／數碼工具／App', asker: 'product',
+          quick: [
+            { key: 'cat_q1', asker: 'product', q: '你解決緊邊種痛？', type: 'chips', opts: ['B2B 省時間', 'B2B 賺錢', 'B2C 效率', 'B2C 娛樂'] },
+            { key: 'cat_q2', asker: 'finance', q: '打算點收費？', type: 'chips', opts: ['訂閱月費', '買斷', 'Freemium', '按量收費', '未諗'] },
+            { key: 'cat_q3', asker: 'competitor', q: '啲客而家冇你，會用咩頂住？', type: 'chips', opts: ['Excel／Notion 就做到', '有外國大廠，冇本地化', '完全冇替代', '唔肯定'] }
+          ],
+          r2: [],
+          r3: [ { key: 'cat_s2', asker: 'product', q: '個產品邊個起出嚟？', type: 'chips', opts: ['我自己寫 code', 'No-code + AI', '外判', '未有人'] } ] },
+        service: { label: '專業服務／顧問／自由身', asker: 'pm',
+          quick: [
+            { key: 'cat_q1', asker: 'pm', q: '你做邊種服務？', type: 'chips', opts: ['設計／行銷', 'IT／開發', '財會／法務／顧問', '教練', '其他'] },
+            { key: 'cat_q2', asker: 'finance', q: '點計價？', type: 'chips', opts: ['按 Project', 'Retainer 月費', '時薪／日薪', '抽成'] },
+            { key: 'cat_q3', asker: 'pm', q: '目標客戶係邊班？', type: 'chips', opts: ['初創／小微企', 'SME', '大企業', '個人客'] }
+          ],
+          r2: [ { key: 'cat_p2', asker: 'marketing', q: '客主要邊度嚟？', type: 'chips', opts: ['熟人／舊客轉介', 'LinkedIn／IG 內容', '冷開發', '平台接單'] } ],
+          r3: [] },
+        shop: { label: '實體店／餐飲／零售', asker: 'design',
+          quick: [
+            { key: 'cat_q1', asker: 'design', q: '邊種業態？', type: 'chips', opts: ['餐飲／茶飲／外賣', '零售門市', '美容／健身／預約', '工作坊'] },
+            { key: 'cat_q2', asker: 'marketing', q: '選址同租金係邊格？', type: 'chips', opts: ['街舖・高流貴租', '樓上／工廈・平租', '商場 Pop-up', '未揀'] },
+            { key: 'cat_q3', asker: 'finance', q: '啟動資金（連裝修 + 半年流動）係邊格？', type: 'chips', opts: ['<$10 萬', '$10–30 萬', '$30–100 萬', '>$100 萬'] }
+          ],
+          r2: [],
+          r3: [ { key: 'cat_r2', asker: 'pm', q: '要請幾多人先開到門？', type: 'chips', opts: ['唔使請・自己頂', '1–2 個', '3–5 個', '5 個以上'] } ] },
+        content: { label: '內容／課程／社群', asker: 'marketing',
+          quick: [
+            { key: 'cat_q1', asker: 'marketing', q: '邊個平台形式？（最多揀 2 個）', type: 'chips', multi: 2, opts: ['IG／Threads 圖文', 'YouTube／Podcast', '電子報', '付費社群', '線上課程'] },
+            { key: 'cat_q2', asker: 'finance', q: '點變現？', type: 'chips', opts: ['賣課程／產品', '業配／贊助', '會員訂閱', '引流去高單價服務'] },
+            { key: 'cat_q3', asker: 'marketing', q: '而家有幾多流量底？', type: 'chips', opts: ['由零開始', '幾百至幾千粉', '過萬粉／有 Email list'] }
+          ],
+          r2: [],
+          r3: [ { key: 'cat_c3', asker: 'design', q: '每週出到幾多內容？', type: 'chips', opts: ['<3 小時', '3–10 小時', '>10 小時／全職'] } ] },
+        other: { label: '其他／未成形', asker: 'pm',
+          quick: [
+            { key: 'cat_q2', asker: 'pm', q: '邊個俾錢、點收費？', type: 'chips', opts: ['個人俾', '企業俾', '免費吸流・靠廣告', '未諗好'] },
+            { key: 'cat_q3', asker: 'design', q: '你打算落幾多本金同時間試水？', type: 'chips', opts: ['零成本副業', '幾萬蚊兼職做', '全職重注'] }
+          ],
+          r2: [], r3: [] }
+      };
+
+      const MT = { active: false, code: '', cat: 'saas', idea: '', answers: {}, script: [], idx: 0, timer: null, confirmReturn: null };
+
+      const ansText = (key) => {
+        const v = MT.answers[key];
+        if (v === undefined || v === null || v === '') return '未提供';
+        return Array.isArray(v) ? v.join('、') : String(v);
+      };
+      const sel = (id) => MT.roles.includes(id);
+      const askerOrChair = (id) => (sel(id) ? id : 'pm');
+
+      function buildScript() {
+        const cat = CATS[MT.cat];
+        const S = [];
+        const C = (role, text) => S.push({ t: 'c', role, text });
+        const Q = (def) => S.push({ t: 'q', def });
+        const SUM = (n, title, text) => S.push({ t: 's', n, title, text });
+        const DATA = (role, text) => S.push({ t: 'c', role, text, data: true });
+
+        /* ---------- Round 1（v8 編配） ---------- */
+        S.push({ t: 'round', n: 1, title: '識下盤嘢' });
+        C('pm', (a) => `開會。我先覆述一次我哋今日傾嘅嘢：「${MT.idea}」（種類：${cat.label}）。中途我哋會問你一啲問題，全部一㩒就答；你答完，我哋會即刻用返你嘅答案嚟傾。呢個係示例會議，內容係示範用。`);
+        C('product', () => '我先講第一印象：呢類嘢成唔成立，好少關功能事 — 先睇個痛係咪真、啲客而家點將就。我問幾條基本嘅。');
+        Q({ key: 'stage', asker: 'product', q: '你盤嘢做到邊步？', type: 'spectrum', opts: ['得個諗法', '諗清楚・未試', '試賣過', '有客俾緊錢', '營運緊'], ends: ['啱啱諗到', '已經行緊'],
+            react: (v) => ({ role: 'product', text: `記低：你而家係「${v}」。我唔會用「我估」嚟俾分 — 呢格之後會同你嘅證據對返，講大咗會喺報告度現形。` }) });
+        Q({ key: 'target', asker: 'customer', q: '等我問你 — 你想賣俾邊種人？即係我呢種，定仲有第二種？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['一人公司老闆', '小店店主', '中型公司主管', '自由工作者', '一般消費者', '學生／年輕人'], supp: true,
+            react: (v) => ({ role: 'customer', text: `你揀咗「${v}」— 好，唔好講「所有中小企」，嗰啲唔係客，係人口統計。我就係你揀嗰種人入面其中一個：我而家嗰套方法係將就，但將就咗咁耐，你要我轉，第一下要答到我「點解要煩多一次」。` }) });
+        cat.quick.forEach(d => Q({ ...d, asker: d.asker || cat.asker,
+            react: d.react || ((v) => ({ role: d.asker || cat.asker, text: `你揀咗「${v}」— 呢格唔係填表，報告嗰陣我會攞返出嚟對：你之後講嘅數同做法，要同呢格對得返先算數。` })) }));
+        Q({ key: 'sold', asker: 'marketing', q: '有冇真係賣過／試過俾真客？', type: 'yn',
+            react: (v) => v === '有' ? { role: 'marketing', text: '賣過就好 — 我唔怕產品差，我最怕冇人試過俾錢。有真交易，我先有嘢可以放大。' } : { role: 'marketing', text: '未賣過，咁我哋講嘅渠道全部都係假設 — 唔緊要，但第一步要點驗，報告嗰度會寫到好實，唔會俾你用廣告去撞運。' } });
+        Q({ key: 'sold_n', asker: 'marketing', q: '大概賣出過幾多？', type: 'chips', opts: ['得幾件／幾個客', '10–50', '50–200', '200 以上'], when: () => MT.answers.sold === '有',
+            react: (v) => ({ role: 'marketing', text: `「${v}」— 呢個量俾我判斷到：你而家係靠人脈單定已經有少少自然流，兩個世界嚟，攞客嗰格會分開計。` }) });
+        DATA('marketing', () => 'Carta 2025 數字：新成立嘅初創入面，36% 係一個人開嘅 — 2019 年嗰陣得 23.7%。一個人開公司，而家係常態，唔係異類。');
+        if (MT.cat === 'saas') DATA('marketing', () => 'InvestHK 2025 調查：香港初創企業有 5,221 間，按年升 11%。');
+        SUM(1, '小結論 1 · 快判', (a) => `初步方向：盤嘢喺「${ansText('stage')}」階段，目標客指向「${ansText('target')}」。方向唔係冇得傾，但最想知多啲嘅兩格係：(1) 啲數企唔企得住；(2) 啲客實際喺邊度嚟。下一 round 我哋傾錢。`);
+
+        /* ---------- Round 2（v8 編配：Finance 啲題拆開夾住問） ---------- */
+        S.push({ t: 'round', n: 2, title: '錢同出面個世界' });
+        C('finance', () => '到我。市場幾大我冇興趣，我只問一件事：邊個，喺邊一刻，俾幾多錢？啲數逐格嚟。');
+        Q({ key: 'price', asker: 'finance', q: '你預計賣幾錢？（一個客／一件）', type: 'chips', opts: ['<$100', '$100–$500', '$500–$2,000', '$2,000–$10,000', '>$10,000', '未諗'],
+            react: (v) => ({ role: 'finance', text: `「${v}」呢個價，我會計落去：用扣晒平台抽成、退款之後嘅真實貢獻毛利計，唔用牌面毛利呃自己。` }) });
+        Q({ key: 'costs', asker: 'finance', q: '成本主要由咩構成？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['貨成本', '租金', '人手', '平台抽成', '廣告', '工具／訂閱'],
+            react: (v) => ({ role: 'finance', text: `成本構成：${v}。我提你一樣 — 你列嗰啲入面，最易失控嗰格通常唔係最大嗰格，係冇上限嗰格；報告會逐格對。` }) });
+        Q({ key: 'channel', asker: 'marketing', q: '啲客邊度嚟？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['已有名單／群組', 'IG／社交平台流量', '朋友轉介', '落廣告', '完全未有'],
+            react: (v) => ({ role: 'marketing', text: `渠道：${v}。我唔會俾「投廣告啦」呢種答案 — 報告嗰度我要交到前 10 單逐單喺邊度嚟，交唔出即係呢格未諗過。` }) });
+        C('competitor', () => '我講我嗰邊點睇你：你花錢教育市場嗰陣，我唔會瞓覺。你最賺錢嗰格如果我順手加得入，你啲客我現成搶得走。');
+        Q({ key: 'workaround', asker: 'competitor', q: '你啲客而家用咩頂住？老實答。（可多選）', type: 'chips', multi: 9, opts: ['Excel／表格', '人手 WhatsApp／電話', '用緊其他工具', '咩都冇・硬食'], supp: true,
+            react: (v) => ({ role: 'competitor', text: `「${v}」？咁即係佢哋嘅轉換成本低到冇 — 我免費送埋嗰格，你仲剩啲咩？我唔係嚇你，我係講我真係會咁做。` }) });
+        Q({ key: 'income', asker: 'finance', q: '而家每月收入／你預計要幾多先夠皮？', type: 'chips', opts: ['未有收入', '每月 <$1 萬', '每月 $1–5 萬', '每月 $50,000–$200,000', '每月 >$200,000'],
+            react: (v) => ({ role: 'finance', text: `收入嗰格「${v}」— 回本嗰格我會俾埋月份你，唔會俾「好快回本」呢種冇數嘅答案。` }) });
+        Q({ key: 'capital', asker: 'finance', q: '成盤嘢預計要動用幾多資金？', type: 'chips', opts: ['<10 萬', '10–50 萬', '50–100 萬', '100–500 萬', '500 萬以上'],
+            react: (v) => ({ role: 'finance', text: `資金規模「${v}」— 呢格會定成盤嘢嘅分級，規模唔同，死法都唔同，唔好用細盤嘅膽去做大盤嘅決定。` }) });
+        Q({ key: 'fundsrc', asker: 'pm', q: '我代 Finance 問埋呢格：嚿錢點嚟？（可多選）', type: 'chips', multi: 9, opts: ['自己儲蓄', '借貸', '搵投資者', '未諗'],
+            react: (v) => v === '未諗' ? { role: 'pm', text: '未諗 — 咁我當你暫時係零，一蚊都未有着落咁計落去，唔好怪報告寫得實。' } : { role: 'pm', text: `資金來源「${v}」，記低。來源唔同，還款壓力同時間窗完全唔同，主席嗰格會睇住呢樣嚟排次序。` } });
+        DATA('finance', () => (MT.cat === 'estore' || MT.cat === 'shop')
+          ? 'Triple Whale 2025 數字：Meta 廣告 CPM 平均 US$14.19，按年升咗兩成 — 靠買流量嘅模型，條數要計得好清楚。'
+          : 'WordStream 2025 基準：Facebook 廣告攞一個 lead 嘅成本中位數係 US$27.66 — 你個客單價，cover 唔 cover 到呢個數先？');
+        C('finance', () => '我企硬：價要企得住先有得傾，寧願貴啲、量少啲，每單都要真賺。');
+        C('marketing', () => '我企另一邊：冇量就冇數據，冇數據你連邊格錯都唔知 — 平啲走量，先買到學習返嚟。');
+        Q({ key: 'tradeoff', asker: 'pm', q: '兩邊都講咗，你企邊邊？', type: 'spectrum', opts: ['賣貴啲・量少啲', '偏向貴', '中間', '偏向平', '平啲・走量'], ends: ['賣貴啲・量少啲', '平啲・走量'],
+            react: (v) => ({ role: 'pm', text: `你企「${v}」。記住，呢個唔係喜好問題 — 報告交鋒嗰格會用你呢個答案做正反兩方嘅料。` }) });
+        Q({ key: 'fear', asker: 'devil', q: '你自己最驚邊樣出事？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['冇客', '俾人抄', '資金燒晒', '平台封號／政策變', '自己冇時間'], supp: true,
+            react: (v) => ({ role: 'devil', text: `你驚「${v}」。有意思 — 你驚嗰格，同我搵到嘅死法係咪同一格，報告會兩邊都出，唔會就咁放過。` }) });
+        Q({ key: 'leastconf', asker: 'devil', q: '成盤嘢入面，你自己最冇信心係邊格？', type: 'chips', opts: ['需求係咪真', '邊個俾錢', '免費替代', '一人做唔做到', '技術起唔起得嚟', '點樣攞客', '幾時回本'],
+            react: (v) => ({ role: 'devil', text: `你指咗「${v}」。我嘅反對會指名打核心假設，同附一個可證偽條件 — 如果嗰個證據出現咗，我收聲轉軚；未出現之前，唔好同我講「應該冇事」。` }) });
+        SUM(2, '小結論 2 · 錢嗰度', (a) => `錢嗰度：定價「${ansText('price')}」、資金「${ansText('capital')}」（${ansText('fundsrc')}）。企唔企得住要睇貢獻毛利同第一單 CAC 邊個大 — 呢度係成場最大爭議位：你企咗「${ansText('tradeoff')}」，但渠道嗰格（${ansText('channel')}）未證明到嗰個量嚟唔嚟到。最後一 round，傾你個人頂唔頂得住，同點驗證。`);
+
+        /* ---------- Round 3（v8 編配） ---------- */
+        S.push({ t: 'round', n: 3, title: '人同點驗證' });
+        C('design', () => '我唔講品牌大道理，我只計兩樣：你每日要親手做幾多分鐘、同個客喺第幾步會走。');
+        Q({ key: 'time', asker: 'design', q: '你每日／每週放得幾多時間落去？', type: 'chips', opts: ['每日 <1 小時', '每日 1–3 小時', '每日 3 小時以上', '每週幾日・唔係每日'],
+            react: (v) => ({ role: 'design', text: `時間「${v}」記低。我會計返你每日固定操作分鐘數 — 超過你俾嘅時間，個設計就係錯，唔係你唔夠勤力。` }) });
+        Q({ key: 'ops', asker: 'design', q: '日常操作，你想去到邊個位？', type: 'spectrum', opts: ['全自動', '多數自動', '一半一半', '多數人手', '全人手'], ends: ['全自動', '全人手'],
+            react: (v) => ({ role: 'design', text: `「${v}」。人手唔係問題，冇計過分鐘先係問題 — 你揀嗰格，我會逐個步驟同你對一次數。` }) });
+        (cat.r3 || []).forEach(d => Q({ ...d, react: d.react || ((v) => ({ role: d.asker, text: `你揀咗「${v}」— 呢格會同你頭先俾嘅時間對照：講得出做唔做得晒，先算真答案。` })) }));
+        Q({ key: 'team', asker: 'pm', q: '而家係你一個人做，定有團隊？', type: 'chips', opts: ['得我一個', '有拍檔', '有小團隊', '外判為主'],
+            react: (v) => ({ role: 'pm', text: `編制「${v}」— 一個人定十個人都死得，分別係邊啲位冇人補位；冇人補嗰啲位，先係我下條問題要問嘅。` }) });
+        Q({ key: 'backup', asker: 'design', q: '接住時間嗰格問：如果你停一個月，盤嘢有冇人接得住？', type: 'yn',
+            react: (v) => v === '有' ? { role: 'design', text: '有人接得住，呢格過關 — 唔係個個一人盤都有呢個福氣。' } : { role: 'design', text: '冇人接 — 咁你每日嗰幾粒鐘就係成盤嘢嘅命脈，你病一日，佢停一日；報告會照直寫，唔會美化。' } });
+        Q({ key: 'personal', asker: 'pm', q: '（語氣放輕，獨立一格）有冇邊啲個人情況，會影響你做唔做得落去？（可多選）唔想講可以即刻跳，冇人會追問。', type: 'chips', multi: 9, opts: ['正職佔時間', '要照顧屋企', '健康因素', '冇咩影響'], skippable: true, noReact: true });
+        Q({ key: 'assets', asker: 'product', q: '你手上有咩現成嘅嘢？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['現成客群／名單', '相關技能', '人脈', '流量帳號', '舖位／器材', '冇咩現成'], supp: true,
+            react: (v) => ({ role: 'product', text: `資產：${v}。呢啲係你唔使錢買嘅起點 — 報告重組嗰格會用返嚟睇你點樣唔使由零開始。` }) });
+        DATA('pm', () => '美國勞工統計局 BLS 數字（至 2025 年 3 月）：新公司 5 年存活率得 51.4% — 一半捱唔過 5 年，所以第一步驗證要平，唔好一嚟就大注。');
+        Q({ key: 'vbudget', asker: 'finance', q: '返到錢嗰格收尾：你肯攞幾多錢出嚟，試第一步？', type: 'chips', opts: ['$0・零成本試', '<$5 千', '$5 千–$2 萬', '$2–10 萬', '>$10 萬'],
+            react: (v) => ({ role: 'finance', text: `驗證預算「${v}」— 呢個就係成本上限。任何「再驗證下先」都要喺呢個數入面完，超咗就唔係驗證，係燒錢。` }) });
+        Q({ key: 'vtime', asker: 'pm', q: '你俾幾多時間自己去驗？', type: 'chips', opts: ['2 星期內', '1 個月', '2–3 個月', '半年'],
+            react: (v) => ({ role: 'pm', text: `時間窗「${v}」。到時未出到證據，就照 Kill Criteria 收 — 唔好俾「差少少」拖多三個月，嗰種拖法我見得太多。` }) });
+        S.push({ t: 'confirm' });
+        SUM(3, '小結論 3 · 人同驗證', (a) => `人嗰格：${ansText('team')}、每日時間「${ansText('time')}」、後備「${ansText('backup')}」。驗證嗰格你俾咗界：${ansText('vbudget')}／${ansText('vtime')}。料齊 — 出報告。`);
+        S.push({ t: 'end' });
+        return S;
+      }
+
+      /* ---------- engine v8：自動跟落 + 輸入中拍子 + lead-in ---------- */
+      const streamEl = () => document.getElementById('meetingStream');
+      const dockEl = () => document.getElementById('meetingDock');
+      const roleColor = (id) => roleById(id).color;
+      MT.follow = true;
+      MT.programmatic = false;
+
+      function saveMeeting() {
+        if (!MT.code) return;
+        try { localStorage.setItem('mtg-' + MT.code, JSON.stringify({ cat: MT.cat, idea: MT.idea, answers: MT.answers, idx: MT.idx, roles: MT.roles })); } catch (e) {}
+      }
+
+      function scrollToLatest() {
+        if (!MT.follow) return;
+        MT.programmatic = true;
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+        setTimeout(() => { MT.programmatic = false; }, 650);
+      }
+      function setFollowUI() {
+        const btn = document.getElementById('toLatestBtn');
+        if (!btn) return;
+        btn.style.display = MT.follow ? 'none' : 'block';
+        if (MT.follow) btn.classList.remove('alert');
+      }
+      const meetingVisible = () => MT.active && document.getElementById('ws-meeting').style.display !== 'none';
+      /* user 主動碌上去 = 即刻暫停跟落（用輸入事件判斷，唔靠 scroll 位置估） */
+      window.addEventListener('wheel', (e) => {
+        if (!meetingVisible()) return;
+        if (e.deltaY < 0) { MT.follow = false; setFollowUI(); }
+      }, { passive: true });
+      window.addEventListener('touchmove', () => {
+        if (!meetingVisible()) return;
+        const dist = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+        if (dist > 160) { MT.follow = false; setFollowUI(); }
+      }, { passive: true });
+      /* 碌返落到底 = 自動恢復跟落 */
+      window.addEventListener('scroll', () => {
+        if (!meetingVisible() || MT.programmatic) return;
+        const dist = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+        if (dist < 160 && !MT.follow) { MT.follow = true; setFollowUI(); }
+      }, { passive: true });
+      document.getElementById('toLatestBtn').addEventListener('click', () => {
+        MT.follow = true; setFollowUI(); scrollToLatest();
+      });
+
+      function typingEl(role) {
+        const r = roleById(role);
+        const d = document.createElement('div');
+        d.className = 'm-typing';
+        d.innerHTML = `<div class="m-badge" style="background:${r.color};">${r.badge}</div><div class="dots"><i></i><i></i><i></i></div>`;
+        return d;
+      }
+      function addComment(role, text) {
+        const r = roleById(role);
+        const d = document.createElement('div');
+        d.className = 'm-comment';
+        d.innerHTML = `<div class="m-badge" style="background:${r.color};">${r.badge}</div><div class="m-body"><div class="m-name" style="color:${r.color};">${r.name} · ${r.sub}</div><div>${text}</div></div>`;
+        streamEl().appendChild(d);
+        scrollToLatest();
+      }
+      function addAnswerBubble(text) {
+        const d = document.createElement('div');
+        d.className = 'm-answer';
+        d.innerHTML = `<div class="who">你答</div><div>${text}</div>`;
+        streamEl().appendChild(d);
+        scrollToLatest();
+      }
+      function addSummary(step) {
+        const d = document.createElement('div');
+        d.className = 'm-summary';
+        d.innerHTML = `<div class="k">${step.title}</div><div class="tx">${typeof step.text === 'function' ? step.text(MT.answers) : step.text}</div>`;
+        streamEl().appendChild(d);
+        scrollToLatest();
+      }
+
+      function playSteps(instant) {
+        clearTimeout(MT.timer);
+        dockEl().innerHTML = '';
+        if (MT.idx >= MT.script.length) return;
+        const step = MT.script[MT.idx];
+        if (step.t === 'round') {
+          document.getElementById('meetingRoundLabel').textContent = `ROUND ${step.n} · ${step.title}`;
+          MT.idx += 1; saveMeeting();
+          playSteps(instant); return;
+        }
+        if (step.t === 'c') {
+          if (sel(step.role) || step.role === 'pm') {
+            const text = typeof step.text === 'function' ? step.text(MT.answers) : step.text;
+            if (instant) { addComment(step.role, text); MT.idx += 1; saveMeeting(); playSteps(true); return; }
+            const ty = typingEl(step.role);
+            streamEl().appendChild(ty); scrollToLatest();
+            MT.idx += 1; saveMeeting();
+            MT.timer = setTimeout(() => { ty.remove(); addComment(step.role, text); MT.timer = setTimeout(() => playSteps(false), 480); }, 560);
+            return;
+          }
+          MT.idx += 1; saveMeeting(); playSteps(instant); return;
+        }
+        if (step.t === 's') { addSummary(step); MT.idx += 1; saveMeeting(); if (!instant) { MT.timer = setTimeout(() => playSteps(false), 700); } else playSteps(true); return; }
+        if (step.t === 'q') {
+          if (step.def.when && !step.def.when()) { MT.idx += 1; saveMeeting(); playSteps(instant); return; }
+          if (instant) { renderQuestion(step.def); return; }
+          const asker = roleById(askerOrChair(step.def.asker));
+          dockEl().innerHTML = `<div class="q-leadin"><div class="m-badge" style="background:${asker.color};width:26px;height:26px;border-radius:8px;font-size:8.5px;">${asker.badge}</div><span>${asker.name} 想問你</span><span class="dots"><i></i><i></i><i></i></span></div>`;
+          if (!MT.follow) { const b = document.getElementById('toLatestBtn'); b.style.display = 'block'; b.classList.add('alert'); }
+          scrollToLatest();
+          MT.timer = setTimeout(() => renderQuestion(step.def), 620);
+          return;
+        }
+        if (step.t === 'confirm') { renderConfirm(); return; }
+        if (step.t === 'end') { renderEnd(); return; }
+      }
+
+      function renderQuestion(def) {
+        const asker = roleById(askerOrChair(def.asker));
+        const dock = dockEl();
+        const picked = new Set();
+        let html = `<div class="q-card">
+          <div class="q-asker"><div class="m-badge" style="background:${asker.color};width:30px;height:30px;border-radius:9px;font-size:9px;">${asker.badge}</div><span style="font-family:var(--font-display);font-size:12px;font-weight:700;color:${asker.color};">${asker.name} 問你</span></div>
+          <div class="q-text">${def.q}</div>`;
+        if (def.type === 'yn') {
+          html += `<div class="q-opts"><button type="button" class="q-opt" data-v="有">有</button><button type="button" class="q-opt" data-v="冇">冇</button></div>`;
+        } else if (def.type === 'scale') {
+          html += `<div class="q-scale">${[1,2,3,4,5].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('')}</div><div class="q-ends"><span>${def.ends[0]}</span><span>${def.ends[1]}</span></div>`;
+        } else if (def.type === 'spectrum') {
+          html += `<div class="q-spectrum">${def.opts.map(o => `<button type="button" data-v="${o}">${o}</button>`).join('')}</div><div class="q-ends"><span>${def.ends[0]}</span><span>${def.ends[1]}</span></div>`;
+        } else {
+          html += `<div class="q-opts">${def.opts.map(o => `<button type="button" class="q-opt" data-v="${o}">${o}</button>`).join('')}</div>`;
+        }
+        if (def.supp) html += `<input class="q-supp" type="text" placeholder="補充一句（可選）">`;
+        html += `<div class="q-foot">`;
+        if (def.multi) html += `<button type="button" class="q-confirm" disabled style="opacity:0.45;">揀完 →</button>`;
+        if (def.key === 'personal') html += `<button type="button" class="q-skip" data-act="skip">唔想講 — 跳過呢題</button>`;
+        else if (def.skippable !== false) html += `<button type="button" class="q-skip" data-act="skip">跳過</button>`;
+        html += `</div></div>`;
+        dock.innerHTML = html;
+
+        const suppVal = () => { const s = dock.querySelector('.q-supp'); return s && s.value.trim() ? s.value.trim() : ''; };
+        const finish = (val) => {
+          const supp = suppVal();
+          const finalVal = supp ? (Array.isArray(val) ? [...val, supp] : `${val}（補充：${supp}）`) : val;
+          MT.answers[def.key] = finalVal;
+          addAnswerBubble(Array.isArray(finalVal) ? finalVal.join('、') : String(finalVal));
+          dock.innerHTML = '';
+          afterAnswer(def);
+        };
+        dock.querySelectorAll('[data-v]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = btn.dataset.v;
+            if (def.multi) {
+              if (picked.has(v)) { picked.delete(v); btn.classList.remove('sel'); }
+              else { if (picked.size >= def.multi) { showToast(`最多揀 ${def.multi} 個`); return; } picked.add(v); btn.classList.add('sel'); }
+              const c = dock.querySelector('.q-confirm');
+              c.disabled = picked.size === 0; c.style.opacity = picked.size === 0 ? 0.45 : 1;
+            } else if (def.type === 'scale') { finish(Number(v)); }
+            else { finish(v); }
+          });
+        });
+        const confirmBtn = dock.querySelector('.q-confirm');
+        if (confirmBtn) confirmBtn.addEventListener('click', () => finish([...picked]));
+        const skipBtn = dock.querySelector('[data-act="skip"]');
+        if (skipBtn) skipBtn.addEventListener('click', () => {
+          MT.answers[def.key] = '未提供';
+          addAnswerBubble(def.key === 'personal' ? '唔想講（跳過）' : '（跳過）');
+          dock.innerHTML = '';
+          afterAnswer(def, true);
+        });
+        scrollToLatest();
+      }
+
+      function afterAnswer(def, skipped) {
+        const cont = () => {
+          if (MT.confirmReturn !== null && MT.confirmReturn !== undefined) {
+            MT.idx = MT.confirmReturn; MT.confirmReturn = null; saveMeeting(); playSteps(false); return;
+          }
+          MT.idx += 1; saveMeeting(); playSteps(false);
+        };
+        if (!skipped && def.react) {
+          const r = def.react(MT.answers[def.key]);
+          if (r && (sel(r.role) || r.role === 'pm')) {
+            MT.timer = setTimeout(() => { addComment(r.role, r.text); MT.timer = setTimeout(cont, 1000); }, 350);
+            return;
+          }
+        }
+        MT.timer = setTimeout(cont, 300);
+      }
+
+      function renderConfirm() {
+        const dock = dockEl();
+        const rows = [
+          ['做到邊步', ansText('stage'), 'stage'],
+          ['目標客', ansText('target'), 'target'],
+          ['定價', ansText('price'), 'price'],
+          ['驗證界線', `${ansText('vbudget')}／${ansText('vtime')}`, 'vbudget']
+        ];
+        dock.innerHTML = `<div class="q-card">
+          <div class="q-asker"><div class="m-badge" style="background:${roleColor('pm')};width:30px;height:30px;border-radius:9px;font-size:9px;">PM</div><span style="font-family:var(--font-display);font-size:12px;font-weight:700;color:${roleColor('pm')};">PM 主席 · 確認題</span></div>
+          <div class="q-text">出報告之前，我將你幾個關鍵答案組返句，你確認一次：</div>
+          <div style="display:grid;gap:6px;font-size:13.5px;margin-bottom:6px;">${rows.map(r => `<div>・<strong>${r[0]}</strong>：${r[1]}</div>`).join('')}</div>
+          <div class="q-foot">
+            <button type="button" class="q-confirm" id="confirmYes">啱，照呢啲出報告 →</button>
+            ${rows.map(r => `<button type="button" class="q-skip" data-redo="${r[2]}">改「${r[0]}」</button>`).join('')}
+          </div></div>`;
+        dock.querySelector('#confirmYes').addEventListener('click', () => {
+          addAnswerBubble('確認：啱，照呢啲出報告');
+          dock.innerHTML = '';
+          MT.idx += 1; saveMeeting(); playSteps(false);
+        });
+        dock.querySelectorAll('[data-redo]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.redo;
+            const qi = MT.script.findIndex(s => s.t === 'q' && s.def.key === key);
+            if (qi < 0) return;
+            MT.confirmReturn = MT.idx;
+            MT.idx = qi;
+            dock.innerHTML = '';
+            playSteps(false);
+          });
+        });
+        scrollToLatest();
+      }
+
+      function renderEnd() {
+        const dock = dockEl();
+        dock.innerHTML = `<div class="q-card" style="text-align:center;">
+          <div class="q-text" style="margin-bottom:6px;">傾完。</div>
+          <div style="font-size:13px;color:var(--ink-muted);">三個 round 嘅小結論出齊，答案確認咗 — 董事會而家正式開評。</div>
+        </div>`;
+        scrollToLatest();
+        MT.timer = setTimeout(runReview, 1400);
+      }
+
+      /* v8 追加格：評審進行中頁 — 8 位逐位真完成先推進（照 v4 本頁規矩） */
+      const REVIEW_STEPS = [
+        { role: 'pm', label: '前置 Gate', log: 'PM 主席：前置 Gate 已開 — 合規／安全／平台風險逐格列明，過唔到嗰啲唔使傾落去' },
+        { role: 'product', label: '需求真實度・技術難度', log: 'Product 交咗：需求真實度 + 技術難度（建造嗰半），workaround 同零成本替代拆齊' },
+        { role: 'finance', label: '邊個俾錢・回本速度', log: 'Finance 交咗單位經濟：扣減後貢獻毛利、首單 CAC 回收月數' },
+        { role: 'design', label: '一人可行性', log: 'Design 交咗一人可行性：創辦人每日固定操作分鐘 + 最易流失嗰一步' },
+        { role: 'marketing', label: '獲客難度', log: 'Marketing 交咗獲客：前 10 單非付費來源逐單列明' },
+        { role: 'competitor', label: '免費替代威脅', log: '對手本人交咗：免費替代威脅同現有渠道截流位' },
+        { role: 'devil', label: '最強反對（交鋒）', log: '魔鬼代言人交咗最強反對：指名核心假設 + 可證偽條件 + 收聲條件' },
+        { role: 'pm', label: '合成總判', log: 'PM 主席合成完：總分、判語同驗證第一步出爐' }
+      ];
+      let reviewRunning = false;
+      function runReview() {
+        const steps = REVIEW_STEPS.filter(s => s.role === 'pm' || sel(s.role));
+        reviewRunning = true;
+        document.getElementById('analyzePanel').classList.add('active');
+        goWorkspace('live');
+        document.getElementById('analyzeStatusTitle').textContent = '評審進行中 — 董事會逐位交緊評核';
+        const list = document.getElementById('stepChecklist');
+        const feed = document.getElementById('activityFeed');
+        const pct = document.getElementById('analyzePctLabel');
+        const fill = document.getElementById('analyzeProgressFill');
+        document.getElementById('resultJumpRow').style.display = 'none';
+        feed.innerHTML = '';
+        list.innerHTML = steps.map((s, i) => {
+          const r = roleById(s.role);
+          return `<div class="check-row" id="rv-row-${i}"><span class="row-state" style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #CBD5E1;vertical-align:-2px;margin-right:8px;"></span><strong style="color:${r.color};">${r.name}</strong> — ${s.label}</div>`;
+        }).join('');
+        const participants = ROLES.filter(r => r.id === 'pm' || sel(r.id));
+        renderMiniOrbit(participants, null, new Set());
+        document.getElementById('miniCurrentRoleText').textContent = '評審開始';
+        pct.textContent = '0 / ' + steps.length + ' 位完成';
+        fill.style.width = '0%';
+        const done = new Set();
+        let i = 0;
+        const tick = () => {
+          if (i > 0) {
+            const prev = steps[i - 1];
+            done.add(prev.role + '-' + (i - 1));
+            const prow = document.getElementById('rv-row-' + (i - 1));
+            prow.classList.remove('running');
+            prow.querySelector('.row-state').outerHTML = '<span class="row-state" style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#10B981;vertical-align:-2px;margin-right:8px;"></span>';
+            const line = document.createElement('div');
+            line.className = 'feed-line';
+            line.textContent = '✓ ' + prev.log;
+            feed.appendChild(line);
+            renderMiniOrbit(participants, null, new Set(participants.filter(r => steps.slice(0, i).some(s => s.role === r.id)).map(r => r.id)));
+            pct.textContent = i + ' / ' + steps.length + ' 位完成';
+            fill.style.width = Math.round(i / steps.length * 100) + '%';
+          }
+          if (i >= steps.length) {
+            document.getElementById('miniCurrentRoleText').textContent = '評審完成 — 報告備好';
+            document.getElementById('miniActiveLabel').textContent = 'DONE';
+            document.getElementById('resultJumpRow').style.display = 'block';
+            reviewRunning = false;
+            return;
+          }
+          const cur = steps[i];
+          const row = document.getElementById('rv-row-' + i);
+          row.classList.add('running');
+          row.querySelector('.row-state').outerHTML = '<span class="row-state" style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #2F72F6;vertical-align:-2px;margin-right:8px;"></span>';
+          renderMiniOrbit(participants, cur.role, new Set());
+          document.getElementById('miniCurrentRoleText').textContent = roleById(cur.role).name + ' 評核中 — ' + cur.label;
+          document.getElementById('miniActiveLabel').textContent = roleById(cur.role).badge;
+          i += 1;
+          MT.timer = setTimeout(tick, 1250);
+        };
+        MT.timer = setTimeout(tick, 500);
+      }
+      document.getElementById('viewResultBtn').addEventListener('click', () => fillAnswerSummary());
+
+      function fillAnswerSummary() {
+        const card = document.getElementById('answerSummaryCard');
+        const list = document.getElementById('answerSummaryList');
+        const keys = [['stage', '做到邊步'], ['target', '目標客'], ['price', '定價'], ['capital', '資金規模'], ['channel', '客從邊度嚟'], ['fear', '最驚嗰樣'], ['vbudget', '驗證預算'], ['vtime', '驗證時間']];
+        const rows = keys.filter(([k]) => MT.answers[k] !== undefined).map(([k, label]) => `<div>・<strong>${label}</strong>：${ansText(k)}</div>`);
+        if (!rows.length) { card.style.display = 'none'; return; }
+        card.style.display = 'block';
+        list.innerHTML = rows.join('');
+        const titleEl = document.getElementById('resultQuestionTitle');
+        if (MT.idea) titleEl.textContent = MT.idea;
+      }
+
+      function startMeeting(resume) {
+        MT.roles = appState.selectedRoleIds.length ? [...appState.selectedRoleIds] : ROLES.map(r => r.id);
+        if (!resume) {
+          MT.cat = MT.pendingCat || 'saas';
+          MT.idea = (document.getElementById('ideaInput').value || '').trim() || '為香港小型零售店做 WhatsApp 預約與售後跟進 SaaS，月費 $299';
+          MT.answers = {};
+          MT.idx = 0;
+          MT.code = 'BR-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        }
+        MT.script = buildScript();
+        MT.active = true;
+        document.getElementById('meetingCode').textContent = MT.code;
+        streamEl().innerHTML = '';
+        dockEl().innerHTML = '';
+        goWorkspace('meeting');
+        if (resume && MT.idx > 0) {
+          /* replay instantly up to saved position */
+          const target = MT.idx;
+          MT.idx = 0;
+          const savedAnswers = { ...MT.answers };
+          /* comments/summaries replay: temporarily walk */
+          while (MT.idx < target) {
+            const step = MT.script[MT.idx];
+            if (step.t === 'round') { document.getElementById('meetingRoundLabel').textContent = `ROUND ${step.n} · ${step.title}`; MT.idx += 1; }
+            else if (step.t === 'c') { if (sel(step.role) || step.role === 'pm') addComment(step.role, typeof step.text === 'function' ? step.text(savedAnswers) : step.text); MT.idx += 1; }
+            else if (step.t === 's') { addSummary(step); MT.idx += 1; }
+            else if (step.t === 'q') {
+              if (step.def.when && !step.def.when()) { MT.idx += 1; continue; }
+              if (savedAnswers[step.def.key] !== undefined) addAnswerBubble(Array.isArray(savedAnswers[step.def.key]) ? savedAnswers[step.def.key].join('、') : String(savedAnswers[step.def.key]));
+              MT.idx += 1;
+            } else { MT.idx += 1; }
+          }
+          MT.answers = savedAnswers;
+          playSteps(false);
+        } else {
+          saveMeeting();
+          playSteps(false);
+        }
+      }
+
+      /* category chips + examples */
+      MT.pendingCat = 'saas';
+      const catWrap = document.getElementById('catChips');
+      catWrap.innerHTML = Object.entries(CATS).map(([k, c]) => `<button type="button" class="cat-chip${k === 'saas' ? ' sel' : ''}" data-cat="${k}">${c.label}</button>`).join('');
+      catWrap.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+        MT.pendingCat = b.dataset.cat;
+        catWrap.querySelectorAll('[data-cat]').forEach(x => x.classList.toggle('sel', x === b));
+      }));
+      document.querySelectorAll('.example-chip').forEach(chip => chip.addEventListener('click', () => {
+        document.getElementById('ideaInput').value = chip.dataset.example;
+        const k = chip.dataset.cat;
+        if (k && CATS[k]) { MT.pendingCat = k; catWrap.querySelectorAll('[data-cat]').forEach(x => x.classList.toggle('sel', x.dataset.cat === k)); }
+      }));
+
+      /* replace old Activate behaviour with meeting start */
+      document.getElementById('activateBoardBtn').addEventListener('click', () => {
+        if (appState.selectedRoleIds.length === 0) { showToast('請至少揀 1 位角色開會'); return; }
+        startMeeting(false);
+      });
+
+      document.getElementById('meetingLeaveBtn').addEventListener('click', () => {
+        saveMeeting();
+        showToast(`已存檔 — 會議編號 ${MT.code}，返嚟輸入編號續會`);
+        goWorkspace('ask');
+      });
+
+      document.getElementById('resumeBtn').addEventListener('click', () => {
+        const code = (document.getElementById('resumeCodeInput').value || '').trim().toUpperCase();
+        if (!code) { showToast('請輸入會議編號'); return; }
+        let raw = null;
+        try { raw = localStorage.getItem('mtg-' + code); } catch (e) {}
+        if (!raw) { showToast('搵唔到呢個編號嘅會議（要喺返同一部機／瀏覽器）'); return; }
+        const data = JSON.parse(raw);
+        MT.code = code;
+        MT.cat = data.cat; MT.idea = data.idea; MT.answers = data.answers || {};
+        MT.idx = data.idx || 0;
+        if (data.roles && data.roles.length) appState.selectedRoleIds = data.roles;
+        startMeeting(true);
+      });
+
+      /* stream click = fast-forward pacing */
+      streamEl().addEventListener('click', () => {
+        if (MT.timer) { clearTimeout(MT.timer); playSteps(false); }
+      });
+
+      // Initial render
+      renderRoleGrids();
+      renderAskChips();
+      renderResultDimensions();
+      renderMiniOrbit(ROLES, null, new Set());
+    })();
+  </script>
+  <script>
+    /* v9 報告頁三層解鎖（demo：狀態跟 BR 編號存 localStorage） */
+    (function () {
+      const BR = 'BR-K7M2';
+      const CODE = 'CRFX-K7M2';
+      const KEY = 'rpt-' + BR;
+      let state = { gate: false, full: false };
+      try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+      function apply() {
+        document.querySelectorAll('.rpt-free').forEach(el => el.classList.toggle('rpt-locked', !state.gate));
+        document.querySelectorAll('.rpt-full').forEach(el => el.classList.toggle('rpt-locked', !state.full));
+        const chip = document.getElementById('rptStateChip');
+        if (chip) {
+          if (state.full) { chip.className = 'tl green'; chip.innerHTML = '<i></i>而家睇緊：完整版'; }
+          else if (state.gate) { chip.className = 'tl amber'; chip.innerHTML = '<i></i>而家睇緊：免費報告'; }
+          else { chip.className = 'tl amber'; chip.innerHTML = '<i></i>而家睇緊：公開層'; }
+        }
+        const gi = document.getElementById('gateInput'); const gb = document.getElementById('gateSubmitBtn'); const gm = document.getElementById('gateDoneMsg');
+        if (state.gate) { if (gi) gi.style.display = 'none'; if (gb) gb.style.display = 'none'; if (gm) gm.style.display = 'block'; }
+        const fm = document.getElementById('fullDoneMsg');
+        if (state.full && fm) fm.style.display = 'block';
+      }
+      const toast = (msg) => {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg; t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3200);
+      };
+      document.getElementById('gateSubmitBtn').addEventListener('click', () => {
+        const v = (document.getElementById('gateInput').value || '').trim();
+        if (!v) { toast('留 Email 或 WhatsApp 其中一樣先解鎖到免費報告。'); return; }
+        state.gate = true; save(); apply();
+        toast('免費報告已解鎖 — 第 2–7 節摘要開晒。');
+      });
+      document.getElementById('buyDemoBtn').addEventListener('click', () => {
+        document.getElementById('codeIssued').style.display = 'block';
+        toast('示例購買完成 — 解鎖碼已出，喺下面入返個碼就開完整版。');
+      });
+      document.getElementById('codeSubmitBtn').addEventListener('click', () => {
+        const v = (document.getElementById('codeInput').value || '').trim().toUpperCase();
+        if (v !== CODE) { toast('解鎖碼唔啱 — 檢查下有冇打錯（示例碼：CRFX-K7M2）。'); return; }
+        state.full = true; state.gate = true; save(); apply();
+        toast('完整版已開啟 — 第 2–7 節全文開晒。');
+      });
+      const pdf = document.getElementById('pdfBtn');
+      if (pdf) pdf.addEventListener('click', () => toast('示例流程：正式版會出埋 PDF 檔（封面／判決／假設矩陣／交鋒／驗證清單）。'));
+      apply();
+    })();
+  </script>
+</body>
+</html>

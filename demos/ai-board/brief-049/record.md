@@ -127,3 +127,16 @@ SML 試完 v7 判「better now」逐格俾改法，照改：
 - 已改 7 處（凡指 user 交上嚟評審嗰份嘢）：Landing hero「一個創業構想」／副題「輸入你嘅創業構想」／flow step「輸入創業構想」／Overview 說明「交出你嘅創業構想」／Ask 標籤「一句講晒你個創業構想」／Ask 頁標題「提出創業構想開會」／報告頁掣「重新輸入創業構想」
 - 留低冇改（交 QA 逐格睇）：「得個諗法」（做到邊步題嘅選項，泛指階段狀態嘅慣用講法，唔係指嗰份嘢本身）；程式內部識別字 ideaInput / MT.idea（唔出街，改咗會整爛存檔相容）
 - 全站掃描：可見文字「Idea／idea」= 0
+
+## v8 QA 判語對照（2026-12-28 15:5x）— 三格 Fail 係版本落差，現行 live 已齊
+- QA 判語（verdict-049-v8-20261228.md）查到嘅 live 檔 = 157,191 B／md5 2f6af5bb — 係追加格入版前嗰個 build；判語自己都記低「live 同本地 md5 唔同」
+- 兔哥即時對 live 實讀（加 cache-buster 攞）：live 162,407 B／md5 46baf50e = 本地檔逐字節相同；Carta 2025／WordStream 2025／BLS／27.66 各命中、三句定版句在版；創業構想 7 處、「重新輸入 Idea」0；runReview（評審進行中頁）喺 live 檔入面
+- 結論：三格 Fail 屬檢查嗰陣 live 未傳播到追加+改名兩次 push；已將 live 讀回證據交返 Boardroom 嗌 QA 對現行 live Retest
+
+## v9（2026-12-28 16:2x）— 報告頁改版：一頁三層（gen pack report-page v1 定版，同 v8 會議線分開計）
+基底 v8（會議流冇郁，尾段駁口照舊：會議 → 評審進行中 → 確認 → 呢頁）；Result 頁成個換做定版報告形：
+- 7 節一頁：§1 總覽（公開全開：可行性指數 74 大字 + 五級評語「值得試」+ 總判句 + 7 分項 + 全份目錄）／§2–7 = B1 判決書／B2 假設拆解／B3 交鋒實錄／B4 死穴／B5 破局點／B6 驗證方案（照 full cycle v3 結構寫 demo 內容）
+- 三層：公開層（§1）／免費報告（gate：Email 或 WhatsApp 解鎖 §2–7 節摘要 = 結論 + 最狠 comments + 紅黃綠燈）／完整版（示例購買 → 出解鎖碼 CRFX-K7M2 → 入碼開全文 + PDF 示例掣）；鎖層睇到標題 + 模糊內容 + 解鎖位，唔消失
+- 解鎖狀態跟 BR-K7M2 存（localStorage，demo 級）：reload 用 BR 重入，完整版狀態保留；入錯碼唔開；命名全程「免費報告／完整版」，冇 full 講法；文案全用「創業構想」
+- 自驗（CDP）：初始 6+6 層全鎖、gate 開免費層、示例購買出碼、錯碼唔開、啱碼開齊、reload 狀態保留、mobile 390 冇 overflow、7 節齊
+- 狀態：交 QA 照 report brief §QA 6 點驗（同 v8 嗰 14 點分開計）
