@@ -212,7 +212,7 @@
 
     // Shared Contact draft (reused between Inbox & Contacts!)
     newContactDraft: {
-      assignee: 'John Lai', firstName: '', lastName: '', dialCode: '+852', phone: '',
+      assignee: 'Unassigned', firstName: '', lastName: '', dialCode: '+852', phone: '',
       email: '', lifecycle: 'New Lead', collaborators: [], tags: [], firstNameError: false
     },
 
@@ -243,19 +243,19 @@
         templateId: 't3',
         pace: 'Gradual (50 msg / min)',
         schedule: 'Immediate',
-        var1: 'Samuel',
+        var1: '',
         var2: 'CRFXDEC26',
         testPhone: '+1 555-148-5530'
       },
       records: [
         {
           id: 'b1', status: 'Completed', time: '28 Dec 2026 10:05', day: 28,
-          name: 'QA DB11 retest 20261228', labels: ['qa-test'], channel: 'WhatsApp',
+          name: 'Monthly QA Review', labels: ['qa-test'], channel: 'WhatsApp',
           segment: 'QA Allowlist', recipients: 12, totalMsgs: 12,
           pace: 'Standard', sentBy: 'Samuel Lai',
           deliveries: [
             { name: '+15550107998', status: 'Failed', reason: '#131030 Not in allowed list' },
-            { name: 'Miu Chan', status: 'Read', reason: '—' },
+            { name: 'Miu Wong', status: 'Read', reason: '—' },
             { name: '+15550107992', status: 'Delivered', reason: '—' },
             { name: '+15550107991', status: 'Delivered', reason: '—' },
             { name: 'Samuel 苗', status: 'Failed', reason: '#131026 Undeliverable' }
@@ -267,8 +267,8 @@
           segment: 'VIP · hk-retail', recipients: 240, totalMsgs: 240,
           pace: 'Gradual (50/min)', sentBy: 'John Lai',
           deliveries: [
-            { name: 'Miu Chan', status: 'Read', reason: '—' },
-            { name: 'Samuel 苗', status: 'Read', reason: '—' },
+            { name: 'Miu Lee', status: 'Read', reason: '—' },
+            { name: 'Samuel Ho', status: 'Read', reason: '—' },
             { name: 'Samuel Lai', status: 'Delivered', reason: '—' }
           ]
         },
@@ -352,13 +352,13 @@
         { id: 'r5', name: 'AI Purchase Intent', type: 'AI Intent (Credits)', match: 'Confidence ≥ 0.78', on: false, pri: 5, note: 'Not live (#75)' }
       ],
       hours: [
-        { day: 'Monday', on: true, slots: '09:30 – 13:00, 14:00 – 18:30' },
-        { day: 'Tuesday', on: true, slots: '09:30 – 13:00, 14:00 – 18:30' },
-        { day: 'Wednesday', on: true, slots: '09:30 – 13:00, 14:00 – 18:30' },
-        { day: 'Thursday', on: true, slots: '09:30 – 13:00, 14:00 – 18:30' },
-        { day: 'Friday', on: true, slots: '09:30 – 13:00, 14:00 – 18:30' },
-        { day: 'Saturday', on: true, slots: '11:00 – 20:00 (TST Pickup)' },
-        { day: 'Sunday', on: false, slots: 'Closed' }
+        { day: 'Monday', on: true, ranges: [['09:30', '13:00'], ['14:00', '18:30']], note: '' },
+        { day: 'Tuesday', on: true, ranges: [['09:30', '13:00'], ['14:00', '18:30']], note: '' },
+        { day: 'Wednesday', on: true, ranges: [['09:30', '13:00'], ['14:00', '18:30']], note: '' },
+        { day: 'Thursday', on: true, ranges: [['09:30', '13:00'], ['14:00', '18:30']], note: '' },
+        { day: 'Friday', on: true, ranges: [['09:30', '13:00'], ['14:00', '18:30']], note: '' },
+        { day: 'Saturday', on: true, ranges: [['11:00', '20:00']], note: 'TST Pickup' },
+        { day: 'Sunday', on: false, ranges: [], note: '' }
       ],
       holidayMode: false
     },
@@ -525,13 +525,13 @@
         <span class="ch-left"><span class="dot green"></span><span class="ch-name">WhatsApp</span></span>
         <span class="ch-status" style="color:var(--success-text);">Connected</span>
       </div>
-      <div class="ch-row" onclick="window.CRFX.go('channels')" title="Facebook Messenger — Live UI dot; verified status #16 未有">
-        <span class="ch-left"><span class="dot green"></span><span class="ch-name">Facebook</span></span>
-        <span class="ch-status" style="color:var(--success-text);">Connected</span>
+      <div class="ch-row" onclick="window.CRFX.go('channels')" title="Facebook Messenger — verified status #16 未有 (X-04: honest status, no fake Connected)">
+        <span class="ch-left"><span class="dot off"></span><span class="ch-name">Facebook</span></span>
+        <span class="ch-status">Not connected</span>
       </div>
-      <div class="ch-row" onclick="window.CRFX.go('channels')" title="Instagram — Live UI dot; verified status #15 未有">
-        <span class="ch-left"><span class="dot green"></span><span class="ch-name">Instagram</span></span>
-        <span class="ch-status" style="color:var(--success-text);">Connected</span>
+      <div class="ch-row" onclick="window.CRFX.go('channels')" title="Instagram — verified status #15 未有 (X-04: honest status, no fake Connected)">
+        <span class="ch-left"><span class="dot off"></span><span class="ch-name">Instagram</span></span>
+        <span class="ch-status">Not connected</span>
       </div>
       <div class="ch-row" onclick="window.CRFX.go('channels')" title="LINE — Coming soon (#22 未有)">
         <span class="ch-left"><span class="dot off"></span><span class="ch-name">LINE</span></span>
@@ -731,7 +731,7 @@
 
   function resetNewContactDraft() {
     state.newContactDraft = {
-      assignee: 'John Lai', firstName: '', lastName: '', dialCode: '+852', phone: '',
+      assignee: 'Unassigned', firstName: '', lastName: '', dialCode: '+852', phone: '',
       email: '', lifecycle: 'New Lead', collaborators: [], tags: [], firstNameError: false
     };
   }
@@ -749,9 +749,9 @@
         </select>
       </div>
       <div class="field">
-        <label>First Name *</label>
+        <label>First Name</label>
         <input id="ccFirstName" type="text" class="${d.firstNameError ? 'error' : ''}" placeholder="Add First Name" value="${escapeHtml(d.firstName)}" oninput="window.CRFX.onDraftFirstName(this.value)" />
-        ${d.firstNameError ? `<span class="field-err">First Name is required.</span>` : ''}
+        ${d.firstNameError ? `<span class="field-err">At least one identifier is required — name, phone or email.</span>` : ''}
       </div>
       <div class="field">
         <label>Last Name</label>
@@ -827,13 +827,14 @@
   function commitCreateContact(onSuccess) {
     const d = state.newContactDraft;
     const first = d.firstName.trim();
-    if (!first) {
+    // C-20: social-only contacts allowed — at least ONE identifier (name / phone / email)
+    if (!first && !d.phone.trim() && !d.email.trim()) {
       d.firstNameError = true;
-      toast('First Name is required');
+      toast('Add at least one identifier — name, phone or email (C-20)');
       return false;
     }
-    const fullName = `${first} ${d.lastName.trim()}`.trim();
-    const initials = (first[0] + (d.lastName.trim()[0] || '')).toUpperCase();
+    const fullName = first ? `${first} ${d.lastName.trim()}`.trim() : (d.phone.trim() ? `${d.dialCode} ${d.phone.trim()}` : d.email.trim());
+    const initials = ((first || fullName)[0] + (d.lastName.trim()[0] || (first ? '' : (fullName[1] || '')))).toUpperCase();
     const phone = d.phone.trim() ? `${d.dialCode} ${d.phone.trim()}` : `${d.dialCode} —`;
     const newRec = {
       id: 'c_' + Date.now(),

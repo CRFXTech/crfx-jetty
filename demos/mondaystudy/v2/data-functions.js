@@ -413,7 +413,7 @@ window.CRFX_SEED = {
       desc: 'Channel and label performance across recent broadcast campaigns.',
       cols: ['Campaign', 'Channel', 'Label', 'Recipients', 'Delivered', 'Read', 'Replied', 'Failed'],
       rows: [
-        ['QA DB11 retest 20261228', 'WhatsApp', 'qa-test', '12', '10', '8', '2', '2'],
+        ['Monthly QA Review', 'WhatsApp', 'qa-test', '12', '10', '8', '2', '2'],
         ['Year-End VIP Preview', 'WhatsApp', 'vip', '240', '231', '174', '38', '9'],
         ['TST Pickup Reminder', 'WhatsApp', 'hk-retail', '86', '84', '71', '19', '2'],
         ['Winter Catalog Teaser', 'WhatsApp', 'promo-dec', '410', '396', '262', '41', '14']

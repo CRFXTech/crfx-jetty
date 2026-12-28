@@ -78,8 +78,18 @@
               <button class="link-btn" style="font-size:11.5px;" onclick="window.CRFX.state.inbox.unrepliedOnly=false;window.CRFX.go('inbox')">Open in Inbox &rarr;</button>
             </div>
             <div class="kpi-card">
+              <span class="kpi-lbl">Needs attention</span>
+              <span class="kpi-val num">3</span>
+              <button class="link-btn" style="font-size:11.5px;" onclick="window.CRFX.go('inbox')">2 failed deliveries &middot; 1 escalation &rarr;</button>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-lbl">First Response overdue</span>
+              <span class="kpi-val num">2</span>
+              <button class="link-btn" style="font-size:11.5px;" onclick="window.CRFX.state.inbox.unrepliedOnly=true;window.CRFX.go('inbox')">Oldest waiting 26 min &rarr;</button>
+            </div>
+            <div class="kpi-card">
               <span class="kpi-lbl">Latest broadcast</span>
-              <span class="kpi-val ${isDone ? 'sm' : 'sm muted'}" style="padding-top:4px;">${isDone ? 'QA DB11 retest 20261228' : '&mdash; none sent yet'}</span>
+              <span class="kpi-val ${isDone ? 'sm' : 'sm muted'}" style="padding-top:4px;">${isDone ? 'Monthly QA Review' : '&mdash; none sent yet'}</span>
               <button class="link-btn" style="font-size:11.5px;" onclick="window.CRFX.state.broadcasts.selectedId='b1';window.CRFX.go('broadcasts','list')">${isDone ? 'Sent &middot; 28 Dec 2026' : 'Status appears after your first send'}</button>
             </div>
           </section>
@@ -120,11 +130,11 @@
 
           <section class="shortcut-grid">
             <button class="shortcut-card" onclick="window.CRFX.go('inbox')"><strong>Inbox</strong><span class="muted" style="font-size:11.5px;">${openCount} open &middot; ${unrepliedCount} unreplied</span></button>
-            <button class="shortcut-card" onclick="window.CRFX.go('contacts')"><strong>Contacts</strong><span class="muted" style="font-size:11.5px;">Lifecycle &amp; labels</span></button>
-            <button class="shortcut-card" onclick="window.CRFX.go('broadcasts','list')"><strong>Broadcasts</strong><span class="muted" style="font-size:11.5px;">Templates &amp; segments</span></button>
-            <button class="shortcut-card" onclick="window.CRFX.go('workflows','builder')"><strong>Flow Builder</strong><span class="muted" style="font-size:11.5px;">Automation flows</span></button>
-            <button class="shortcut-card" onclick="window.CRFX.go('analytics','kpi')"><strong>Analytics</strong><span class="muted" style="font-size:11.5px;">11 reports &amp; exports</span></button>
-            <button class="shortcut-card" onclick="window.CRFX.go('ai','main')"><strong>AI Chatbot</strong><span class="muted" style="font-size:11.5px;">Agents &amp; skills</span></button>
+            <button class="shortcut-card" onclick="window.CRFX.go('contacts')"><strong>Contacts</strong><span class="muted" style="font-size:11.5px;">1,248 contacts &middot; 5 segments</span></button>
+            <button class="shortcut-card" onclick="window.CRFX.go('broadcasts','list')"><strong>Broadcasts</strong><span class="muted" style="font-size:11.5px;">Last sent 28 Dec &middot; Monthly QA Review</span></button>
+            <button class="shortcut-card" onclick="window.CRFX.go('workflows','builder')"><strong>Flow Builder</strong><span class="muted" style="font-size:11.5px;">5 rules &middot; 3 on &middot; 19 steps</span></button>
+            <button class="shortcut-card" onclick="window.CRFX.go('analytics','kpi')"><strong>Analytics</strong><span class="muted" style="font-size:11.5px;">11 reports &middot; Updated today</span></button>
+            <button class="shortcut-card" onclick="window.CRFX.go('ai','main')"><strong>AI Chatbot</strong><span class="muted" style="font-size:11.5px;">2 published &middot; 2 drafts</span></button>
           </section>
 
           <section class="api-status-card">
@@ -409,10 +419,11 @@
                 <select class="flow-select" style="min-width:105px;height:28px;" onchange="window.CRFX._updateConvField('stage',this.value)">
                   ${C.state.contacts.lifecycles.map(st => `<option value="${st}" ${activeConv.stage === st ? 'selected' : ''}>${st}</option>`).join('')}
                 </select>
-                <select class="flow-select" style="min-width:112px;height:28px;" onchange="window.CRFX._updateConvField('assignee',this.value)">
+                <span class="muted" style="font-size:11px;font-weight:600;">Assign to</span>
+                <select class="flow-select" style="min-width:112px;height:28px;" title="Assign to (C-10)" onchange="window.CRFX._updateConvField('assignee',this.value)">
                   ${['Unassigned', 'Samuel Lai', 'John Lai', 'Mia Chan', 'Jizo Test Agent'].map(a => `<option value="${a}" ${activeConv.assignee === a ? 'selected' : ''}>${a}</option>`).join('')}
                 </select>
-                <button class="btn btn-sm" onclick="window.CRFX.toast('Snoozed for 2 hours')">Snooze</button>
+                <button class="btn btn-sm" onclick="window.CRFX._openSnoozeModal()">Snooze</button>
                 <button class="btn btn-sm" onclick="window.CRFX._openCloseConvModal()">${activeConv.status === 'closed' ? 'Reopen' : 'Close'}</button>
               </div>
             </div>
@@ -457,11 +468,14 @@
                 <div style="padding:6px 10px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
                   <div style="display:flex;gap:4px;">
                     <button class="icon-btn" title="Snippets (/)" onclick="window.CRFX._insertSnippet()">/</button>
-                    <button class="icon-btn" title="Emoji" onclick="document.getElementById('ibComposer').value+=' :)'">${C.ICONS.smile}</button>
+                    <button class="icon-btn" title="Emoji" onclick="var p=document.getElementById('emojiPanel');if(p)p.style.display=(p.style.display==='flex'?'none':'flex')">${C.ICONS.smile}</button>
                     <button class="icon-btn" title="Voice Note" onclick="window.CRFX.toast('Voice note UI placeholder (#40 部分)')">${C.ICONS.mic}</button>
-                    <button class="icon-btn" title="Attachment" onclick="window.CRFX.toast('Attach file from Files Library')">${C.ICONS.paperclip}</button>
+                    <button class="icon-btn" title="Attachment" onclick="window.CRFX._openAttachMenu()">${C.ICONS.paperclip}</button>
                   </div>
                   <button class="btn btn-primary btn-sm" onclick="window.CRFX._sendInboxMsg()">${ib.noteMode ? 'Save Note' : 'Send'}</button>
+                </div>
+                <div id="emojiPanel" style="display:none;flex-wrap:wrap;gap:2px;padding:8px 10px;border-top:1px solid var(--border);background:var(--bg-surface);">
+                  ${['😀','😁','😂','🙂','😉','😊','🙏','👍','👌','🎉','✅','📦','🚚','💰','🏷️','📅','⏰','📍','📞','💬','❤️','🔥','⭐','🆗'].map(e => `<button class="icon-btn" style="font-size:16px;" onclick="var i=document.getElementById('ibComposer');if(i){i.value+='${e}';i.focus();}">${e}</button>`).join('')}
                 </div>
               </div>
             </div>
@@ -585,7 +599,7 @@
               <div class="card">
                 <div class="card-head"><h2 class="card-title">Lifecycle Stages (Seeded 7) ${fn(53)}</h2><span class="pill">${stLbl('partial')}</span></div>
                 <div style="display:flex;flex-direction:column;gap:6px;">
-                  ${ct.lifecycles.map((st, i) => `<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border:1px solid var(--border);border-radius:6px;"><span>${i + 1}. <strong>${esc(st)}</strong></span><span class="muted" style="font-size:11px;">Manual transition</span></div>`).join('')}
+                  ${ct.lifecycles.map((st, i) => `<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border:1px solid var(--border);border-radius:6px;"><span>${i + 1}. <strong>${esc(st)}</strong></span><span class="muted" style="font-size:11px;">By-tenant · Automation rules</span></div>`).join('')}
                 </div>
               </div>
               <div class="card">
@@ -653,12 +667,13 @@
                   <div class="form-grid-2">
                     <div class="field"><label>Broadcast Name</label><input value="${esc(d.name)}" oninput="window.CRFX.state.broadcasts.editDraft.name=this.value" /></div>
                     <div class="field"><label>Channel</label><select onchange="window.CRFX.state.broadcasts.editDraft.channel=this.value"><option>WhatsApp Cloud API</option></select></div>
-                    <div class="field"><label>Audience Segment ${fn(67)}</label><select onchange="window.CRFX.state.broadcasts.editDraft.segment=this.value"><option>VIP · hk-retail (240)</option><option>Payment Stage (86)</option><option>All Opted-in (410)</option><option>Retarget: Clicked w/o reply (54)</option><option>Browse Abandonment (Pending Source)</option></select></div>
+                    <div class="field"><label>Audience Segment ${fn(67)}</label><select onchange="window.CRFX.state.broadcasts.editDraft.segment=this.value;window.CRFX.renderScreen()"><option>VIP · hk-retail (240)</option><option>Payment Stage (86)</option><option>All Opted-in (410)</option><option>Retarget: Clicked w/o reply (54)</option><option>Browse Abandonment (Pending Source)</option></select></div>
                     <div class="field"><label>Broadcast Pace ${fn(70)}</label><select onchange="window.CRFX.state.broadcasts.editDraft.pace=this.value"><option>Gradual (50 msg / min)</option><option>Gradual (30 msg / min)</option><option>Standard (Burst)</option></select></div>
                     <div class="field"><label>Schedule</label><select onchange="window.CRFX.state.broadcasts.editDraft.schedule=this.value"><option>Immediate</option><option>30 Dec 2026 09:30 HKT</option><option>Save as Draft</option></select></div>
                     <div class="field"><label>Test Phone</label><input value="${esc(d.testPhone)}" oninput="window.CRFX.state.broadcasts.editDraft.testPhone=this.value" /></div>
                   </div>
                 </div>
+                ${(d.segment || '').includes('Pending Source') ? `<div class="notice-bar warn"><span><strong>Segment source not connected:</strong> recipients cannot be verified yet — Save &amp; Schedule is blocked until the source is connected (C-23/C-29).</span></div>` : ''}
                 <div class="card">
                   <h2 class="card-title" style="margin-bottom:10px;">Message Content</h2>
                   <div class="form-grid-2">
@@ -719,12 +734,13 @@
                 ['Limited Offer', 'Coupon code / expiry / click tracking', 'missing']
               ].map(([t, desc, st]) => `<div class="card card-tight"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong>${t}</strong>${stLbl(st)}</div><div class="muted" style="font-size:11.5px;">${desc}</div></div>`).join('')}
             </div>
+            <p class="muted" style="font-size:11.5px;margin:2px 0 0;">口徑：上方類型卡 = 功能接通狀態（未有 = 功能未接通）；下方列表 Status = 範本本身狀態（種籽 · 待審／草稿）。兩者唔同層次，唔好撈埋讀。(C-30)</p>
             <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:start;">
               <div class="table-wrap">
                 <table class="data-table">
                   <thead><tr><th>Name</th><th>Type</th><th>Category</th><th>Lang</th><th>Status</th></tr></thead>
                   <tbody>
-                    ${window.CRFX_SEED.templates15.map(t => `<tr class="${t.id === selTpl.id ? 'selected-row' : ''}" style="cursor:pointer;" onclick="window.CRFX.state.broadcasts.selectedTplId='${t.id}';window.CRFX.renderScreen()"><td class="mono"><strong>${esc(t.name)}</strong></td><td>${esc(t.type)}</td><td>${esc(t.cat)}</td><td>${esc(t.lang)}</td><td>${esc(t.status)}</td></tr>`).join('')}
+                    ${window.CRFX_SEED.templates15.map(t => `<tr class="${t.id === selTpl.id ? 'selected-row' : ''}" style="cursor:pointer;" onclick="window.CRFX.state.broadcasts.selectedTplId='${t.id}';window.CRFX.renderScreen()"><td class="mono"><strong>${esc(t.name)}</strong></td><td>${esc(t.type)}</td><td>${esc(t.cat)}</td><td>${esc(t.lang)}</td><td>${t.status.startsWith('Seeded') ? '種籽 · 待審' : (t.status === 'Draft' ? '草稿' : t.status)}</td></tr>`).join('')}
                   </tbody>
                 </table>
               </div>
@@ -1141,14 +1157,26 @@
             <div class="card">
               <div class="card-head">
                 <h2 class="card-title">Business Hours Editor ${fn(85)}</h2>
+                <span class="pill">Timezone: HKT (UTC+8)</span>
                 <label class="switch"><input type="checkbox" ${wf.holidayMode ? 'checked' : ''} onchange="window.CRFX.state.workflows.holidayMode=this.checked;window.CRFX.toast('Holiday mode updated')"><span class="switch-track"></span><span>Holiday Mode</span></label>
               </div>
+              <div class="notice-bar" style="margin-bottom:10px;font-size:11.5px;"><span>Holiday Mode on = Out-of-Hours Auto Reply follows holiday rules for the whole day (C-38 linkage).</span></div>
               <div style="display:flex;flex-direction:column;gap:8px;">
                 ${wf.hours.map((h, i) => `
-                  <div style="display:grid;grid-template-columns:130px 70px 1fr;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;">
-                    <strong>${h.day}</strong>
-                    <label class="switch"><input type="checkbox" ${h.on ? 'checked' : ''} onchange="window.CRFX.state.workflows.hours[${i}].on=this.checked;window.CRFX.renderScreen()"><span class="switch-track"></span></label>
-                    <input class="search-input" style="width:100%;" value="${esc(h.slots)}" oninput="window.CRFX.state.workflows.hours[${i}].slots=this.value" />
+                  <div style="display:grid;grid-template-columns:110px 60px 1fr;align-items:start;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;">
+                    <strong style="padding-top:5px;">${h.day}</strong>
+                    <label class="switch" style="padding-top:3px;"><input type="checkbox" ${h.on ? 'checked' : ''} onchange="window.CRFX.state.workflows.hours[${i}].on=this.checked;window.CRFX.renderScreen()"><span class="switch-track"></span></label>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      ${h.on ? (h.ranges || []).map((r, ri) => `
+                        <span style="display:inline-flex;align-items:center;gap:6px;">
+                          <input type="time" value="${r[0]}" onchange="window.CRFX.state.workflows.hours[${i}].ranges[${ri}][0]=this.value" />
+                          <span class="muted">–</span>
+                          <input type="time" value="${r[1]}" onchange="window.CRFX.state.workflows.hours[${i}].ranges[${ri}][1]=this.value" />
+                          <button class="icon-btn" title="Remove slot" onclick="window.CRFX.state.workflows.hours[${i}].ranges.splice(${ri},1);window.CRFX.renderScreen()">✕</button>
+                        </span>`).join('') : '<span class="muted" style="font-size:12px;">Closed</span>'}
+                      ${h.on && (h.ranges || []).length < 3 ? `<button class="link-btn" style="font-size:11.5px;align-self:flex-start;" onclick="window.CRFX.state.workflows.hours[${i}].ranges.push(['09:00','18:00']);window.CRFX.renderScreen()">+ Add time slot</button>` : ''}
+                      ${h.note ? `<span class="muted" style="font-size:11px;">${esc(h.note)}</span>` : ''}
+                    </div>
                   </div>`).join('')}
               </div>
             </div>
@@ -1315,15 +1343,83 @@
     _openCloseConvModal() {
       const c = C.state.inbox.conversations.find(x => x.id === C.state.inbox.selectedId);
       if (!c) return;
-      if (c.status === 'closed') { c.status = 'open'; C.renderScreen(); return C.toast('Reopened conversation'); }
+      if (c.status === 'closed') { c.status = 'open'; c.messages.push({ type: 'sys', text: 'Conversation <strong>reopened</strong>' }); c.activities.unshift({ group: 'Service Log', text: 'Reopened', time: 'Just now' }); C.renderScreen(); return C.toast('Reopened conversation'); }
       C.openModal({
         title: 'Close Conversation',
         bodyHtml: `
           <div class="field"><label>Category</label><select><option>Resolved</option><option>Payment Verified</option><option>Follow-up Later</option></select></div>
           <div class="field"><label>Closing Note</label><textarea placeholder="Summary of resolution..."></textarea></div>
           <div class="notice-bar" style="font-size:11.5px;">AI Sentiment on close (#39 / #104): 未有 (Target: Positive / Neutral / Negative)</div>`,
-        footHtml: `<button class="btn" onclick="window.CRFX.closeModal()">Cancel</button><button class="btn btn-primary" onclick="window.CRFX.state.inbox.conversations.find(x=>x.id===window.CRFX.state.inbox.selectedId).status='closed';window.CRFX.closeModal();window.CRFX.renderScreen();window.CRFX.toast('Conversation closed')">Close</button>`
+        footHtml: `<button class="btn" onclick="window.CRFX.closeModal()">Cancel</button><button class="btn btn-primary" onclick="window.CRFX._confirmCloseConv()">Close</button>`
       });
+    },
+    _confirmCloseConv() {
+      const c = C.state.inbox.conversations.find(x => x.id === C.state.inbox.selectedId);
+      if (!c) return;
+      c.status = 'closed';
+      // C-06: write into History & Audit + timeline system entry; C-09: closed leaves the active list
+      c.messages.push({ type: 'sys', text: 'Conversation <strong>closed</strong> · Service completed (see History & Audit)' });
+      c.activities.unshift({ group: 'Service Log', text: 'Closed — service completed; closing note & category recorded', time: 'Just now' });
+      const next = C.state.inbox.conversations.find(x => x.status === 'open' && x.id !== c.id);
+      if (next) C.state.inbox.selectedId = next.id;
+      C.closeModal(); C.renderScreen(); C.toast('Conversation closed — moved out of active Inbox (C-09)');
+    },
+    _openSnoozeModal() {
+      C.openModal({
+        title: 'Snooze Conversation',
+        bodyHtml: `<div class="notice-bar" style="font-size:11.5px;">Snooze = waiting on internal / 3rd party. It returns to the Inbox when the timer expires (17:58 ruling). Snooze does not pause CS SLA.</div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn" onclick="window.CRFX._doSnooze('1 day')">1 day</button>
+            <button class="btn" onclick="window.CRFX._doSnooze('7 days')">7 days</button>
+            <button class="btn" onclick="window.CRFX._doSnooze('custom date')">Custom…</button>
+          </div>`,
+        footHtml: `<button class="btn" onclick="window.CRFX.closeModal()">Cancel</button>`
+      });
+    },
+    _doSnooze(label) {
+      const c = C.state.inbox.conversations.find(x => x.id === C.state.inbox.selectedId);
+      if (!c) return;
+      c.snoozedUntil = label;
+      c.messages.push({ type: 'sys', text: `Conversation <strong>snoozed</strong> · returns in ${esc(label)}` });
+      c.activities.unshift({ group: 'Snooze', text: `Snoozed · returns in ${label}`, time: 'Just now' });
+      C.closeModal(); C.renderScreen(); C.toast(`Snoozed — returns in ${label}`);
+    },
+    _openAttachMenu() {
+      C.openModal({
+        title: 'Attach File (C-13)',
+        bodyHtml: `<div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn" style="justify-content:flex-start;" onclick="window.CRFX._attachFile('computer')">Upload from computer</button>
+            <button class="btn" style="justify-content:flex-start;" onclick="window.CRFX._openFilesLibrary()">From Files Library</button>
+          </div>`,
+        footHtml: `<button class="btn" onclick="window.CRFX.closeModal()">Cancel</button>`
+      });
+    },
+    _openFilesLibrary() {
+      const files = [
+        { name: 'price_list_2026.pdf', size: '1.1 MB', when: '20 Dec 2026' },
+        { name: 'shipping_policy_hk.pdf', size: '1.2 MB', when: '18 Dec 2026' },
+        { name: 'product_catalog_dec.pdf', size: '4.8 MB', when: '15 Dec 2026' },
+        { name: 'fps_payment_guide.png', size: '0.6 MB', when: '12 Dec 2026' },
+        { name: 'warranty_terms.docx', size: '0.3 MB', when: '10 Dec 2026' }
+      ];
+      C.openModal({
+        title: 'Files Library (C-12)',
+        bodyHtml: `
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <input id="flSearch" placeholder="Search files..." style="flex:1;" oninput="document.querySelectorAll('.fl-row').forEach(r=>{r.style.display=r.dataset.name.toLowerCase().includes(this.value.toLowerCase())?'':'none'})" />
+            <button class="btn" onclick="window.CRFX.toast('Upload to Files Library (demo)')">Upload</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${files.map(f => `<button class="fl-row btn" data-name="${esc(f.name)}" style="justify-content:space-between;" onclick="window.CRFX._attachFile('library','${esc(f.name)}')"><span>${esc(f.name)}</span><span class="muted" style="font-size:11px;">${f.size} · ${f.when}</span></button>`).join('')}
+          </div>`,
+        footHtml: `<button class="btn" onclick="window.CRFX.closeModal()">Close</button>`
+      });
+    },
+    _attachFile(src, name) {
+      const inp = document.getElementById('ibComposer');
+      const label = src === 'computer' ? '[File: uploaded-from-computer.pdf]' : `[File: ${name}]`;
+      if (inp) { inp.value = (inp.value ? inp.value + ' ' : '') + label; inp.focus(); }
+      C.closeModal(); C.toast(src === 'computer' ? 'File attached from computer (demo)' : `Attached ${name} from Files Library`);
     },
     _openAiAssist() {
       C.openModal({
@@ -1385,6 +1481,10 @@
     },
     _saveBroadcast() {
       const d = C.state.broadcasts.editDraft;
+      // C-29/C-34 guardrails: never silently schedule
+      if ((d.segment || '').includes('Pending Source')) { C.toast('Segment source not connected yet — cannot schedule (C-29 guardrail)'); return; }
+      const _tpl = window.CRFX_SEED.templates15.find(t => t.id === d.templateId);
+      if (_tpl && _tpl.body.includes('{{1}}') && !(d.var1 || '').trim()) { C.toast('Missing variable {{1}} — fill it before scheduling (C-34)'); return; }
       const id = 'b_' + Date.now();
       C.state.broadcasts.records.unshift({
         id, status: d.schedule === 'Save as Draft' ? 'Draft' : 'Scheduled',
