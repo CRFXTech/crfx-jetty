@@ -116,3 +116,9 @@ SML 試完 v7 判「better now」逐格俾改法，照改：
 6. 對話置中：會議欄 760px 置中，手機全闊
 - 自驗（CDP）：全 flow 行通 + 報告答案對位、輪換逐題實錄、自動跟落三段實測（跟落/暫停/alert/恢復）、BR 續會還原、mobile 冇 overflow
 - 狀態：交 QA 照 12 點驗先交 SML
+
+## v8 追加（2026-12-28 16:0x）— 數據位入定版句 + 尾段評審進行中頁（gen pack v8 追加格）
+- 數據位照定版句原文出（一字冇改、連年份+來源）：R1 Marketing = Carta 2025 solo founder 36%（SaaS/科技類加 InvestHK 5,221 間嗰句，淨嗰類先出）；R2 Finance = WordStream 2025 lead 成本 US$27.66（eStore/實體零售改 Triple Whale CPM 備選句）；R3 主席 = BLS 5 年存活率 51.4%（近驗證段）。公司註冊處嗰句只作備選、今版冇用，冇講成一人老闆人數；churn/CAC 位冇數字（照統計包：未有硬源唔出數）
+- 尾段新 flow：小結論 3 → 確認題 → 評審進行中頁（照 v4 本頁：segmented orbit + 8 步清單逐位真完成先推進 + 具體 log 逐行出 +「N / 8 位完成」計數，冇假 % 計數器；次序 = 主席 Gate → Product → Finance → Design → Marketing → 對手 → 魔鬼交鋒 → 主席合成；全程約 11 秒）→ 行晒先出「查看 Result」掣 → 報告
+- 自驗：全 flow 實跑到報告；評審頁中段截圖（3/8 完成、Design 進行中、log 3 行具體字眼）；R1 數據句實測喺 stream 出現（Carta + InvestHK）；定版句逐字對返 brief 追加格
+- 自查捉到一格：analyzePanel 要加 .active 先顯示，第一版評審頁空白 — 靠截圖 QA 捉返，已修再驗

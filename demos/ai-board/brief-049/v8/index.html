@@ -2759,7 +2759,8 @@
             react: (v) => v === '有' ? { role: 'marketing', text: '賣過就好 — 我唔怕產品差，我最怕冇人試過俾錢。有真交易，我先有嘢可以放大。' } : { role: 'marketing', text: '未賣過，咁我哋講嘅渠道全部都係假設 — 唔緊要，但第一步要點驗，報告嗰度會寫到好實，唔會俾你用廣告去撞運。' } });
         Q({ key: 'sold_n', asker: 'marketing', q: '大概賣出過幾多？', type: 'chips', opts: ['得幾件／幾個客', '10–50', '50–200', '200 以上'], when: () => MT.answers.sold === '有',
             react: (v) => ({ role: 'marketing', text: `「${v}」— 呢個量俾我判斷到：你而家係靠人脈單定已經有少少自然流，兩個世界嚟，攞客嗰格會分開計。` }) });
-        DATA('marketing', () => '我補一句出面嘅世界，定性嘅，唔係數字：而家呢類客，通常先喺大平台格完價、先睇完評價，先返嚟細店度買。詳細市場數字，我哋查證到、有出處先會入報告 — 呢度唔會作數俾你。');
+        DATA('marketing', () => 'Carta 2025 數字：新成立嘅初創入面，36% 係一個人開嘅 — 2019 年嗰陣得 23.7%。一個人開公司，而家係常態，唔係異類。');
+        if (MT.cat === 'saas') DATA('marketing', () => 'InvestHK 2025 調查：香港初創企業有 5,221 間，按年升 11%。');
         SUM(1, '小結論 1 · 快判', (a) => `初步方向：盤嘢喺「${ansText('stage')}」階段，目標客指向「${ansText('target')}」。方向唔係冇得傾，但最想知多啲嘅兩格係：(1) 啲數企唔企得住；(2) 啲客實際喺邊度嚟。下一 round 我哋傾錢。`);
 
         /* ---------- Round 2（v8 編配：Finance 啲題拆開夾住問） ---------- */
@@ -2780,7 +2781,9 @@
             react: (v) => ({ role: 'finance', text: `資金規模「${v}」— 呢格會定成盤嘢嘅分級，規模唔同，死法都唔同，唔好用細盤嘅膽去做大盤嘅決定。` }) });
         Q({ key: 'fundsrc', asker: 'pm', q: '我代 Finance 問埋呢格：嚿錢點嚟？（可多選）', type: 'chips', multi: 9, opts: ['自己儲蓄', '借貸', '搵投資者', '未諗'],
             react: (v) => v === '未諗' ? { role: 'pm', text: '未諗 — 咁我當你暫時係零，一蚊都未有着落咁計落去，唔好怪報告寫得實。' } : { role: 'pm', text: `資金來源「${v}」，記低。來源唔同，還款壓力同時間窗完全唔同，主席嗰格會睇住呢樣嚟排次序。` } });
-        DATA('finance', () => '錢嗰度我補一句定性嘅：呢類盤最常見嘅死法，唔係冇生意 — 係第一單嘅獲客成本，要拖好多個月先賺得返，中間現金流斷。具體行業數字，要等查證到先入版，呢度唔作數俾你。');
+        DATA('finance', () => (MT.cat === 'estore' || MT.cat === 'shop')
+          ? 'Triple Whale 2025 數字：Meta 廣告 CPM 平均 US$14.19，按年升咗兩成 — 靠買流量嘅模型，條數要計得好清楚。'
+          : 'WordStream 2025 基準：Facebook 廣告攞一個 lead 嘅成本中位數係 US$27.66 — 你個客單價，cover 唔 cover 到呢個數先？');
         C('finance', () => '我企硬：價要企得住先有得傾，寧願貴啲、量少啲，每單都要真賺。');
         C('marketing', () => '我企另一邊：冇量就冇數據，冇數據你連邊格錯都唔知 — 平啲走量，先買到學習返嚟。');
         Q({ key: 'tradeoff', asker: 'pm', q: '兩邊都講咗，你企邊邊？', type: 'spectrum', opts: ['賣貴啲・量少啲', '偏向貴', '中間', '偏向平', '平啲・走量'], ends: ['賣貴啲・量少啲', '平啲・走量'],
@@ -2806,6 +2809,7 @@
         Q({ key: 'personal', asker: 'pm', q: '（語氣放輕，獨立一格）有冇邊啲個人情況，會影響你做唔做得落去？（可多選）唔想講可以即刻跳，冇人會追問。', type: 'chips', multi: 9, opts: ['正職佔時間', '要照顧屋企', '健康因素', '冇咩影響'], skippable: true, noReact: true });
         Q({ key: 'assets', asker: 'product', q: '你手上有咩現成嘅嘢？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['現成客群／名單', '相關技能', '人脈', '流量帳號', '舖位／器材', '冇咩現成'], supp: true,
             react: (v) => ({ role: 'product', text: `資產：${v}。呢啲係你唔使錢買嘅起點 — 報告重組嗰格會用返嚟睇你點樣唔使由零開始。` }) });
+        DATA('pm', () => '美國勞工統計局 BLS 數字（至 2025 年 3 月）：新公司 5 年存活率得 51.4% — 一半捱唔過 5 年，所以第一步驗證要平，唔好一嚟就大注。');
         Q({ key: 'vbudget', asker: 'finance', q: '返到錢嗰格收尾：你肯攞幾多錢出嚟，試第一步？', type: 'chips', opts: ['$0・零成本試', '<$5 千', '$5 千–$2 萬', '$2–10 萬', '>$10 萬'],
             react: (v) => ({ role: 'finance', text: `驗證預算「${v}」— 呢個就係成本上限。任何「再驗證下先」都要喺呢個數入面完，超咗就唔係驗證，係燒錢。` }) });
         Q({ key: 'vtime', asker: 'pm', q: '你俾幾多時間自己去驗？', type: 'chips', opts: ['2 星期內', '1 個月', '2–3 個月', '半年'],
@@ -3041,15 +3045,82 @@
         const dock = dockEl();
         dock.innerHTML = `<div class="q-card" style="text-align:center;">
           <div class="q-text" style="margin-bottom:6px;">傾完。</div>
-          <div style="font-size:13px;color:var(--ink-muted);margin-bottom:14px;">三個 round 嘅小結論已經出齊，報告會跟返你啱啱嘅答案嚟出。</div>
-          <button type="button" class="q-confirm" id="meetingToReport">睇報告 →</button>
+          <div style="font-size:13px;color:var(--ink-muted);">三個 round 嘅小結論出齊，答案確認咗 — 董事會而家正式開評。</div>
         </div>`;
-        dock.querySelector('#meetingToReport').addEventListener('click', () => {
-          fillAnswerSummary();
-          goWorkspace('result');
-        });
         scrollToLatest();
+        MT.timer = setTimeout(runReview, 1400);
       }
+
+      /* v8 追加格：評審進行中頁 — 8 位逐位真完成先推進（照 v4 本頁規矩） */
+      const REVIEW_STEPS = [
+        { role: 'pm', label: '前置 Gate', log: 'PM 主席：前置 Gate 已開 — 合規／安全／平台風險逐格列明，過唔到嗰啲唔使傾落去' },
+        { role: 'product', label: '需求真實度・技術難度', log: 'Product 交咗：需求真實度 + 技術難度（建造嗰半），workaround 同零成本替代拆齊' },
+        { role: 'finance', label: '邊個俾錢・回本速度', log: 'Finance 交咗單位經濟：扣減後貢獻毛利、首單 CAC 回收月數' },
+        { role: 'design', label: '一人可行性', log: 'Design 交咗一人可行性：創辦人每日固定操作分鐘 + 最易流失嗰一步' },
+        { role: 'marketing', label: '獲客難度', log: 'Marketing 交咗獲客：前 10 單非付費來源逐單列明' },
+        { role: 'competitor', label: '免費替代威脅', log: '對手本人交咗：免費替代威脅同現有渠道截流位' },
+        { role: 'devil', label: '最強反對（交鋒）', log: '魔鬼代言人交咗最強反對：指名核心假設 + 可證偽條件 + 收聲條件' },
+        { role: 'pm', label: '合成總判', log: 'PM 主席合成完：總分、判語同驗證第一步出爐' }
+      ];
+      let reviewRunning = false;
+      function runReview() {
+        const steps = REVIEW_STEPS.filter(s => s.role === 'pm' || sel(s.role));
+        reviewRunning = true;
+        document.getElementById('analyzePanel').classList.add('active');
+        goWorkspace('live');
+        document.getElementById('analyzeStatusTitle').textContent = '評審進行中 — 董事會逐位交緊評核';
+        const list = document.getElementById('stepChecklist');
+        const feed = document.getElementById('activityFeed');
+        const pct = document.getElementById('analyzePctLabel');
+        const fill = document.getElementById('analyzeProgressFill');
+        document.getElementById('resultJumpRow').style.display = 'none';
+        feed.innerHTML = '';
+        list.innerHTML = steps.map((s, i) => {
+          const r = roleById(s.role);
+          return `<div class="check-row" id="rv-row-${i}"><span class="row-state" style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #CBD5E1;vertical-align:-2px;margin-right:8px;"></span><strong style="color:${r.color};">${r.name}</strong> — ${s.label}</div>`;
+        }).join('');
+        const participants = ROLES.filter(r => r.id === 'pm' || sel(r.id));
+        renderMiniOrbit(participants, null, new Set());
+        document.getElementById('miniCurrentRoleText').textContent = '評審開始';
+        pct.textContent = '0 / ' + steps.length + ' 位完成';
+        fill.style.width = '0%';
+        const done = new Set();
+        let i = 0;
+        const tick = () => {
+          if (i > 0) {
+            const prev = steps[i - 1];
+            done.add(prev.role + '-' + (i - 1));
+            const prow = document.getElementById('rv-row-' + (i - 1));
+            prow.classList.remove('running');
+            prow.querySelector('.row-state').outerHTML = '<span class="row-state" style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#10B981;vertical-align:-2px;margin-right:8px;"></span>';
+            const line = document.createElement('div');
+            line.className = 'feed-line';
+            line.textContent = '✓ ' + prev.log;
+            feed.appendChild(line);
+            renderMiniOrbit(participants, null, new Set(participants.filter(r => steps.slice(0, i).some(s => s.role === r.id)).map(r => r.id)));
+            pct.textContent = i + ' / ' + steps.length + ' 位完成';
+            fill.style.width = Math.round(i / steps.length * 100) + '%';
+          }
+          if (i >= steps.length) {
+            document.getElementById('miniCurrentRoleText').textContent = '評審完成 — 報告備好';
+            document.getElementById('miniActiveLabel').textContent = 'DONE';
+            document.getElementById('resultJumpRow').style.display = 'block';
+            reviewRunning = false;
+            return;
+          }
+          const cur = steps[i];
+          const row = document.getElementById('rv-row-' + i);
+          row.classList.add('running');
+          row.querySelector('.row-state').outerHTML = '<span class="row-state" style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #2F72F6;vertical-align:-2px;margin-right:8px;"></span>';
+          renderMiniOrbit(participants, cur.role, new Set());
+          document.getElementById('miniCurrentRoleText').textContent = roleById(cur.role).name + ' 評核中 — ' + cur.label;
+          document.getElementById('miniActiveLabel').textContent = roleById(cur.role).badge;
+          i += 1;
+          MT.timer = setTimeout(tick, 1250);
+        };
+        MT.timer = setTimeout(tick, 500);
+      }
+      document.getElementById('viewResultBtn').addEventListener('click', () => fillAnswerSummary());
 
       function fillAnswerSummary() {
         const card = document.getElementById('answerSummaryCard');
