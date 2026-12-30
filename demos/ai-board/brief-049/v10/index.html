@@ -1,0 +1,3598 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI BOARDROOM — Executive Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-canvas: #F6F8FC;
+      --ink: #0F172A;
+      --ink-muted: #64748B;
+      --ink-subtle: #94A3B8;
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-bg-strong: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --shadow-soft: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 20px 50px -12px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Pastel Architectural Aurora Background */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: #F6F8FC;
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.72;
+      animation: driftAurora 22s ease-in-out infinite alternate;
+    }
+
+    .blob-1 { width: 52vw; height: 52vw; background: #E0E7FF; top: -18vw; left: -10vw; animation-duration: 24s; }
+    .blob-2 { width: 46vw; height: 46vw; background: #E0F2FE; top: 8vw; right: -14vw; animation-duration: 28s; animation-delay: -6s; }
+    .blob-3 { width: 44vw; height: 44vw; background: #FCE7F3; bottom: -16vw; left: 18vw; animation-duration: 26s; animation-delay: -10s; }
+    .blob-4 { width: 38vw; height: 38vw; background: #DCFCE7; bottom: -10vw; right: 4vw; animation-duration: 20s; animation-delay: -3s; }
+
+    @keyframes driftAurora {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(4vw, 3vh) scale(1.08); }
+      100% { transform: translate(-3vw, 5vh) scale(0.95); }
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Frosted Sidebar */
+    .sidebar {
+      width: 256px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 30;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 10px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #4F46E5, #0EA5E9, #EC4899);
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-diamond {
+      width: 16px;
+      height: 16px;
+      border: 2.2px solid #FFFFFF;
+      transform: rotate(45deg);
+      border-radius: 3px;
+      animation: spinSlow 10s linear infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(45deg); }
+      to { transform: rotate(405deg); }
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .nav-group {
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      padding: 0 12px 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .nav-btn:hover {
+      background: rgba(15, 23, 42, 0.04);
+      color: var(--ink);
+    }
+
+    .nav-btn.active {
+      background: #FFFFFF;
+      color: #4F46E5;
+      border-color: rgba(79, 70, 229, 0.18);
+      box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.22);
+    }
+
+    .nav-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-chip {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #DCFCE7;
+      color: #059669;
+      border: 1px solid rgba(5, 150, 105, 0.2);
+    }
+
+    .status-footer {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #059669;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #10B981;
+      animation: dotRing 1.8s ease-out infinite;
+    }
+
+    @keyframes dotRing {
+      0% { transform: scale(0.7); opacity: 0.8; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .status-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 28px;
+      background: rgba(246, 248, 252, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .breadcrumb {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .page-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-activity-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4F46E5;
+      animation: blinkSoft 1.2s ease-in-out infinite;
+    }
+
+    @keyframes blinkSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .ctrl-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: rgba(79, 70, 229, 0.4);
+      color: #4F46E5;
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 18px -4px rgba(79, 70, 229, 0.4);
+    }
+
+    /* Views Container */
+    .views-wrap {
+      padding: 22px 28px 34px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .view {
+      display: none;
+      animation: viewFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 22px;
+    }
+
+    /* Control Room Layout */
+    .control-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Dynamic Orbital Arena (Light Mode Hero) */
+    .arena-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .arena-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .arena-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #4F46E5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .arena-question {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      max-width: 560px;
+    }
+
+    .session-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #EEF2FF;
+      color: #4F46E5;
+      border: 1px solid rgba(79, 70, 229, 0.18);
+    }
+
+    .orbital-stage {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 255, 0.82) 52%, rgba(248, 250, 252, 0.92) 100%);
+      border: 1px solid rgba(79, 70, 229, 0.1);
+      box-shadow: inset 0 2px 18px rgba(79, 70, 229, 0.05);
+      overflow: hidden;
+    }
+
+    /* Ambient floating sparkles inside arena */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.55;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(120px) scale(0.6); opacity: 0; }
+      20% { opacity: 0.65; }
+      80% { opacity: 0.45; }
+      100% { transform: translateY(-460px) scale(1.1); opacity: 0; }
+    }
+
+    /* SVG Overlay for Rings, Beams & Packets */
+    .orbital-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .radar-spin-slow {
+      transform-origin: center;
+      animation: svgSpin 32s linear infinite;
+    }
+
+    .radar-spin-rev {
+      transform-origin: center;
+      animation: svgSpinRev 20s linear infinite;
+    }
+
+    @keyframes svgSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes svgSpinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .sonar-wave {
+      transform-origin: center;
+      animation: sonarExpand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .sonar-wave.delay-1 { animation-delay: 0.9s; }
+    .sonar-wave.delay-2 { animation-delay: 1.8s; }
+
+    @keyframes sonarExpand {
+      0% { transform: scale(0.55); opacity: 0.65; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    /* Central Intelligence Hub */
+    .center-hub {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(79, 70, 229, 0.22);
+      box-shadow: 0 18px 45px -10px rgba(79, 70, 229, 0.24), 0 0 0 8px rgba(79, 70, 229, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      z-index: 6;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .center-hub.consensus {
+      border-color: rgba(5, 150, 105, 0.45);
+      box-shadow: 0 20px 55px -8px rgba(5, 150, 105, 0.32), 0 0 0 14px rgba(16, 185, 129, 0.08);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .hub-core-diamond {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4F46E5, #06B6D4);
+      display: grid;
+      place-items: center;
+      margin-bottom: 6px;
+      box-shadow: 0 6px 14px -3px rgba(79, 70, 229, 0.4);
+      animation: hubMorph 3.2s ease-in-out infinite;
+    }
+
+    .hub-core-diamond span {
+      width: 10px;
+      height: 10px;
+      background: #FFFFFF;
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    @keyframes hubMorph {
+      0%, 100% { border-radius: 8px; transform: scale(1) rotate(0deg); }
+      50% { border-radius: 50%; transform: scale(1.08) rotate(12deg); }
+    }
+
+    .hub-phase {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4F46E5;
+    }
+
+    .hub-route {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .hub-dots {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .hub-dots i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #4F46E5;
+      animation: dotBounce 1.15s infinite ease-in-out;
+    }
+
+    .hub-dots i:nth-child(2) { background: #0EA5E9; animation-delay: 0.16s; }
+    .hub-dots i:nth-child(3) { background: #EC4899; animation-delay: 0.32s; }
+
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* Flying Executive Bot Nodes */
+    .flying-bot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 82px;
+      padding: 8px 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--bot-border, rgba(15, 23, 42, 0.12));
+      box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      z-index: 8;
+      will-change: transform;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      user-select: none;
+    }
+
+    .flying-bot:hover {
+      z-index: 15;
+    }
+
+    .flying-bot.is-live {
+      background: #FFFFFF;
+      border-color: var(--bot-color);
+      box-shadow:
+        0 0 0 5px var(--bot-tint),
+        0 16px 34px -8px var(--bot-glow);
+      z-index: 12;
+    }
+
+    .flying-bot.is-live::before,
+    .flying-bot.is-live::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 20px;
+      border: 1.8px solid var(--bot-color);
+      opacity: 0;
+      pointer-events: none;
+      animation: botHalo 1.5s ease-out infinite;
+    }
+
+    .flying-bot.is-live::after {
+      animation-delay: 0.75s;
+    }
+
+    @keyframes botHalo {
+      0% { transform: scale(0.92); opacity: 0.65; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    .bot-wing-trail {
+      position: absolute;
+      width: 24px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bot-color);
+      opacity: 0.22;
+      filter: blur(4px);
+      bottom: -8px;
+      z-index: -1;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .flying-bot.is-live .bot-wing-trail {
+      opacity: 0.55;
+      transform: scaleX(1.35);
+    }
+
+    .bot-badge {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--bot-color);
+      line-height: 1.1;
+    }
+
+    .bot-state {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .flying-bot.is-live .bot-state {
+      color: var(--bot-color);
+    }
+
+    /* Floating Micro Thought Bubble */
+    .thought-bubble {
+      position: absolute;
+      bottom: calc(100% + 9px);
+      left: 50%;
+      transform: translateX(-50%) scale(0.86);
+      white-space: nowrap;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .thought-bubble::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 4px;
+      border-style: solid;
+      border-color: #0F172A transparent transparent transparent;
+    }
+
+    .flying-bot.show-thought .thought-bubble {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* KPI Row */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 16px;
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--ink);
+    }
+
+    .kpi-value.emerald { color: #059669; }
+    .kpi-value.indigo { color: #4F46E5; }
+
+    /* Boardroom Execution Progress Bar with Diagonal Stripes & Comet Head */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .progress-pct {
+      color: #4F46E5;
+      font-size: 12px;
+    }
+
+    .progress-track {
+      position: relative;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      overflow: visible;
+    }
+
+    .progress-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.25) 0px,
+          rgba(255, 255, 255, 0.25) 8px,
+          transparent 8px,
+          transparent 16px
+        ),
+        linear-gradient(90deg, #10B981 0%, #0EA5E9 38%, #6366F1 72%, #EC4899 100%);
+      background-size: 24px 24px, 100% 100%;
+      animation: moveStripes 0.85s linear infinite;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 3px 14px -2px rgba(79, 70, 229, 0.45);
+    }
+
+    @keyframes moveStripes {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 24px 0, 0 0; }
+    }
+
+    .progress-comet {
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #6366F1;
+      box-shadow: 0 0 14px rgba(99, 102, 241, 0.85), 0 0 28px rgba(236, 72, 153, 0.55);
+    }
+
+    /* Executive Network Bottom Strip */
+    .network-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .net-card {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.07);
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .net-card.is-live {
+      border-color: var(--agent-color);
+      box-shadow: 0 10px 26px -8px var(--agent-glow);
+      transform: translateY(-2px);
+    }
+
+    .net-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .agent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--agent-border);
+      background: var(--agent-tint);
+      color: var(--agent-color);
+    }
+
+    .net-status {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .net-card.is-live .net-status {
+      color: var(--agent-color);
+    }
+
+    /* Mini Animated Equalizer */
+    .eq-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .net-card.is-live .eq-bars {
+      display: inline-flex;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      border-radius: 99px;
+      background: var(--agent-color);
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
+    }
+
+    .eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.34s; }
+
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 11px; }
+    }
+
+    .net-domain {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .net-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .net-bar-fill {
+      height: 100%;
+      width: 18%;
+      border-radius: 999px;
+      background: var(--agent-color);
+      transition: width 0.35s ease;
+    }
+
+    /* Debate & Live Activity Stream (Right Panel) */
+    .stream-card {
+      display: flex;
+      flex-direction: column;
+      height: 642px;
+      padding: 18px 20px;
+    }
+
+    .stream-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stream-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #EEF2FF;
+      color: #4F46E5;
+      border-color: rgba(79, 70, 229, 0.25);
+    }
+
+    .stream-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 4px 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .msg-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--msg-color, #4F46E5);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+      animation: msgPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .msg-speakers {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .msg-stance {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--ink-muted);
+    }
+
+    .msg-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #1E293B;
+    }
+
+    .typing-row {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .typing-row.show {
+      display: flex;
+    }
+
+    .inject-form {
+      display: flex;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .inject-input {
+      flex: 1;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .inject-input:focus {
+      border-color: #4F46E5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    /* Executive Decision Summary Card */
+    .consensus-card {
+      display: none;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(238, 242, 255, 0.94), rgba(220, 252, 231, 0.85));
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 18px 40px -12px rgba(16, 185, 129, 0.2);
+      animation: msgPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-top: 16px;
+    }
+
+    .consensus-card.show {
+      display: block;
+    }
+
+    .consensus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .consensus-item {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .consensus-item strong {
+      display: block;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #059669;
+      margin-bottom: 5px;
+    }
+
+    /* Ask Boardroom View */
+    .step-section {
+      margin-bottom: 18px;
+    }
+
+    .step-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #4F46E5;
+      margin-bottom: 10px;
+    }
+
+    .option-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .select-card {
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .select-card:hover {
+      border-color: rgba(79, 70, 229, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .select-card.active {
+      border-color: #4F46E5;
+      background: #F5F3FF;
+      box-shadow: 0 8px 22px -10px rgba(79, 70, 229, 0.3);
+    }
+
+    .select-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .select-card p {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: vertical;
+      min-height: 108px;
+      outline: none;
+    }
+
+    .prompt-textarea:focus {
+      border-color: #4F46E5;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quick-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .quick-chip:hover {
+      border-color: #4F46E5;
+      color: #4F46E5;
+      background: #EEF2FF;
+    }
+
+    .agent-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .agent-pick-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .agent-pick-btn.selected {
+      border-color: var(--agent-color);
+      background: var(--agent-tint);
+      box-shadow: 0 6px 16px -8px var(--agent-glow);
+    }
+
+    .activate-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 15px;
+      border: none;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED, #EC4899);
+      background-size: 180% 180%;
+      animation: gradientShift 5s ease infinite;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 30px -8px rgba(79, 70, 229, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .activate-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -8px rgba(79, 70, 229, 0.65);
+    }
+
+    /* AI Agents Directory Grid */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .directory-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 168px;
+    }
+
+    .directory-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--agent-color);
+      box-shadow: 0 18px 34px -10px var(--agent-glow);
+    }
+
+    .dir-badge {
+      width: 54px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1.5px solid var(--agent-border);
+      background: var(--agent-tint);
+      color: var(--agent-color);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 30px 70px -15px rgba(15, 23, 42, 0.25);
+      animation: msgPop 0.28s ease;
+    }
+
+    .modal-block {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-top: 12px;
+    }
+
+    .modal-block h5 {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4F46E5;
+      margin-bottom: 6px;
+    }
+
+    .modal-block ul {
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 70;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.35);
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+      animation: msgPop 0.25s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+      .agents-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+      .topbar, .views-wrap {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .agents-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .quick-chip.active { background:#4F46E5; color:#fff; border-color:#4F46E5; }
+    .q-card { border:1.5px solid rgba(79,70,229,0.4); background:linear-gradient(180deg, rgba(79,70,229,0.06), rgba(255,255,255,0.9)); }
+    .q-opts { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .q-opt { padding:8px 14px; border-radius:999px; border:1.5px solid #C7D2FE; background:#fff; font-size:13.5px; font-weight:600; cursor:pointer; transition:all .15s; }
+    .q-opt:hover { border-color:#4F46E5; }
+    .q-opt.picked { background:#4F46E5; color:#fff; border-color:#4F46E5; }
+    .q-scale { display:flex; gap:6px; margin-top:10px; }
+    .q-scale button { width:42px; height:42px; border-radius:10px; border:1.5px solid #C7D2FE; background:#fff; font-weight:800; cursor:pointer; }
+    .q-scale button.picked { background:#4F46E5; color:#fff; border-color:#4F46E5; }
+    .q-done-btn { margin-top:12px; padding:9px 20px; border-radius:10px; border:none; background:#4F46E5; color:#fff; font-weight:700; cursor:pointer; font-size:13.5px; }
+    .q-answered { opacity:.92; }
+    .q-answer-line { margin-top:10px; font-size:13.5px; font-weight:700; color:#4F46E5; }
+    .summary-card { border:1.5px solid rgba(5,150,105,0.45); background:linear-gradient(180deg, rgba(5,150,105,0.07), rgba(255,255,255,0.92)); }
+    .data-card { border:1.5px solid rgba(14,165,233,0.45); background:linear-gradient(180deg, rgba(14,165,233,0.07), rgba(255,255,255,0.92)); }
+    .gate-card { border:1.5px solid rgba(217,119,6,0.55); background:linear-gradient(180deg, rgba(217,119,6,0.08), rgba(255,255,255,0.94)); }
+    @keyframes barGrow { from { width: 0; } to { width: var(--w); } }
+    @keyframes rowIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    /* v10 ported report styles (from v9) */
+.btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(47, 114, 246, 0.5);
+      transition: all 0.2s ease;
+    }
+.btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(47, 114, 246, 0.6);
+    }
+.btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+      transition: all 0.2s ease;
+    }
+.btn-secondary:hover {
+      border-color: rgba(47, 114, 246, 0.45);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+.ws-breadcrumb {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+.ws-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+/* Panel Card */
+    .panel-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+/* Result View */
+    .result-banner {
+      margin-bottom: 20px; /* v4 A10: 同結論卡補返全站一致間距，唔再疊影 */
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #FEF3C7;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #92400E;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+#ws-result.anim-in .dim-row { animation: rowIn 0.5s ease both; animation-delay: calc(var(--i) * 90ms + 120ms); }
+#ws-result.anim-in .dim-bar i { animation: barGrow 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both; animation-delay: calc(var(--i) * 90ms + 270ms); }
+.dim-bar {
+      grid-column: 1 / -1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      overflow: hidden;
+    }
+.dim-bar i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2F72F6, #A855F7);
+    }
+#ws-result.anim-in .score-hero,
+      #ws-result.anim-in .dim-row,
+      #ws-result.anim-in .special-box { animation: none; }
+#ws-result.anim-in .dim-bar i { animation: none; }
+.dim-table {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+.dim-row {
+      display: grid;
+      grid-template-columns: 150px 72px 1fr 96px;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+/* v6 P5: 證據層分色 — 已查證綠／推斷藍／假設琥珀，掃讀唔使逐個睇字 */
+    .evidence-badge.grade-已查證 { background: #DCFCE7; color: #047857; }
+.evidence-badge.grade-推斷 { background: #DBEAFE; color: #1D4ED8; }
+.evidence-badge.grade-假設 { background: #FEF3C7; color: #B45309; }
+.evidence-badge {
+      display: inline-flex;
+      justify-content: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #EEF2FF;
+      color: #3730A3;
+    }
+.dim-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+/* v9 report page — 一頁三層 */
+    .rpt-sec { margin-bottom: 20px; }
+.rpt-sec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.rpt-sec-no { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--primary); }
+.rpt-sec-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+.rpt-sec-intro { font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+.tl { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #F8FAFC; border: 1px solid var(--border); white-space: nowrap; }
+.tl i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.tl.red i { background: #EF4444; }
+.tl.amber i { background: #F59E0B; }
+.tl.green i { background: #10B981; }
+.rpt-tier { position: relative; border: 1px dashed var(--border); border-radius: 14px; padding: 14px 16px; margin-top: 12px; background: #FFFFFF; }
+.rpt-tier-label { font-family: var(--font-display); font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; color: var(--ink-subtle); margin-bottom: 8px; }
+.rpt-locked .rpt-tier-body { filter: blur(5px); user-select: none; pointer-events: none; max-height: 92px; overflow: hidden; }
+.rpt-locktag { display: none; }
+.rpt-locked .rpt-locktag { display: flex; align-items: center; justify-content: center; gap: 8px; position: absolute; inset: auto 12px 12px 12px; background: rgba(255,255,255,0.92); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink); text-align: center; }
+.rpt-body { font-size: 13.5px; line-height: 1.75; color: #1E293B; }
+.rpt-body p { margin-bottom: 8px; }
+.rpt-body ul { padding-left: 18px; margin-bottom: 8px; }
+.rpt-body li { margin-bottom: 4px; }
+.rpt-sub { font-family: var(--font-display); font-size: 13px; font-weight: 700; margin: 12px 0 4px; color: var(--ink); }
+.rpt-quote { border-left: 3px solid var(--primary); background: #F8FAFC; border-radius: 0 10px 10px 0; padding: 10px 14px; margin-bottom: 10px; font-size: 13.5px; line-height: 1.7; }
+.rpt-quote b { font-family: var(--font-display); }
+.grade-chip { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.grade-chip.ok { background: #ECFDF5; color: #047857; }
+.grade-chip.mid { background: #FFFBEB; color: #B45309; }
+.grade-chip.bad { background: #FEF2F2; color: #B91C1C; }
+.toc-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.toc-row:last-child { border-bottom: none; }
+.gate-panel { border: 1.5px solid var(--primary); background: linear-gradient(135deg, #EFF6FF, #F5F3FF); border-radius: 18px; padding: 20px; margin-bottom: 20px; }
+.gate-input { flex: 1; min-width: 200px; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 14px; font-family: inherit; background: #fff; }
+.gate-input:focus { outline: none; border-color: var(--primary); }
+.idx-hero { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.idx-big { font-family: var(--font-display); font-size: 76px; font-weight: 800; line-height: 1; background: linear-gradient(90deg, #2F72F6, #A855F7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.level-chip { display: inline-block; font-family: var(--font-display); font-size: 13px; font-weight: 700; color: #92400E; background: #FEF3C7; border: 1px solid #FDE68A; padding: 5px 12px; border-radius: 999px; }
+.ba-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; }
+.ba-table th, .ba-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; line-height: 1.55; }
+.ba-table th { background: #F8FAFC; font-family: var(--font-display); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Animated Pastel Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+    <div class="aurora-blob blob-4"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Left Frosted Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-logo">
+            <div class="brand-diamond"></div>
+          </div>
+          <div>
+            <div class="brand-title">AI BOARDROOM</div>
+            <div class="brand-sub">Executive Intelligence</div>
+          </div>
+        </div>
+
+        <nav class="nav-group">
+          <div class="nav-label">Workspace</div>
+          <button class="nav-btn" data-view="ask">
+            <span class="nav-btn-left">
+              <span>✨</span>
+              <span>Ask Boardroom</span>
+            </span>
+          </button>
+          <button class="nav-btn active" data-view="control">
+            <span class="nav-btn-left">
+              <span>🌀</span>
+              <span>AI Control Room</span>
+            </span>
+            <span class="live-chip">LIVE</span>
+          </button>
+          <button class="nav-btn" data-view="agents">
+            <span class="nav-btn-left">
+              <span>💎</span>
+              <span>AI Agents</span>
+            </span>
+          </button>
+          <button class="nav-btn" data-view="report" id="navReportBtn" style="display:none;">
+            <span class="nav-btn-left">
+              <span>📄</span>
+              <span>Report</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="status-footer">
+        <div class="status-row">
+          <span class="pulse-dot"></span>
+          <span>BOARDROOM ONLINE</span>
+        </div>
+        <div id="sidebarAgentCount" class="status-sub mono">8 ACTIVE / 10 READY</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" aria-label="Menu">☰</button>
+          <div>
+            <div id="breadcrumb" class="breadcrumb">AI BOARDROOM / EXECUTIVE WORKSPACE</div>
+            <h1 id="pageTitle" class="page-title">AI Control Room</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="mini-activity-pill">
+            <span id="miniPillDot" class="pill-dot"></span>
+            <span id="miniPillText">CFO → CTO flying & debating</span>
+          </div>
+          <button id="playPauseBtn" class="ctrl-btn">Pause</button>
+          <button id="speedBtn" class="ctrl-btn mono">1x</button>
+          <button id="rerunBtn" class="ctrl-btn primary">Re-run</button>
+        </div>
+      </header>
+
+      <main class="views-wrap">
+        <!-- HERO VIEW: AI CONTROL ROOM -->
+        <section id="view-control" class="view active">
+          <div class="control-grid">
+            <!-- Orbital Flying Bots Arena -->
+            <div class="glass-card arena-card">
+              <div class="arena-header">
+                <div>
+                  <div class="arena-kicker">
+                    <span class="pulse-dot" style="width:6px;height:6px;"></span>
+                    <span>Live Multi-Agent Orchestration</span>
+                  </div>
+                  <div id="arenaQuestion" class="arena-question">應唔應該喺日本擴展 SaaS 市場？(Expand SaaS into Japan next quarter?)</div>
+                </div>
+                <div class="session-tag mono" id="sessionTag">SESSION BR-051640</div>
+              </div>
+
+              <!-- 60fps Flying Bots Stage -->
+              <div id="orbitalStage" class="orbital-stage">
+                <!-- SVG Rings, Sonar Waves, Curved Beams & Packets -->
+                <svg id="orbitalSvg" class="orbital-svg" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <filter id="glowSoft" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="3.5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Sonar expanding waves -->
+                  <circle cx="300" cy="220" r="82" fill="none" stroke="rgba(79,70,229,0.22)" stroke-width="1.4" class="sonar-wave" />
+                  <circle cx="300" cy="220" r="82" fill="none" stroke="rgba(14,165,233,0.18)" stroke-width="1.2" class="sonar-wave delay-1" />
+                  <circle cx="300" cy="220" r="82" fill="none" stroke="rgba(236,72,153,0.14)" stroke-width="1" class="sonar-wave delay-2" />
+
+                  <!-- Concentric rotating radar rings -->
+                  <circle cx="300" cy="220" r="170" fill="none" stroke="rgba(15,23,42,0.09)" stroke-width="1.1" stroke-dasharray="6 9" class="radar-spin-slow" />
+                  <circle cx="300" cy="220" r="126" fill="none" stroke="rgba(79,70,229,0.16)" stroke-width="1.2" stroke-dasharray="4 7" class="radar-spin-rev" />
+
+                  <!-- Dynamic Beams & Zooming Packets Layer -->
+                  <g id="beamsLayer"></g>
+                  <g id="packetsLayer"></g>
+                </svg>
+
+                <!-- Central Hub -->
+                <div id="centerHub" class="center-hub">
+                  <div class="hub-core-diamond"><span></span></div>
+                  <div id="hubPhase" class="hub-phase mono">ANALYZING</div>
+                  <div id="hubRoute" class="hub-route mono">CFO → CTO</div>
+                  <div class="hub-dots"><i></i><i></i><i></i></div>
+                </div>
+
+                <!-- Flying Bot Nodes Injected by JS -->
+                <div id="flyingBotsLayer"></div>
+              </div>
+
+              <!-- KPI Row -->
+              <div class="kpi-row">
+                <div class="kpi-card">
+                  <div class="kpi-label mono">Agents</div>
+                  <div id="kpiAgents" class="kpi-value mono">5</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label mono">Active</div>
+                  <div id="kpiActive" class="kpi-value emerald mono">2</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label mono">Packets</div>
+                  <div id="kpiPackets" class="kpi-value indigo mono">0</div>
+                </div>
+              </div>
+
+              <!-- Animated Shimmer Progress Bar -->
+              <div class="progress-wrap">
+                <div class="progress-head mono">
+                  <span>Boardroom Execution</span>
+                  <span id="progressPct" class="progress-pct">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="progressFill" class="progress-fill" style="width: 0%;">
+                    <span class="progress-comet"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Live Debate & Activity Stream -->
+            <div class="glass-card stream-card">
+              <div class="stream-header">
+                <div class="stream-title">
+                  <span class="pulse-dot" style="width:7px;height:7px;"></span>
+                  <span>Live Debate Stream</span>
+                </div>
+                <div class="tab-row">
+                  <button id="tabDebate" class="tab-btn active">Debate</button>
+                  <button id="tabLogs" class="tab-btn">Logs</button>
+                  <span id="clockLabel" class="mono" style="font-size:11px;color:#059669;font-weight:700;margin-left:4px;">00:00</span>
+                </div>
+              </div>
+
+              <div id="debateFeed" class="stream-body"></div>
+              <div id="logsFeed" class="stream-body mono" style="display:none;font-size:11.5px;"></div>
+
+              <div id="typingRow" class="typing-row">
+                <span id="typingBadge" class="agent-pill" style="--agent-color:#4F46E5;--agent-tint:#EEF2FF;--agent-border:rgba(79,70,229,0.3);">CFO</span>
+                <span id="typingText">is calculating ROI & flying toward CTO...</span>
+                <span class="hub-dots" style="margin:0 0 0 auto;"><i></i><i></i><i></i></span>
+              </div>
+
+              <div id="meetingDock" style="padding:4px 14px 10px;"></div>
+              <button id="toLatestBtn" type="button" style="display:none;position:absolute;right:16px;bottom:84px;z-index:6;padding:8px 14px;border-radius:999px;border:none;background:#4F46E5;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;box-shadow:0 8px 20px rgba(79,70,229,0.35);">↓ 最新</button>
+              <form id="injectForm" class="inject-form">
+                <input id="injectInput" class="inject-input" type="text" placeholder="中途插嘴 / Type a follow-up question to trigger a new round..." />
+                <button type="submit" class="ctrl-btn primary">Inject</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Executive Network Status Strip -->
+          <div id="networkStrip" class="network-strip"></div>
+
+          <!-- Final Consensus Burst Card -->
+          <div id="consensusCard" class="consensus-card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <div class="mono" style="font-size:10.5px;font-weight:800;letter-spacing:0.16em;color:#059669;">CONSENSUS REACHED · 100% ALIGNED</div>
+                <h3 style="font-size:18px;font-weight:800;color:#0F172A;margin-top:2px;">Executive Decision Summary</h3>
+              </div>
+              <button id="copySummaryBtn" class="ctrl-btn">Copy Summary</button>
+            </div>
+            <div id="consensusGrid" class="consensus-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ASK BOARDROOM -->
+        <section id="view-ask" class="view">
+          <div class="glass-card">
+            <div class="step-section">
+              <div class="step-title mono">01 — Select Input Type & Question</div>
+              <div id="inputTypeGrid" class="option-grid-3">
+                <button type="button" class="select-card active" data-type="Question">
+                  <h4>Question</h4>
+                  <p>Ask your executive AI board a strategic question.</p>
+                </button>
+                <button type="button" class="select-card" data-type="Question + Document">
+                  <h4>Question + Document</h4>
+                  <p>Combine a business question with memo context.</p>
+                </button>
+                <button type="button" class="select-card" data-type="Document Analysis">
+                  <h4>Document Analysis</h4>
+                  <p>Let agents stress-test an attached brief.</p>
+                </button>
+              </div>
+
+              <textarea id="questionTextarea" class="prompt-textarea" placeholder="輸入你想同 AI 董事會商討嘅問題...">應唔應該喺日本擴展 SaaS 市場？</textarea>
+
+              <div class="chip-row">
+                <button type="button" class="quick-chip" data-prompt="應唔應該喺日本擴展 SaaS 市場？">應唔應該喺日本擴展 SaaS 市場？</button>
+                <button type="button" class="quick-chip" data-prompt="Should we launch a $49/mo AI tier next quarter?">Should we launch a $49/mo AI tier?</button>
+                <button type="button" class="quick-chip" data-prompt="如何降低客戶流失率 20%？">如何降低客戶流失率 20%？</button>
+              </div>
+
+              <div style="margin-top:18px;">
+                <div style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-bottom:8px;">你盤嘢係邊一類？（董事局會按類別問返相應問題）</div>
+                <div id="catChips" class="chip-row">
+                  <button type="button" class="quick-chip cat-chip" data-cat="estore">eStore／電商零售</button>
+                  <button type="button" class="quick-chip cat-chip active" data-cat="saas">SaaS／數碼工具／App</button>
+                  <button type="button" class="quick-chip cat-chip" data-cat="service">專業服務／顧問／自由身</button>
+                  <button type="button" class="quick-chip cat-chip" data-cat="shop">實體店／餐飲／零售</button>
+                  <button type="button" class="quick-chip cat-chip" data-cat="content">內容／課程／社群</button>
+                  <button type="button" class="quick-chip cat-chip" data-cat="other">其他／未成形</button>
+                </div>
+              </div>
+
+              <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(79,70,229,0.05);border:1px dashed rgba(79,70,229,0.35);border-radius:12px;padding:12px 14px;">
+                <span style="font-size:13px;font-weight:700;color:#4F46E5;">↩ 續會／攞返報告</span>
+                <input id="resumeCodeInput" type="text" placeholder="輸入報告編號 BR-XXXX" style="flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;font-size:13.5px;text-transform:uppercase;">
+                <button type="button" id="resumeBtn" class="ctrl-btn primary">繼續</button>
+                <span id="resumeMsg" style="font-size:12.5px;color:var(--ink-muted);"></span>
+              </div>
+            </div>
+
+            <div class="step-section">
+              <div class="step-title mono">02 — Response Depth</div>
+              <div id="depthGrid" class="option-grid-3">
+                <button type="button" class="select-card" data-depth="SHORT INSIGHT"><h4>SHORT INSIGHT</h4><p>Fast executive pulse check.</p></button>
+                <button type="button" class="select-card" data-depth="EXECUTIVE SUMMARY"><h4>EXECUTIVE SUMMARY</h4><p>Balanced trade-offs & action items.</p></button>
+                <button type="button" class="select-card active" data-depth="DETAILED ANALYSIS"><h4>DETAILED ANALYSIS</h4><p>Multi-round deep debate & risk check.</p></button>
+              </div>
+            </div>
+
+            <div class="step-section">
+              <div class="step-title mono">03 — Intelligence Mode</div>
+              <div id="modeGrid" class="option-grid-2">
+                <button type="button" class="select-card active" data-mode="Fast Intelligence"><h4>⚡ Fast Intelligence</h4><p>Rapid flying deliberation & sharp answers.</p></button>
+                <button type="button" class="select-card" data-mode="Deep Boardroom Analysis"><h4>🎯 Deep Boardroom Analysis</h4><p>Extended cross-exam loops between executives.</p></button>
+              </div>
+            </div>
+
+            <div class="step-section">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+                <div class="step-title mono" style="margin:0;">04 — Executive Agent Selection</div>
+                <span id="pickerCount" class="mono" style="font-size:11px;font-weight:700;color:#4F46E5;">8 SELECTED</span>
+              </div>
+              <div class="option-grid-2">
+                <button type="button" id="autoAgentsBtn" class="select-card active">
+                  <h4>Auto Agents</h4>
+                  <p>AI seats the standard 8-executive panel for your question (RISK seat locked).</p>
+                </button>
+                <button type="button" id="manualAgentsBtn" class="select-card">
+                  <h4>Manual Agents</h4>
+                  <p>Manually toggle any of the 10 executives below.</p>
+                </button>
+              </div>
+
+              <div id="agentPickerGrid" class="agent-picker-grid"></div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--border);">
+              <button type="button" id="activateBtn" class="activate-cta">
+                <span>Activate Boardroom</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: AI AGENTS DIRECTORY -->
+        <section id="view-agents" class="view">
+          <div class="glass-card">
+            <div style="margin-bottom:18px;">
+              <div class="arena-kicker mono">The Executive Board</div>
+              <h2 style="font-size:20px;font-weight:800;margin-top:4px;">10 Specialized Executive Agents</h2>
+              <p style="font-size:13px;color:var(--ink-muted);margin-top:2px;">Click any executive card to inspect their Intelligence Profile.</p>
+            </div>
+            <div id="agentsDirectoryGrid" class="agents-grid"></div>
+          </div>
+        </section>
+        <!-- VIEW 4: EXECUTIVE REPORT (ported — v9 定版報告頁) -->
+        <section id="view-report" class="view">
+          <div id="reportRoot"><div id="reportMetaLine" class="mono" style="font-size:12px;font-weight:700;color:#4F46E5;margin:2px 4px 12px;"></div><div id="ws-result" class="glass-card" style="padding:24px;" style="display:none;">
+            <div class="result-banner">
+              <span>⚠ 示例報告（非真分析結果）：內容為示範用，實際評審需於 Ask 頁完成會議。</span>
+              <button type="button" class="btn-secondary" style="padding:6px 12px;font-size:12px;" data-ws-jump="ask">重新輸入創業構想</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+              <span id="rptBrLabel" style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:0.06em;color:var(--ink-subtle);">報告編號 BR-K7M2</span>
+              <span id="rptStateChip" class="tl amber"><i></i>而家睇緊：公開層</span>
+              <span style="font-size:12px;color:var(--ink-subtle);">用返報告編號入嚟，解鎖狀態會跟住份報告，唔使次次入碼。</span>
+            </div>
+
+            <!-- 第 1 節 總覽（公開層，全開） -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div>
+                  <div class="rpt-sec-no">第 1 節 · 公開層</div>
+                  <div class="rpt-sec-title">總覽 — 可行性指數與全份目錄</div>
+                </div>
+              </div>
+              <div class="idx-hero">
+                <div style="text-align:center;min-width:150px;">
+                  <div id="resultTotalScore" class="idx-big">74</div>
+                  <div style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:0.08em;color:var(--ink-subtle);margin-top:2px;">可行性指數（0–100）</div>
+                </div>
+                <div style="flex:1;min-width:240px;">
+                  <span class="level-chip">五級評語：值得試</span>
+                  <div id="resultQuestionTitle" style="font-family:var(--font-display);font-size:19px;font-weight:700;margin-top:10px;">為香港小型零售店做 WhatsApp 預約與售後跟進 SaaS，月費 $299</div>
+                  <p style="font-size:14px;line-height:1.7;color:#1E293B;margin-top:8px;"><strong>總判：</strong>痛點真、肯俾錢嗰班客存在，但免費替代多 — 先用零成本方法驗證「肯唔肯預付」，先好寫 code。</p>
+                </div>
+              </div>
+
+              <div id="answerSummaryCard" class="panel-card" style="display:none;margin:18px 0 4px;background:#F8FAFC;">
+                <div class="ws-breadcrumb" style="margin-bottom:4px;">MEETING ANSWERS</div>
+                <h3 style="font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:10px;">你喺會入面答過嘅嘢（報告跟呢啲答案出）</h3>
+                <div id="answerSummaryList" style="display:grid;gap:6px;font-size:13px;"></div>
+              </div>
+
+              <div class="rpt-sub" style="margin-top:18px;">7 個分項評分（全開）</div>
+              <div id="resultDimensionsList" class="dim-table"></div>
+
+              <div class="rpt-sub" style="margin-top:18px;">全份報告目錄（第 2–7 節 — 鎖嘅係內容，目錄全開）</div>
+              <div>
+                <div class="toc-row"><span><strong>第 2 節</strong> 董事局判決書</span><span style="color:var(--ink-muted);">點判、幾有信心、邊句一跌穿就轉判</span></div>
+                <div class="toc-row"><span><strong>第 3 節</strong> 核心假設拆解</span><span style="color:var(--ink-muted);">成盤嘢企喺邊幾句假設上面，邊句最危險</span></div>
+                <div class="toc-row"><span><strong>第 4 節</strong> 正反交鋒實錄</span><span style="color:var(--ink-muted);">邊幾場交鋒最關鍵，最後企邊邊、代價係咩</span></div>
+                <div class="toc-row"><span><strong>第 5 節</strong> 致命死穴</span><span style="color:var(--ink-muted);">最可能嗰三種死法，同最早出現嘅紅燈</span></div>
+                <div class="toc-row"><span><strong>第 6 節</strong> 破局點</span><span style="color:var(--ink-muted);">唔使推倒重來 — 改邊個玩法，成盤數點變</span></div>
+                <div class="toc-row"><span><strong>第 7 節</strong> 30 日驗證方案</span><span style="color:var(--ink-muted);">用最平方法，30 日內驗證生死</span></div>
+              </div>
+            </div>
+
+            <!-- 門 1：免費報告 gate -->
+            <div class="gate-panel" id="gatePanel">
+              <div style="font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:6px;">免費報告 — 留低聯絡方法，開第 2–7 節摘要</div>
+              <p style="font-size:13px;line-height:1.65;color:var(--ink-muted);margin-bottom:14px;">每節開到：該節結論 + 最狠 1–2 段會議原話 + 紅黃綠燈。唔使俾錢，留 Email <strong>或</strong> WhatsApp 其中一樣就得。</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input id="gateInput" class="gate-input" type="text" placeholder="Email 或 WhatsApp 號碼">
+                <button type="button" class="btn-primary" id="gateSubmitBtn" style="padding:11px 22px;">解鎖免費報告</button>
+              </div>
+              <div id="gateDoneMsg" style="display:none;font-size:13.5px;font-weight:700;color:#047857;">✓ 免費報告已解鎖 — 第 2–7 節摘要開晒，碌落去睇。</div>
+            </div>
+
+            <!-- 門 2：完整版（示例購買 + 入碼） -->
+            <div class="gate-panel" id="fullPanel" style="border-color:#A855F7;background:linear-gradient(135deg,#FAF5FF,#EFF6FF);">
+              <div style="font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:6px;">完整版 — 第 2–7 節全文 + PDF</div>
+              <p style="font-size:13px;line-height:1.65;color:var(--ink-muted);margin-bottom:14px;">俾錢之後會出一個<strong>解鎖碼</strong>，同報告編號 BR-K7M2 一齊保存；之後用返 BR 編號入嚟，份報告會自動係完整版狀態，唔使再入碼。（以下購買係<strong>示例流程</strong>，唔會真扣錢；正式定價未定。）</p>
+              <div id="buyRow" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn-primary" id="buyDemoBtn" style="padding:11px 22px;background:#7C3AED;">示例購買完整版</button>
+                <span style="font-size:12px;color:var(--ink-subtle);">㩒完會即刻出解鎖碼俾你試入。</span>
+              </div>
+              <div id="codeIssued" style="display:none;margin-top:12px;font-size:13.5px;line-height:1.7;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
+                付款完成（示例）— 你嘅解鎖碼係 <strong style="font-family:var(--font-display);font-size:16px;letter-spacing:0.04em;">CRFX-K7M2</strong>，同報告編號 <strong>BR-K7M2</strong> 一齊保存好。
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+                <input id="codeInput" class="gate-input" type="text" placeholder="輸入解鎖碼（示例碼：CRFX-K7M2）" style="text-transform:uppercase;">
+                <button type="button" class="btn-primary" id="codeSubmitBtn" style="padding:11px 22px;background:#7C3AED;">開啟完整版</button>
+              </div>
+              <div id="fullDoneMsg" style="display:none;font-size:13.5px;font-weight:700;color:#6D28D9;margin-top:10px;">✓ 完整版已開啟 — 第 2–7 節全文開晒，PDF 可以下載（示例）。 <button type="button" class="btn-secondary" id="pdfBtn" style="padding:6px 14px;font-size:12.5px;margin-left:8px;">下載 PDF（示例）</button></div>
+            </div>
+            <!-- 第 2 節 B1 判決書 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 2 節</div><div class="rpt-sec-title">董事局判決書</div></div>
+                <span class="tl amber"><i></i>黃燈 — 有條件先行</span>
+              </div>
+              <p class="rpt-sec-intro">董事局點判、幾有信心、邊句說話一跌穿就轉判。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要</div>
+                <div class="rpt-tier-body rpt-body">
+                  <p><strong>判決：Pivot or Test（先試後做）</strong> · 信心指數 55% · 評審級別：標準版董事局（涉及金額 ≤ HK$500 萬）</p>
+                  <div class="rpt-quote"><b>PM 主席（最狠一句）：</b>「結論建基於一個假設：『客唔會格價、肯為省時間俾錢』。呢個假設一跌穿，判決即轉 Kill — 唔係降級，係直 Kill。」</div>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">1.1 判決展開</div>
+                  <p>信心 55% 點嚟：撐住判決嘅證據有三格 — 痛點有真實場景（預約改期、售後追問係店主每日實痛）、付費方清晰（店主本人有預算權）、起步成本低（現成 API 可行）。拖低信心嘅有兩格 — 「肯唔肯預付」零證據、免費替代（試算表＋人手回覆）而家就頂得住大部分場景。條件式轉向：實驗一（第 7 節）如果 5 間目標店入面少過 3 間肯預付 $299，判決即轉 Kill，唔使再傾落去。</p>
+                  <div class="rpt-sub">1.2 商業原型標籤</div>
+                  <p><strong>高摩擦重交付型</strong> — 呢類模型嘅典型通病：賣嗰陣好易應承，交付嗰陣先知每間店都要人手跟，毛利俾服務時間食晒。</p>
+                  <div class="rpt-sub">1.4 前置 Gate 結果（唔計分）</div>
+                  <ul>
+                    <li>WhatsApp Business 平台政策：<strong>已過</strong>（用官方 API 路線，唔用非官方爬蟲）</li>
+                    <li>Meta 訊息範本審批要求：<strong>未查</strong>（要實測一個範本先知時限）</li>
+                    <li>個人資料（私隱）條例 — 客人電話/預約資料處理：<strong>未查</strong></li>
+                  </ul>
+                  <p style="color:var(--ink-muted);font-size:12.5px;">Gate 查證以香港本地為準，其他地區只講大路原則；以上內容只供參考，唔構成法律意見，落實前請自行尋求專業法律意見。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+
+            <!-- 第 3 節 B2 假設拆解 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 3 節</div><div class="rpt-sec-title">核心假設拆解</div></div>
+                <span class="tl red"><i></i>紅燈 — 有極度危險假設</span>
+              </div>
+              <p class="rpt-sec-intro">成盤嘢企喺邊幾句假設上面，邊句最危險、錯咗死幾多。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要</div>
+                <div class="rpt-tier-body rpt-body">
+                  <ul>
+                    <li>假設① 店主每日有穩定預約查詢量<span class="grade-chip mid">一廂情願</span></li>
+                    <li>假設② 客唔會用免費方法（試算表＋人手）頂住<span class="grade-chip bad">極度危險</span></li>
+                    <li>假設③ $299/月低過現有外判人手成本<span class="grade-chip ok">已有證據</span></li>
+                    <li>假設④ 一個人承擔到初期 onboarding<span class="grade-chip mid">一廂情願</span></li>
+                    <li>假設⑤ 店主肯俾月費，而唔係想一次過買斷<span class="grade-chip bad">極度危險</span></li>
+                  </ul>
+                  <p>本節已引用 <strong>2 個外部數據</strong>（Carta 2025、WordStream 2025）撐證據級別。</p>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">2.1 假設全表（錯誤代價 + 邊位質疑）</div>
+                  <ul>
+                    <li>① 查詢量 — 錯咗：成個使用場景唔成立，冇量就冇跟進價值。（Product 提出、魔鬼代言人質疑）</li>
+                    <li>② 免費替代 — 錯咗：一出收費即流失，係即死級。（對手本人提出、Finance 質疑）</li>
+                    <li>③ 價格對位 — 證據：會議入面你確認咗現行外判人手時薪高過呢個數；行情數據 WordStream 2025 撐獲客成本嗰邊。（Finance 提出）</li>
+                    <li>④ 一人 onboarding — 錯咗：唔係即死，係慢死 — 每間店食 2 小時，一個月食晒你嘅開發時間。（Design 質疑）</li>
+                    <li>⑤ 月費意願 — 錯咗：定價模型要推倒，改買斷即刻變外判生意。（Finance 提出、客人本人質疑）</li>
+                  </ul>
+                  <div class="rpt-sub">2.3 最危險假設專節</div>
+                  <p><strong>假設②（免費替代）</strong>：現有反證強 — 你自己喺會入面都講咗客源靠已有名單，嗰批店而家正正用緊人手回覆而且冇投訴。最平驗法：實驗二用 $500 廣告量撳入率差距（第 7 節）。<strong>假設⑤（月費意願）</strong>：零證據，錯咗唔係蝕錢，係成個收費模式唔成立；最平驗法：實驗一直接問預付，唔好問「有冇興趣」。</p>
+                  <div class="rpt-sub">2.4 待人工驗證清單</div>
+                  <p>精確 CAC（要真跑廣告先有數）、Meta 範本審批實際時限（要實測）— 呢兩格標明「需人工驗證」，董事局唔會估數俾你。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+
+            <!-- 第 4 節 B3 交鋒實錄 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 4 節</div><div class="rpt-sec-title">正反交鋒實錄</div></div>
+                <span class="tl amber"><i></i>黃燈 — 兩場未完全收斂</span>
+              </div>
+              <p class="rpt-sec-intro">邊幾場交鋒最關鍵，董事局最後企邊邊、代價係咩。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要（每格最狠一段）</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-quote"><b>Finance：</b>「未有任何轉化證據之前講擴張，係燒錢買幻想。第一筆錢只准買數據，唔准買希望。」</div>
+                  <div class="rpt-quote"><b>Design：</b>「$299 嗰種價，客預期係『㩒個掣就得』；你要佢學三個畫面，佢即刻覺得自己俾貴咗。」</div>
+                  <div class="rpt-quote"><b>客人本人：</b>「我唔缺多一個登入介面。我缺嘅係：唔好再半夜俾客追問改期。」</div>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">3.1 燒錢買數據 vs 未有證據唔准擴張（Finance × Marketing）</div>
+                  <p>正方（Marketing)：唔跑廣告永遠冇 CAC 數。反方（Finance)：冇 landing、冇預付機制，跑嚟嘅數冇決策價值。董事局權衡：企 Finance — 第一筆錢只准用喺實驗二嗰種有對照嘅細額測試，代價係 CAC 數字遲兩星期先有。</p>
+                  <div class="rpt-sub">3.2 中價質感路線 vs 平價走量（Design × Finance）</div>
+                  <p>權衡：企中價 — $299 配「代管」感覺（第 6 節破局點），唔打平價量戰；代價係客群收窄到肯俾服務錢嗰班。</p>
+                  <div class="rpt-sub">3.3 自助系統 vs 代管服務（客人本人 × Product）</div>
+                  <p>權衡：企客人 — 先代管、後系統；代價係早期毛利俾人手工時食住，要喺第 7 節實驗量到每間店實際食幾多分鐘先准擴。</p>
+                  <div class="rpt-sub">3.4 未解分歧</div>
+                  <p>Meta 範本審批實際要幾耐 — 會入面冇共識。解法：實驗三實測一個範本（見第 7 節），有數即解。</p>
+                  <div class="rpt-sub">3.5 少數派意見（被收斂但保留）</div>
+                  <p>客人本人嗰句「老闆唔想學新系統」喺主席第一次收斂嗰陣俾壓低咗，但佢係成份報告最重要嘅一句 — 破局點（第 6 節）正正係跟佢嚟改，所以保留原文喺度。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+
+            <!-- 第 5 節 B4 死穴 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 5 節</div><div class="rpt-sec-title">致命死穴</div></div>
+                <span class="tl red"><i></i>紅燈 — 死法一最近</span>
+              </div>
+              <p class="rpt-sec-intro">最可能嗰三種死法，同每種死法最早出現嘅紅燈訊號。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要</div>
+                <div class="rpt-tier-body rpt-body">
+                  <p><strong>最強死穴：</strong>唔係冇客 — 係客用完一次唔續費，但獲客成本要第 4 個月先回本；現金流喺第 2 個月先斷，唔係冇生意斷。</p>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">4.1 死法一：續費斷崖（最近）</div>
+                  <p>劇本：第一個月新鮮感撐住，第二個月店主發現自己人手都做到，續費嗰日靜靜走。觸發：首月用唔夠 10 次跟進。紅燈：第二週使用次數跌穿第一週一半。預防掣：onboarding 第一日就幫佢入晒真預約資料，令「唔用」都有轉移成本。</p>
+                  <div class="rpt-sub">4.2 死法二：格價截圖</div>
+                  <p>劇本：客喺群組貼出免費工具/平價替代截圖，「使乜俾月費」一句食晒你成個定位。紅燈：第一個客問「同 XX 有咩分別」。預防掣：賣點唔好企喺功能，企喺「代管結果」。</p>
+                  <div class="rpt-sub">4.3 死法三：帳號/範本被封被拒</div>
+                  <p>劇本：WhatsApp 號俾人投訴或範本被拒，成個服務即日停擺。紅燈：範本審批超過 48 小時未過。預防掣：第一日就實測範本 + 準備後備號流程。</p>
+                  <div class="rpt-sub">4.4 Gate 連動死法</div>
+                  <p>同第 2 節 Gate 對返：號一封，B2 假設①③同時作廢、現金流即時歸零 — 呢格唔係機會率問題，係單點問題，所以排喺驗證方案第一週就要實測。</p>
+                  <div class="rpt-sub">4.5 魔鬼代言人收聲總表</div>
+                  <ul>
+                    <li>「冇人肯預付」— 未解除，要實驗一先收聲。</li>
+                    <li>「免費替代夠用」— 未解除，要實驗二數據先收聲。</li>
+                    <li>「一人做唔切」— 部分解除：代管模式量到每店分鐘數先全解。</li>
+                  </ul>
+                  <p>未解除嗰兩條，就係你要自己承擔嘅風險，寫明喺度，唔會扮冇。</p>
+                  <div class="rpt-sub">4.6 創辦人自身死法（一人公司適用）</div>
+                  <p>限制位：你同時係開發、客服、銷售。觸發嗰陣點停：你病一星期，onboarding 同客服即停，新客即流失。後備：<strong>冇 — 單點故障，明文標示。</strong>預防掣：代管流程要寫成手冊， cheap 到可以臨時請 part-time 跟住做。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+
+            <!-- 第 6 節 B5 破局點 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 6 節</div><div class="rpt-sec-title">破局點</div></div>
+                <span class="tl green"><i></i>綠燈 — 有清晰改法</span>
+              </div>
+              <p class="rpt-sec-intro">唔使推倒重來 — 改邊個玩法，成盤數點變。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要</div>
+                <div class="rpt-tier-body rpt-body">
+                  <p><strong>破局方向：</strong>唔賣系統，賣「代管預約」— 店主零學習、零登入，你收服務費；系統留返喺你自己手入面做工具。</p>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">5.1 重組方案（Before vs After）</div>
+                  <table class="ba-table">
+                    <tr><th style="width:22%;">格</th><th style="width:39%;">原方案</th><th>董事局改法</th></tr>
+                    <tr><td>賣咩</td><td>自助 SaaS 系統，店主自己學</td><td>代管服務：你幫佢跑，佢只收結果通知</td></tr>
+                    <tr><td>收費</td><td>$299/月系統費</td><td>$299/月服務費（同價，感覺完全唔同）</td></tr>
+                    <tr><td>獲客</td><td>廣告冷啟動</td><td>用你已有名單/群組逐間傾（會議答案原文）</td></tr>
+                  </table>
+                  <p><strong>資金申報（硬規則）：</strong>重組要預嘅資金 = HK$0–3,000（試跑期人手時間 + 實驗二廣告），來源：創辦人現有現金，唔使借、唔使籌。Finance 重跑數：代管每間店每月食約 90 分鐘，10 間店 = 15 小時，$299 × 10 = $2,990 月入對 15 小時 — 計得過，但 30 間店就係樽頸位，要喺嗰陣先決定請人定產品化。</p>
+                  <div class="rpt-sub">5.2 隱藏資產位</div>
+                  <p>你最大優勢唔係個系統 — 係你喺會入面提過嗰句「已有名單／群組」：你有一批可以直接傾嘅店主關係，呢樣嘢係你對手買唔到嘅獲客位。</p>
+                  <div class="rpt-sub">5.3 Kill 殘值</div>
+                  <p>不適用 — 今次判決唔係 Kill。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+
+            <!-- 第 7 節 B6 驗證方案 -->
+            <div class="panel-card rpt-sec">
+              <div class="rpt-sec-head">
+                <div><div class="rpt-sec-no">第 7 節</div><div class="rpt-sec-title">30 日驗證方案</div></div>
+                <span class="tl green"><i></i>綠燈 — 第一步零成本</span>
+              </div>
+              <p class="rpt-sec-intro">用最平方法，30 日內驗證生死 — 每步寫死成本同 Pass/Fail 線。</p>
+              <div class="rpt-tier rpt-free rpt-locked">
+                <div class="rpt-tier-label">免費報告 · 節摘要</div>
+                <div class="rpt-tier-body rpt-body">
+                  <p><strong>第一步方向：</strong>唔寫 code — 人手幫 5 間店跑 7 日預約跟進，直接量肯唔肯預付 $299。</p>
+                </div>
+                <div class="rpt-locktag">🔒 免費報告內容 — 留 Email 或 WhatsApp 解鎖（去上面第一道門）</div>
+              </div>
+              <div class="rpt-tier rpt-full rpt-locked">
+                <div class="rpt-tier-label">完整版 · 全文</div>
+                <div class="rpt-tier-body rpt-body">
+                  <div class="rpt-sub">6.1 實驗卡一：預付意向（測假設⑤）</div>
+                  <p>做咩：用現有工具人手幫 5 間店跑 7 日預約跟進，第 7 日開口收 $299 預付。成本上限：$0（只用你嘅時間）。Pass：≥3 間肯預付。Fail：&lt;3 間 — 判決轉 Kill，唔好再說服自己。</p>
+                  <div class="rpt-sub">6.2 實驗卡二：格價死法有幾真（測假設②）</div>
+                  <p>做咩：同一個服務，兩版文案（功能版 vs 代管版）各跑 $250 廣告，量撳入率同查詢質素差距。成本上限：$500。Pass：代管版查詢成本低過功能版三成。Fail：冇差距 — 定位要再諗。</p>
+                  <div class="rpt-sub">6.3 實驗卡三：範本審批實測（解 3.4 分歧）</div>
+                  <p>做咩：真係提交一個預約提醒範本俾 Meta 審，計時。成本上限：$0。Pass：48 小時內過。Fail：被拒/超時 — 第 4 節死法三要即刻做後備方案。</p>
+                  <div class="rpt-sub">6.4 順序與總預算</div>
+                  <p>次序：一 → 三（同週並行）→ 二。總預算上限 <strong>HK$1,500</strong>、總日數上限 <strong>21 日</strong>。Kill Criteria：實驗一 Fail 即停全部，唔准用「再試多幾間」拖。</p>
+                  <div class="rpt-sub">6.5 驗完點返嚟</div>
+                  <p>帶住三張實驗卡嘅結果，用返報告編號 <strong>BR-K7M2</strong> 入嚟覆審 — 董事局會用新證據重判，唔使由頭講多次你個創業構想。</p>
+                </div>
+                <div class="rpt-locktag">🔒 完整版內容 — 入解鎖碼開啟（去上面第二道門）</div>
+              </div>
+            </div>
+        </div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Executive Profile Modal -->
+  <div id="agentModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div id="modalBadge" class="dir-badge" style="margin:0;">CFO</div>
+          <div>
+            <div class="mono" style="font-size:10px;font-weight:800;letter-spacing:0.14em;color:#4F46E5;">EXECUTIVE INTELLIGENCE PROFILE</div>
+            <h3 id="modalTitle" style="font-size:19px;font-weight:800;margin-top:2px;">CFO — Chief Financial Officer</h3>
+            <p id="modalDomain" style="font-size:12.5px;color:var(--ink-muted);"></p>
+          </div>
+        </div>
+        <button id="closeModalBtn" class="ctrl-btn" style="border-radius:999px;width:34px;height:34px;padding:0;">✕</button>
+      </div>
+
+      <div class="modal-block">
+        <h5>Primary Mission</h5>
+        <p id="modalMission" style="font-size:13px;color:#1E293B;line-height:1.55;"></p>
+      </div>
+      <div class="option-grid-2">
+        <div class="modal-block">
+          <h5>Decision Lens</h5>
+          <ul id="modalLens"></ul>
+        </div>
+        <div class="modal-block">
+          <h5>Best Used When</h5>
+          <ul id="modalWhen"></ul>
+        </div>
+      </div>
+      <div class="modal-block">
+        <h5>Key Questions This Agent Asks</h5>
+        <ul id="modalQuestions"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const AGENTS = [
+      { id: 'CFO', name: 'Chief Financial Officer', color: '#059669', tint: '#ECFDF5', border: 'rgba(5,150,105,0.3)', glow: 'rgba(5,150,105,0.28)', domain: 'Finance, costs, revenue & ROI', thoughts: ['Calculating ROI...', 'Checking burn rate...', 'Modeling payback...'], mission: 'Protect financial health while identifying sustainable investment and profitability opportunities.', lens: ['ROI & capital efficiency', 'Margin & cash flow impact', 'Payback period floor'], when: ['Pricing changes', 'Market expansion budgets', 'Capital allocation'], questions: ['What is the expected payback period?', 'How does this impact gross margin?'] },
+      { id: 'CTO', name: 'Chief Technology Officer', color: '#2563EB', tint: '#EFF6FF', border: 'rgba(37,99,235,0.3)', glow: 'rgba(37,99,235,0.28)', domain: 'Technology, feasibility & security', thoughts: ['Testing architecture...', 'Scanning latency...', 'Verifying APIs...'], mission: 'Ensure architecture scalability, technical feasibility, and security posture.', lens: ['System latency & reliability', 'Build vs. buy speed', 'Zero-trust compliance'], when: ['Regional deployments', 'AI feature launches', 'Infra scaling'], questions: ['Where are the technical bottlenecks?', 'How fast can we ship safely?'] },
+      { id: 'CMO', name: 'Chief Marketing Officer', color: '#DB2777', tint: '#FDF2F8', border: 'rgba(219,39,119,0.3)', glow: 'rgba(219,39,119,0.28)', domain: 'Market, customers & brand', thoughts: ['Checking CAC/LTV...', 'Analyzing demand...', 'Positioning brand...'], mission: 'Align brand positioning, demand generation, and customer willingness to pay.', lens: ['Category differentiation', 'Customer acquisition cost', 'Localization fit'], when: ['New tier launches', 'GTM campaigns', 'Market entry'], questions: ['Will buyers perceive instant value?', 'How do local competitors respond?'] },
+      { id: 'COO', name: 'Chief Operations Officer', color: '#D97706', tint: '#FFFBEB', border: 'rgba(217,119,6,0.3)', glow: 'rgba(217,119,6,0.28)', domain: 'Operations & execution speed', thoughts: ['Checking SLAs...', 'Mapping workflow...', 'Stress-testing ops...'], mission: 'Keep delivery reliable, scalable, and friction-free across teams.', lens: ['Throughput & bottlenecks', 'Support escalation', 'Rollout readiness'], when: ['Cross-border ops', 'SKU expansion', 'Process automation'], questions: ['What breaks at 3x demand?', 'Who owns launch execution?'] },
+      { id: 'CSO', name: 'Chief Strategy Officer', color: '#7C3AED', tint: '#F5F3FF', border: 'rgba(124,58,237,0.3)', glow: 'rgba(124,58,237,0.28)', domain: 'Strategy & long-term moat', thoughts: ['Syncing roadmap...', 'Evaluating moat...', 'Weighing timing...'], mission: 'Connect near-term moves to durable competitive advantage.', lens: ['Long-term defensibility', 'Strategic optionality', 'Ecosystem timing'], when: ['Major bets', 'Partnerships', 'Multi-year planning'], questions: ['Does this widen our 3-year moat?', 'What happens if we wait 6 months?'] },
+      { id: 'CPO', name: 'Chief Product Officer', color: '#EA580C', tint: '#FFF7ED', border: 'rgba(234,88,12,0.3)', glow: 'rgba(234,88,12,0.28)', domain: 'Product strategy & PMF', thoughts: ['Checking UX loop...', 'Reviewing retention...', 'Prioritizing scope...'], mission: 'Protect user delight, activation velocity, and roadmap focus.', lens: ['Retention & activation', 'Workflow simplicity', 'Feature cannibalization'], when: ['Product packaging', 'New AI tiers', 'UX redesigns'], questions: ['Does this simplify the core loop?', 'What proves PMF in 30 days?'] },
+      { id: 'CRO', name: 'Chief Revenue Officer', color: '#4F46E5', tint: '#EEF2FF', border: 'rgba(79,70,229,0.3)', glow: 'rgba(79,70,229,0.28)', domain: 'Revenue & enterprise sales', thoughts: ['Sizing pipeline...', 'Checking NRR...', 'Testing pitch...'], mission: 'Accelerate win rates, net dollar retention, and expansion revenue.', lens: ['Sales cycle velocity', 'Upsell attach rate', 'Channel harmony'], when: ['Enterprise bundling', 'Quota design', 'Territory expansion'], questions: ['How does sales pitch this cleanly?', 'Does this speed up procurement?'] },
+      { id: 'LEGAL', name: 'General Counsel', color: '#0891B2', tint: '#ECFEFF', border: 'rgba(8,145,178,0.3)', glow: 'rgba(8,145,178,0.28)', domain: 'Legal, privacy & compliance', thoughts: ['Scanning privacy...', 'Checking terms...', 'Reviewing IP...'], mission: 'Safeguard regulatory compliance, data residency, and contract clarity.', lens: ['APPI / GDPR residency', 'IP & liability caps', 'Contract risk'], when: ['Japan/EU expansion', 'AI data policies', 'Enterprise SLAs'], questions: ['Which local privacy laws apply?', 'Are liability caps balanced?'] },
+      { id: 'RISK', name: 'Chief Risk Officer', color: '#B45309', tint: '#FEF3C7', border: 'rgba(180,83,9,0.3)', glow: 'rgba(180,83,9,0.28)', domain: 'Business & execution risk', thoughts: ['Checking risk...', 'Modeling shocks...', 'Setting abort KPI...'], mission: 'Stress-test downside scenarios and fast rollback playbooks.', lens: ['Tail-risk exposure', 'Reputation impact', 'Rollback speed'], when: ['High-stakes launches', 'Pricing shifts', 'Vendor changes'], questions: ['What is the worst plausible case?', 'Can we roll back in 10 minutes?'] },
+      { id: 'CHRO', name: 'Chief People Officer', color: '#0D9488', tint: '#F0FDFA', border: 'rgba(13,148,136,0.3)', glow: 'rgba(13,148,136,0.28)', domain: 'People, hiring & culture', thoughts: ['Checking bandwidth...', 'Reviewing hiring...', 'Balancing load...'], mission: 'Align talent bandwidth, hiring lead times, and team energy.', lens: ['Team capacity', 'Skill gaps', 'Retention & morale'], when: ['New regional pods', 'Rapid scaling', 'Org changes'], questions: ['Do we have capacity to execute?', 'How fast can we hire locally?'] }
+    ];
+
+    const PHASES = ['INITIALIZING', 'ANALYZING', 'CROSS-EXAM', 'RISK CHECK', 'CONSENSUS'];
+
+    const state = {
+      view: 'control',
+      question: '應唔應該喺日本擴展 SaaS 市場？(Expand SaaS into Japan next quarter?)',
+      depth: 'DETAILED ANALYSIS',
+      mode: 'Fast Intelligence',
+      selectionMode: 'auto',
+      selectedAgents: ['CSO', 'CPO', 'CFO', 'CTO', 'CMO', 'COO', 'CRO', 'RISK'],
+      isPaused: false,
+      isComplete: false,
+      speed: 1,
+      progress: 0,
+      packetsCount: 0,
+      elapsedSec: 0,
+      turnIndex: 0,
+      activeSpeaker: 'CFO',
+      activeTarget: 'CTO',
+      phase: 'ANALYZING',
+      bots: [],
+      packets: [],
+      lastTime: 0,
+      clockAccum: 0,
+      turnAccum: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const getAgent = (id) => AGENTS.find(a => a.id === id) || AGENTS[0];
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function formatClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function switchView(name) {
+      state.view = name;
+      ['ask', 'control', 'agents', 'report'].forEach(v => {
+        $(`view-${v}`).classList.toggle('active', v === name);
+      });
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === name);
+      });
+      const titles = {
+        ask: 'Ask Boardroom',
+        control: 'AI Control Room',
+        agents: 'AI Agents',
+        report: 'Executive Report'
+      };
+      $('pageTitle').textContent = titles[name];
+      $('sidebar').classList.remove('open');
+    }
+
+    function spawnAmbientOrbs() {
+      const stage = $('orbitalStage');
+      stage.querySelectorAll('.ambient-orb').forEach(el => el.remove());
+      const palette = ['#818CF8', '#38BDF8', '#F472B6', '#34D399', '#FBBF24'];
+      for (let i = 0; i < 14; i++) {
+        const orb = document.createElement('span');
+        orb.className = 'ambient-orb';
+        const size = 4 + Math.random() * 8;
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
+        orb.style.left = `${8 + Math.random() * 84}%`;
+        orb.style.bottom = `${-10 - Math.random() * 40}px`;
+        orb.style.background = palette[i % palette.length];
+        orb.style.animationDuration = `${8 + Math.random() * 10}s`;
+        orb.style.animationDelay = `${-Math.random() * 12}s`;
+        stage.appendChild(orb);
+      }
+    }
+
+    function initFlyingBots() {
+      const layer = $('flyingBotsLayer');
+      layer.innerHTML = '';
+      state.bots = state.selectedAgents.map((id, idx) => {
+        const agent = getAgent(id);
+        const angle = (idx / state.selectedAgents.length) * Math.PI * 2 - Math.PI / 2;
+        const el = document.createElement('div');
+        el.className = 'flying-bot';
+        el.style.setProperty('--bot-color', agent.color);
+        el.style.setProperty('--bot-tint', agent.tint);
+        el.style.setProperty('--bot-border', agent.border);
+        el.style.setProperty('--bot-glow', agent.glow);
+        el.innerHTML = `
+          <div class="thought-bubble">${agent.thoughts[0]}</div>
+          <span class="bot-badge mono">${agent.id}</span>
+          <span class="bot-state mono">SYNC</span>
+          <span class="bot-wing-trail"></span>
+        `;
+        el.addEventListener('click', () => openAgentModal(agent.id));
+        layer.appendChild(el);
+        return {
+          id,
+          agent,
+          el,
+          bubbleEl: el.querySelector('.thought-bubble'),
+          stateEl: el.querySelector('.bot-state'),
+          baseAngle: angle,
+          angle,
+          x: 300 + Math.cos(angle) * 185,
+          y: 220 + Math.sin(angle) * 145,
+          wobblePhase: Math.random() * Math.PI * 2,
+          speedFactor: 0.8 + Math.random() * 0.45
+        };
+      });
+
+      $('kpiAgents').textContent = String(state.bots.length);
+      $('sidebarAgentCount').textContent = `${state.bots.length} ACTIVE / 10 READY`;
+      renderNetworkStrip();
+    }
+
+    function spawnPacket(fromId, toId, color) {
+      const from = state.bots.find(b => b.id === fromId);
+      const to = toId === 'HUB' ? { x: 300, y: 220 } : state.bots.find(b => b.id === toId);
+      if (!from || !to) return;
+      state.packets.push({
+        fromX: from.x,
+        fromY: from.y,
+        toX: to.x,
+        toY: to.y,
+        ctrlX: 300 + (Math.random() - 0.5) * 90,
+        ctrlY: 220 + (Math.random() - 0.5) * 90,
+        t: 0,
+        dur: 0.95 / Math.max(1, state.speed * 0.85),
+        color
+      });
+      state.packetsCount += 1;
+      $('kpiPackets').textContent = String(state.packetsCount);
+    }
+
+    function renderNetworkStrip() {
+      const strip = $('networkStrip');
+      strip.innerHTML = state.selectedAgents.map(id => {
+        const a = getAgent(id);
+        const live = !state.isComplete && state.activeSpeaker === id;
+        const pct = state.isComplete ? 100 : (live ? 82 : Math.max(18, Math.round(state.progress * 0.72)));
+        const label = state.isComplete ? 'DONE' : (live ? 'LIVE' : 'FLYING');
+        return `
+          <div class="net-card ${live ? 'is-live' : ''}" style="--agent-color:${a.color};--agent-tint:${a.tint};--agent-border:${a.border};--agent-glow:${a.glow};">
+            <div class="net-top">
+              <span class="agent-pill mono">${a.id}</span>
+              <span class="net-status mono">
+                <span class="eq-bars"><span></span><span></span><span></span></span>
+                <span>${label}</span>
+              </span>
+            </div>
+            <div class="net-domain">${a.domain}</div>
+            <div class="net-bar"><div class="net-bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildDebateTurns(question) {
+      const list = state.selectedAgents;
+      const pick = (i) => list[i % list.length];
+      const isZh = /[\u4e00-\u9fff]/.test(question);
+
+      if (isZh) {
+        return [
+          { from: pick(0), to: pick(1), stance: 'ROI CHECK', text: `就「${question.slice(0, 26)}」而言，前期本地化同合規預算好關鍵。建議先設 12 個月回本期上限，再決定係咪全速投放。` },
+          { from: pick(1), to: pick(2), stance: 'TECH SYNC', text: `認同 ${pick(0)}！技術上東京節點延遲可以壓到 25ms 內，而且現有架構已經支援多語言，開發成本唔高。` },
+          { from: pick(2), to: pick(3), stance: 'MARKET FIT', text: `市場角度睇，日本客好重視本地案例同信任感，直接硬推轉化慢，但搵 2–3 個策略合作夥伴就會快好多。` },
+          { from: pick(3), to: pick(4), stance: 'RISK CHECK', text: `營運面提醒：要預備日語客服 SLA 同 APPI 資料駐留方案，避免早期企業客卡喺安全審查。` },
+          { from: pick(4), to: pick(0), stance: 'SYNTHESIS', text: `綜合大家意見，建議行「輕資產試點」：先揀 1 個垂直行業同本地夥伴合作跑 90 日，達標先擴充團隊！` }
+        ];
+      }
+
+      return [
+        { from: pick(0), to: pick(1), stance: 'ROI CHECK', text: `On "${question.slice(0, 42)}" — let's anchor on a 12-month payback floor before unlocking full expansion spend.` },
+        { from: pick(1), to: pick(2), stance: 'FEASIBILITY', text: `Good call ${pick(0)}. Infra readiness is already at 88% with low incremental compute cost per seat.` },
+        { from: pick(2), to: pick(3), stance: 'GTM LENS', text: `From a demand perspective, buyers convert faster with a clear entry tier paired with strong social proof.` },
+        { from: pick(3), to: pick(4), stance: 'RISK CHECK', text: `Flagging operational load: we need automated onboarding and clear SLA escalation before scaling 3x.` },
+        { from: pick(4), to: pick(0), stance: 'SYNTHESIS', text: `Recommend a focused 90-day pilot with clear KPI gates—protects downside while capturing upside velocity.` }
+      ];
+    }
+
+    let currentTurns = [];
+
+    function appendDebateMessage(turn, isUser = false) {
+      const feed = $('debateFeed');
+      const a = isUser ? { id: 'YOU (CEO)', color: '#4F46E5' } : getAgent(turn.from);
+      const t = turn.to ? getAgent(turn.to) : null;
+      const card = document.createElement('div');
+      card.className = 'msg-card';
+      card.style.setProperty('--msg-color', a.color);
+      card.innerHTML = `
+        <div class="msg-meta">
+          <div class="msg-speakers mono">
+            <span style="color:${a.color}">${a.id}</span>
+            ${t ? `<span style="color:#94A3B8">→</span><span style="color:${t.color}">${t.id}</span>` : ''}
+          </div>
+          <span class="msg-stance mono">${turn.stance || 'NOTE'}</span>
+        </div>
+        <div class="msg-text">${turn.text}</div>
+      `;
+      feed.appendChild(card);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function appendLog(text, color = '#4F46E5') {
+      const logs = $('logsFeed');
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(15,23,42,0.05);color:#334155;';
+      row.innerHTML = `<span style="color:#94A3B8">${formatClock(state.elapsedSec)}</span><span style="width:7px;height:7px;border-radius:50%;background:${color};flex-shrink:0;"></span><span>${text}</span>`;
+      logs.appendChild(row);
+      logs.scrollTop = logs.scrollHeight;
+    }
+
+    function triggerNextTurn() {
+      if (state.isComplete || !currentTurns.length) return;
+      const turn = currentTurns[state.turnIndex % currentTurns.length];
+      state.turnIndex += 1;
+      state.activeSpeaker = turn.from;
+      state.activeTarget = turn.to;
+      state.phase = turn.stance;
+
+      const sp = getAgent(turn.from);
+      $('hubPhase').textContent = state.phase;
+      $('hubRoute').textContent = `${turn.from} → ${turn.to}`;
+      $('miniPillText').textContent = `${turn.from} → ${turn.to} debating`;
+      $('miniPillDot').style.background = sp.color;
+
+      const tRow = $('typingRow');
+      tRow.classList.add('show');
+      $('typingBadge').textContent = sp.id;
+      $('typingBadge').style.setProperty('--agent-color', sp.color);
+      $('typingBadge').style.setProperty('--agent-tint', sp.tint);
+      $('typingBadge').style.setProperty('--agent-border', sp.border);
+      $('typingText').textContent = `is flying toward ${turn.to} (${turn.stance.toLowerCase()})...`;
+
+      // Launch glowing packets
+      spawnPacket(turn.from, 'HUB', sp.color);
+      setTimeout(() => spawnPacket(turn.from, turn.to, sp.color), 240 / state.speed);
+
+      renderNetworkStrip();
+
+      setTimeout(() => {
+        if (state.isPaused) return;
+        appendDebateMessage(turn);
+        appendLog(`${turn.from} challenged ${turn.to} [${turn.stance}]`, sp.color);
+        tRow.classList.remove('show');
+      }, Math.max(320, 750 / state.speed));
+    }
+
+    function startSession(questionText) {
+      if (questionText) state.question = questionText;
+      $('arenaQuestion').textContent = state.question;
+      $('debateFeed').innerHTML = '';
+      $('logsFeed').innerHTML = '';
+      $('consensusCard').classList.remove('show');
+      $('centerHub').classList.remove('consensus');
+
+      state.isPaused = false;
+      state.isComplete = false;
+      state.progress = 3;
+      state.packetsCount = 0;
+      state.elapsedSec = 0;
+      state.turnIndex = 0;
+      state.clockAccum = 0;
+      state.turnAccum = 0;
+      state.packets = [];
+      state.phase = PHASES[0];
+
+      $('playPauseBtn').textContent = 'Pause';
+      $('progressFill').style.width = '3%';
+      $('progressPct').textContent = '3%';
+      $('kpiPackets').textContent = '0';
+
+      currentTurns = buildDebateTurns(state.question);
+      initFlyingBots();
+      spawnAmbientOrbs();
+      appendLog('Boardroom activated. Flying bots initialized.', '#059669');
+      triggerNextTurn();
+      switchView('control');
+    }
+
+    function completeSession() {
+      state.isComplete = true;
+      state.progress = 100;
+      $('progressFill').style.width = '100%';
+      $('progressPct').textContent = '100%';
+      $('hubPhase').textContent = 'CONSENSUS';
+      $('hubRoute').textContent = 'ALL ALIGNED ✓';
+      $('miniPillText').textContent = 'Consensus Reached!';
+      $('miniPillDot').style.background = '#059669';
+      $('typingRow').classList.remove('show');
+      $('centerHub').classList.add('consensus');
+
+      // Celebration burst of packets
+      state.selectedAgents.forEach((id, i) => {
+        setTimeout(() => spawnPacket(id, 'HUB', getAgent(id).color), i * 110);
+      });
+
+      appendLog('100% Executive consensus reached. Summary ready.', '#059669');
+      renderNetworkStrip();
+
+      const card = $('consensusCard');
+      card.classList.add('show');
+      $('consensusGrid').innerHTML = `
+        <div class="consensus-item"><strong>1. Recommended Decision</strong>Run a focused 90-day pilot with clear ROI & retention gates before committing full regional headcount.</div>
+        <div class="consensus-item"><strong>2. Key Risk Guardrails</strong>Lock local compliance (privacy/data residency) and SLA automation early so enterprise sales cycles don't stall.</div>
+        <div class="consensus-item"><strong>3. Immediate Next Step</strong>Secure 2–3 design partners and review conversion, CAC payback, and latency metrics at Day 30.</div>
+      `;
+    }
+
+    // 60fps Animation Loop for Flying Bots & Curved SVG Energy Beams
+    function animateFrame(ts) {
+      if (!state.lastTime) state.lastTime = ts;
+      const rawDt = Math.min(0.05, (ts - state.lastTime) / 1000);
+      state.lastTime = ts;
+
+      const stageRect = $('orbitalStage').getBoundingClientRect();
+      const stageW = stageRect.width || 600;
+      const stageH = stageRect.height || 440;
+      const scaleX = stageW / 600;
+      const scaleY = stageH / 440;
+
+      if (!state.isPaused && state.view === 'control') {
+        const dt = rawDt * state.speed;
+
+        // Timers
+        if (!state.isComplete) {
+          state.clockAccum += rawDt;
+          if (state.clockAccum >= 1) {
+            state.clockAccum -= 1;
+            state.elapsedSec += 1;
+            $('clockLabel').textContent = formatClock(state.elapsedSec);
+          }
+
+          state.turnAccum += dt;
+          if (state.turnAccum >= 2.75 && !state.meetingMode) {
+            state.turnAccum = 0;
+            triggerNextTurn();
+          }
+
+          if (!state.meetingMode) state.progress = Math.min(100, state.progress + dt * 5.2);
+          $('progressFill').style.width = `${Math.round(state.progress)}%`;
+          $('progressPct').textContent = `${Math.round(state.progress)}%`;
+          $('kpiActive').textContent = String(state.isComplete ? 0 : 2 + (Math.floor(state.progress / 25) % 2));
+
+          if (state.progress >= 100 && !state.meetingMode) {
+            completeSession();
+          }
+        }
+
+        // Update flying bot coordinates along smooth swooping orbital curves
+        const beamsLayer = $('beamsLayer');
+        const packetsLayer = $('packetsLayer');
+        beamsLayer.innerHTML = '';
+        packetsLayer.innerHTML = '';
+
+        const tSec = ts / 1000;
+        const n = state.bots.length;
+
+        state.bots.forEach((bot, idx) => {
+          const isLive = !state.isComplete && bot.id === state.activeSpeaker;
+          const isTarget = !state.isComplete && bot.id === state.activeTarget;
+
+          if (state.isComplete) {
+            // Balanced celebration formation around hub
+            const idealAngle = (idx / n) * Math.PI * 2 - Math.PI / 2;
+            bot.angle += (idealAngle - bot.angle) * dt * 2.5;
+            const targetX = 300 + Math.cos(bot.angle) * 175;
+            const targetY = 220 + Math.sin(bot.angle) * 138 + Math.sin(tSec * 2 + idx) * 4;
+            bot.x += (targetX - bot.x) * Math.min(1, dt * 4);
+            bot.y += (targetY - bot.y) * Math.min(1, dt * 4);
+          } else {
+            // Actively fly & swoop while debating
+            const orbitSpeed = isLive ? 0.42 : 0.28 * bot.speedFactor;
+            bot.angle += dt * orbitSpeed;
+            const rx = isLive ? 148 : (isTarget ? 168 : 206 + Math.sin(tSec * 1.4 + bot.wobblePhase) * 18);
+            const ry = isLive ? 116 : (isTarget ? 128 : 154 + Math.cos(tSec * 1.1 + bot.wobblePhase) * 16);
+            const bobX = Math.sin(tSec * 2.6 + bot.wobblePhase) * 8;
+            const bobY = Math.cos(tSec * 3.1 + bot.wobblePhase) * 9;
+
+            const targetX = 300 + Math.cos(bot.angle) * rx + bobX;
+            const targetY = 220 + Math.sin(bot.angle) * ry + bobY;
+            bot.x += (targetX - bot.x) * Math.min(1, dt * 3.6);
+            bot.y += (targetY - bot.y) * Math.min(1, dt * 3.6);
+          }
+
+          const tilt = Math.sin(tSec * 2.4 + bot.wobblePhase) * (isLive ? 7 : 4.5);
+          const scale = isLive ? 1.1 : 1;
+
+          // Map SVG coords to actual responsive DOM pixels
+          const px = bot.x * scaleX;
+          const py = bot.y * scaleY;
+          bot.el.style.transform = `translate(${px}px, ${py}px) translate(-50%, -50%) rotate(${tilt}deg) scale(${scale})`;
+          bot.el.classList.toggle('is-live', isLive);
+          bot.el.classList.toggle('show-thought', isLive);
+          bot.stateEl.textContent = state.isComplete ? 'DONE' : (isLive ? 'LIVE' : (isTarget ? 'TARGET' : 'FLYING'));
+
+          if (isLive) {
+            const thoughtIdx = Math.floor(tSec * 0.7) % bot.agent.thoughts.length;
+            bot.bubbleEl.textContent = bot.agent.thoughts[thoughtIdx];
+          }
+
+          // Subtle tether line to center hub
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', bot.x);
+          line.setAttribute('y1', bot.y);
+          line.setAttribute('x2', 300);
+          line.setAttribute('y2', 220);
+          line.setAttribute('stroke', isLive ? bot.agent.color : 'rgba(15,23,42,0.08)');
+          line.setAttribute('stroke-width', isLive ? '2.2' : '1');
+          line.setAttribute('stroke-dasharray', isLive ? 'none' : '4 6');
+          beamsLayer.appendChild(line);
+        });
+
+        // Curved laser beam between active speaker & target
+        if (!state.isComplete) {
+          const sp = state.bots.find(b => b.id === state.activeSpeaker);
+          const tg = state.bots.find(b => b.id === state.activeTarget);
+          if (sp && tg) {
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            const d = `M ${sp.x} ${sp.y} Q 300 220 ${tg.x} ${tg.y}`;
+            path.setAttribute('d', d);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', sp.agent.color);
+            path.setAttribute('stroke-width', '2.5');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('opacity', '0.75');
+            path.setAttribute('filter', 'url(#glowSoft)');
+            beamsLayer.appendChild(path);
+          }
+        }
+
+        // Update flying data packets along quadratic Bézier curves
+        state.packets = state.packets.filter(p => {
+          p.t += dt / p.dur;
+          if (p.t >= 1) return false;
+          const inv = 1 - p.t;
+          const x = inv * inv * p.fromX + 2 * inv * p.t * p.ctrlX + p.t * p.t * p.toX;
+          const y = inv * inv * p.fromY + 2 * inv * p.t * p.ctrlY + p.t * p.t * p.toY;
+
+          const orb = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          orb.setAttribute('cx', x);
+          orb.setAttribute('cy', y);
+          orb.setAttribute('r', '5.2');
+          orb.setAttribute('fill', p.color);
+          orb.setAttribute('filter', 'url(#glowSoft)');
+          packetsLayer.appendChild(orb);
+          return true;
+        });
+      }
+
+      requestAnimationFrame(animateFrame);
+    }
+
+    function renderAskPicker() {
+      const grid = $('agentPickerGrid');
+      grid.innerHTML = AGENTS.map(a => {
+        const selected = state.selectedAgents.includes(a.id);
+        return `
+          <button type="button" class="agent-pick-btn ${selected ? 'selected' : ''}" data-pick="${a.id}"
+            style="--agent-color:${a.color};--agent-tint:${a.tint};--agent-glow:${a.glow};">
+            <div>
+              <div class="mono" style="font-size:12px;font-weight:800;color:${a.color}">${a.id}</div>
+              <div style="font-size:10.5px;color:var(--ink-muted)">${a.name.replace('Chief ', '').replace(' Officer', '')}</div>
+            </div>
+            ${a.id === 'RISK' ? '<span class="mono" style="font-size:9px;font-weight:800;color:#B45309;">🔒 LOCKED</span>' : `<span style="width:9px;height:9px;border-radius:50%;background:${selected ? a.color : '#CBD5E1'};"></span>`}
+          </button>
+        `;
+      }).join('');
+
+      $('pickerCount').textContent = `${state.selectedAgents.length} SELECTED`;
+
+      grid.querySelectorAll('[data-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectionMode = 'manual';
+          $('autoAgentsBtn').classList.remove('active');
+          $('manualAgentsBtn').classList.add('active');
+          const id = btn.dataset.pick;
+          if (id === 'RISK' && state.selectedAgents.includes(id)) {
+            showToast('RISK（魔鬼代言人）係鎖定位 — Manual 唔可以移除，Auto 亦唔會跌走。');
+            return;
+          }
+          if (state.selectedAgents.includes(id)) {
+            if (state.selectedAgents.length > 2) {
+              state.selectedAgents = state.selectedAgents.filter(x => x !== id);
+            } else {
+              showToast('At least 2 executives are required.');
+            }
+          } else {
+            state.selectedAgents.push(id);
+          }
+          renderAskPicker();
+        });
+      });
+    }
+
+    function renderAgentsDirectory() {
+      $('agentsDirectoryGrid').innerHTML = AGENTS.map(a => `
+        <button type="button" class="directory-card" data-open="${a.id}"
+          style="--agent-color:${a.color};--agent-tint:${a.tint};--agent-border:${a.border};--agent-glow:${a.glow};">
+          <div class="dir-badge mono">${a.id}</div>
+          <div style="font-size:13px;font-weight:800;color:var(--ink)">${a.id}</div>
+          <div style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;">${a.domain}</div>
+          <div class="mono" style="font-size:10px;font-weight:700;color:${a.color};margin-top:10px;">PROFILE →</div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-open]').forEach(btn => {
+        btn.addEventListener('click', () => openAgentModal(btn.dataset.open));
+      });
+    }
+
+    function openAgentModal(id) {
+      const a = getAgent(id);
+      const badge = $('modalBadge');
+      badge.textContent = a.id;
+      badge.style.color = a.color;
+      badge.style.background = a.tint;
+      badge.style.borderColor = a.border;
+      $('modalTitle').textContent = `${a.id} — ${a.name}`;
+      $('modalDomain').textContent = a.domain;
+      $('modalMission').textContent = a.mission;
+      $('modalLens').innerHTML = a.lens.map(x => `<li>${x}</li>`).join('');
+      $('modalWhen').innerHTML = a.when.map(x => `<li>${x}</li>`).join('');
+      $('modalQuestions').innerHTML = a.questions.map(x => `<li>${x}</li>`).join('');
+      $('agentModal').classList.add('open');
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      $('menuToggle').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+
+      $('playPauseBtn').addEventListener('click', () => {
+        state.isPaused = !state.isPaused;
+        $('playPauseBtn').textContent = state.isPaused ? 'Play' : 'Pause';
+      });
+
+      $('speedBtn').addEventListener('click', () => {
+        state.speed = state.speed === 3 ? 1 : state.speed + 1;
+        $('speedBtn').textContent = `${state.speed}x`;
+      });
+
+      $('rerunBtn').addEventListener('click', () => { if (state.meetingMode && window.__v10Activate) window.__v10Activate(); else startSession(); });
+
+      $('tabDebate').addEventListener('click', () => {
+        $('tabDebate').classList.add('active');
+        $('tabLogs').classList.remove('active');
+        $('debateFeed').style.display = 'flex';
+        $('logsFeed').style.display = 'none';
+      });
+
+      $('tabLogs').addEventListener('click', () => {
+        $('tabLogs').classList.add('active');
+        $('tabDebate').classList.remove('active');
+        $('debateFeed').style.display = 'none';
+        $('logsFeed').style.display = 'flex';
+      });
+
+      $('injectForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = $('injectInput');
+        const txt = input.value.trim();
+        if (!txt) return;
+        appendDebateMessage({ from: 'YOU', to: state.activeSpeaker, stance: 'FOLLOW-UP', text: txt }, true);
+        appendLog(`User injected follow-up: "${txt}"`, '#4F46E5');
+        input.value = '';
+        state.isComplete = false;
+        state.progress = Math.min(state.progress, 65);
+        $('centerHub').classList.remove('consensus');
+        $('consensusCard').classList.remove('show');
+        currentTurns = buildDebateTurns(txt);
+        triggerNextTurn();
+        showToast('Bots are flying to debate your follow-up!');
+      });
+
+      document.querySelectorAll('.quick-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          $('questionTextarea').value = chip.dataset.prompt;
+        });
+      });
+
+      ['inputTypeGrid', 'depthGrid', 'modeGrid'].forEach(gridId => {
+        const g = $(gridId);
+        g.querySelectorAll('.select-card').forEach(card => {
+          card.addEventListener('click', () => {
+            g.querySelectorAll('.select-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+          });
+        });
+      });
+
+      $('autoAgentsBtn').addEventListener('click', () => {
+        state.selectionMode = 'auto';
+        state.selectedAgents = ['CSO', 'CPO', 'CFO', 'CTO', 'CMO', 'COO', 'CRO', 'RISK'];
+        $('autoAgentsBtn').classList.add('active');
+        $('manualAgentsBtn').classList.remove('active');
+        renderAskPicker();
+      });
+
+      $('manualAgentsBtn').addEventListener('click', () => {
+        state.selectionMode = 'manual';
+        $('autoAgentsBtn').classList.remove('active');
+        $('manualAgentsBtn').classList.add('active');
+      });
+
+      $('activateBtn').addEventListener('click', () => { if (window.__v10Activate) window.__v10Activate(); });
+
+      $('copySummaryBtn').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = $('consensusGrid').innerText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Executive summary copied!');
+      });
+
+      $('closeModalBtn').addEventListener('click', () => $('agentModal').classList.remove('open'));
+      $('agentModal').addEventListener('click', (e) => {
+        if (e.target === $('agentModal')) $('agentModal').classList.remove('open');
+      });
+    }
+
+    // Boot directly into live animated Control Room
+    renderAskPicker();
+    renderAgentsDirectory();
+    bindEvents();
+    startSession(state.question);
+    requestAnimationFrame(animateFrame);
+  </script>
+<script>
+    /* ================= v10 PORT: 定版開會 + 報告 + §5A ================= */
+    const EXECMAP = {
+      pm:         { exec: 'CSO',  name: 'CSO 主席',        sub: '主持・策略・總分',   color: '#7C3AED' },
+      product:    { exec: 'CPO',  name: 'CPO 產品長',      sub: '需求真實度',         color: '#EA580C' },
+      finance:    { exec: 'CFO',  name: 'CFO 財務長',      sub: '邊個俾錢・回本速度', color: '#059669' },
+      design:     { exec: 'COO',  name: 'COO 營運長',      sub: '一人可行性・執行',   color: '#D97706' },
+      marketing:  { exec: 'CMO',  name: 'CMO 市場長',      sub: '獲客難度',           color: '#DB2777' },
+      devil:      { exec: 'RISK', name: 'RISK 魔鬼代言人', sub: '最強反對',           color: '#B45309' },
+      customer:   { exec: 'CRO',  name: 'CRO 收入長',      sub: '客人視角',           color: '#4F46E5' },
+      competitor: { exec: 'CSO',  name: 'CSO（對手視角）', sub: '免費替代威脅',       color: '#7C3AED' }
+    };
+    const roleById = (r) => { const m = EXECMAP[r] || EXECMAP.pm; return { id: m.exec, badge: m.exec, name: m.name, sub: m.sub, color: m.color }; };
+    const roleColor = (r) => roleById(r).color;
+    const sel = (r) => state.selectedAgents.includes((EXECMAP[r] || EXECMAP.pm).exec);
+    const askerOrChair = (r) => (sel(r) ? r : 'pm');
+
+      const CATS = {
+        estore: { label: 'eStore／電商零售', asker: 'product',
+          quick: [
+            { key: 'cat_q1', asker: 'product', q: '你賣邊類產品？', type: 'chips', opts: ['美妝', '服飾', '家居', '寵物', '食品保健', '3C 電子', '其他'] },
+            { key: 'cat_q2', asker: 'customer', q: '主要客人係邊班？（最多揀 2 個）', type: 'chips', multi: 2, opts: ['HK B2C', '海外 B2C', 'B2B 批發', '小眾社群'] },
+            { key: 'cat_q3', asker: 'finance', q: '客單價同毛利大概係邊格？', type: 'chips', opts: ['<$200 薄利', '$200–$800', '>$800', '未知'] }
+          ],
+          r2: [ { key: 'cat_e1', asker: 'product', q: '主推 SKU 有幾款？貨邊度入？', type: 'chips', opts: ['1–3 款・本地批發', '1–3 款・內地貼牌', '多款・自家設計生產', '多款・一件代發', '未定'] } ],
+          r3: [ { key: 'cat_e3', asker: 'design', q: '出貨點行？', type: 'chips', opts: ['自己倉自己出', '一件代發', '第三方物流', '未諗'] } ] },
+        saas: { label: 'SaaS／數碼工具／App', asker: 'product',
+          quick: [
+            { key: 'cat_q1', asker: 'product', q: '你解決緊邊種痛？', type: 'chips', opts: ['B2B 省時間', 'B2B 賺錢', 'B2C 效率', 'B2C 娛樂'] },
+            { key: 'cat_q2', asker: 'finance', q: '打算點收費？', type: 'chips', opts: ['訂閱月費', '買斷', 'Freemium', '按量收費', '未諗'] },
+            { key: 'cat_q3', asker: 'competitor', q: '啲客而家冇你，會用咩頂住？', type: 'chips', opts: ['Excel／Notion 就做到', '有外國大廠，冇本地化', '完全冇替代', '唔肯定'] }
+          ],
+          r2: [],
+          r3: [ { key: 'cat_s2', asker: 'product', q: '個產品邊個起出嚟？', type: 'chips', opts: ['我自己寫 code', 'No-code + AI', '外判', '未有人'] } ] },
+        service: { label: '專業服務／顧問／自由身', asker: 'pm',
+          quick: [
+            { key: 'cat_q1', asker: 'pm', q: '你做邊種服務？', type: 'chips', opts: ['設計／行銷', 'IT／開發', '財會／法務／顧問', '教練', '其他'] },
+            { key: 'cat_q2', asker: 'finance', q: '點計價？', type: 'chips', opts: ['按 Project', 'Retainer 月費', '時薪／日薪', '抽成'] },
+            { key: 'cat_q3', asker: 'pm', q: '目標客戶係邊班？', type: 'chips', opts: ['初創／小微企', 'SME', '大企業', '個人客'] }
+          ],
+          r2: [ { key: 'cat_p2', asker: 'marketing', q: '客主要邊度嚟？', type: 'chips', opts: ['熟人／舊客轉介', 'LinkedIn／IG 內容', '冷開發', '平台接單'] } ],
+          r3: [] },
+        shop: { label: '實體店／餐飲／零售', asker: 'design',
+          quick: [
+            { key: 'cat_q1', asker: 'design', q: '邊種業態？', type: 'chips', opts: ['餐飲／茶飲／外賣', '零售門市', '美容／健身／預約', '工作坊'] },
+            { key: 'cat_q2', asker: 'marketing', q: '選址同租金係邊格？', type: 'chips', opts: ['街舖・高流貴租', '樓上／工廈・平租', '商場 Pop-up', '未揀'] },
+            { key: 'cat_q3', asker: 'finance', q: '啟動資金（連裝修 + 半年流動）係邊格？', type: 'chips', opts: ['<$10 萬', '$10–30 萬', '$30–100 萬', '>$100 萬'] }
+          ],
+          r2: [],
+          r3: [ { key: 'cat_r2', asker: 'pm', q: '要請幾多人先開到門？', type: 'chips', opts: ['唔使請・自己頂', '1–2 個', '3–5 個', '5 個以上'] } ] },
+        content: { label: '內容／課程／社群', asker: 'marketing',
+          quick: [
+            { key: 'cat_q1', asker: 'marketing', q: '邊個平台形式？（最多揀 2 個）', type: 'chips', multi: 2, opts: ['IG／Threads 圖文', 'YouTube／Podcast', '電子報', '付費社群', '線上課程'] },
+            { key: 'cat_q2', asker: 'finance', q: '點變現？', type: 'chips', opts: ['賣課程／產品', '業配／贊助', '會員訂閱', '引流去高單價服務'] },
+            { key: 'cat_q3', asker: 'marketing', q: '而家有幾多流量底？', type: 'chips', opts: ['由零開始', '幾百至幾千粉', '過萬粉／有 Email list'] }
+          ],
+          r2: [],
+          r3: [ { key: 'cat_c3', asker: 'design', q: '每週出到幾多內容？', type: 'chips', opts: ['<3 小時', '3–10 小時', '>10 小時／全職'] } ] },
+        other: { label: '其他／未成形', asker: 'pm',
+          quick: [
+            { key: 'cat_q2', asker: 'pm', q: '邊個俾錢、點收費？', type: 'chips', opts: ['個人俾', '企業俾', '免費吸流・靠廣告', '未諗好'] },
+            { key: 'cat_q3', asker: 'design', q: '你打算落幾多本金同時間試水？', type: 'chips', opts: ['零成本副業', '幾萬蚊兼職做', '全職重注'] }
+          ],
+          r2: [], r3: [] }
+      };
+
+      function buildScript() {
+        const cat = CATS[MT.cat];
+        const S = [];
+        const C = (role, text) => S.push({ t: 'c', role, text });
+        const Q = (def) => S.push({ t: 'q', def });
+        const SUM = (n, title, text) => S.push({ t: 's', n, title, text });
+        const DATA = (role, text) => S.push({ t: 'c', role, text, data: true });
+
+        /* ---------- Round 1（v8 編配） ---------- */
+        S.push({ t: 'round', n: 1, title: '識下盤嘢' });
+        C('pm', (a) => `開會。我先覆述一次我哋今日傾嘅嘢：「${MT.idea}」（種類：${cat.label}）。中途我哋會問你一啲問題，全部一㩒就答；你答完，我哋會即刻用返你嘅答案嚟傾。呢個係示例會議，內容係示範用。`);
+        C('product', () => '我先講第一印象：呢類嘢成唔成立，好少關功能事 — 先睇個痛係咪真、啲客而家點將就。我問幾條基本嘅。');
+        Q({ key: 'stage', asker: 'product', q: '你盤嘢做到邊步？', type: 'spectrum', opts: ['得個諗法', '諗清楚・未試', '試賣過', '有客俾緊錢', '營運緊'], ends: ['啱啱諗到', '已經行緊'],
+            react: (v) => ({ role: 'product', text: `記低：你而家係「${v}」。我唔會用「我估」嚟俾分 — 呢格之後會同你嘅證據對返，講大咗會喺報告度現形。` }) });
+        Q({ key: 'target', asker: 'customer', q: '等我問你 — 你想賣俾邊種人？即係我呢種，定仲有第二種？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['一人公司老闆', '小店店主', '中型公司主管', '自由工作者', '一般消費者', '學生／年輕人'], supp: true,
+            react: (v) => ({ role: 'customer', text: `你揀咗「${v}」— 好，唔好講「所有中小企」，嗰啲唔係客，係人口統計。我就係你揀嗰種人入面其中一個：我而家嗰套方法係將就，但將就咗咁耐，你要我轉，第一下要答到我「點解要煩多一次」。` }) });
+        cat.quick.forEach(d => Q({ ...d, asker: d.asker || cat.asker,
+            react: d.react || ((v) => ({ role: d.asker || cat.asker, text: `你揀咗「${v}」— 呢格唔係填表，報告嗰陣我會攞返出嚟對：你之後講嘅數同做法，要同呢格對得返先算數。` })) }));
+        Q({ key: 'sold', asker: 'marketing', q: '有冇真係賣過／試過俾真客？', type: 'yn',
+            react: (v) => v === '有' ? { role: 'marketing', text: '賣過就好 — 我唔怕產品差，我最怕冇人試過俾錢。有真交易，我先有嘢可以放大。' } : { role: 'marketing', text: '未賣過，咁我哋講嘅渠道全部都係假設 — 唔緊要，但第一步要點驗，報告嗰度會寫到好實，唔會俾你用廣告去撞運。' } });
+        Q({ key: 'sold_n', asker: 'marketing', q: '大概賣出過幾多？', type: 'chips', opts: ['得幾件／幾個客', '10–50', '50–200', '200 以上'], when: () => MT.answers.sold === '有',
+            react: (v) => ({ role: 'marketing', text: `「${v}」— 呢個量俾我判斷到：你而家係靠人脈單定已經有少少自然流，兩個世界嚟，攞客嗰格會分開計。` }) });
+        DATA('marketing', () => 'Carta 2025 數字：新成立嘅初創入面，36% 係一個人開嘅 — 2019 年嗰陣得 23.7%。一個人開公司，而家係常態，唔係異類。');
+        if (MT.cat === 'saas') DATA('marketing', () => 'InvestHK 2025 調查：香港初創企業有 5,221 間，按年升 11%。');
+        SUM(1, '小結論 1 · 快判', (a) => `初步方向：盤嘢喺「${ansText('stage')}」階段，目標客指向「${ansText('target')}」。方向唔係冇得傾，但最想知多啲嘅兩格係：(1) 啲數企唔企得住；(2) 啲客實際喺邊度嚟。下一 round 我哋傾錢。`);
+
+        /* ---------- Round 2（v8 編配：Finance 啲題拆開夾住問） ---------- */
+        S.push({ t: 'round', n: 2, title: '錢同出面個世界' });
+        C('finance', () => '到我。市場幾大我冇興趣，我只問一件事：邊個，喺邊一刻，俾幾多錢？啲數逐格嚟。');
+        Q({ key: 'price', asker: 'finance', q: '你預計賣幾錢？（一個客／一件）', type: 'chips', opts: ['<$100', '$100–$500', '$500–$2,000', '$2,000–$10,000', '>$10,000', '未諗'],
+            react: (v) => ({ role: 'finance', text: `「${v}」呢個價，我會計落去：用扣晒平台抽成、退款之後嘅真實貢獻毛利計，唔用牌面毛利呃自己。` }) });
+        Q({ key: 'costs', asker: 'finance', q: '成本主要由咩構成？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['貨成本', '租金', '人手', '平台抽成', '廣告', '工具／訂閱'],
+            react: (v) => ({ role: 'finance', text: `成本構成：${v}。我提你一樣 — 你列嗰啲入面，最易失控嗰格通常唔係最大嗰格，係冇上限嗰格；報告會逐格對。` }) });
+        Q({ key: 'channel', asker: 'marketing', q: '啲客邊度嚟？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['已有名單／群組', 'IG／社交平台流量', '朋友轉介', '落廣告', '完全未有'],
+            react: (v) => ({ role: 'marketing', text: `渠道：${v}。我唔會俾「投廣告啦」呢種答案 — 報告嗰度我要交到前 10 單逐單喺邊度嚟，交唔出即係呢格未諗過。` }) });
+        C('competitor', () => '我講我嗰邊點睇你：你花錢教育市場嗰陣，我唔會瞓覺。你最賺錢嗰格如果我順手加得入，你啲客我現成搶得走。');
+        Q({ key: 'workaround', asker: 'competitor', q: '你啲客而家用咩頂住？老實答。（可多選）', type: 'chips', multi: 9, opts: ['Excel／表格', '人手 WhatsApp／電話', '用緊其他工具', '咩都冇・硬食'], supp: true,
+            react: (v) => ({ role: 'competitor', text: `「${v}」？咁即係佢哋嘅轉換成本低到冇 — 我免費送埋嗰格，你仲剩啲咩？我唔係嚇你，我係講我真係會咁做。` }) });
+        Q({ key: 'income', asker: 'finance', q: '而家每月收入／你預計要幾多先夠皮？', type: 'chips', opts: ['未有收入', '每月 <$1 萬', '每月 $1–5 萬', '每月 $50,000–$200,000', '每月 >$200,000'],
+            react: (v) => ({ role: 'finance', text: `收入嗰格「${v}」— 回本嗰格我會俾埋月份你，唔會俾「好快回本」呢種冇數嘅答案。` }) });
+        Q({ key: 'capital', asker: 'finance', q: '成盤嘢預計要動用幾多資金？', type: 'chips', opts: ['<10 萬', '10–50 萬', '50–100 萬', '100–500 萬', '500 萬以上'],
+            react: (v) => ({ role: 'finance', text: `資金規模「${v}」— 呢格會定成盤嘢嘅分級，規模唔同，死法都唔同，唔好用細盤嘅膽去做大盤嘅決定。` }) });
+        Q({ key: 'fundsrc', asker: 'pm', q: '我代 Finance 問埋呢格：嚿錢點嚟？（可多選）', type: 'chips', multi: 9, opts: ['自己儲蓄', '借貸', '搵投資者', '未諗'],
+            react: (v) => v === '未諗' ? { role: 'pm', text: '未諗 — 咁我當你暫時係零，一蚊都未有着落咁計落去，唔好怪報告寫得實。' } : { role: 'pm', text: `資金來源「${v}」，記低。來源唔同，還款壓力同時間窗完全唔同，主席嗰格會睇住呢樣嚟排次序。` } });
+        DATA('finance', () => (MT.cat === 'estore' || MT.cat === 'shop')
+          ? 'Triple Whale 2025 數字：Meta 廣告 CPM 平均 US$14.19，按年升咗兩成 — 靠買流量嘅模型，條數要計得好清楚。'
+          : 'WordStream 2025 基準：Facebook 廣告攞一個 lead 嘅成本中位數係 US$27.66 — 你個客單價，cover 唔 cover 到呢個數先？');
+        C('finance', () => '我企硬：價要企得住先有得傾，寧願貴啲、量少啲，每單都要真賺。');
+        C('marketing', () => '我企另一邊：冇量就冇數據，冇數據你連邊格錯都唔知 — 平啲走量，先買到學習返嚟。');
+        Q({ key: 'tradeoff', asker: 'pm', q: '兩邊都講咗，你企邊邊？', type: 'spectrum', opts: ['賣貴啲・量少啲', '偏向貴', '中間', '偏向平', '平啲・走量'], ends: ['賣貴啲・量少啲', '平啲・走量'],
+            react: (v) => ({ role: 'pm', text: `你企「${v}」。記住，呢個唔係喜好問題 — 報告交鋒嗰格會用你呢個答案做正反兩方嘅料。` }) });
+        Q({ key: 'fear', asker: 'devil', q: '你自己最驚邊樣出事？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['冇客', '俾人抄', '資金燒晒', '平台封號／政策變', '自己冇時間'], supp: true,
+            react: (v) => ({ role: 'devil', text: `你驚「${v}」。有意思 — 你驚嗰格，同我搵到嘅死法係咪同一格，報告會兩邊都出，唔會就咁放過。` }) });
+        Q({ key: 'leastconf', asker: 'devil', q: '成盤嘢入面，你自己最冇信心係邊格？', type: 'chips', opts: ['需求係咪真', '邊個俾錢', '免費替代', '一人做唔做到', '技術起唔起得嚟', '點樣攞客', '幾時回本'],
+            react: (v) => ({ role: 'devil', text: `你指咗「${v}」。我嘅反對會指名打核心假設，同附一個可證偽條件 — 如果嗰個證據出現咗，我收聲轉軚；未出現之前，唔好同我講「應該冇事」。` }) });
+        SUM(2, '小結論 2 · 錢嗰度', (a) => `錢嗰度：定價「${ansText('price')}」、資金「${ansText('capital')}」（${ansText('fundsrc')}）。企唔企得住要睇貢獻毛利同第一單 CAC 邊個大 — 呢度係成場最大爭議位：你企咗「${ansText('tradeoff')}」，但渠道嗰格（${ansText('channel')}）未證明到嗰個量嚟唔嚟到。最後一 round，傾你個人頂唔頂得住，同點驗證。`);
+
+        /* ---------- Round 3（v8 編配） ---------- */
+        S.push({ t: 'round', n: 3, title: '人同點驗證' });
+        C('design', () => '我唔講品牌大道理，我只計兩樣：你每日要親手做幾多分鐘、同個客喺第幾步會走。');
+        Q({ key: 'time', asker: 'design', q: '你每日／每週放得幾多時間落去？', type: 'chips', opts: ['每日 <1 小時', '每日 1–3 小時', '每日 3 小時以上', '每週幾日・唔係每日'],
+            react: (v) => ({ role: 'design', text: `時間「${v}」記低。我會計返你每日固定操作分鐘數 — 超過你俾嘅時間，個設計就係錯，唔係你唔夠勤力。` }) });
+        Q({ key: 'ops', asker: 'design', q: '日常操作，你想去到邊個位？', type: 'spectrum', opts: ['全自動', '多數自動', '一半一半', '多數人手', '全人手'], ends: ['全自動', '全人手'],
+            react: (v) => ({ role: 'design', text: `「${v}」。人手唔係問題，冇計過分鐘先係問題 — 你揀嗰格，我會逐個步驟同你對一次數。` }) });
+        (cat.r3 || []).forEach(d => Q({ ...d, react: d.react || ((v) => ({ role: d.asker, text: `你揀咗「${v}」— 呢格會同你頭先俾嘅時間對照：講得出做唔做得晒，先算真答案。` })) }));
+        Q({ key: 'team', asker: 'pm', q: '而家係你一個人做，定有團隊？', type: 'chips', opts: ['得我一個', '有拍檔', '有小團隊', '外判為主'],
+            react: (v) => ({ role: 'pm', text: `編制「${v}」— 一個人定十個人都死得，分別係邊啲位冇人補位；冇人補嗰啲位，先係我下條問題要問嘅。` }) });
+        Q({ key: 'backup', asker: 'design', q: '接住時間嗰格問：如果你停一個月，盤嘢有冇人接得住？', type: 'yn',
+            react: (v) => v === '有' ? { role: 'design', text: '有人接得住，呢格過關 — 唔係個個一人盤都有呢個福氣。' } : { role: 'design', text: '冇人接 — 咁你每日嗰幾粒鐘就係成盤嘢嘅命脈，你病一日，佢停一日；報告會照直寫，唔會美化。' } });
+        Q({ key: 'personal', asker: 'pm', q: '（語氣放輕，獨立一格）有冇邊啲個人情況，會影響你做唔做得落去？（可多選）唔想講可以即刻跳，冇人會追問。', type: 'chips', multi: 9, opts: ['正職佔時間', '要照顧屋企', '健康因素', '冇咩影響'], skippable: true, noReact: true });
+        Q({ key: 'assets', asker: 'product', q: '你手上有咩現成嘅嘢？（可多選，揀完㩒掣）', type: 'chips', multi: 9, opts: ['現成客群／名單', '相關技能', '人脈', '流量帳號', '舖位／器材', '冇咩現成'], supp: true,
+            react: (v) => ({ role: 'product', text: `資產：${v}。呢啲係你唔使錢買嘅起點 — 報告重組嗰格會用返嚟睇你點樣唔使由零開始。` }) });
+        DATA('pm', () => '美國勞工統計局 BLS 數字（至 2025 年 3 月）：新公司 5 年存活率得 51.4% — 一半捱唔過 5 年，所以第一步驗證要平，唔好一嚟就大注。');
+        Q({ key: 'vbudget', asker: 'finance', q: '返到錢嗰格收尾：你肯攞幾多錢出嚟，試第一步？', type: 'chips', opts: ['$0・零成本試', '<$5 千', '$5 千–$2 萬', '$2–10 萬', '>$10 萬'],
+            react: (v) => ({ role: 'finance', text: `驗證預算「${v}」— 呢個就係成本上限。任何「再驗證下先」都要喺呢個數入面完，超咗就唔係驗證，係燒錢。` }) });
+        Q({ key: 'vtime', asker: 'pm', q: '你俾幾多時間自己去驗？', type: 'chips', opts: ['2 星期內', '1 個月', '2–3 個月', '半年'],
+            react: (v) => ({ role: 'pm', text: `時間窗「${v}」。到時未出到證據，就照 Kill Criteria 收 — 唔好俾「差少少」拖多三個月，嗰種拖法我見得太多。` }) });
+        S.push({ t: 'confirm' });
+        SUM(3, '小結論 3 · 人同驗證', (a) => `人嗰格：${ansText('team')}、每日時間「${ansText('time')}」、後備「${ansText('backup')}」。驗證嗰格你俾咗界：${ansText('vbudget')}／${ansText('vtime')}。料齊 — 出報告。`);
+        S.push({ t: 'end' });
+        return S;
+      }
+
+      /* ---------- engine v8：自動跟落 + 輸入中拍子 + lead-in ---------- */
+
+
+    const MT = { active: false, code: '', cat: 'saas', pendingCat: 'saas', idea: '', depth: 'DETAILED ANALYSIS', answers: {}, script: [], idx: 0, confirmReturn: null, follow: true, gateDone: false, done: false, _skipOnce: false };
+    const ansText = (key) => { const v = MT.answers[key]; if (v === undefined || v === null || v === '') return '未提供'; return Array.isArray(v) ? v.join('、') : String(v); };
+
+    /* ---------- §5A identity / quota ---------- */
+    const getIdentity = () => { try { return JSON.parse(localStorage.getItem('br-identity') || 'null'); } catch (e) { return null; } };
+    const setIdentity = (type, value) => { try { localStorage.setItem('br-identity', JSON.stringify({ type, value, at: Date.now() })); } catch (e) {} };
+    const paidBypass = () => { try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('rpt-')) { const v = JSON.parse(localStorage.getItem(k) || '{}'); if (v.full) return true; } } } catch (e) {} return false; };
+    const quotaInfo = () => { const idn = getIdentity(); if (!idn) return { count: 0, limit: 3, blocked: false }; let q = {}; try { q = JSON.parse(localStorage.getItem('br-quota') || '{}'); } catch (e) {} const ym = new Date().toISOString().slice(0, 7); const e = q[idn.value]; const count = (e && e.ym === ym) ? e.count : 0; return { count, limit: 3, blocked: count >= 3 && !paidBypass() }; };
+    const quotaBump = () => { const idn = getIdentity(); if (!idn) return; let q = {}; try { q = JSON.parse(localStorage.getItem('br-quota') || '{}'); } catch (e) {} const ym = new Date().toISOString().slice(0, 7); const e = q[idn.value]; q[idn.value] = { ym, count: ((e && e.ym === ym) ? e.count : 0) + 1 }; try { localStorage.setItem('br-quota', JSON.stringify(q)); } catch (e) {} };
+
+    function saveMeeting() { if (!MT.code) return; try { localStorage.setItem('mtg-' + MT.code, JSON.stringify({ cat: MT.cat, idea: MT.idea, answers: MT.answers, idx: MT.idx, roles: state.selectedAgents, depth: MT.depth, done: MT.done })); } catch (e) {} }
+
+    /* ---------- stream helpers ---------- */
+    const streamEl = () => $('debateFeed');
+    const dockEl = () => $('meetingDock');
+    function scrollToLatest() { if (!MT.follow) { $('toLatestBtn').style.display = 'block'; return; } const f = streamEl(); f.scrollTop = f.scrollHeight; }
+    function wait(ms) { return new Promise(res => { let acc = 0; const iv = setInterval(() => { if (MT._skipOnce) { MT._skipOnce = false; clearInterval(iv); res(); return; } if (!state.isPaused) acc += 50 * (state.speed || 1); if (acc >= ms) { clearInterval(iv); res(); } }, 50); }); }
+    function showTyping(v9role) { const a = getAgent((EXECMAP[v9role] || EXECMAP.pm).exec); const tRow = $('typingRow'); tRow.classList.add('show'); $('typingBadge').textContent = a.id; $('typingBadge').style.setProperty('--agent-color', a.color); $('typingBadge').style.setProperty('--agent-tint', a.tint); $('typingBadge').style.setProperty('--agent-border', a.border); $('typingText').textContent = 'is composing a response...'; state.activeSpeaker = a.id; renderNetworkStrip(); }
+    function hideTyping() { $('typingRow').classList.remove('show'); }
+    function addComment(v9role, text) { const m = EXECMAP[v9role] || EXECMAP.pm; appendDebateMessage({ from: m.exec, to: null, stance: m.sub, text }); scrollToLatest(); }
+    function addAnswerBubble(text) { appendDebateMessage({ from: 'YOU', to: null, stance: '你的答案', text }, true); scrollToLatest(); }
+    function addCard(cls, inner) { const d = document.createElement('div'); d.className = 'msg-card ' + cls; d.innerHTML = inner; streamEl().appendChild(d); scrollToLatest(); return d; }
+    function addSummary(step) { addCard('summary-card', `<div class="msg-meta"><div class="msg-speakers mono"><span style="color:#059669">✓ ${step.title}</span></div><span class="msg-stance mono">ROUND ${step.n} SUMMARY</span></div><div class="msg-text">${typeof step.text === 'function' ? step.text(MT.answers) : step.text}</div>`); }
+    function addDataCard(v9role, text) { const m = EXECMAP[v9role] || EXECMAP.pm; addCard('data-card', `<div class="msg-meta"><div class="msg-speakers mono"><span style="color:${m.color}">${m.exec}</span></div><span class="msg-stance mono">📊 數據位</span></div><div class="msg-text">${text}</div>`); }
+    function setProgress() { state.progress = Math.min(88, Math.round(MT.idx / Math.max(1, MT.script.length) * 88)); $('progressFill').style.width = state.progress + '%'; $('progressPct').textContent = state.progress + '%'; }
+
+    /* ---------- §5A gate (after Round 1 summary) ---------- */
+    function renderGate() {
+      return new Promise(resolve => {
+        const dock = dockEl();
+        let mode = 'wa';
+        let otp = '';
+        dock.innerHTML = `<div class="msg-card gate-card" style="margin:0;">
+          <div class="msg-meta"><div class="msg-speakers mono"><span style="color:#D97706">🔐 身份驗證 — 繼續開會／開免費報告</span></div><span class="msg-stance mono">§5A GATE</span></div>
+          <div class="msg-text">試玩段到呢度（Round 1 + 小結論 1 唔使驗證）。想繼續完整開會同開免費報告，先驗證身份 — 驗證咗嘅號碼／Email 就係你嘅額度同攞返報告嘅身份，唔另設密碼。已驗證身份每月 3 次完整開會（付費 code 開完整版唔受月額度影響）。</div>
+          <div class="q-opts" role="tablist">
+            <button type="button" class="q-opt picked" id="gateTabWa">WhatsApp 收 OTP（主路）</button>
+            <button type="button" class="q-opt" id="gateTabEm">Email 驗證（副路）</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+            <input id="gateContact" type="text" placeholder="WhatsApp 號碼（例：91234567）" style="flex:1;min-width:200px;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:14px;">
+            <button type="button" class="q-done-btn" id="gateSend" style="margin-top:0;">發送驗證碼</button>
+          </div>
+          <div id="gateOtpZone" style="display:none;margin-top:12px;">
+            <div style="font-size:13px;color:var(--ink-muted);" id="gateOtpNote"></div>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+              <input id="gateOtp" type="text" placeholder="輸入 6 位 OTP" maxlength="6" style="flex:1;min-width:140px;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:14px;letter-spacing:3px;">
+              <button type="button" class="q-done-btn" id="gateVerify" style="margin-top:0;">確認驗證 → 繼續開會</button>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-subtle);margin-top:10px;">OTP = 驗身份嘅碼；同報告嘅「付費 code」（開完整版）係兩樣嘢，唔好撈亂。</div>
+        </div>`;
+        scrollToLatest();
+        const tabWa = dock.querySelector('#gateTabWa'), tabEm = dock.querySelector('#gateTabEm'), contact = dock.querySelector('#gateContact');
+        tabWa.addEventListener('click', () => { mode = 'wa'; tabWa.classList.add('picked'); tabEm.classList.remove('picked'); contact.placeholder = 'WhatsApp 號碼（例：91234567）'; });
+        tabEm.addEventListener('click', () => { mode = 'email'; tabEm.classList.add('picked'); tabWa.classList.remove('picked'); contact.placeholder = 'Email（例：you@company.com）'; });
+        dock.querySelector('#gateSend').addEventListener('click', () => {
+          const v = contact.value.trim();
+          if (!v) { showToast('入返 WhatsApp 號碼或者 Email 先發到驗證碼。'); return; }
+          otp = String(Math.floor(100000 + Math.random() * 900000));
+          dock.querySelector('#gateOtpZone').style.display = 'block';
+          dock.querySelector('#gateOtpNote').textContent = `示例流程：正式版會經 ${mode === 'wa' ? 'WhatsApp' : 'Email'} 發 6 位 OTP 俾 ${v}。呢度示例碼係：${otp}（入返落下面就過）`;
+          scrollToLatest();
+        });
+        dock.querySelector('#gateVerify').addEventListener('click', () => {
+          const v = dock.querySelector('#gateOtp').value.trim();
+          if (!otp || v !== otp) { showToast('OTP 唔啱 — 睇返上面示例碼再入。'); return; }
+          setIdentity(mode, contact.value.trim());
+          MT.gateDone = true;
+          dock.innerHTML = '';
+          addCard('summary-card', `<div class="msg-text">✓ 身份已驗證（${mode === 'wa' ? 'WhatsApp' : 'Email'}：${contact.value.trim()}）— 繼續開會。報告編號 <strong>${MT.code}</strong> 就係你攞返報告嘅身份。</div>`);
+          resolve();
+        });
+      });
+    }
+
+    /* ---------- meeting player (ported from v9, adapted) ---------- */
+    async function playSteps(instant) {
+      const dock = dockEl();
+      while (MT.idx < MT.script.length) {
+        const step = MT.script[MT.idx];
+        if (step.t === 'round') {
+          addCard('', `<div class="msg-text" style="text-align:center;font-weight:800;color:#4F46E5;">— ROUND ${step.n} · ${step.title} —</div>`);
+          $('hubPhase').textContent = 'ROUND ' + step.n;
+          MT.idx += 1; saveMeeting(); setProgress();
+          continue;
+        }
+        if (step.t === 'c') {
+          if (sel(step.role) || step.role === 'pm') {
+            const text = typeof step.text === 'function' ? step.text(MT.answers) : step.text;
+            if (!instant) { showTyping(step.role); await wait(620); hideTyping(); }
+            if (step.data) addDataCard(step.role, text); else addComment(step.role, text);
+            MT.idx += 1; saveMeeting(); setProgress();
+            if (!instant) await wait(420);
+          } else { MT.idx += 1; saveMeeting(); }
+          continue;
+        }
+        if (step.t === 's') {
+          addSummary(step); MT.idx += 1; saveMeeting(); setProgress();
+          if (step.n === 1 && !MT.gateDone && !getIdentity()) { await renderGate(); }
+          if (!instant) await wait(650);
+          continue;
+        }
+        if (step.t === 'q') {
+          if (step.def.when && !step.def.when()) { MT.idx += 1; saveMeeting(); continue; }
+          if (!instant) { showTyping(step.def.asker); await wait(500); hideTyping(); }
+          renderQuestion(step.def);
+          return;
+        }
+        if (step.t === 'confirm') { renderConfirm(); return; }
+        if (step.t === 'end') { renderEnd(); return; }
+        MT.idx += 1;
+      }
+    }
+
+    function renderQuestion(def) {
+      const asker = roleById(askerOrChair(def.asker));
+      const dock = dockEl();
+      const picked = new Set();
+      let html = `<div class="msg-card q-card" style="margin:0;">
+        <div class="msg-meta"><div class="msg-speakers mono"><span style="color:${asker.color}">${asker.badge}</span></div><span class="msg-stance mono">${asker.name} 問你</span></div>
+        <div class="msg-text" style="font-weight:700;">${def.q}</div>`;
+      if (def.type === 'yn') {
+        html += `<div class="q-opts"><button type="button" class="q-opt" data-v="有">有</button><button type="button" class="q-opt" data-v="冇">冇</button></div>`;
+      } else if (def.type === 'scale') {
+        html += `<div class="q-scale">${[1,2,3,4,5].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-subtle);margin-top:4px;"><span>${def.ends[0]}</span><span>${def.ends[1]}</span></div>`;
+      } else if (def.type === 'spectrum') {
+        html += `<div class="q-opts">${def.opts.map(o => `<button type="button" class="q-opt" data-v="${o}">${o}</button>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-subtle);margin-top:4px;"><span>${def.ends[0]}</span><span>${def.ends[1]}</span></div>`;
+      } else {
+        html += `<div class="q-opts">${def.opts.map(o => `<button type="button" class="q-opt" data-v="${o}">${o}</button>`).join('')}</div>`;
+      }
+      if (def.supp) html += `<input class="q-supp" type="text" placeholder="補充一句（可選）" style="width:100%;margin-top:10px;padding:9px 12px;border:1.5px solid #E2E8F0;border-radius:10px;font-size:13.5px;">`;
+      html += `<div style="display:flex;gap:10px;align-items:center;margin-top:6px;">`;
+      if (def.multi) html += `<button type="button" class="q-done-btn q-confirm" disabled style="opacity:0.45;">揀完 →</button>`;
+      if (def.key === 'personal') html += `<button type="button" class="q-opt" data-act="skip">唔想講 — 跳過呢題</button>`;
+      else if (def.skippable !== false) html += `<button type="button" class="q-opt" data-act="skip">跳過</button>`;
+      html += `</div></div>`;
+      dock.innerHTML = html;
+      scrollToLatest();
+      const suppVal = () => { const s = dock.querySelector('.q-supp'); return s && s.value.trim() ? s.value.trim() : ''; };
+      const finish = (val) => {
+        const supp = suppVal();
+        const finalVal = supp ? (Array.isArray(val) ? [...val, supp] : `${val}（補充：${supp}）`) : val;
+        MT.answers[def.key] = finalVal;
+        addAnswerBubble(Array.isArray(finalVal) ? finalVal.join('、') : String(finalVal));
+        dock.innerHTML = '';
+        afterAnswer(def);
+      };
+      dock.querySelectorAll('[data-v]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.v;
+          if (def.multi) {
+            if (picked.has(v)) { picked.delete(v); btn.classList.remove('picked'); }
+            else { if (picked.size >= def.multi) { showToast(`最多揀 ${def.multi} 個`); return; } picked.add(v); btn.classList.add('picked'); }
+            const c = dock.querySelector('.q-confirm');
+            c.disabled = picked.size === 0; c.style.opacity = picked.size === 0 ? 0.45 : 1;
+          } else if (def.type === 'scale') { finish(Number(v)); }
+          else { finish(v); }
+        });
+      });
+      const confirmBtn = dock.querySelector('.q-confirm');
+      if (confirmBtn) confirmBtn.addEventListener('click', () => finish([...picked]));
+      const skipBtn = dock.querySelector('[data-act="skip"]');
+      if (skipBtn) skipBtn.addEventListener('click', () => {
+        MT.answers[def.key] = '未提供';
+        addAnswerBubble(def.key === 'personal' ? '唔想講（跳過）' : '（跳過）');
+        dock.innerHTML = '';
+        afterAnswer(def, true);
+      });
+    }
+
+    async function afterAnswer(def, skipped) {
+      const cont = () => {
+        if (MT.confirmReturn !== null && MT.confirmReturn !== undefined) { MT.idx = MT.confirmReturn; MT.confirmReturn = null; saveMeeting(); playSteps(false); return; }
+        MT.idx += 1; saveMeeting(); playSteps(false);
+      };
+      if (!skipped && def.react) {
+        const r = def.react(MT.answers[def.key]);
+        if (r && (sel(r.role) || r.role === 'pm')) {
+          await wait(350);
+          showTyping(r.role); await wait(560); hideTyping();
+          addComment(r.role, r.text);
+          await wait(900);
+          cont(); return;
+        }
+      }
+      await wait(280); cont();
+    }
+
+    function renderConfirm() {
+      const dock = dockEl();
+      const rows = [
+        ['做到邊步', ansText('stage'), 'stage'],
+        ['目標客', ansText('target'), 'target'],
+        ['定價', ansText('price'), 'price'],
+        ['驗證界線', `${ansText('vbudget')}／${ansText('vtime')}`, 'vbudget']
+      ];
+      dock.innerHTML = `<div class="msg-card q-card" style="margin:0;">
+        <div class="msg-meta"><div class="msg-speakers mono"><span style="color:#7C3AED">CSO</span></div><span class="msg-stance mono">CSO 主席 · 確認題</span></div>
+        <div class="msg-text" style="font-weight:700;">出報告之前，我將你幾個關鍵答案組返句，你確認一次：</div>
+        <div style="display:grid;gap:6px;font-size:13.5px;margin:8px 0;">${rows.map(r => `<div>・<strong>${r[0]}</strong>：${r[1]}</div>`).join('')}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="q-done-btn" id="confirmYes" style="margin-top:0;">啱，照呢啲出報告 →</button>
+          ${rows.map(r => `<button type="button" class="q-opt" data-redo="${r[2]}">改「${r[0]}」</button>`).join('')}
+        </div></div>`;
+      scrollToLatest();
+      dock.querySelector('#confirmYes').addEventListener('click', () => {
+        addAnswerBubble('確認：啱，照呢啲出報告');
+        dock.innerHTML = '';
+        MT.idx += 1; saveMeeting(); playSteps(false);
+      });
+      dock.querySelectorAll('[data-redo]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.redo;
+          const qi = MT.script.findIndex(s => s.t === 'q' && s.def.key === key);
+          if (qi < 0) return;
+          MT.confirmReturn = MT.idx;
+          MT.idx = qi;
+          dock.innerHTML = '';
+          playSteps(false);
+        });
+      });
+    }
+
+    function renderEnd() {
+      MT.done = true; saveMeeting(); quotaBump();
+      dockEl().innerHTML = '';
+      addCard('summary-card', `<div class="msg-text" style="text-align:center;"><strong>傾完。</strong><br><span style="font-size:13px;">三個 round 嘅小結論出齊，答案確認咗 — 董事會而家正式開評。</span></div>`);
+      setTimeout(runReview, 1300);
+    }
+
+    /* ---------- review (ported from v9) ---------- */
+    const REVIEW_STEPS = [
+      { role: 'pm', label: '前置 Gate', log: 'CSO 主席：前置 Gate 已開 — 合規／安全／平台風險逐格列明，過唔到嗰啲唔使傾落去' },
+      { role: 'product', label: '需求真實度・技術難度', log: 'CPO 交咗：需求真實度 + 技術難度（建造嗰半），workaround 同零成本替代拆齊' },
+      { role: 'finance', label: '邊個俾錢・回本速度', log: 'CFO 交咗單位經濟：扣減後貢獻毛利、首單 CAC 回收月數' },
+      { role: 'design', label: '一人可行性', log: 'COO 交咗一人可行性：創辦人每日固定操作分鐘 + 最易流失嗰一步' },
+      { role: 'marketing', label: '獲客難度', log: 'CMO 交咗獲客：前 10 單非付費來源逐單列明' },
+      { role: 'competitor', label: '免費替代威脅', log: 'CSO（對手視角）交咗：免費替代威脅同現有渠道截流位' },
+      { role: 'devil', label: '最強反對（交鋒）', log: 'RISK 魔鬼代言人交咗最強反對：指名核心假設 + 可證偽條件 + 收聲條件' },
+      { role: 'pm', label: '合成總判', log: 'CSO 主席合成完：總分、判語同驗證第一步出爐' }
+    ];
+    async function runReview() {
+      const steps = REVIEW_STEPS.filter(s => s.role === 'pm' || sel(s.role));
+      $('hubPhase').textContent = 'REVIEW';
+      for (let i = 0; i < steps.length; i++) {
+        const s = steps[i]; const r = roleById(s.role);
+        const row = addCard('', `<div class="msg-text"><span class="rv-dot" style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #4F46E5;vertical-align:-2px;margin-right:8px;"></span><strong style="color:${r.color};">${r.name}</strong> — ${s.label}（評核中…）</div>`);
+        $('hubRoute').textContent = `${r.badge} 評核中`;
+        await wait(1150);
+        row.querySelector('.rv-dot').outerHTML = '<span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#10B981;vertical-align:-2px;margin-right:8px;"></span>';
+        row.querySelector('.msg-text').innerHTML = `<strong style="color:${r.color};">${r.name}</strong> — ${s.label}<br><span style="font-size:13px;">✓ ${s.log}</span>`;
+        appendLog(s.log, r.color);
+        state.progress = 88 + Math.round((i + 1) / steps.length * 12);
+        $('progressFill').style.width = state.progress + '%';
+        $('progressPct').textContent = state.progress + '%';
+        scrollToLatest();
+      }
+      completeSession();
+      $('consensusGrid').innerHTML = `
+        <div class="consensus-item"><strong>1. Recommended Decision</strong>Pivot or Test — 先用零成本方法驗證「肯唔肯預付」，先好寫 code。痛點真、肯俾錢嗰班客存在，但免費替代多。</div>
+        <div class="consensus-item"><strong>2. Key Risk Guardrails</strong>最強死穴：續費斷崖 vs CAC 第 4 個月回本 — 號一封，現金流即時歸零（單點故障），驗證第一週就要實測。</div>
+        <div class="consensus-item"><strong>3. Immediate Next Step</strong>照報告第 7 節 30 日驗證方案行：三張實驗卡、總預算上限 HK$1,500／21 日／Kill Criteria 寫死。</div>`;
+      const card = $('consensusCard');
+      if (!$('openReportBtn')) {
+        const b = document.createElement('button');
+        b.id = 'openReportBtn'; b.className = 'ctrl-btn primary'; b.textContent = '查看完整報告 →'; b.style.marginTop = '12px';
+        b.addEventListener('click', () => openReport(MT.code));
+        card.appendChild(b);
+      }
+      $('navReportBtn').style.display = '';
+      fillAnswerSummary();
+      applyReportState();
+      showToast('評審完成 — 報告備好，㩒「查看完整報告」入去。');
+    }
+
+    /* ---------- session start / resume ---------- */
+    function startMeeting(resume) {
+      if (!resume) {
+        MT.cat = MT.pendingCat || 'saas';
+        MT.idea = ($('questionTextarea').value || '').trim() || '為香港小型零售店做 WhatsApp 預約與售後跟進 SaaS，月費 $299';
+        MT.answers = {}; MT.idx = 0; MT.done = false; MT.gateDone = !!getIdentity();
+        MT.code = 'BR-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        const dc = document.querySelector('#depthGrid .select-card.active');
+        MT.depth = dc ? dc.dataset.depth : 'DETAILED ANALYSIS';
+      }
+      MT.script = buildScript();
+      MT.active = true;
+      state.meetingMode = true;
+      state.isPaused = false; state.isComplete = false;
+      state.progress = 3; state.packetsCount = 0; state.elapsedSec = 0; state.turnIndex = 0; state.clockAccum = 0; state.turnAccum = 0; state.packets = [];
+      $('arenaQuestion').textContent = MT.idea;
+      $('debateFeed').innerHTML = ''; $('logsFeed').innerHTML = ''; dockEl().innerHTML = '';
+      $('consensusCard').classList.remove('show');
+      $('centerHub').classList.remove('consensus');
+      $('playPauseBtn').textContent = 'Pause';
+      $('progressFill').style.width = '3%'; $('progressPct').textContent = '3%';
+      $('kpiPackets').textContent = '0';
+      $('clockLabel').textContent = '00:00';
+      initFlyingBots(); spawnAmbientOrbs();
+      appendLog(`Boardroom activated — 報告編號 ${MT.code}（深度：${MT.depth}）`, '#059669');
+      addCard('', `<div class="msg-text" style="text-align:center;">今次會議編號 <strong>${MT.code}</strong> — 中途走咗，返 Ask 頁入返編號就續到會；出完報告，編號就係你攞返報告嘅身份。</div>`);
+      switchView('control');
+      if (resume && MT.idx > 0) {
+        const target = MT.idx; const savedAnswers = { ...MT.answers }; MT.idx = 0;
+        while (MT.idx < target) {
+          const step = MT.script[MT.idx];
+          if (step.t === 'c') { if (sel(step.role) || step.role === 'pm') { const tx = typeof step.text === 'function' ? step.text(savedAnswers) : step.text; if (step.data) addDataCard(step.role, tx); else addComment(step.role, tx); } MT.idx += 1; }
+          else if (step.t === 's') { addSummary(step); MT.idx += 1; }
+          else if (step.t === 'q') { if (!(step.def.when && !step.def.when()) && savedAnswers[step.def.key] !== undefined) addAnswerBubble(Array.isArray(savedAnswers[step.def.key]) ? savedAnswers[step.def.key].join('、') : String(savedAnswers[step.def.key])); MT.idx += 1; }
+          else MT.idx += 1;
+        }
+        MT.answers = savedAnswers;
+        setProgress();
+        playSteps(false);
+      } else {
+        saveMeeting();
+        playSteps(false);
+      }
+    }
+
+    window.__v10Activate = function () {
+      if (state.selectedAgents.length === 0) { showToast('請至少揀 1 位高管開會'); return; }
+      if (!state.selectedAgents.includes('RISK')) state.selectedAgents.push('RISK');
+      const q = quotaInfo();
+      if (q.blocked) {
+        $('resumeMsg').textContent = `你嘅已驗證身份今個月完整開會額度已用滿（${q.count}/${q.limit}）— 付費 code 開完整版唔受月額度影響。`;
+        showToast('今個月完整開會額度已用滿（§5A 限次數）。');
+        switchView('ask');
+        return;
+      }
+      startMeeting(false);
+    };
+
+    /* category chips */
+    document.querySelectorAll('#catChips .cat-chip').forEach(b => b.addEventListener('click', () => {
+      MT.pendingCat = b.dataset.cat;
+      document.querySelectorAll('#catChips .cat-chip').forEach(x => x.classList.toggle('active', x === b));
+    }));
+
+    /* resume */
+    $('resumeBtn').addEventListener('click', () => {
+      const code = ($('resumeCodeInput').value || '').trim().toUpperCase();
+      const msg = $('resumeMsg');
+      if (!code) { msg.textContent = '入返會議／報告編號先。'; return; }
+      let raw = null;
+      try { raw = localStorage.getItem('mtg-' + code); } catch (e) {}
+      if (!raw) { msg.textContent = '搵唔到呢個編號（demo 存檔喺同一部機／同一個瀏覽器先攞得返）。'; return; }
+      const data = JSON.parse(raw);
+      MT.code = code; MT.cat = data.cat || 'saas'; MT.idea = data.idea || ''; MT.answers = data.answers || {}; MT.idx = data.idx || 0; MT.depth = data.depth || 'DETAILED ANALYSIS'; MT.done = !!data.done; MT.gateDone = !!getIdentity();
+      if (Array.isArray(data.roles) && data.roles.length) { state.selectedAgents = data.roles.includes('RISK') ? data.roles : [...data.roles, 'RISK']; renderAskPicker(); }
+      msg.textContent = '';
+      if (MT.done) { openReport(code); showToast(`已攞返 ${code} 嘅報告。`); return; }
+      startMeeting(true);
+    });
+
+    /* follow / fast-forward */
+    streamEl().addEventListener('scroll', () => { const f = streamEl(); MT.follow = (f.scrollHeight - f.scrollTop - f.clientHeight < 140); if (MT.follow) $('toLatestBtn').style.display = 'none'; });
+    $('toLatestBtn').addEventListener('click', () => { MT.follow = true; $('toLatestBtn').style.display = 'none'; scrollToLatest(); });
+    streamEl().addEventListener('click', () => { MT._skipOnce = true; });
+
+    /* ---------- report (ported from v9, keyed to current BR) ---------- */
+    const SAMPLE_DIMENSIONS = [
+      { name: '需求真實度', score: 78, reason: '預約與跟進痛點存在，但現成排程工具已覆蓋部分場景。', grade: '推斷' },
+      { name: '邊個俾錢', score: 72, reason: '店主有預算權，惟需明確綁定營收或慳鐘結果。', grade: '假設' },
+      { name: '免費替代威脅', score: 64, reason: '試算表＋手動回覆仍係主要免費替代。', grade: '已查證' },
+      { name: '一人可行性', score: 82, reason: '範疇可控，可用現成 API 與單頁控制台起步。', grade: '推斷' },
+      { name: '技術難度', score: 76, reason: 'Webhook 與訊息範本整合屬成熟路線。', grade: '已查證' },
+      { name: '獲客難度', score: 69, reason: '冷啟動需靠商會／熟客轉介，單靠廣告成本偏高。', grade: '假設' },
+      { name: '回本速度', score: 79, reason: '低固定成本下若首批成交 10 單可快速回本。', grade: '假設' }
+    ];
+    function renderResultDimensions() {
+      const list = $('resultDimensionsList');
+      if (!list) return;
+      list.innerHTML = SAMPLE_DIMENSIONS.map((d, i) => `
+        <div class="dim-row" style="--i:${i};">
+          <div style="font-weight:700;color:var(--ink);">${d.name}</div>
+          <div style="font-weight:700;color:#4F46E5;">${d.score} / 100</div>
+          <div style="color:var(--ink-muted);">${d.reason}</div>
+          <div style="text-align:right;"><span class="evidence-badge grade-${d.grade}">${d.grade}</span></div>
+          <div class="dim-bar"><i style="--w:${d.score}%;"></i></div>
+        </div>`).join('');
+      const total = $('resultTotalScore');
+      if (total && !total.dataset.counted) {
+        total.dataset.counted = '1';
+        const target = 74; const t0 = performance.now();
+        const stepFn = (now) => { const p = Math.min(1, (now - t0) / 950); const e = 1 - Math.pow(1 - p, 3); total.textContent = String(Math.round(target * e)); if (p < 1) requestAnimationFrame(stepFn); };
+        requestAnimationFrame(stepFn);
+      }
+    }
+    function fillAnswerSummary() {
+      const card = $('answerSummaryCard'); const list = $('answerSummaryList');
+      if (!card || !list) return;
+      const keys = [['stage', '做到邊步'], ['target', '目標客'], ['price', '定價'], ['capital', '資金規模'], ['channel', '客從邊度嚟'], ['fear', '最驚嗰樣'], ['vbudget', '驗證預算'], ['vtime', '驗證時間']];
+      const rows = keys.filter(([k]) => MT.answers[k] !== undefined).map(([k, label]) => `<div>・<strong>${label}</strong>：${ansText(k)}</div>`);
+      if (!rows.length) { card.style.display = 'none'; return; }
+      card.style.display = 'block';
+      list.innerHTML = rows.join('');
+      const titleEl = $('resultQuestionTitle');
+      if (titleEl && MT.idea) titleEl.textContent = MT.idea;
+    }
+
+    let currentBR = 'BR-K7M2';
+    const RPT_CODE = 'CRFX-K7M2';
+    function rptState() { let st = { gate: false, full: false }; try { st = Object.assign(st, JSON.parse(localStorage.getItem('rpt-' + currentBR) || '{}')); } catch (e) {} return st; }
+    function rptSave(st) { try { localStorage.setItem('rpt-' + currentBR, JSON.stringify(st)); } catch (e) {} }
+    function applyReportState() {
+      const st = rptState();
+      if (!st._init) {
+        if (MT.depth !== 'SHORT INSIGHT' && getIdentity()) st.gate = true;
+        st._init = true; rptSave(st);
+      }
+      document.querySelectorAll('.rpt-free').forEach(el => el.classList.toggle('rpt-locked', !st.gate));
+      document.querySelectorAll('.rpt-full').forEach(el => el.classList.toggle('rpt-locked', !st.full));
+      const chip = $('rptStateChip');
+      if (chip) {
+        if (st.full) { chip.className = 'tl green'; chip.innerHTML = '<i></i>而家睇緊：完整版'; }
+        else if (st.gate) { chip.className = 'tl amber'; chip.innerHTML = '<i></i>而家睇緊：免費報告'; }
+        else { chip.className = 'tl amber'; chip.innerHTML = '<i></i>而家睇緊：公開層'; }
+      }
+      const brLbl = $('rptBrLabel');
+      if (brLbl) brLbl.textContent = '報告編號 ' + currentBR;
+      const meta = $('reportMetaLine');
+      if (meta) meta.textContent = `報告編號 ${currentBR} · 深度：${MT.depth || 'DETAILED ANALYSIS'} · ${MT.idea || ''}`;
+      const gi = $('gateInput'), gb = $('gateSubmitBtn'), gm = $('gateDoneMsg');
+      if (st.gate) { if (gi) gi.style.display = 'none'; if (gb) gb.style.display = 'none'; if (gm) gm.style.display = 'block'; }
+      const fm = $('fullDoneMsg');
+      if (st.full && fm) fm.style.display = 'block';
+      renderResultDimensions();
+    }
+    function openReport(code) {
+      currentBR = code || MT.code || 'BR-K7M2';
+      $('navReportBtn').style.display = '';
+      fillAnswerSummary();
+      applyReportState();
+      switchView('report');
+    }
+    $('gateSubmitBtn').addEventListener('click', () => {
+      const v = ($('gateInput').value || '').trim();
+      if (!v) { showToast('留 Email 或 WhatsApp 其中一樣，先解鎖到免費報告。'); return; }
+      const idn = getIdentity();
+      const st = rptState();
+      if (idn) { st.gate = true; rptSave(st); applyReportState(); showToast('已用你驗證咗嘅身份解鎖免費報告 — 第 2–7 節摘要開晒。'); return; }
+      setIdentity(v.includes('@') ? 'email' : 'wa', v);
+      st.gate = true; rptSave(st); applyReportState();
+      showToast('免費報告已解鎖 — 第 2–7 節摘要開晒。（示例：正式版會先經 OTP／Email 驗證呢個聯絡）');
+    });
+    $('buyDemoBtn').addEventListener('click', () => { $('codeIssued').style.display = 'block'; showToast('示例購買完成 — 付費 code 已出，喺下面入返個 code 就開完整版。'); });
+    $('codeSubmitBtn').addEventListener('click', () => {
+      const v = ($('codeInput').value || '').trim().toUpperCase();
+      if (v !== RPT_CODE) { showToast('付費 code 唔啱 — 檢查下有冇打錯（示例 code：CRFX-K7M2）。'); return; }
+      const st = rptState(); st.full = true; st.gate = true; rptSave(st); applyReportState();
+      showToast('完整版已開啟 — 第 2–7 節全文開晒。');
+    });
+    const pdfB = $('pdfBtn');
+    if (pdfB) pdfB.addEventListener('click', () => showToast('示例流程：正式版會出埋 PDF 檔（封面／判決／假設矩陣／交鋒／驗證清單）。'));
+    document.querySelectorAll('[data-ws-jump]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.wsJump)));
+
+</script>
+</body>
+</html>

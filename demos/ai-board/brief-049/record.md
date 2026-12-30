@@ -140,3 +140,16 @@ SML 試完 v7 判「better now」逐格俾改法，照改：
 - 解鎖狀態跟 BR-K7M2 存（localStorage，demo 級）：reload 用 BR 重入，完整版狀態保留；入錯碼唔開；命名全程「免費報告／完整版」，冇 full 講法；文案全用「創業構想」
 - 自驗（CDP）：初始 6+6 層全鎖、gate 開免費層、示例購買出碼、錯碼唔開、啱碼開齊、reload 狀態保留、mobile 390 冇 overflow、7 節齊
 - 狀態：交 QA 照 report brief §QA 6 點驗（同 v8 嗰 14 點分開計）
+
+## v10（2026-12-30）— 基底掉轉：mockup 本體做底 + 定版功能 port 入（Product 總部 brief 20261230）
+- 基底 = mockup HTML 本體（Zion Drive ID 1fjzcBS9znyT-cLILZzxMeKTNjBOEsVtJ／MD5 e5356084…／84,426 B），開工前已回 Boardroom ACK「基底在手」（本地副本逐字節核實一致）；唔喺 v9 補丁、唔白紙重寫，v9 只做 port 內容參考
+- SML 混合案落地：Agent 池 = mockup 10 位；預設 panel = 定版 8 位（CSO 主席／CPO／CFO／CTO／CMO／COO／CRO／RISK）；Manual 可喺池換人；RISK（魔鬼代言人）鎖死（picker 加 🔒 LOCKED，㩒佢出 toast；Auto 唔會跌走）
+- 定版 8 席身份對應：主席→CSO／Product→CPO／Finance→CFO／Design→COO／Marketing→CMO／魔鬼→RISK／客人本人→CRO／對手本人→CSO（對手視角）；R1–R3 問題／反應／小結論／數據位定版句全數照 v9 編配 port，提問人換高管身份
+- Ask：mockup 4 段全收 + 加類別 chips（6 類，揀類別出題）+ BR 續會／攞報告入口；Depth 對層：SHORT INSIGHT = 公開層（gate 鎖）／EXECUTIVE SUMMARY = 免費報告（驗證後開）／DETAILED ANALYSIS = 完整付費報告（入 code 開）
+- Control Room：mockup arena／辯論串／Inject／Pause／速度／Re-run／Consensus 全保留；會議以問答卡入辯論串行（逐題專屬反應、每 round 小結論、數據位卡、確認題連改答）；評審進行中 = 逐位評核卡 + Logs + 真進度（會議步數驅動，唔係計時假行）；Consensus 換定版總判三格 + 「查看完整報告 →」
+- §5A 成包 port：試玩段（R1 + 小結論 1）唔使驗證；之後 gate 卡 = WhatsApp OTP（主路）／Email（副路）客自己揀、示例 OTP 行得通；驗證身份 = 額度 + 攞報告身份（唔設密碼）；每月 3 次完整開會（第 4 次擋，實測訊息出齊）、付費 code 唔受額度影響；OTP 同付費 code 文案分清
+- 報告：新 view「Report」（第 4 view，會議完成後 nav 出現）= v9 定版 7 節三層原內容 port；BR 編號跟今次會議（頁面標籤 + 解鎖存檔 + 續入）；§1 會議答案摘要用返真答案填；指數 count-up 74；解鎖跟 BR 存 localStorage
+- Agents：mockup 本體 — 目錄 + 彈窗 4 格（Mission／Lens／Best Used When／Key Questions）10 位本體自帶齊全，冇改
+- 交版對照表：v10/gap-table-v10.md — 差距全表 95 行判定逐格狀態（收咗／轉化 83、有意跌 12（全屬 v9 自加 keyframes／元素）、未掂 0；未核到 2 格照 brief 企住：modal backdrop/ESC、flying bot 點擊手感）；註：brief 計 109 格同全表實際行數（95）差 14，已喺對照表標明請 BA desk 對返計法
+- 自驗（CDP 全 flow 實跑）：26 題全答 + gate OTP 過 + 確認題 + 評審 8 步 + Consensus + 報告三層（初始 gate 開（已驗證）／full 鎖 6 → 示例購買出碼 → 入 CRFX-K7M2 開齊）；深度對層三格實測（SHORT 鎖 gate／SUMMARY 開 gate）；額度第 4 次擋；BR 續入直開報告；390px 冇 overflow；全程零 JS error
+- 狀態：交 QA 對 mockup 本體 + brief 判（LL-040 mockup diff 閘）；證據圖 shots/v10-*.png
