@@ -146,6 +146,31 @@
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
+  <!-- Mobile notice: this build is desktop/tablet only (mobile version comes later) -->
+  <div id="mobileNotice" role="alertdialog" aria-live="polite" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#fff;border-radius:12px;max-width:340px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);">
+      <div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:8px;">Desktop / Tablet only</div>
+      <p style="font-size:13px;line-height:1.55;color:#475569;margin:0 0 16px;">This version of CRFX Console is designed for desktop and tablet screens. Please reopen this page on a computer or tablet for the full experience.</p>
+      <button id="mobileNoticeBtn" style="background:#2f72f6;color:#fff;border:0;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;">Continue anyway</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('mobileNotice');
+      var mq = window.matchMedia('(max-width: 767px)');
+      function check() {
+        var dismissed = sessionStorage.getItem('crfx.mobileNoticeDismissed') === '1';
+        el.style.display = (mq.matches && !dismissed) ? 'flex' : 'none';
+      }
+      document.getElementById('mobileNoticeBtn').addEventListener('click', function () {
+        sessionStorage.setItem('crfx.mobileNoticeDismissed', '1');
+        check();
+      });
+      if (mq.addEventListener) mq.addEventListener('change', check);
+      check();
+    })();
+  </script>
+
   <!-- Scripts (classic order for file:// compatibility) -->
   <script src="data-functions.js"></script>
   <script src="app-core.js"></script>
