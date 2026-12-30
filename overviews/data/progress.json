@@ -241,8 +241,6 @@
   {
    "barCls": "red",
    "rows": [
-    "#155 G-2 — Test 號 calling payment method 嗰格維持等 SML",
-    "173 conduct 第四程 — 等 SML 再打一程（假咪已補；嗰程判埋 Mute／Record／Hang Up＋icon 兩態）",
     "153 BYOK Revoke — 等 SML 俾一條真 provider key 行一次 verify 先判得（QA 總部照名）",
     "185 autofill 真機半 — Not run，等 SML 登入嗰眼先判得（QA 前線交接照名）"
    ],
