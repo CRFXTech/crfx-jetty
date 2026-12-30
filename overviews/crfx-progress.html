@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-30 14:52 HKT</title>
+<style>
+body{font-family:'Inter','Noto Sans TC','PingFang HK','PingFang TC','Microsoft JhengHei',sans-serif;background:#f6f7f9;color:#1f2430;margin:0;padding:24px;font-size:14px;line-height:1.65}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:#6b7280;font-size:12.5px}
+h2{font-size:16px;margin:22px 0 8px;border-top:2px solid #e11d48;padding-top:12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;table-layout:fixed}
+th{font-size:13px;color:#6b7280;text-align:left;padding:8px 10px;border-bottom:2px solid #e11d48;background:#fbfbfc}
+td{padding:8px 10px;border-bottom:1px solid #eef0f3;vertical-align:top;font-size:14px}
+.pkgname{font-weight:700;font-size:14.5px}
+.pkgitems{font-size:12.5px;color:#6b7280}
+.pill{display:inline-block;min-width:44px;text-align:center;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.doing{background:#fef3c7;color:#92400e}
+.pill.wait{background:#ffe4e6;color:#9f1239}
+.pill.queue{background:#e5e7eb;color:#4b5563}
+.pill.done{background:#dcfce7;color:#166534}
+.pill.part{background:#dbeafe;color:#1e40af}
+.pill.chg{background:#ede9fe;color:#5b21b6}
+.bar{background:#f3f4f6;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14.5px;margin:14px 0 6px}
+.bar.red{background:#ffe4e6;color:#9f1239}
+.bar.yellow{background:#fef3c7;color:#92400e}
+.bar.green{background:#dcfce7;color:#166534}
+.row{padding:4px 2px;border-bottom:1px dashed #eef0f3;font-size:14px}
+.small{font-size:12.5px;color:#6b7280}
+.total{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:10px 14px;margin-top:14px;font-size:14px}
+#crfxGate{position:fixed;inset:0;background:#f6f7f9;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:'Inter','Noto Sans TC','PingFang HK','PingFang TC','Microsoft JhengHei',sans-serif}
+#crfxGate .box{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:28px 32px;max-width:340px;width:90%;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08);box-sizing:border-box}
+#crfxGate h1{font-size:18px;margin:0 0 6px;color:#1f2430}
+#crfxGate p{color:#6b7280;font-size:13px;margin:0 0 16px}
+#crfxGate input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:10px;text-align:center}
+#crfxGate button{width:100%;padding:10px 12px;font-size:15px;font-weight:700;background:#2f72f6;color:#fff;border:0;border-radius:8px;cursor:pointer}
+#crfxGate button:hover{background:#2563eb}
+#crfxErr{display:none;color:#b91c1c;font-size:13px;margin-top:10px}
+body.gate-locked{overflow:hidden}
+body.gate-locked .wrap{visibility:hidden}
+</style></head><body><div id="crfxGate"><div class="box">
+<h1>CRFX 功能進度</h1>
+<p>請輸入密碼查看內容</p>
+<input id="crfxPw" type="password" placeholder="密碼" autocomplete="off">
+<button id="crfxBtn" type="button">進入</button>
+<div id="crfxErr">密碼唔啱，請再試。</div>
+</div></div>
+<script>if(sessionStorage.getItem('crfx_overview_gate')==='1'){document.getElementById('crfxGate').style.display='none';}else{document.body.classList.add('gate-locked');}</script>
+<div class="wrap">
+
+<h1>CRFX 功能進度 — 衝版清單 v2 六包</h1>
+<div class="sub">基準：2026-12-30 14:52 HKT｜Live <b>v2026.12.30-115</b>（98e5908c，14:40 實證截 git ls-remote 核實）｜主口徑：衝版清單 v2 嗰 6 包（樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數</div>
+
+<h2>表一・衝版 6 包進度表</h2>
+<table>
+<colgroup><col style="width:27%"><col style="width:11%"><col style="width:62%"></colgroup>
+<tr><th>包</th><th>狀態</th><th>完成度・備註</th></tr>
+<tr>
+<td><span class="pkgname">包 1 — Contacts</span><br><span class="pkgitems">4 項：#46／#47／#49／#50（套 MondayStudy v3 版面）</span></td>
+<td><span class="pill chg">判緊</span></td>
+<td>功能半：全格 Pass（格 2 #46／格 3 #47／格 4 #49／格 4b segment CRUD／格 5 #50／格 6 邊界／格 7 回歸／A10，QA 總部 ratify；124 已落地 v-114、後端 53/53＋FE 27/27）<br>樣半：判緊 — <b>本輪跳格：樣半「未判」→ CDP 判出 QA #191</b>（Directory 表格八欄 min-content ≈888px 闊過框、右邊俾 overflow 削走）；修包 132 已交包（branch pr-fix-191-directory-table-overlap、tip 3aa428d、幾何 5/5＋124 回歸 53/53＋27/27），已入 v-116 組成樹（pages-core 3be4f488，Infra／Product 總部口徑；live 仍 v-115、落地版本待核實），等組成落地＋QA Retest 先收口 — 包 1 未完成（兩半未齊）</td>
+</tr>
+<tr>
+<td><span class="pkgname">包 2 — 入口／開戶</span><br><span class="pkgitems">6 項：#2／#3／#55／#6／#5／#1（#24 散入包 2／3）</span></td>
+<td><span class="pill queue">未排期</span></td>
+<td>樣半：未判（Onboarding v2 版面已過版、包 brief 未出）｜功能半：未判（scenario 未開）<br>相關前置在行：Chain B 新 tenant 註冊主線已判完；缺陷修包 134（QA #192 GET 帶 null body、tip d8af525、21/21）等組成；135（QA #193 tenants 改讀 workspace record、Blocker、tip 82a201e、47/47＋20/20）併入 v-117 組成；136（QA #194 channel status 改讀真 bindings）交組成等 v-117<br><b>本輪跳格：fix130 由「等 SML」→ 團隊自解</b>（SML 14:37 確認「係可以自己做的」；+86 號入 Test WABA allowed list 由團隊喺 Notebook Chrome 開住對話框收口）</td>
+</tr>
+<tr>
+<td><span class="pkgname">包 3 — Inbox 收客／回覆</span><br><span class="pkgitems">3 項：#38／#40／#41（#24 散入）</span></td>
+<td><span class="pill queue">未排期</span></td>
+<td>樣半：未判（跟現行 Inbox 定版，包 brief 未出）｜功能半：未判（scenario 未開）<br>相關核實：#41 Snippets 種子面 — SML 截圖嗰下 HTTP 503 已核實係一時 503（GET /snippets 200、5 行在席，照名收、唔開格）；間歇 503 模式（Settings 多段 reload 即好）已嗌 Infra 對 lambda log 定性，屬團隊自解</td>
+</tr>
+<tr>
+<td><span class="pkgname">包 4 — Broadcast／追擊</span><br><span class="pkgitems">8 項：#66／#60／#61／#63／#67／#69／#174／#161</span></td>
+<td><span class="pill queue">未排期</span></td>
+<td>樣半：未判（跟 Broadcast 定版，包 brief 未出）｜功能半：未判（scenario 未開）<br>相關前置：125 Broadcast is_test 繼承修包已落地 v-113 等判；#174 取消排程維持外部閘（等連線 GET record 原文，獨立掛牌、唔撈入分級判）</td>
+</tr>
+<tr>
+<td><span class="pkgname">包 5 — 自動回應</span><br><span class="pkgitems">2 項：#76／#77</span></td>
+<td><span class="pill queue">未排期</span></td>
+<td>樣半：未判（包 brief 未出）｜功能半：未判（scenario 未開）<br><b>本輪跳格：支撐格 133 引擎總開關 Admin route 已落地 v-115</b>（live v-114 → v-115；branch pr-feat-engine-flag-admin-route、tip a02cc593、套件 29/29）；主 ws 支旗出處查明＝SML 2026-12-27 親令 DynamoDB 直寫開嚟做真發追擊、唔係黑盒；SML 已裁支旗照開、9 條 enabled 規則即刻 disable（Infra 行緊）＋welcome 規則核實會唔會真發客；133 格 3 段一（QA ws 先開旗行 scenario）未行</td>
+</tr>
+<tr>
+<td><span class="pkgname">包 6 — 結果</span><br><span class="pkgitems">2 項：#111／#120</span></td>
+<td><span class="pill queue">未排期</span></td>
+<td>樣半：未判（跟 Dashboard 定版、KPI 卡「待接資料」口徑照舊，包 brief 未出）｜功能半：未判（scenario 未開）</td>
+</tr>
+</table>
+<p class="small">#13 Coexistence 外部閘：維持平行外部閘（卡 Meta、個案 30106467712370246），唔入版內數；今版開客行全新號碼路線（#12 已有）。</p>
+
+<h2>Breakdown — 每包入面邊項行到邊</h2>
+
+<div class="bar">包 1 — Contacts</div>
+<div class="row"><b>#46 自訂欄位</b> <span class="pill part">部分</span> 功能半 Pass（QA ratify）；樣半等 132 落地＋Retest 收口</div>
+<div class="row"><b>#47 聯絡人屬性</b> <span class="pill part">部分</span> 功能半 Pass（種子 21 鍵＋segment 面＋Engine 格 3b 終形 ratify）；樣半同包 1</div>
+<div class="row"><b>#49 Segments 分眾</b> <span class="pill part">部分</span> 功能半 Pass（建段／estimate／CRUD 全格）；樣半同包 1</div>
+<div class="row"><b>#50 CSV 匯入</b> <span class="pill part">部分</span> 功能半 Pass（dry-run 45/2/3、真行淨 +45、1,050 行 422 零寫入）；樣半同包 1</div>
+
+<div class="bar">包 2 — 入口／開戶</div>
+<div class="row"><b>#2 登記表＋consent</b> <span class="pill part">部分</span> Chain B 新 tenant 註冊主線已判完；包 brief 未出、未排期</div>
+<div class="row"><b>#3 Survey→CRM</b> <span class="pill queue">冇</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#55 CRM 登記庫</b> <span class="pill queue">冇</span> 未排期；相關缺陷 135（#193 tenants 讀源）已交包併 v-117 組成</div>
+<div class="row"><b>#6 Checklist</b> <span class="pill queue">冇</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#5 試用 banner</b> <span class="pill queue">冇</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#1 登入補完</b> <span class="pill part">部分</span> 未排期；相關缺陷 134（#192）等組成、136（#194 channel status）等 v-117</div>
+
+<div class="bar">包 3 — Inbox</div>
+<div class="row"><b>#38 Closing notes</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#40 Composer 工具列</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#41 Snippets</b> <span class="pill part">部分</span> 未排期；種子面 503 已核實一時、唔開格</div>
+
+<div class="bar">包 4 — Broadcast</div>
+<div class="row"><b>#66 真排程補完</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#60 範本 editor＋預覽</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#61 變數</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#63 種子範本包</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#67 受眾分眾</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#69 Test Broadcast</b> <span class="pill part">部分</span> 未排期；前置 125 已落地 v-113 等判</div>
+<div class="row"><b>#174 取消排程</b> <span class="pill part">部分</span> 未排期；外部閘獨立掛牌（等連線 GET record）</div>
+<div class="row"><b>#161 Retarget</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+
+<div class="bar">包 5 — 自動回應</div>
+<div class="row"><b>#76 辦公時間分流</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#77 內建規則</b> <span class="pill part">部分</span> 未排期；支撐格 133 引擎旗 route 已落地 v-115、格 3 段一未行</div>
+
+<div class="bar">包 6 — 結果</div>
+<div class="row"><b>#111 Dashboard KPI</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+<div class="row"><b>#120 Broadcast 報告</b> <span class="pill part">部分</span> 未排期（包 brief 未出）</div>
+
+<h2>今日任務（07:00 起）</h2>
+
+<div class="bar red">[Blocker] 等 SML</div>
+<div class="row">BYOK 眼看半 — 等 SML 喺 Samsung Notebook Chrome 既 Console 登入頁親手揀 <b>qa-mfa@crufex.com</b> 嗰個 saved login（登入頁預填死 qa-owner@ 拆唔開；QA 生產線已喺嗰邊出聲、揀完嗰坐自己續行核實「QA MFA Test」workspace）</div>
+<div class="row">#155 G-2／G-3 — 等 SML 實體格：Test 號 calling payment method＋真手機通話驗證（維持）</div>
+
+<div class="bar red">[Blocker] 團隊自解</div>
+<div class="row">外部三閘 — #174 GET record／Login-as Leg D／#175 G-3 rig（owner：公司 Channel 連線；獨立掛牌）</div>
+<div class="row">間歇 503 模式 — Infra 對 lambda log 定性（已收：闊窗掃今日 11:00–15:10 HKT＋CloudWatch Throttles／Errors 對數，併 Notebook 車尾）</div>
+<div class="row">108 實驗 stage「QA108 RETEST B」卡喺 stage 清單 — 連線 API DELETE＋讀回對數（QA 總部已嗌）</div>
+<div class="row">組成落地 — 132 入 v-116 組成樹等落地版本；135＋136＋138 併 v-117 組成（owner：Infra）</div>
+<div class="row">主 ws 引擎旗處置 — 9 條 enabled 規則 disable＋welcome 規則核實（SML 已裁、Infra 行緊、逐條讀回）</div>
+<div class="row">fix130 — +86 號入 Test WABA allowed list（SML 已確認團隊自解、對話框已開、淨差全號輸入）</div>
+
+<div class="bar yellow">[In-Progress]</div>
+<div class="row">包 1 樣半收口 — 等 132 落地＋QA Retest（圖待補：CDP 截圖／diff 未隨判語附返）</div>
+<div class="row">137 修包 — 開發中：branch pr-fix-186-187-189-lifecycle-followup（#186 畫面鄰居 swap／#187 in-page modal／#189 localStorage ping 真推送；後端零改）（圖待補：未交包、未有截圖）</div>
+<div class="row">135／136／138 — 已交包、Infra 併 v-117 組成中（圖待補：組成 run／版本未返）</div>
+<div class="row">128 Composer 語音訊息 — deploy/128-voice-v116（cc8332a0）在組成線、live v-116 未見（圖待補：落地版本未有）</div>
+<div class="row">117–122 六包 — QA 判緊（分級判）；123 Composer 多圖 — 等 QA 深判（圖待補：判語截圖未返）</div>
+
+<div class="bar green">[Done]（07:00 後）</div>
+<div class="row">Live v-115 落地 — 133 格 2 引擎旗 Admin route（tip a02cc593、套件 29/29、live 樹 98e5908c）（圖待補：落地截圖未附）</div>
+<div class="row">包 1／124 功能半 — 全格 Pass＋QA 總部 ratify（格 2–7＋A10）（圖待補：判語截圖未附）</div>
+<div class="row">#188 Retest Pass — QA 總部 ratify 關格（改名 toast 恰一、冇疊）（圖待補：截圖喺 QA 生產線坐內、未附返）</div>
+<div class="row">108 Retest 判完 — 1 Pass／3 Fail 照冊重開（#186 reorder 冇生效／#187 Delete 死／#189 跨 tab 唔同步），137 根因判讀齊＋修包已開工（圖待補：同上）</div>
+<div class="row">fix130 移出「等 SML」 — SML 確認團隊自解，等 SML 清單一度清零（其後 BYOK 揀 login 一格新入）（圖：本 chat 對話記錄）</div>
+<div class="row">Snippets 503 核實收口 — GET 200、5 行健康，照名記一時 503、唔開格（圖待補：API 原文喺連線 chat）</div>
+<div class="row">133 支旗出處查明 — repo 半交數：2026-12-27 13:36 DynamoDB 直寫、台帳記 SML 親批（圖待補：台帳行喺 repo docs/releases.md）</div>
+<div class="row">今日較早落地 — v-110／v-111（117–122）、v-112（123）、v-113（125）、v-114（包 1／124）；#185 Retest Pass 關格；文件審計鏈 PR #178–#181 收口；Overview v2 已交付（https://crfxtech.github.io/crfx-jetty/overviews/crfx-overview.html）</div>
+
+<div class="total">
+<b>合計</b><br>
+6 包：完成 0 包／已放行・待深判 0 包／判緊 1 包（包 1）／未排期 5 包（包 2–6）<br>
+逐項分佈（Breakdown 計）：部分 21／冇 4／有 0（逐項清單加總 25 項；衝版清單原文寫 24 項，嗰格差異待核實、照舊唔寫打架總數）<br>
+177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44<br>
+同上輪（13:52）對比：live v-114 → v-115（133 落地）；包 1 樣半 未判 → 判出 #191＋修包 132 已交包入組成樹；fix130＋#79 兩格移出「等 SML」；108 Retest 判完（#188 關格、3 格 Fail 開 137）；新入「等 SML」一格：BYOK 登入揀選
+</div>
+
+</div>
+<script>
+(function(){
+  var KEY='crfx_overview_gate';
+  var HASH='1e1c26015b52ed9894449d14e6924b6b5620c17144c9860671afb98a0700e937';
+  var gate=document.getElementById('crfxGate');
+  function unlock(){
+    try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+    gate.style.display='none';
+    document.body.classList.remove('gate-locked');
+  }
+  if(sessionStorage.getItem(KEY)==='1'){ unlock(); return; }
+  async function check(){
+    var v=document.getElementById('crfxPw').value;
+    var err=document.getElementById('crfxErr');
+    err.style.display='none';
+    try{
+      var buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+      var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+      if(hex===HASH){ unlock(); }
+      else{ err.textContent='密碼唔啱，請再試。'; err.style.display='block'; }
+    }catch(e){
+      err.textContent='此環境不支援安全驗證，請用 HTTPS 開啟此頁。';
+      err.style.display='block';
+    }
+  }
+  document.getElementById('crfxBtn').addEventListener('click', check);
+  document.getElementById('crfxPw').addEventListener('keydown', function(e){ if(e.key==='Enter'){ check(); } });
+  document.getElementById('crfxPw').focus();
+})();
+</script>
+</body></html>
