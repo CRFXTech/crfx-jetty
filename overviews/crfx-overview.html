@@ -55,10 +55,10 @@ body.gate-locked{overflow:hidden}
 body.gate-locked .wrap{visibility:hidden}
 </style></head><body><div id="crfxGate"><div class="box">
 <h1>CRFX Overview</h1>
-<p>請輸入密碼查看內容</p>
-<input id="crfxPw" type="password" placeholder="密碼" autocomplete="off">
-<button id="crfxBtn" type="button">進入</button>
-<div id="crfxErr">密碼唔啱，請再試。</div>
+
+<input id="crfxPw" type="password" placeholder="Password" autocomplete="off">
+<button id="crfxBtn" type="button">Enter</button>
+<div id="crfxErr">Incorrect password.</div>
 </div></div>
 <script>if(sessionStorage.getItem('crfx_overview_gate')==='1'){document.getElementById('crfxGate').style.display='none';}else{document.body.classList.add('gate-locked');}</script>
 <div class="wrap">
@@ -220,7 +220,7 @@ render();
       var buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
       var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
       if(hex===HASH){ unlock(); }
-      else{ err.textContent='密碼唔啱，請再試。'; err.style.display='block'; }
+      else{ err.textContent='Incorrect password.'; err.style.display='block'; }
     }catch(e){
       err.textContent='此環境不支援安全驗證，請用 HTTPS 開啟此頁。';
       err.style.display='block';
