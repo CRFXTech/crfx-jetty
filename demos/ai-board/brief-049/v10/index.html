@@ -2971,6 +2971,10 @@
       });
 
       $('closeModalBtn').addEventListener('click', () => $('agentModal').classList.remove('open'));
+      /* Product 標準（2026-12-30 裁示）：ESC 可關 modal — 對 mockup 原稿嘅有意改良，唔係修缺陷 */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') $('agentModal').classList.remove('open');
+      });
       $('agentModal').addEventListener('click', (e) => {
         if (e.target === $('agentModal')) $('agentModal').classList.remove('open');
       });

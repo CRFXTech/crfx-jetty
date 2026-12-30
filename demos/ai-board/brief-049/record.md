@@ -153,3 +153,8 @@ SML 試完 v7 判「better now」逐格俾改法，照改：
 - 交版對照表：v10/gap-table-v10.md — 差距全表 95 行判定逐格狀態（收咗／轉化 83、有意跌 12（全屬 v9 自加 keyframes／元素）、未掂 0；未核到 2 格照 brief 企住：modal backdrop/ESC、flying bot 點擊手感）；註：brief 計 109 格同全表實際行數（95）差 14，已喺對照表標明請 BA desk 對返計法
 - 自驗（CDP 全 flow 實跑）：26 題全答 + gate OTP 過 + 確認題 + 評審 8 步 + Consensus + 報告三層（初始 gate 開（已驗證）／full 鎖 6 → 示例購買出碼 → 入 CRFX-K7M2 開齊）；深度對層三格實測（SHORT 鎖 gate／SUMMARY 開 gate）；額度第 4 次擋；BR 續入直開報告；390px 冇 overflow；全程零 JS error
 - 狀態：交 QA 對 mockup 本體 + brief 判（LL-040 mockup diff 閘）；證據圖 shots/v10-*.png
+
+## v10 補完（2026-12-30 16:5x）— ESC 標準 + 對照表補格（Product 裁示，同包唔另開）
+- **ESC 可關 modal**：Product 總部裁示做標準 — v10 內唯一 modal（agentModal）已加 ESC 關閉，記法 = **對 mockup 原稿嘅有意改良**（原稿冇呢格；唔係修缺陷、唔係跟唔足）；CDP 實測：開 modal → 㩒 ESC → 關閉 ✓；backdrop 㩒自己關閉係 mockup 本體原有（code 在場），原樣保留
+- 對照表補格：①「Role 色系統」行加返（之前漏入）+ 兔哥嗰半申報（色值逐位照 mockup AGENTS 原文，判定嗰半等 BA desk）②`modalIn` 有意跌補出處（mockup 本體入場 = 自家 keyframe msgPop .28s，v10 照用）③未核到格更新：backdrop 已核、ESC 已補，淨返 flying bot 點擊手感 1 格企住
+- 對照表總數修訂：全表判定行 96 行（收咗／轉化 84、有意跌 12）；同 brief 109 之差 = 13，已標明請 BA desk 對計法
