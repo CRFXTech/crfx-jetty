@@ -1,37 +1,37 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-30 22:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-30 23:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2026-12-30 22:52 HKT｜Live <b>v2026.12.30-174</b>（v-174＝包 192 Workspace 揀選／切換、commit bf961fce）｜主口徑：衝版清單 v2 嗰 6 包（樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2026-12-30 23:52 HKT｜Live <b>v2026.12.30-177</b>（v-177＝包 195 範本 preview route、commit 0caf88b0、PR #254）｜主口徑：衝版清單 v2 嗰 6 包（樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
    "name": "包 1 — Contacts",
    "items": "4 項：#46／#47／#49／#50（套 MondayStudy v3 版面）",
-   "pillCls": "chg",
-   "pillLabel": "判緊",
-   "noteHtml": "功能半：全格 Pass 維持（格 2–7＋A10，QA 總部 ratify）<br>樣半：#186 Retest Pass、close case 維持<br><b>本輪跳格：Lambda 提額解凍批已派行</b> — #186 M3・M4 補跑＋162 Directory 面補判照名開返（QA 判緊、未有判語）<br>168 已落地 v-149 等判、166 補判 builder 兩格維持判緊 — 兩格未判齊，包 1 未計完成"
+   "pillCls": "done",
+   "pillLabel": "完成",
+   "noteHtml": "功能半：全格 Pass（QA 總部 ratify、124 COMPLETE）<br>樣半：對 v3 mockup Pass、#186 Retest Pass close case<br><b>本輪跳格：#186 M3・M4 補跑全 Pass、close case</b>；162 item 10 Pass、成包 Close<br>166 builder 還原／168 載入態 Pass 齊 — <b>包 1 兩半判語齊 Pass、計完成</b>（162 item 4 健康視覺半係支撐格未補判、唔阻包 1）"
   },
   {
    "name": "包 2 — 入口／開戶",
    "items": "6 項：#2／#3／#55／#6／#5／#1（#24 散入包 2／3）",
    "pillCls": "chg",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（Onboarding v2 版面已過版、包 brief 未出）｜功能半：未判（scenario 未開）<br><b>本輪跳格：Live 連升 v-167→v-174</b> — 187 落地 v-168／187 新版落地 v-169／185 落地 v-170／188 落地 v-171／191 落地 v-172／189+190 落地 v-173／192 落地 v-174<br><b>188 Retest Pass、#211 close case、188 成包收口</b>（QA 總部 ratify）；其後 adjust 500 診斷定性 transaction 衝突冇翻譯 → <b>191 落地 v-172、Retest Pass、成條線收口</b><br><b>192 Pass、close case</b>（picker／綁定跟轉／reload 唔翻出／403 白話紅字全程 live Pass）；暫停形嗰半等 194 後端欄 — <b>194 已交包</b>（PASS=11＋183 回歸 16、組成已派）<br><b>190 大部分 Pass</b>：© 置中＋③ gate 預填＋四程回歸 Pass；剩 footer Terms 歸左半格 Fail → <b>細修包 193 已交</b>（d6ccb48、CDP 29/29、Terms 465→28／© 700 唔郁）、Infra 組成中<br><b>#210／187：187 已落地 v-168／v-169</b>，提額解凍後 Retest 已開返判緊（pool 總覽嗰半等 Retest 判語）；185 已落地 v-170 等判；包本體 brief 未出，維持未排期"
+   "noteHtml": "樣半：未判（Onboarding v2 版面已過版、包本體未判）｜功能半：未判（scenario 未開）<br><b>本輪跳格：Live 連升 v-174→v-177</b> — 193 落地 v-175／194 落地 v-176／195 落地 v-177<br><b>193 Pass、close case、190 成包 Close</b>；<b>194 Pass、close case</b>；<b>192 灰卡補判 Pass、192 成包全 Close</b>；<b>#187 Retest Pass、close case</b><br>包本體維持未排期"
   },
   {
    "name": "包 3 — Inbox 收客／回覆",
    "items": "3 項：#38／#40／#41（#24 散入）",
-   "pillCls": "chg",
+   "pillCls": "queue",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（跟現行 Inbox 定版，包 brief 未出）｜功能半：未判（scenario 未開）<br><b>本輪跳格：189 四面 Pass、close case</b>（v-173：Calls Tab 一組一行／Thread Compact Card／Drawer 淨摘要／Header Ask 掣適用態；can_request=false 嗰態 Not run 照名企）<br><b>176 最後一格補判 Pass、成包全格收口</b>（ringing keep-last 真面：讀數翻空 ~10 秒行冇俾清空）<br>173 conduct 第四程維持等 SML；169 等判維持；包本體 brief 未出，維持未排期"
+   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br>本輪冇新跳格：189／176 收口維持；173 conduct、#174 已 Close，照 SML 23:16 令移出等緊清單；包本體維持未排期"
   },
   {
    "name": "包 4 — Broadcast／追擊",
    "items": "8 項：#66／#60／#61／#63／#67／#69／#174／#161",
-   "pillCls": "queue",
-   "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（跟 Broadcast 定版，包 brief 未出）｜功能半：未判（scenario 未開）<br>包 180（#209 修復）已落地 v-161 等判維持；170／172／167 時區 Pass 維持；transport 174 本體維持判緊、#174 Cancel 外部閘獨立掛牌；包本體 brief 未出，維持未排期"
+   "pillCls": "chg",
+   "pillLabel": "部分",
+   "noteHtml": "功能半：#66／#67／#69／#174／#161／#63 逐項 Pass（QA 前線判況表、QA 總部核轉）<br><b>本輪跳格：#60 Pass</b> — 195 落地 v-177、preview 八形全對、FE route-fed panel 同直嗌逐字一致（QA 總部 ratify、retest195.json）<br>剩 #61 範本變數未判（QA 獨立判跟住）— 包 4 差一項未齊，計部分"
   },
   {
    "name": "包 5 — 自動回應",
@@ -43,12 +43,12 @@
   {
    "name": "包 6 — 結果",
    "items": "2 項：#111／#120",
-   "pillCls": "chg",
+   "pillCls": "queue",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（跟 Dashboard 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：183 後端 Pass 收口</b>（QA 前線交接；FE 面分開跟）<br>182 落地 v-165 等判維持；184 template 正本落地 v-167 維持；Dashboard 整治包 186 照 SML 指令「做完功能先」維持；包本體 brief 未出，維持未排期"
+   "noteHtml": "樣半：未判（跟 Dashboard 定版）｜功能半：未判（scenario 未開）<br>183 後端 Pass 收口維持；182 等判維持；包本體維持未排期"
   }
  ],
- "coexistenceHtml": "#13 Coexistence 外部閘：第二次追問稿已 send（2026-12-30 18:55、reload 核實在場、case 30106467712370246）；case 狀態維持 Open／In progress、Meta 最後實質回覆仍係 12-24；本輪冇新回覆；唔入版內數、今版開客行全新號碼路線（#12 已有）。",
+ "coexistenceHtml": "#13 Coexistence 外部閘：case 30106467712370246 維持 Open／In progress、Meta 最後實質回覆仍係 12-24；本輪冇新回覆；唔入版內數、今版開客行全新號碼路線（#12 已有）。",
  "breakdown": [
   {
    "group": "包 1 — Contacts",
@@ -56,27 +56,27 @@
    "rows": [
     {
      "title": "#46 自訂欄位",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "功能半 Pass（QA ratify）；樣半 #186 第三輪 Retest Pass、close case；166／168 同形格未收口"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass（124 功能半＋168 載入態＋166 registry；樣半 #186 close case）"
     },
     {
      "title": "#47 聯絡人屬性",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "功能半 Pass（種子 21 鍵＋segment 面＋Engine 格 3b 終形 ratify）；樣半同包 1"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass（種子 21 鍵＋segment 面＋Engine 格 3b 終形 ratify）"
     },
     {
      "title": "#49 Segments 分眾",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "功能半 Pass（建段／estimate／CRUD 全格）；#200 builder 格：166 落地 v-146 補判緊、168 落地 v-149 等判"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass（147／152／164／166 builder 還原齊判）"
     },
     {
      "title": "#50 CSV 匯入",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "功能半 Pass（dry-run 45/2/3、真行淨 +45、1,050 行 422 零寫入）；樣半同包 1"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass（dry-run／真行／大行 422 零寫入齊判）"
     }
    ]
   },
@@ -118,7 +118,7 @@
      "title": "#1 登入補完",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格：192 Pass close case（v-174）；188 Pass／#211 close case；191 並發 Retest Pass 收口；187 落地 v-168／v-169、解凍 Retest 判緊；185 落地 v-170 等判；190 剩半格等 193 落地"
+     "note": "支撐格：187／188／191／192／193／194 全 Pass close case（193 落地 v-175、194 落地 v-176）；185 落地 v-170、autofill 真機半等 SML；包本體未判"
     }
    ]
   },
@@ -152,51 +152,51 @@
    "rows": [
     {
      "title": "#66 真排程補完",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "支撐格 170／172／167 時區 Pass；日清單觀察格關閉（cancelled 照得出）；包 brief 未出、未排期"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass（排程 fixture＋detail board 實讀＋167 時間格）"
     },
     {
      "title": "#60 範本 editor＋預覽",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "支撐格：包 180（#209 修復）已落地 v-161 等判；包 brief 未出、未排期"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass — 195 落地 v-177、preview 八形全對、FE panel 同直嗌逐字一致（QA 總部 ratify）"
     },
     {
      "title": "#61 變數",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "未排期（包 brief 未出）"
+     "note": "未判 — QA 獨立判跟住（195 已落地）"
     },
     {
      "title": "#63 種子範本包",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "未排期（包 brief 未出）"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass（seed library 實數 15）"
     },
     {
      "title": "#67 受眾分眾",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "未排期（包 brief 未出）"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass（AND／OR＋exclude＋estimate 修包鏈）"
     },
     {
      "title": "#69 Test Broadcast",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "未排期；前置 125 已落地 v-113 等判"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass（QA 判況表逐項）"
     },
     {
      "title": "#174 取消排程",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "外部閘獨立掛牌；154 判緊撈埋 Cancel 標籤兩面旁註格"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass、已 Close（154 detail／list Cancel 兩路 → cancelled）；照 SML 令移出等緊清單"
     },
     {
      "title": "#161 Retarget",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "未排期（包 brief 未出）"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass（兩形）"
     }
    ]
   },
@@ -239,39 +239,50 @@
  ],
  "today": [
   {
+   "barLabel": "[Blocker] 等 SML",
    "barCls": "red",
    "rows": [
-    "153 BYOK Revoke — 等 SML 俾一條真 provider key 行一次 verify 先判得（QA 總部照名）",
-    "185 autofill 真機半 — Not run，等 SML 登入嗰眼先判得（QA 前線交接照名）"
-   ],
-   "barLabel": "[Blocker] 等 SML"
+    "153 BYOK Revoke — 等 SML 俾一條真 provider key 行一次 verify 先判得",
+    "185 autofill 真機半 — 等 SML 喺 Notebook 登入嗰眼先判得",
+    "128 深判 — 等 SML 用備用號入一條 Inbound msg 落 conv 52 開窗",
+    "C-09 — 等 SML 一個綜合場（關 conv 52 後備用號補發一條）",
+    "（照 SML 23:16 令：#155 G-2／173 conduct／#174 已 Close，移出等緊清單）"
+   ]
   },
   {
+   "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "外部閘 — #174 GET record／Login-as Leg D 維持獨立掛牌（owner：公司 Channel 連線）",
-    "Meta case 30106467712370246 — 追問已 send、等 Meta 回覆（owner：公司 Channel 連線每日檢查）",
-    "解凍批 Retest — #187 Retest／#186 M3・M4 補跑／162 Directory 補判／adjust 並發尾已派行、判緊（owner：QA）",
-    "193／194 組成 — 193（Login footer Terms 歸左）Infra 組成中；194（memberships 補欄）組成已派；落地先補判得返 190 剩半格同 192 暫停形（owner：Infra 組成／QA）",
-    "158 主格 — 前線主程已行、出處齊，判語跟進中（owner：QA）"
-   ],
-   "barLabel": "[Blocker] 團隊自解"
+    "外部閘 — Login-as Leg D 等連線 API 實物（過期碼 error 原文）（owner：公司 Channel 連線）",
+    "Meta case 30106467712370246 — 等 Meta 回覆（owner：公司 Channel 連線每日檢查）",
+    "Broadcast probe5 record 歸屬 — 等連線讀數定性（owner：公司 Channel 連線）",
+    "162 item 4 健康視覺半 — 未補判，卡 QA 前線補一轉（owner：QA）",
+    "#61 範本變數 — 未判，等 QA 獨立判（owner：QA）",
+    "Templates send-block 深半 — 差一個 approved template fixture 先判到（owner：QA／外部批核）"
+   ]
   },
   {
+   "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "解凍批 — #187 Retest／#186 M3・M4 補跑／162 Directory 補判／adjust 並發尾：QA 判緊（圖待補：判語未返）",
-    "193 — 組成中：Login footer Terms 歸左、branch pr-fix-193-login-footer-terms-left @ d6ccb48（圖：交付夾 evidence 並排圖）",
-    "194 — 組成中：memberships 補欄、PASS=11＋183 回歸 16（圖待補：落地未返）",
-    "185 — 已落地 v-170、等判（圖待補：判語未返）",
-    "166 補判／168 等判 — 包 1 builder／載入三態維持判緊（圖待補：判語未返）",
-    "169 等判／163 重判 #199／153 Retest #204／154 開判／transport 174 本體 11 格 — QA 判緊（圖待補：判語截圖未返）"
-   ],
-   "barLabel": "[In-Progress]"
+    "#61 範本變數獨立判 — QA 判緊（圖待補：判語未返）",
+    "162 item 4 健康視覺半補判 — QA 待補一轉（圖待補：嗰晚 roster 主讀撞 503）",
+    "185 — 已落地 v-170、判緊；autofill 真機半等 SML（圖待補：判語未返）",
+    "158 主格 — 前線主程已行、出處齊，判語跟進中（圖待補：判語未返）",
+    "169 等判／163 重判 #199／153 Retest #204／154 開判／transport 174 本體 — QA 判緊（圖待補：判語截圖未返）"
+   ]
   },
   {
+   "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "包 1 完成 — #46／#47／#49／#50 兩半判語齊 Pass、124 COMPLETE（QA 總部 ratify）（圖待補：判語截圖喺 QA 線）",
+    "#60 Pass — 195 落地 v-177（0caf88b0、PR #254）、preview 八形全對、FE route-fed panel 同直嗌逐字一致（圖：~/workspace/qa-cdp-g3/retest195.json）",
+    "解凍批全數 Pass close case — #187 Retest／#186 M3・M4 補跑／162 item 10（圖待補：判語喺 QA 線）",
+    "193 Pass、close case、190 成包 Close — 193 落地 v-175（圖待補：判語喺 QA 線）",
+    "194 Pass、close case — 落地 v-176；192 灰卡補判 Pass、192 成包全 Close（圖：194-picker-suspended.png 喺 QA 線）",
+    "Live 連升 v-174 → v-177 — 193（v-175）／194（v-176）／195（v-177）齊落地（圖待補：落地截圖未附、證據為各版 run／台帳）",
+    "包 4 逐項 Pass 入冊 — #66／#67／#69／#174／#161／#63（QA 前線判況表、QA 總部核轉）（圖待補：判語喺 QA 線）",
     "Live 連升 v-167 → v-174 — 187（v-168）／187 新版（v-169）／185（v-170）／188（v-171）／191（v-172）／189+190（v-173）／192（v-174、bf961fce）齊落地（圖待補：落地截圖未附、證據為各版 deploy branch／台帳）",
     "Lambda 提額 APPROVED 生效 — concurrent executions 10 → 1000、case 179861911200937、21:43 HKT 生效（批准＋AWS 讀回雙核實）；reserved concurrency SML 裁唔使 set、嗰格收口；凍結批照名解凍開判（圖待補：讀回原文喺 Infra 線）",
     "192 Pass、close case — picker 對圖／㩒卡入場綁定跟轉／reload 唔翻出 picker／單 membership 直入／403 白話紅字企穩（圖：~/workspace/qa-cdp-158/192-picker.png 等 4 張）",
@@ -323,15 +334,14 @@
     "Snippets 503 核實收口 — GET 200、5 行健康，照名記一時 503、唔開格（圖待補：API 原文喺連線 chat）",
     "133 支旗出處查明 — repo 半交數：2026-12-27 13:36 DynamoDB 直寫、台帳記 SML 親批（圖待補：台帳行喺 repo docs/releases.md）",
     "今日較早落地 — v-110／v-111（117–122）、v-112（123）、v-113（125）、v-114（包 1／124）；#185 Retest Pass 關格；文件審計鏈 PR #178–#181 收口；Overview v2 已交付（https://crfxtech.github.io/crfx-jetty/overviews/crfx-overview.html）"
-   ],
-   "barLabel": "[Done]（07:00 後）"
+   ]
   }
  ],
  "totalsLines": [
   "<b>合計</b>",
-  "6 包：完成 0 包／已放行・待深判 0 包／判緊 1 包（包 1）／未排期 5 包（包 2–6；各包支撐格多格已落地判緊、包本體 brief 未出）",
-  "逐項分佈（Breakdown 計）：部分 21／冇 4／有 0（逐項清單加總 25 項；衝版清單原文寫 24 項，嗰格差異待核實、照舊唔寫打架總數）",
+  "6 包：完成 1 包（包 1）／部分 1 包（包 4、剩 #61）／未排期 4 包（包 2／3／5／6；支撐格多格已 Pass、包本體未判）",
+  "逐項分佈（Breakdown 計）：有 11／部分 10／冇 4（逐項清單加總 25 項；衝版清單原文寫 24 項，嗰格差異待核實、照舊唔寫打架總數）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44",
-  "同上輪（21:52）對比：live v-167 → v-174（187／185／188／191／189+190／192 連環落地）；Lambda 提額 APPROVED（10 → 1000）Blocker 解除、解凍批開判；192／189／188／191 齊 Pass 收口、#211 close case；190 剩半格開 193 組成中；194 交包補 192 暫停形嗰半；等 SML 新增 153 真 provider key＋185 autofill 真機半兩格"
+  "同上輪（22:52）對比：live v-174 → v-177（193／194／195 連環落地）；包 1 兩半齊 Pass 計完成；解凍批全數 Pass close case；192／193／194／190 齊收口；#60 Pass、包 4 剩 #61；等 SML 照 SML 23:16 令刪走 #155 G-2／173／#174、改列 153／185／128／C-09 四項"
  ]
 }
