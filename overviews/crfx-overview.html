@@ -2,8 +2,21 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CRFX Overall Overview v2 — 2026-12-30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 body{font-family:'Inter','Noto Sans TC','PingFang HK','PingFang TC','Microsoft JhengHei',sans-serif;background:#f6f7f9;color:#1f2430;margin:0;padding:24px;font-size:14px;line-height:1.65}
+h1,h2,.card .big,.pbar-num{font-family:'Space Grotesk','Inter','Noto Sans TC','PingFang HK',sans-serif}
+.pbar-wrap{display:flex;align-items:center;gap:8px;margin-top:7px}
+.pbar{display:flex;gap:2px;flex:1;height:18px;border-radius:999px;overflow:hidden;background:transparent;min-width:120px}
+.pbar .seg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.pbar .seg.y{background:linear-gradient(90deg,#2fbf71,#17a05e)}
+.pbar .seg.p{background:linear-gradient(90deg,#5b93f8,#2f72f6)}
+.pbar .seg.n{background:linear-gradient(90deg,#e6e9ee,#d9dde3);color:#4b5563}
+.pbar-side{font-size:12px;color:#6b7280;white-space:nowrap}
+.pbar-total{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px;margin:0 0 10px}
+.pbar-total .lbl{font-weight:700;font-size:13.5px}
 .wrap{max-width:1280px;margin:0 auto}
 h1{font-size:20px;margin:0 0 4px}
 h2{font-size:16px;margin:22px 0 8px;border-top:2px solid #e11d48;padding-top:12px}
@@ -66,6 +79,42 @@ body.gate-locked .wrap{visibility:hidden}
 <script>
 
 const esc=s=>{const d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;};
+function barHTML(counts,total){
+  const keys=['有','部分','冇'].filter(k=>counts[k]>0);
+  const raw=keys.map(k=>counts[k]/total*100);
+  const pcts=raw.map(Math.floor);
+  let rest=100-pcts.reduce((a,b)=>a+b,0);
+  raw.map((r,i)=>[r-Math.floor(r),i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{ if(rest>0){pcts[i]++; rest--;} });
+  const clsOf={'有':'y','部分':'p','冇':'n'};
+  const segs=keys.map((k,i)=>{
+    const pct=pcts[i];
+    return `<div class="seg ${clsOf[k]}" style="flex:${counts[k]}" title="${k} ${counts[k]} 項（${pct}%）">${pct>=8?`<span class="pbar-num">${pct}%</span>`:''}</div>`;
+  }).join('');
+  return `<div class="pbar">${segs}</div><span class="pbar-side">有 ${counts['有']||0} · 部分 ${counts['部分']||0} · 冇 ${counts['冇']||0}</span>`;
+}
+function addProgressBars(ITEMS, GNAMES){
+  const counts={}; const tot={'有':0,'部分':0,'冇':0};
+  for(const it of ITEMS){ (counts[it.group]=counts[it.group]||{'有':0,'部分':0,'冇':0})[it.status]++; tot[it.status]++; }
+  const h2s=[...document.querySelectorAll('#app h2')];
+  const h=h2s.find(x=>x.textContent.trim()==='組別總覽'); if(!h) return;
+  let table=h.nextElementSibling; while(table && table.tagName!=='TABLE') table=table.nextElementSibling;
+  if(!table) return;
+  const totalDiv=document.createElement('div');
+  totalDiv.className='pbar-total';
+  totalDiv.innerHTML=`<span class="lbl">總冊 ${ITEMS.length} 項</span><div class="pbar-wrap">${barHTML(tot,ITEMS.length)}</div>`;
+  table.parentNode.insertBefore(totalDiv, table);
+  const byName={}; Object.keys(GNAMES).forEach(k=>{byName[GNAMES[k]]=k;});
+  table.querySelectorAll('tbody tr').forEach(tr=>{
+    const name=tr.cells[0]?tr.cells[0].querySelector('b')?.textContent.trim():'';
+    const g=byName[name]; if(!g || !counts[g]) return;
+    const cell=tr.cells[1]; if(!cell) return;
+    const gt=Object.values(counts[g]).reduce((a,b)=>a+b,0);
+    const wrap=document.createElement('div');
+    wrap.className='pbar-wrap';
+    wrap.innerHTML=barHTML(counts[g],gt);
+    cell.appendChild(wrap);
+  });
+}
 function initOverview(ITEMS, GNAMES){
 const tb = document.getElementById('tb');
 const fg = document.getElementById('fg');
@@ -130,6 +179,7 @@ fetch('data/overview.json').then(r=>r.json()).then(d=>{
     for(const b of sec.blocks){ h+=b; }
   }
   document.getElementById('app').innerHTML=h;
+  addProgressBars(d.items, d.groupNames);
   initOverview(d.items, d.groupNames);
 }).catch(e=>{document.getElementById('app').innerHTML='<p>數據載入失敗：'+esc(e.message)+'</p>';});
 
