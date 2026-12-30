@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRFX Tasks — 全量 Task 表（台帳對齊版）— 2026-12-30 16:57 HKT</title>
+<style>
+body{font-family:'Inter','Noto Sans TC','PingFang HK','PingFang TC','Microsoft JhengHei',sans-serif;background:#f6f7f9;color:#1f2430;margin:0;padding:24px;font-size:14px;line-height:1.65}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:#6b7280;font-size:12.5px}
+h2{font-size:16px;margin:22px 0 8px;border-top:2px solid #e11d48;padding-top:12px}
+.pill{display:inline-block;min-width:44px;text-align:center;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.doing{background:#fef3c7;color:#92400e}
+.pill.wait{background:#ffe4e6;color:#9f1239}
+.pill.queue{background:#e5e7eb;color:#4b5563}
+.pill.done{background:#dcfce7;color:#166534}
+.pill.part{background:#dbeafe;color:#1e40af}
+.pill.chg{background:#ede9fe;color:#5b21b6}
+.bar{background:#f3f4f6;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14.5px;margin:14px 0 6px}
+.bar.red{background:#ffe4e6;color:#9f1239}
+.bar.yellow{background:#fef3c7;color:#92400e}
+.bar.green{background:#dcfce7;color:#166534}
+.bar.blue{background:#dbeafe;color:#1e40af}
+.row{padding:5px 2px;border-bottom:1px dashed #eef0f3;font-size:14px}
+.row b{font-size:14.5px}
+.small{font-size:12.5px;color:#6b7280}
+.total{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:10px 14px;margin-top:14px;font-size:14px}
+#crfxGate{position:fixed;inset:0;background:#f6f7f9;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:'Inter','Noto Sans TC','PingFang HK','PingFang TC','Microsoft JhengHei',sans-serif}
+#crfxGate .box{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:28px 32px;max-width:340px;width:90%;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08);box-sizing:border-box}
+#crfxGate h1{font-size:18px;margin:0 0 6px;color:#1f2430}
+#crfxGate input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:10px;text-align:center}
+#crfxGate button{width:100%;padding:10px 12px;font-size:15px;font-weight:700;background:#2f72f6;color:#fff;border:0;border-radius:8px;cursor:pointer}
+#crfxGate button:hover{background:#2563eb}
+#crfxErr{display:none;color:#b91c1c;font-size:13px;margin-top:10px}
+body.gate-locked{overflow:hidden}
+body.gate-locked .wrap{visibility:hidden}
+</style></head><body><div id="crfxGate"><div class="box">
+<h1>CRFX Tasks</h1>
+<input id="crfxPw" type="password" placeholder="Password" autocomplete="off">
+<button id="crfxBtn" type="button">Enter</button>
+<div id="crfxErr">Incorrect password.</div>
+</div></div>
+<script>if(sessionStorage.getItem('crfx_overview_gate')==='1'){document.getElementById('crfxGate').style.display='none';}else{document.body.classList.add('gate-locked');}</script>
+<div class="wrap">
+
+<h1>CRFX 全量 Task 表 — 台帳對齊版</h1>
+<div class="sub">基準：2026-12-30 16:57 HKT｜Live <b>v2026.12.30-126</b>（0601e827）<br>
+正本：<b>CRFXTech/crfx-console</b> repo 既 <b>docs/releases.md</b>（Release 台帳）— 每 deploy 一行（版號 ↔ commit ↔ 包號／PR ↔ QA 判語），包號同 QA case 號兩樣齊；全檔 <b>224 數據行</b>，去到 v2026.12.30-126，最後更新 commit <b>0eea7420</b>（2026-12-30 15:39 HKT「docs: ledger to v2026.12.30-126」）；配套包夾 docs/shipping 喺 GitHub 現數 132 個（2026-12-30 朝早審計嗰陣 104 個、台帳嗰陣 202 行，PR #180 帶到 v-109）。<br>
+本表 = 台帳正本 + 2026-12-30 16:52 更正版實況併合；狀態打架既照「待核實」標，唔揀一邊當真；未核實既完成唔入「已 close case」段。</div>
+
+<h2>一、未完／等緊／卡閘</h2>
+
+<div class="bar yellow">In-Progress — 開發中／判緊</div>
+<div class="row"><b>154 — window.confirm 全 FE 清掃</b> <span class="pill doing">開發中</span><br>全 FE 17 格 confirm 轉 modal（包 Broadcast Cancel 兩格）；branch pr-fix-native-confirm-sweep、單一寫手。來源：Product 總部 ACK（2026-12-30）。</div>
+<div class="row"><b>155 — QA #205 引導橫額 dismissal 落 server</b> <span class="pill queue">brief 已出</span><br>#144＋#68 兩套；brief 已出、排 154 交包即接（branch pr-fix-205-banner-dismissal-server、同檔唔並行撞基底）。來源：16:52 輪 + Product 總部 ACK。</div>
+<div class="row"><b>128 — 語音訊息深判</b> <span class="pill wait">Blocked</span><br>code 已落地 v-116；深判 Blocked 喺 fixture window，QA 隊跟緊。來源：16:52 輪三格。</div>
+<div class="row"><b>包 1 Contacts（124）</b> <span class="pill chg">待核實</span><br>總部 chat 講「COMPLETE、close case」；功能進度台帳核實嗰邊翻查 QA 兩線原始訊息，話樣半判語實物未齊、維持「判緊未完成」— 兩邊打架，照待核實標，唔計完成。功能半全 Pass 嗰半兩邊冇爭議。</div>
+
+<div class="bar blue">已交包 — 等組成／等落地</div>
+<div class="row"><b>151 — #186 reorder 第三輪修包</b> <span class="pill queue">等組成</span><br>branch pr-fix-186-round3-grouped-model、commit d854336、自驗 30/30＋create 12/12；已交 Infra 組成。落地後 live reorder conduct 先解凍交 QA Retest。</div>
+<div class="row"><b>145 格 1 — #199 snippet 入口</b> <span class="pill queue">等組成</span><br>commit b15a157，已交組成。</div>
+<div class="row"><b>145 格 2 — #200 attrs_logic</b> <span class="pill queue">等組成</span><br>commit 533347b，已交組成。</div>
+<div class="row"><b>153 — QA #204 BYOK Revoke 入口</b> <span class="pill queue">等組成</span><br>BYOK 眼看半發現冇 Revoke 入口 → 開 QA #204 → 修包 153 已交組成。</div>
+<div class="row"><b>152 — estimate consistency</b> <span class="pill queue">等組成</span><br>自驗 PASS=5、三面齊，已交組成。</div>
+<div class="row"><b>144 — Dashboard 9 卡 FE＋Analytics＋drilldown</b> <span class="pill queue">等組成</span><br>commit 9a1e9e7、自驗 23/23＋34/34＋CDP 11/11，已交包等組成。</div>
+<div class="row"><b>147／148／149／150 — 組成串</b> <span class="pill queue">等組成</span><br>147 CRM preview／148 Inbox closing note＋emoji（PASS=7）／149 snippet panel（PASS=6）／150 envelope 422；連同上面各包，組成次序：147 → 148 → 149 → 144 → 150 → 152 → 151 → 145 → 153，逐版落地即觸 QA Retest。</div>
+
+<div class="bar red">Blocker — 卡閘</div>
+<div class="row"><b>Lambda 提額（10 → 1,000）</b> <span class="pill wait">卡閘</span><br>AWS support case <b>179861911200937</b>、狀態 <b>CASE_OPENED</b>（未批）；Infra 2026-12-30 16:57 CloudShell 讀回原文：quota 仍 10、帳號並發仍 10。SML 一度報「已批」係誤會咗開 case 確認嗰下。#187／#189 Retest 俾飽和咬住、未解凍；Infra 2 小時跟進繼續，一變 1,000 即報。</div>
+<div class="row"><b>#155 G-2／G-3 通話實體格</b> <span class="pill wait">等 SML</span><br>Test 號 calling payment method + 真手機通話驗證 — 而家全表唯一真・等 SML 實體格。</div>
+<div class="row"><b>外部三閘</b> <span class="pill wait">卡閘</span><br>owner = 連線、ETA TBD、獨立掛牌：① #174 Broadcast GET record 原文 ② Login-as Leg D API 實物 ③ #175 G-3 rig 停用實物。</div>
+<div class="row"><b>fix130 — Meta statuses webhook failed 形 Retest</b> <span class="pill wait">卡閘</span><br>改企「等一個合形號碼出現先行」（冇 WhatsApp + 加得入 Test WABA allowed list）；SML 冇 +86 號（舊記錄已更正），唔再列等 SML。</div>
+<div class="row"><b>live reorder conduct 凍結</b> <span class="pill wait">凍結</span><br>QA 總部 HOLD：151 落地 Retest 先解嗰半；151 既 build + fixture 自驗嗰半已解封行緊。store 已寫返基線、讀回一致。</div>
+
+<h2>二、已 close case（判完・有判語實物）</h2>
+
+<div class="bar green">Close case — 2026-12-30</div>
+<div class="row"><b>#193 — Login-as 深判</b> <span class="pill done">Pass・close case</span><br>Part 1／impersonation／Exit／Suspend／Resume 五格齊，QA 總部合判 Pass；擋-send 深嗰半 fixture 限死、列具名殘餘，唔阻 close case。來源：16:52 更正版。</div>
+<div class="row"><b>#178</b> <span class="pill done">close case</span><br>舊 tenant 兩面讀齊、唔重現，QA 總部 ratify 關格。</div>
+<div class="row"><b>#185 — Login-as 錯誤面</b> <span class="pill done">Retest Pass</span><br>inline error 原文「wrong_code」、base session 冇被登出；QA 總部 2026-12-30 10:59 ratify 關格。</div>
+<div class="row"><b>#188</b> <span class="pill done">Pass</span><br>108 Retest 判完，#188 Pass 關格（同批 #186／#187／#189 Fail 重開，修包 151／137 跟緊）。</div>
+<div class="row"><b>BYOK 眼看半</b> <span class="pill done">Pass・收口</span><br>SML 已喺 Notebook Chrome 揀 qa-mfa@ saved login、坐行完零改動，D-8 顯示面 Pass；衍生新格 #204 → 修包 153（見上段）。來源：16:52 更正版。</div>
+<div class="row"><b>129B</b> <span class="pill done">收口</span><br>來源：15:52 輪 Done 格。</div>
+
+<div class="total">
+<b>合計</b><br>
+本表列 25 行：未完／等緊／卡閘 19 行（In-Progress 4／已交包等組成 10／Blocker 5）＋ 已 close case 6 行。<br>
+待核實 1 項：包 1 Contacts（COMPLETE 講法 vs 樣半判語未齊，兩邊打架，唔入完成數）。<br>
+台帳正本：docs/releases.md 共 224 數據行（baseline-20261226 → v2026.12.30-126）；歷史行既個別判語以正本原文為準，本表只併入 2026-12-30 有出處既狀態跳變。
+</div>
+
+</div>
+<script>
+(function(){
+  var KEY='crfx_overview_gate';
+  var HASH='1e1c26015b52ed9894449d14e6924b6b5620c17144c9860671afb98a0700e937';
+  var gate=document.getElementById('crfxGate');
+  function unlock(){
+    try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+    gate.style.display='none';
+    document.body.classList.remove('gate-locked');
+  }
+  if(sessionStorage.getItem(KEY)==='1'){ unlock(); return; }
+  async function check(){
+    var v=document.getElementById('crfxPw').value;
+    var err=document.getElementById('crfxErr');
+    err.style.display='none';
+    try{
+      var buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+      var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+      if(hex===HASH){ unlock(); }
+      else{ err.textContent='Incorrect password.'; err.style.display='block'; }
+    }catch(e){
+      err.textContent='Incorrect password.';
+      err.style.display='block';
+    }
+  }
+  document.getElementById('crfxBtn').addEventListener('click', check);
+  document.getElementById('crfxPw').addEventListener('keydown', function(e){ if(e.key==='Enter'){ check(); } });
+  document.getElementById('crfxPw').focus();
+})();
+</script>
+</body></html>
