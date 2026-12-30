@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-30 14:52 HKT</title>
+<title>CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-30 15:52 HKT</title>
 <style>
 body{font-family:'Inter','Noto Sans TC','PingFang HK','PingFang TC','Microsoft JhengHei',sans-serif;background:#f6f7f9;color:#1f2430;margin:0;padding:24px;font-size:14px;line-height:1.65}
 .wrap{max-width:1280px;margin:0 auto}
@@ -48,7 +48,7 @@ body.gate-locked .wrap{visibility:hidden}
 <div class="wrap">
 
 <h1>CRFX 功能進度 — 衝版清單 v2 六包</h1>
-<div class="sub">基準：2026-12-30 14:52 HKT｜Live <b>v2026.12.30-115</b>（98e5908c，14:40 實證截 git ls-remote 核實）｜主口徑：衝版清單 v2 嗰 6 包（樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數</div>
+<div class="sub">基準：2026-12-30 15:52 HKT｜Live <b>v2026.12.30-115</b>（98e5908c，14:40 實證截 git ls-remote 核實）｜主口徑：衝版清單 v2 嗰 6 包（樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數</div>
 
 <h2>表一・衝版 6 包進度表</h2>
 <table>
@@ -57,32 +57,32 @@ body.gate-locked .wrap{visibility:hidden}
 <tr>
 <td><span class="pkgname">包 1 — Contacts</span><br><span class="pkgitems">4 項：#46／#47／#49／#50（套 MondayStudy v3 版面）</span></td>
 <td><span class="pill chg">判緊</span></td>
-<td>功能半：全格 Pass（格 2 #46／格 3 #47／格 4 #49／格 4b segment CRUD／格 5 #50／格 6 邊界／格 7 回歸／A10，QA 總部 ratify；124 已落地 v-114、後端 53/53＋FE 27/27）<br>樣半：判緊 — <b>本輪跳格：樣半「未判」→ CDP 判出 QA #191</b>（Directory 表格八欄 min-content ≈888px 闊過框、右邊俾 overflow 削走）；修包 132 已交包（branch pr-fix-191-directory-table-overlap、tip 3aa428d、幾何 5/5＋124 回歸 53/53＋27/27），已入 v-116 組成樹（pages-core 3be4f488，Infra／Product 總部口徑；live 仍 v-115、落地版本待核實），等組成落地＋QA Retest 先收口 — 包 1 未完成（兩半未齊）</td>
+<td>功能半：全格 Pass（格 2 #46／格 3 #47／格 4 #49／格 4b segment CRUD／格 5 #50／格 6 邊界／格 7 回歸／A10，QA 總部 ratify）<br>樣半：判緊 — <b>本輪跳格：#186 第二次 Retest Fail（137 payload 平表亂序）→ QA 總部部分解封 151</b>：格 1 四面對照完成、分岔點釘死喺 FE lcMove 砌 payload 嗰截（後端／render 冇事）；格 2 已開工（branch pr-fix-186-round3-grouped-model、連 create sort 照（甲）一齊收）；live reorder conduct 繼續凍結；store 已由連線照基線寫返正＋讀回一致 — 包 1 未完成（兩半未齊）</td>
 </tr>
 <tr>
 <td><span class="pkgname">包 2 — 入口／開戶</span><br><span class="pkgitems">6 項：#2／#3／#55／#6／#5／#1（#24 散入包 2／3）</span></td>
 <td><span class="pill queue">未排期</span></td>
-<td>樣半：未判（Onboarding v2 版面已過版、包 brief 未出）｜功能半：未判（scenario 未開）<br>相關前置在行：Chain B 新 tenant 註冊主線已判完；缺陷修包 134（QA #192 GET 帶 null body、tip d8af525、21/21）等組成；135（QA #193 tenants 改讀 workspace record、Blocker、tip 82a201e、47/47＋20/20）併入 v-117 組成；136（QA #194 channel status 改讀真 bindings）交組成等 v-117<br><b>本輪跳格：fix130 由「等 SML」→ 團隊自解</b>（SML 14:37 確認「係可以自己做的」；+86 號入 Test WABA allowed list 由團隊喺 Notebook Chrome 開住對話框收口）</td>
+<td>樣半：未判（Onboarding v2 版面已過版、包 brief 未出）｜功能半：未判（scenario 未開）<br><b>本輪跳格：141 登記庫覆蓋修包已落地 v-124</b>（branch pr-fix-126-registry-coverage、tip 5ba7148、套件 31/31；Chain B 兩 tenant 入返清單嗰格）；141 Retest 進行中（第一段＋對位格已出、逐格原文對位中）</td>
 </tr>
 <tr>
 <td><span class="pkgname">包 3 — Inbox 收客／回覆</span><br><span class="pkgitems">3 項：#38／#40／#41（#24 散入）</span></td>
 <td><span class="pill queue">未排期</span></td>
-<td>樣半：未判（跟現行 Inbox 定版，包 brief 未出）｜功能半：未判（scenario 未開）<br>相關核實：#41 Snippets 種子面 — SML 截圖嗰下 HTTP 503 已核實係一時 503（GET /snippets 200、5 行在席，照名收、唔開格）；間歇 503 模式（Settings 多段 reload 即好）已嗌 Infra 對 lambda log 定性，屬團隊自解</td>
+<td>樣半：未判（跟現行 Inbox 定版，包 brief 未出）｜功能半：未判（scenario 未開）<br><b>本輪跳格：148／149 已交組成</b> — 148 Inbox 收尾（closing note 寫路＋emoji 掣、PASS=7＋127 回歸 11、sha d312ecec）；149 snippet panel 收歸共用 GET /snippets（PASS=6、sha 177337b3）；兩包排組成隊（147→148→149→144→150）、未落地</td>
 </tr>
 <tr>
 <td><span class="pkgname">包 4 — Broadcast／追擊</span><br><span class="pkgitems">8 項：#66／#60／#61／#63／#67／#69／#174／#161</span></td>
 <td><span class="pill queue">未排期</span></td>
-<td>樣半：未判（跟 Broadcast 定版，包 brief 未出）｜功能半：未判（scenario 未開）<br>相關前置：125 Broadcast is_test 繼承修包已落地 v-113 等判；#174 取消排程維持外部閘（等連線 GET record 原文，獨立掛牌、唔撈入分級判）</td>
+<td>樣半：未判（跟 Broadcast 定版，包 brief 未出）｜功能半：未判（scenario 未開）<br><b>本輪跳格：143 FE 全程 Pass</b>（FE 正路 create target=1、is_test true、靜跌 51 冇左；合判三半 Pass、剩 wrapper＋action 入 150）；<b>129B 收口</b>（FE segment_def 路 honoured、Target 1、三面對齊）；<b>152 已交組成</b>（preview include_test 根因、PASS=5、三面齊 1）；150／147 已交組成排隊；#174 維持外部閘獨立掛牌</td>
 </tr>
 <tr>
 <td><span class="pkgname">包 5 — 自動回應</span><br><span class="pkgitems">2 項：#76／#77</span></td>
 <td><span class="pill queue">未排期</span></td>
-<td>樣半：未判（包 brief 未出）｜功能半：未判（scenario 未開）<br><b>本輪跳格：支撐格 133 引擎總開關 Admin route 已落地 v-115</b>（live v-114 → v-115；branch pr-feat-engine-flag-admin-route、tip a02cc593、套件 29/29）；主 ws 支旗出處查明＝SML 2026-12-27 親令 DynamoDB 直寫開嚟做真發追擊、唔係黑盒；SML 已裁支旗照開、9 條 enabled 規則即刻 disable（Infra 行緊）＋welcome 規則核實會唔會真發客；133 格 3 段一（QA ws 先開旗行 scenario）未行</td>
+<td>樣半：未判（包 brief 未出）｜功能半：未判（scenario 未開）<br><b>本輪跳格：146 已落地 v-126</b> — business hours＋assign-mode 兩面 Pass（包 5 支撐格）；segments／broadcasts 兩半撥入 150 封口；支撐格 133 引擎旗 route 早前已落地 v-115、主 ws 9 條規則 disable 處置照行</td>
 </tr>
 <tr>
 <td><span class="pkgname">包 6 — 結果</span><br><span class="pkgitems">2 項：#111／#120</span></td>
 <td><span class="pill queue">未排期</span></td>
-<td>樣半：未判（跟 Dashboard 定版、KPI 卡「待接資料」口徑照舊，包 brief 未出）｜功能半：未判（scenario 未開）</td>
+<td>樣半：未判（跟 Dashboard 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：144 已交包等組成</b> — Dashboard 9 卡 FE＋Analytics 真頁＋#120 replied／drilldown FE（branch pr-fix-197-dashboard-fe、tip 9a1e9e7、後端 23/23＋FE 34/34＋CDP 11/11、evidence 三張 1280 截圖）；排組成隊 147→148→149→144→150、未落地</td>
 </tr>
 </table>
 <p class="small">#13 Coexistence 外部閘：維持平行外部閘（卡 Meta、個案 30106467712370246），唔入版內數；今版開客行全新號碼路線（#12 已有）。</p>
@@ -130,6 +130,8 @@ body.gate-locked .wrap{visibility:hidden}
 
 <div class="bar red">[Blocker] 等 SML</div>
 <div class="row">BYOK 眼看半 — 等 SML 喺 Samsung Notebook Chrome 既 Console 登入頁親手揀 <b>qa-mfa@crufex.com</b> 嗰個 saved login（登入頁預填死 qa-owner@ 拆唔開；QA 生產線已喺嗰邊出聲、揀完嗰坐自己續行核實「QA MFA Test」workspace）</div>
+<div class="row">Lambda concurrency 提額 — 等 SML 裁：帳戶上限 10 觸發 503 飽和、Infra 建議提去 1000（Product 總部嗰邊等裁示）</div>
+<div class="row">#193 Part 2 — 等 SML 喺前線 chat 俾 fresh TOTP（challenge 已重新佈置企喺 CDP rig）</div>
 <div class="row">#155 G-2／G-3 — 等 SML 實體格：Test 號 calling payment method＋真手機通話驗證（維持）</div>
 
 <div class="bar red">[Blocker] 團隊自解</div>
@@ -162,7 +164,7 @@ body.gate-locked .wrap{visibility:hidden}
 6 包：完成 0 包／已放行・待深判 0 包／判緊 1 包（包 1）／未排期 5 包（包 2–6）<br>
 逐項分佈（Breakdown 計）：部分 21／冇 4／有 0（逐項清單加總 25 項；衝版清單原文寫 24 項，嗰格差異待核實、照舊唔寫打架總數）<br>
 177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44<br>
-同上輪（13:52）對比：live v-114 → v-115（133 落地）；包 1 樣半 未判 → 判出 #191＋修包 132 已交包入組成樹；fix130＋#79 兩格移出「等 SML」；108 Retest 判完（#188 關格、3 格 Fail 開 137）；新入「等 SML」一格：BYOK 登入揀選
+同上輪（14:52）對比：live v-115 → v-126（141→v-124／143→v-125／146→v-126 等）；包 1 #186 二次 Retest Fail → 151 格 1 完成＋格 2 開工；包 4 143 FE Pass＋129B 收口＋152 交組成；包 3 148／149 交組成；包 6 144 交包等組成；新入「等 SML」：Lambda 提額裁示、#193 fresh TOTP
 </div>
 
 </div>
