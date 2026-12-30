@@ -44,207 +44,42 @@ body.gate-locked .wrap{visibility:hidden}
 </div></div>
 <script>if(sessionStorage.getItem('crfx_overview_gate')==='1'){document.getElementById('crfxGate').style.display='none';}else{document.body.classList.add('gate-locked');}</script>
 <div class="wrap">
-
-<h1>CRFX 全量 Task 表 — 台帳對齊版</h1>
-<ul class="pts">
-  <li><b>基準</b>
-    <ul class="sub">
-      <li>2026-12-30 16:57 HKT</li>
-      <li>Live <b>v2026.12.30-126</b>（0601e827）</li>
-    </ul>
-  </li>
-  <li><b>正本</b>
-    <ul class="sub">
-      <li>CRFXTech/crfx-console repo 既 <b>docs/releases.md</b>（Release 台帳）</li>
-      <li>每 deploy 一行：版號 ↔ commit ↔ 包號／PR ↔ QA 判語（包號同 QA case 號兩樣齊）</li>
-      <li>全檔 <b>224 數據行</b>，去到 v-126；最後更新 commit <b>0eea7420</b>（2026-12-30 15:39）</li>
-      <li>配套包夾 docs/shipping：GitHub 現數 132 個</li>
-    </ul>
-  </li>
-  <li><b>本表點嚟</b>
-    <ul class="sub">
-      <li>台帳正本 + 2026-12-30 16:52 更正版實況併合</li>
-      <li>狀態打架既照「待核實」標，唔揀一邊當真</li>
-      <li>未核實既完成，唔入「已 close case」段</li>
-    </ul>
-  </li>
-</ul>
-
-<h2>一、未完／等緊／卡閘</h2>
-
-<div class="bar yellow">In-Progress — 開發中／判緊</div>
-<ul class="pts">
-  <li><b>154 — window.confirm 全 FE 清掃</b> <span class="pill doing">開發中</span>
-    <ul class="sub">
-      <li><span class="k">做乜</span> 全 FE 17 格 confirm 轉 modal（包 Broadcast Cancel 兩格）</li>
-      <li><span class="k">實物</span> branch pr-fix-native-confirm-sweep、單一寫手</li>
-      <li><span class="k">來源</span> Product 總部 ACK（2026-12-30）</li>
-    </ul>
-  </li>
-  <li><b>155 — QA #205 引導橫額 dismissal 落 server</b> <span class="pill queue">brief 已出</span>
-    <ul class="sub">
-      <li><span class="k">做乜</span> #144＋#68 兩套橫額 dismissal 改落 server 跟帳號</li>
-      <li><span class="k">而家</span> brief 已出、排 154 交包即接（branch pr-fix-205-banner-dismissal-server）</li>
-      <li><span class="k">來源</span> 16:52 輪 + Product 總部 ACK</li>
-    </ul>
-  </li>
-  <li><b>128 — 語音訊息深判</b> <span class="pill wait">Blocked</span>
-    <ul class="sub">
-      <li><span class="k">狀態</span> code 已落地 v-116</li>
-      <li><span class="k">卡喺</span> 深判 Blocked 喺 fixture window，QA 隊跟緊</li>
-      <li><span class="k">來源</span> 16:52 輪三格</li>
-    </ul>
-  </li>
-  <li><b>包 1 Contacts（124）</b> <span class="pill chg">待核實</span>
-    <ul class="sub">
-      <li><span class="k">講法 A</span> 總部 chat 講「COMPLETE、close case」</li>
-      <li><span class="k">講法 B</span> 功能進度台帳核實翻查 QA 兩線原始訊息：樣半判語實物未齊，維持「判緊未完成」</li>
-      <li><span class="k">處置</span> 兩邊打架 → 待核實，唔計完成；功能半全 Pass 嗰半兩邊冇爭議</li>
-    </ul>
-  </li>
-</ul>
-
-<div class="bar blue">已交包 — 等組成／等落地</div>
-<ul class="pts">
-  <li><b>151 — #186 reorder 第三輪修包</b> <span class="pill queue">等組成</span>
-    <ul class="sub">
-      <li><span class="k">實物</span> branch pr-fix-186-round3-grouped-model、commit d854336</li>
-      <li><span class="k">自驗</span> 30/30 ＋ create 12/12</li>
-      <li><span class="k">下一步</span> 已交 Infra 組成；落地後 live reorder conduct 解凍，交 QA Retest</li>
-    </ul>
-  </li>
-  <li><b>145 格 1 — #199 snippet 入口</b> <span class="pill queue">等組成</span>
-    <ul class="sub">
-      <li><span class="k">實物</span> commit b15a157，已交組成</li>
-    </ul>
-  </li>
-  <li><b>145 格 2 — #200 attrs_logic</b> <span class="pill queue">等組成</span>
-    <ul class="sub">
-      <li><span class="k">實物</span> commit 533347b，已交組成</li>
-    </ul>
-  </li>
-  <li><b>153 — QA #204 BYOK Revoke 入口</b> <span class="pill queue">等組成</span>
-    <ul class="sub">
-      <li><span class="k">點嚟</span> BYOK 眼看半發現冇 Revoke 入口 → 開 QA #204 → 修包 153</li>
-      <li><span class="k">而家</span> 已交組成</li>
-    </ul>
-  </li>
-  <li><b>152 — estimate consistency</b> <span class="pill queue">等組成</span>
-    <ul class="sub">
-      <li><span class="k">自驗</span> PASS=5、三面齊</li>
-      <li><span class="k">而家</span> 已交組成</li>
-    </ul>
-  </li>
-  <li><b>144 — Dashboard 9 卡 FE＋Analytics＋drilldown</b> <span class="pill queue">等組成</span>
-    <ul class="sub">
-      <li><span class="k">實物</span> commit 9a1e9e7</li>
-      <li><span class="k">自驗</span> 23/23 ＋ 34/34 ＋ CDP 11/11</li>
-      <li><span class="k">而家</span> 已交包等組成</li>
-    </ul>
-  </li>
-  <li><b>147／148／149／150 — 組成串</b> <span class="pill queue">等組成</span>
-    <ul class="sub">
-      <li>147 CRM preview</li>
-      <li>148 Inbox closing note＋emoji（PASS=7）</li>
-      <li>149 snippet panel（PASS=6）</li>
-      <li>150 envelope 422</li>
-      <li><span class="k">組成次序</span> 147 → 148 → 149 → 144 → 150 → 152 → 151 → 145 → 153，逐版落地即觸 QA Retest</li>
-    </ul>
-  </li>
-</ul>
-
-<div class="bar red">Blocker — 卡閘</div>
-<ul class="pts">
-  <li><b>Lambda 提額（10 → 1,000）</b> <span class="pill wait">卡閘</span>
-    <ul class="sub">
-      <li><span class="k">狀態</span> AWS support case <b>179861911200937</b>、<b>CASE_OPENED</b>（未批）</li>
-      <li><span class="k">讀回</span> Infra 16:57 CloudShell 原文：quota 仍 10、帳號並發仍 10</li>
-      <li><span class="k">更正</span> SML 一度報「已批」，係誤會咗開 case 確認嗰下</li>
-      <li><span class="k">影響</span> #187／#189 Retest 俾飽和咬住、未解凍</li>
-      <li><span class="k">跟進</span> Infra 每 2 小時讀回，一變 1,000 即報</li>
-    </ul>
-  </li>
-  <li><b>#155 G-2／G-3 通話實體格</b> <span class="pill wait">等 SML</span>
-    <ul class="sub">
-      <li><span class="k">要做</span> Test 號 calling payment method + 真手機通話驗證</li>
-      <li><span class="k">備註</span> 而家全表唯一真・等 SML 實體格</li>
-    </ul>
-  </li>
-  <li><b>外部三閘</b> <span class="pill wait">卡閘</span>
-    <ul class="sub">
-      <li><span class="k">owner</span> 連線、ETA TBD、獨立掛牌</li>
-      <li>① #174 Broadcast GET record 原文</li>
-      <li>② Login-as Leg D API 實物</li>
-      <li>③ #175 G-3 rig 停用實物</li>
-    </ul>
-  </li>
-  <li><b>fix130 — Meta statuses webhook failed 形 Retest</b> <span class="pill wait">卡閘</span>
-    <ul class="sub">
-      <li><span class="k">而家點</span> 改企「等一個合形號碼出現先行」（冇 WhatsApp + 加得入 Test WABA allowed list）</li>
-      <li><span class="k">更正</span> SML 冇 +86 號（舊記錄已改），唔再列等 SML</li>
-    </ul>
-  </li>
-  <li><b>live reorder conduct 凍結</b> <span class="pill wait">凍結</span>
-    <ul class="sub">
-      <li><span class="k">邊個落</span> QA 總部 HOLD</li>
-      <li><span class="k">解凍</span> 151 落地 Retest 先解嗰半；151 既 build + fixture 自驗嗰半已解封行緊</li>
-      <li><span class="k">store</span> 已寫返基線、讀回一致</li>
-    </ul>
-  </li>
-</ul>
-
-<h2>二、已 close case（判完・有判語實物）</h2>
-
-<div class="bar green">Close case — 2026-12-30</div>
-<ul class="pts">
-  <li><b>#193 — Login-as 深判</b> <span class="pill done">Pass・close case</span>
-    <ul class="sub">
-      <li><span class="k">判語</span> Part 1／impersonation／Exit／Suspend／Resume 五格齊，QA 總部合判 Pass</li>
-      <li><span class="k">殘餘</span> 擋-send 深嗰半 fixture 限死、列具名殘餘，唔阻 close case</li>
-      <li><span class="k">來源</span> 16:52 更正版</li>
-    </ul>
-  </li>
-  <li><b>#178</b> <span class="pill done">close case</span>
-    <ul class="sub">
-      <li><span class="k">判語</span> 舊 tenant 兩面讀齊、唔重現，QA 總部 ratify</li>
-    </ul>
-  </li>
-  <li><b>#185 — Login-as 錯誤面</b> <span class="pill done">Retest Pass</span>
-    <ul class="sub">
-      <li><span class="k">判語</span> inline error 原文「wrong_code」、base session 冇被登出</li>
-      <li><span class="k">ratify</span> QA 總部 2026-12-30 10:59</li>
-    </ul>
-  </li>
-  <li><b>#188</b> <span class="pill done">Pass</span>
-    <ul class="sub">
-      <li><span class="k">判語</span> 108 Retest 判完，#188 Pass</li>
-      <li><span class="k">同批</span> #186／#187／#189 Fail 重開，修包 151／137 跟緊</li>
-    </ul>
-  </li>
-  <li><b>BYOK 眼看半</b> <span class="pill done">Pass・收口</span>
-    <ul class="sub">
-      <li><span class="k">判語</span> SML 已揀 qa-mfa@ saved login、坐行完零改動，D-8 顯示面 Pass</li>
-      <li><span class="k">衍生</span> 新格 #204 → 修包 153（見上段）</li>
-      <li><span class="k">來源</span> 16:52 更正版</li>
-    </ul>
-  </li>
-  <li><b>129B</b> <span class="pill done">收口</span>
-    <ul class="sub">
-      <li><span class="k">來源</span> 15:52 輪 Done 格</li>
-    </ul>
-  </li>
-</ul>
-
-<div class="total">
-<b>合計</b>
-<ul>
-  <li>本表 25 行：未完／等緊／卡閘 <b>19 行</b>（In-Progress 4／已交包等組成 10／Blocker 5）＋ 已 close case <b>6 行</b></li>
-  <li>待核實 1 項：包 1 Contacts（COMPLETE 講法 vs 樣半判語未齊，唔入完成數）</li>
-  <li>台帳正本 docs/releases.md 共 224 數據行（baseline-20261226 → v2026.12.30-126）；歷史行個別判語以正本原文為準，本表只併入 2026-12-30 有出處既狀態跳變</li>
-</ul>
+<div id="app"></div>
 </div>
+<script>
 
-</div>
+const esc=s=>{const d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;};
+function pts(items){
+  let h='<ul class="pts">';
+  for(const it of items){
+    h+='<li><b>'+esc(it.title)+'</b>';
+    if(it.pillCls!==undefined){ h+=' <span class="pill '+it.pillCls+'">'+esc(it.pillLabel)+'</span>'; }
+    if(it.subs&&it.subs.length){
+      h+='<ul class="sub">';
+      for(const s of it.subs){ h+='<li>'+s+'</li>'; }
+      h+='</ul>';
+    }
+    h+='</li>';
+  }
+  return h+'</ul>';
+}
+fetch('data/tasks.json').then(r=>r.json()).then(d=>{
+  let h='<h1>'+esc(d.meta.heading)+'</h1>';
+  h+=pts(d.intro);
+  for(const sec of d.sections){
+    h+='<h2>'+esc(sec.heading)+'</h2>';
+    for(const g of sec.groups){
+      h+='<div class="bar'+(g.barCls?' '+g.barCls:'')+'">'+esc(g.barLabel)+'</div>';
+      h+=pts(g.items);
+    }
+  }
+  h+='<div class="total"><b>'+esc(d.totals.label)+'</b><ul>';
+  for(const ln of d.totals.lines){ h+='<li>'+ln+'</li>'; }
+  h+='</ul></div>';
+  document.getElementById('app').innerHTML=h;
+}).catch(e=>{document.getElementById('app').innerHTML='<p>數據載入失敗：'+esc(e.message)+'</p>';});
+
+</script>
 <script>
 (function(){
   var KEY='crfx_overview_gate';
