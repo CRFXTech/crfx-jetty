@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 11:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 12:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2026-12-31 11:52 HKT｜Live <b>v2026.12.31-189</b>（P1 根治包落地；/online 503 deploy 閘企住、P0／customers 兩包泊閘外）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2026-12-31 12:52 HKT｜Live <b>v2026.12.31-191</b>（P0 止血 v-190＋customers N+1 v-191 已落地；上一輪 /online 503 deploy 閘已隨兩包落地解開，剩 QA Retest）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -17,14 +17,14 @@
    "items": "6 項：#2／#3／#55／#6／#5／#1（#24 散入包 2／3）",
    "pillCls": "chg",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（Onboarding v2 版面已過版、包本體未判）｜功能半：未判（scenario 未開）<br><b>本輪跳格：#5 未判 → 定性「未起版」</b> — 台帳冇落地行、QA 冇判錄，交返 Product 排產（26 項證據缺口清單，QA 總部 ratify）<br>支撐格：#133 改密碼真改週期全 Pass（可棄帳戶行齊、新密碼入得／舊密碼入唔到）；包本體維持未排期"
+   "noteHtml": "樣半：未判（Onboarding v2 版面已過版、包本體未判）｜功能半：未判（scenario 未開）<br><b>本輪跳格：支撐格 185 autofill 真機半 未判 → Pass</b> — 密碼框嗰面乾淨企實、像素證據齊（QA 總部 12:31 裁）；email 框 autofill 洗色另開 #218（Non-blocker、修包 tip 2aee923／CDP 27/27 等組成）<br>#5／#55 定性「未起版」維持、交 Product 排產；包本體維持未排期"
   },
   {
    "name": "包 3 — Inbox 收客／回覆",
    "items": "3 項：#38／#40／#41（#24 散入）",
    "pillCls": "queue",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：支撐格 #216（#30 Shortest Open）Retest 三面全 Pass、close case</b> — 排序 popover 五選項齊、Shortest／Longest 次序啱啱反轉（QA 總部 ratify、retest216.json）<br>#32 篩後清單相補齊、佐證債清零；214 detail 三格 Pass close case；包本體維持未排期"
+   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br>支撐格：#216 Shortest Open Retest 三面 Pass close case 維持；#219 NAV 闊度修包已交（tip ba5f795、Inbox rail 同源一併修、等組成＋QA Retest）<br>包本體維持未排期、本輪包本體冇跳格"
   },
   {
    "name": "包 4 — Broadcast／追擊",
@@ -118,7 +118,7 @@
      "title": "#1 登入補完",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格：187／188／191／192／193／194 全 Pass close case；#133 改密碼真改週期全 Pass（新密碼入得／舊密碼入唔到）；185 autofill 真機半等 SML；包本體未判"
+     "note": "支撐格：187／188／191／192／193／194 全 Pass；#133 改密碼週期 Pass；185 autofill 真機半 Pass（QA 總部 12:31 裁）；email 框洗色另開 #218 等組成；包本體未判"
     }
    ]
   },
@@ -242,39 +242,47 @@
    "barLabel": "[Blocker] 等 SML",
    "barCls": "red",
    "rows": [
-    "153 BYOK Revoke — 等 SML 俾一條真 provider key 行一次 verify 先判得",
-    "185 autofill 真機半 — 等 SML 喺 Notebook 登入嗰眼先判得",
     "189 at-cap 一態 — 等真發一次通話權限申請去 SML 電話先造得出嗰態",
     "未起版起版組 scope — 等 SML 過目範圍紙批次拍板先起版（#73 定義草案未定三格連建議、冇代定）",
-    "Audit 面設定 — 等 SML 批開唔開 Streams／CloudTrail data events（#217 盲點既真修法、設定變更）"
+    "Audit 面設定 — 等 SML 批開唔開 Streams／CloudTrail data events（#217 盲點既真修法、設定變更）",
+    "（本輪清走：153 — SML 已於 12:26 俾真 key 行實測、移入團隊自解；185 — 真機半已判 Pass、移出等緊清單）"
    ]
   },
   {
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
+    "153 BYOK verify 路死（Blocker）— 根因三層判死、修包已交（branch pr-fix-153-byok-key-runtime／tip ee700f5、自驗 40/40），等組成（code＋template 必須同包上）；落地後先等 SML 重貼一次 key Retest（owner：組成／QA）",
     "外部閘 — Login-as Leg D 等連線 API 實物（過期碼 error 原文）（owner：公司 Channel 連線）",
     "Meta case 30106467712370246 — 等 Meta 回覆（owner：公司 Channel 連線每日檢查）",
     "Broadcast probe5 record 歸屬 — 等連線讀數定性（owner：公司 Channel 連線）",
     "Templates send-block 深半 — 差一個 approved template fixture 先判到（owner：QA／外部批核）",
-    "deploy 閘 — /assignment/online 出 503（v-189 後 sessions 新 GSI 未對齊、fail fast 照設計觸發）：P0 組成 deploy 同 customers 包獨立上都泊喺呢個閘；根因收窄到 GSI 層、最終定性 TBD（owner：Infra 查緊）",
-    "（本輪清走：#212 Retest、#217 殘餘核查 — 兩項今日已判齊 close case，移出等緊清單）"
+    "P1 殘餘兩面 — sweep tick 等 Infra tick log（已派 CloudShell 拉緊、12:56）；TTL 真刪除等有 session 過期先觀察到（owner：Infra／QA）",
+    "（本輪清走：/online 503 deploy 閘 — P0 v-190＋customers v-191 已落地、閘解開）"
    ]
   },
   {
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "栗饅 N2 code QA 證據包 ratify — 15 個 item：對得返 11／缺口 3／未驗 1（owner：QA 總部、10:00 Pulse 列做下一關格）（圖待補：判語未返）",
-    "未起版 7 項範圍紙批次 — #73 定義草案 + #217 加固範圍紙已交收 Pass（Zion 2papers.zip、sha 87baff28）、交總部審，等 SML scope 拍板（owner：Product 總部）（圖待補：紙本喺 Zion、未附圖）",
-    "DynamoDB 成本三包 — P1 根治已落地 v-189、QA 判面 6 樣已預寫等判（組成通知嗰格 QA 未收到、標待核實）；P0 止血已交包（tip 0c81ea3、CDP 32/32）等組成 port 上 v-189（目標 v-190）、泊 deploy 閘外；customers N+1 修復已交包（tip 55cbe8b、自驗 52/52）等閘解獨立上（圖待補：判語未返）",
-    "DDB ticket 帳面半 — Infra 拉緊 12 月 top tables 單位 + EC2 遺留清單（owner：Infra）（圖待補：數未返）"
+    "DDB 成本兩包 Retest — P0（v-190）＋customers N+1（v-191）已落地、等 QA Retest 判語（owner：QA）（圖待補：判語未返）",
+    "153 修包等組成 — ee700f5、code＋template 同包上＋stack update，落地後 QA 即嗌 SML Retest（owner：組成）（圖待補：判語未返）",
+    "#219／#220／#218 三包等組成＋QA — #219 NAV 闊度 ba5f795／#220 Agents 假紅字 830bf29／#218 登入 banner 2aee923（owner：組成／QA）（圖待補：判語未返）",
+    "栗饅 N2 code QA 證據包 ratify — 15 個 item：對得返 11／缺口 3／未驗 1（owner：QA 總部）（圖待補：判語未返）",
+    "未起版 7 項範圍紙批次 — 等 SML scope 拍板（owner：Product 總部）（圖待補：紙本喺 Zion、未附圖）",
+    "sweep tick log — Infra 已派 CloudShell 拉 v-190 後 tick 段、返到轉 QA 補判（owner：Infra）（圖待補：log 未返）"
    ]
   },
   {
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "Live 升 v-190／v-191 — P0 止血包＋customers N+1 包齊落地（QA 生產線 12:21 明文：P0 v-190 + customers v-191 已落地）（圖待補：落地截圖未附、證據為台帳／判錄）",
+    "185 autofill 真機半 Pass — 密碼框面乾淨企實、像素證據齊（QA 總部 12:31 裁）；email 框洗色另開 #218（圖待補：判語截圖喺 QA 線）",
+    "153 真 key 實測判 Fail（Blocker）— SML 12:26 親行：Save 有收（尾碼 mAyQ）、Verify 彈 key_not_available_in_runtime、search 跌 keyword_fallback（圖：QA 線 153-after-save-verify.png）",
+    "153 根因三層判死＋修包交包 — key 本體從未落 store／runtime 讀未設過既 env／gemini embedding 未接線；修包 ee700f5 自驗 40/40、retest 入口 = 重貼 key → Save → Verify（圖待補：申報喺生產線包正本）",
+    "P1 尾巴返齊＋CloudWatch 面補判 Pass — seed registry 16 ws 齊、repair dry-run scanned 294／stamped 0 冇嘢要補、5 filter＋5 alarm describe OK（QA 生產線 12:50 補判）（圖待補：判語喺 QA 線）",
+    "#219／#220 交包 — #219 CDP 成品 15/15、#220 成品 6/6 真渲染零 banner（圖待補：證據喺各包正本）",
     "#212 close case — Retest 六面全 Pass：後端 2/4 值 422 點名欠 {{3}},{{4}}、FE 出街 POST = 0、4 值齊 201 即刻 cancel 零發送（圖：~/workspace/qa-cdp-g3/212-fe-blocked.png）",
     "#61 全數搞掂 → 包 4 Broadcast 完成 — 8 項逐項全 Pass、兩半判語齊（圖：~/workspace/qa-cdp-g3/retest212-fe.json）",
     "#217 close case — 入案注釋結案：deployed code 同樹逐字一致、merge_history 窗口內冇 unmerge、寫手不可歸屬、存量 9/9 B 形乾淨（圖待補：INFRA-DEPLOYED-CHECK.md 喺 Infra 線）",
@@ -303,6 +311,6 @@
   "6 包：完成 2 包（包 1、包 4）／未排期 4 包（包 2／3／5／6；支撐格多格已 Pass、包本體未判）",
   "逐項分佈（Breakdown 計）：有 12／部分 9／冇 4（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（#61 喺 STAGE2 其餘範圍未判、照舊標部分，177 數不變）",
-  "同上輪（2026-12-31 10:54）對比：live v-188 → v-189（P1 根治落地）；P0 交包等組成、customers 包交包等閘；新 Blocker：/online 503 deploy 閘（owner Infra、定性 TBD）；包數不變（完成 2／未排期 4）；等 SML 剩 153／185／189 + scope 拍板 + audit 設定 5 項"
+  "同上輪（2026-12-31 11:52）對比：live v-189 → v-191（P0 v-190＋customers v-191 落地、deploy 閘解開）；185 Pass 移出等 SML；153 由等 key 變判 Fail＋修包已交等組成；P1 CloudWatch 面補判 Pass、剩 sweep tick／TTL 兩面照名留殘餘；包數不變（完成 2／未排期 4）；等 SML 剩 189 at-cap＋scope 拍板＋audit 設定 3 項"
  ]
 }
