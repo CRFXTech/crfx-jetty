@@ -1587,23 +1587,74 @@
         if (!window.WFED) {
       const W = () => window.CRFX.state.workflows;
       const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(16).slice(0, 8); };
+      const KIND = lbl => { const s = lbl.toLowerCase();
+        if (s.includes('assign')) return 'assign'; if (s.includes('http') || s.includes('webhook')) return 'http';
+        if (s.includes('send template')) return 'send_template'; if (s.includes('send message') || s.includes('send a message')) return 'send_message';
+        if (s.includes('wait')) return 'wait'; if (s.includes('ask')) return 'ask'; if (s.includes('open conversation')) return 'open_conv';
+        if (s.includes('close conversation')) return 'close_conv'; if (s.includes('comment')) return 'comment'; if (s.includes('tag') || s.includes('label')) return 'tag';
+        if (s.includes('branch')) return 'branch'; return 'generic'; };
+      const PILL = { trigger: 'Trigger', assign: 'Action', send_message: 'Action', send_template: 'Action', wait: 'Logic', branch: 'Logic', ask: 'Action', http: 'Developer', open_conv: 'Action', close_conv: 'Action', comment: 'Action', tag: 'Action', generic: 'Action' };
       window.WFED = {
+        meta(name) { const M = window.__TPLMETA || {}; const d = M[name] || {};
+          const CATS = { 'Round-Robin HK Sales': 'Assignment & Routing', 'VIP Fast-track Routing': 'Assignment & Routing', 'Missed Call Follow-up': 'Assignment & Routing', 'Multi-language Route': 'Assignment & Routing', 'SLA Escalation 15m': 'Assignment & Routing', 'Weekly Internal Escalation': 'Assignment & Routing', 'Welcome New Lead': 'Welcome & Follow-up', 'Button Follow-up (Idle 2h)': 'Welcome & Follow-up', 'Out-of-Hours Auto Reply': 'Welcome & Follow-up', 'Reopen Dormant Lead': 'Welcome & Follow-up', 'Post-Delivery Check-in': 'Welcome & Follow-up', 'No-show Re-engagement': 'Welcome & Follow-up', 'Birthday Greeting': 'Welcome & Follow-up', 'STOP Unsubscribe Guard': 'Support & Service', 'Warranty Registration': 'Support & Service', 'Return & Exchange Intake': 'Support & Service', 'Branch Locator Flow': 'Support & Service', 'Negative Sentiment Alert': 'Support & Service', 'FPS Payment Check': 'E-commerce & Orders', 'Delivery ETA Inquiry': 'E-commerce & Orders', 'Order Status Webhook': 'E-commerce & Orders', 'Catalog Inquiry Handoff': 'E-commerce & Orders', 'Wholesale Quote Intake': 'E-commerce & Orders', 'Invoice Reminder 3d': 'E-commerce & Orders', 'Store Pickup Ready': 'E-commerce & Orders', 'Stock Back-in Alert': 'E-commerce & Orders', 'Cart Event (Pending Source)': 'E-commerce & Orders', 'Browse Abandonment (Pending)': 'E-commerce & Orders', 'Promo Code Redemption': 'E-commerce & Orders', 'Booking Reminder 24h': 'Bookings & Events', 'Booking Confirmation': 'Bookings & Events', 'Event Registration': 'Bookings & Events', 'Seminar Countdown': 'Bookings & Events', 'Lead Qualification 3-Q': 'Marketing & Retention', 'Referral Reward Intake': 'Marketing & Retention', 'Survey Follow-up': 'Marketing & Retention', 'AI Receptionist Handoff': 'AI & Automation' };
+          return { cat: d.cat || CATS[name] || 'Welcome & Follow-up', tier: d.tier || 'GA', trigger: d.trigger || 'Conversation Opened',
+            steps: d.steps || ['Send Message', 'Assign To'], desc: d.desc || ('Automation template: ' + name + '.'),
+            benefits: d.benefits || ['Save agent time with an automatic first response.', 'Keep every conversation owned and tracked.'],
+            how: d.how || null, requires: d.requires || null }; },
+        nodesFor(flow) { const N = (kind, label, sub, tier, config) => ({ id: 'n' + Math.random().toString(36).slice(2, 7), kind, pill: PILL[kind] || 'Action', label, sub: sub || '', tier: tier || 'GA', removed: false, config: config || {} });
+          if (flow.id === 'f1') return [
+            N('trigger', 'Button Reply (Quick Reply)', '', 'GA', {}),
+            N('wait', 'Wait 2 Hours → Check Idle', '', 'GA', { hours: 2 }),
+            N('send_template', 'Send Template #t7', '', 'GA', { fb: false }),
+            N('http', 'HTTP Request', '', 'GATED', {}) ];
+          if (flow.id === 'f2') return [
+            N('trigger', 'Conversation Opened', '', 'GA', {}),
+            N('send_message', 'Welcome Message', 'Hello $contact.name, I am looking for a team member to assign you to.', 'GA', { fb: false }),
+            N('assign', 'Assign To (Round Robin)', 'Select team', 'GA', { team: '', strategy: 'round_robin' }) ];
+          if (flow.tpl) { const m = this.meta(flow.tpl); const nodes = [N('trigger', m.trigger, '', (m.trigger === 'Call Ended' || m.trigger === 'Conversation Opened' || m.trigger === 'Conversation Closed' || m.trigger === 'Shortcut' || m.trigger === 'Manual Trigger') ? 'GA' : 'PLANNED', {})];
+            m.steps.forEach(s => { const k = KIND(s); nodes.push(N(k, s, k === 'assign' ? 'Select team' : '', (k === 'http' || s.includes('Sheets') || s.includes('CAPI') || s.includes('TikTok Event')) ? (s.includes('HTTP') || s.includes('Webhook') ? 'GATED' : 'PLANNED') : 'GA', k === 'assign' ? { team: '', strategy: 'round_robin' } : (k === 'send_message' || k === 'send_template') ? { fb: false } : k === 'wait' ? { hours: 2 } : {})); });
+            return nodes; }
+          return [N('trigger', 'Inbound Message', '', 'GA', {}), N('send_message', 'Send Message', '', 'GA', { fb: false })]; },
         validate(w) { const e = w.ed, errs = [], warns = [];
-          if (!e.removedN4) errs.push('\u300cHTTP Request\u300d\u4fc2 GATED \u7bc0\u9ede \u2014 \u5b89\u5168\u5408\u7d04\u5df2\u5b9a\u7248\uff0c\u4f46\u57f7\u884c\u672a\u958b\uff08Phase 2\uff09\uff0c\u64cb Publish');
-          if (e.waitH === '' || Number(e.waitH) <= 0) errs.push('\u300cWait\u300d\u672a\u8a2d\u5b9a\u7b49\u5019\u6642\u9593 \u2014 \u5fc5\u586b\u672a\u586b');
-          if (!e.fb3) warns.push('\u300cSend Template #t7\u300d\u5187\u958b failure branch \u2014 \u5931\u6557\u560d\u9663\u500b contact \u6703\u76f4\u63a5 exit workflow');
-          warns.push('Trigger\uff08Button Reply\uff09\u672a\u6392\u9664 source = workflow \u2014 \u6709\u81ea\u89f8\u98a8\u96aa\uff08\u5efa\u8b70\u52a0 filter\uff09');
+          (e.nodes || []).forEach(n => { if (n.removed) return;
+            if (n.kind === 'assign' && !n.config.team) errs.push('「' + n.label + '」未綁定 team（Select team）— 必填未填');
+            if (n.tier === 'GATED') errs.push('「' + n.label + '」係 GATED 節點 — 安全合約已定版，但執行未開（Phase 2），擋 Publish');
+            if (n.tier === 'PLANNED') errs.push('「' + n.label + '」係 PLANNED 節點 — integration 未接通，擋 Publish');
+            if (n.kind === 'wait' && !(Number(n.config.hours) > 0)) errs.push('「' + n.label + '」未設定等候時間 — 必填未填');
+            if ((n.kind === 'send_message' || n.kind === 'send_template') && !n.config.fb) warns.push('「' + n.label + '」冇開 failure branch — 失敗嗰陣個 contact 會直接 exit workflow'); });
+          warns.push('Trigger 未排除 source = workflow — 有自觸風險（建議加 filter）');
           return { errs, warns }; },
         vHtml(w) { const v = this.validate(w);
-          return v.errs.map(x => '<div class="notice-bar" style="background:#fdeeee;color:#8f2b2b;margin-bottom:6px;">\u26d4 ' + x + '</div>').join('')
-            + v.warns.map(x => '<div class="notice-bar" style="background:#fdf3e0;color:#7a5410;margin-bottom:6px;">\u26a0\ufe0f ' + x + '</div>').join('')
-            + (!v.errs.length ? '<div class="notice-bar" style="background:#e7f6ee;color:#14663f;">\u2713 \u5187 blocking error \u2014 \u53ef\u4ee5 Publish\uff08warning \u7167\u51fa\uff0c\u5514\u64cb\uff09</div>' : ''); },
+          return v.errs.map(x => '<div class="notice-bar" style="background:#fdeeee;color:#8f2b2b;margin-bottom:6px;">⛔ ' + x + '</div>').join('')
+            + v.warns.map(x => '<div class="notice-bar" style="background:#fdf3e0;color:#7a5410;margin-bottom:6px;">⚠️ ' + x + '</div>').join('')
+            + (!v.errs.length ? '<div class="notice-bar" style="background:#e7f6ee;color:#14663f;">✓ 冇 blocking error — 可以 Publish（warning 照出，唔擋）</div>' : ''); },
+        freshEd(flow) { return { flowId: flow.id, flowName: flow.name, version: flow.version, base: flow.version, server: flow.version, status: flow.status, saveState: 'CLEAN_SAVED', dirty: false, nodes: this.nodesFor(flow), modal: null, pendingTab: null, pendingFn: null, reason: '', audit: [], lastUpd: '—', dry: null, debug: false }; },
+        openFlow(id) { const w = W(); const f = w.flows.find(x => x.id === id); if (!f) return;
+          const go = () => { w.ed = this.freshEd(f); w.selectedNode = w.ed.nodes[0].id; w.view = 'editor'; window.CRFX.renderScreen(); };
+          if (w.view === 'editor' && w.ed.dirty) { this.requestLeave(go); } else go(); },
+        toList() { const w = W(); const go = () => { w.view = 'list'; window.CRFX.renderScreen(); };
+          if (w.view === 'editor' && w.ed.dirty) { this.requestLeave(go); } else go(); },
+        toTemplates() { const w = W(); const go = () => { w.view = 'templates'; window.CRFX.renderScreen(); };
+          if (w.view === 'editor' && w.ed.dirty) { this.requestLeave(go); } else go(); },
+        setCat(c) { W().tplCat = c; window.CRFX.renderScreen(); },
+        setSearch(v) { W().tplSearch = v; const el = document.getElementById('wfTplGrid'); if (el) el.innerHTML = this.gridHtml(W()); const inp = document.getElementById('wfTplSearch'); if (inp) { inp.focus(); } },
+        gridHtml(w) { const list = window.CRFX_SEED.workflowTemplates37.filter(n => { const m = this.meta(n); return (w.tplCat === 'All Templates' || m.cat === w.tplCat) && (!w.tplSearch || n.toLowerCase().includes(w.tplSearch.toLowerCase())); });
+          if (!list.length) return '<div class="muted" style="padding:16px;">冇符合嘅範本。</div>';
+          return list.map(n => { const m = this.meta(n); return '<div style="padding:10px;border:1px solid var(--border);border-radius:10px;cursor:pointer;background:var(--bg-surface);" onclick="window.WFED.openDetail(\'' + n.replace(/'/g, "\\'") + '\')"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;"><strong style="font-size:13px;">' + n + '</strong><span class="pill" style="' + (m.tier === 'GA' ? 'background:#e7f6ee;color:#14663f;' : m.tier === 'GATED' ? 'background:#fdf3e0;color:#7a5410;' : 'background:#fdeeee;color:#8f2b2b;') + '">' + m.tier + '</span></div><div class="muted" style="font-size:11.5px;margin-top:4px;">' + m.cat + ' · Trigger: ' + m.trigger + '</div><div class="muted" style="font-size:11.5px;">' + m.steps.length + ' 步：' + m.steps.join('、') + '</div></div>'; }).join(''); },
+        openDetail(name) { const w = W(); w.tplSel = name; w.view = 'detail'; window.CRFX.renderScreen(); },
+        useTemplate(name) { const w = W(); const f = { id: 'f' + Date.now(), name, tpl: name, status: 'draft', version: 1, enabled: false, lastPubBy: '—', lastPub: '—', createdBy: 'Samuel Lai', created: 'Dec 31, 2026' };
+          w.flows.unshift(f); w.ed = this.freshEd(f); w.selectedNode = w.ed.nodes[0].id; w.view = 'editor'; window.CRFX.toast('Template added as draft — enabled: false，未綁定項已喺 Validator 列出'); window.CRFX.renderScreen(); },
+        scratch() { const w = W(); const f = { id: 'f' + Date.now(), name: 'Untitled Workflow', status: 'draft', version: 1, enabled: false, lastPubBy: '—', lastPub: '—', createdBy: 'Samuel Lai', created: 'Dec 31, 2026' };
+          w.flows.unshift(f); w.ed = this.freshEd(f); w.selectedNode = w.ed.nodes[0].id; w.view = 'editor'; w.addMenu = false; window.CRFX.renderScreen(); },
+        duplicate(id) { const w = W(); const f = w.flows.find(x => x.id === id); if (!f) return; const c = Object.assign({}, f, { id: 'f' + Date.now(), name: f.name + ' (Copy)', status: 'draft', version: 1, enabled: false, lastPubBy: '—', lastPub: '—', created: 'Dec 31, 2026' }); w.flows.unshift(c); window.CRFX.toast('Duplicated as draft'); window.CRFX.renderScreen(); },
+        archive(id) { const w = W(); w.flows = w.flows.filter(x => x.id !== id); window.CRFX.toast('Archived'); window.CRFX.renderScreen(); },
+        toggleFlow(id, on) { const f = W().flows.find(x => x.id === id); if (f) { f.enabled = on; window.CRFX.toast(on ? 'Enabled' : 'Disabled'); } window.CRFX.renderScreen(); },
         dirty(render) { const e = W().ed; e.dirty = true; e.saveState = 'DIRTY_UNSAVED'; window.__WF_DIRTY = true; if (render) window.CRFX.renderScreen(); },
         save() { const e = W().ed;
           if (e.base !== e.server) { e.saveState = 'SAVE_ERROR'; window.CRFX.renderScreen(); return; }
           e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = new Date().toLocaleTimeString('zh-HK'); window.CRFX.toast('Saved'); window.CRFX.renderScreen(); },
-        reload() { const e = W().ed; e.base = e.server; e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = '\u5df2\u540c\u6b65 server v' + e.server; window.CRFX.renderScreen(); },
-        nav(k) { const w = W(); if (k === w.tab) return; if (w.ed.dirty) { w.ed.modal = 'leave'; w.ed.pendingTab = k; window.CRFX.renderScreen(); } else { w.tab = k; window.CRFX.renderScreen(); } },
+        reload() { const e = W().ed; e.base = e.server; e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = '已同步 server v' + e.server; window.CRFX.renderScreen(); },
+        nav(k) { const w = W(); if (k === w.tab) return; if (w.view === 'editor' && w.ed.dirty) { w.ed.modal = 'leave'; w.ed.pendingTab = k; window.CRFX.renderScreen(); } else { w.tab = k; window.CRFX.renderScreen(); } },
         requestLeave(fn) { const w = W(); w.ed.modal = 'leave'; w.ed.pendingFn = fn; window.CRFX.renderScreen(); },
         proceed() { const w = W(), e = w.ed, pt = e.pendingTab, pf = e.pendingFn; e.modal = null; e.pendingTab = null; e.pendingFn = null; if (pt) { w.tab = pt; window.CRFX.renderScreen(); } else if (pf) { pf(); } },
         leaveSave() { const e = W().ed; if (e.base !== e.server) { e.modal = null; e.saveState = 'SAVE_ERROR'; window.CRFX.renderScreen(); return; } e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = new Date().toLocaleTimeString('zh-HK'); this.proceed(); },
@@ -1612,36 +1663,68 @@
         openPublish() { const w = W(); if (this.validate(w).errs.length) return; w.ed.modal = 'publish'; window.CRFX.renderScreen(); },
         reason(v) { W().ed.reason = v; const b = document.getElementById('wfPubConfirm'); if (b) b.disabled = !v.trim(); },
         confirmPublish() { const w = W(), e = w.ed, v = this.validate(w);
-          const before = hash(JSON.stringify([e.waitH, e.fb3, e.removedN4]) + e.version);
+          const snap = JSON.stringify(e.nodes.map(n => [n.kind, n.config, n.removed]));
+          const before = hash(snap + e.version);
           e.version++; e.base = e.version; e.server = e.version; e.status = 'published'; e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED';
-          const after = hash(JSON.stringify([e.waitH, e.fb3, e.removedN4]) + e.version);
-          e.audit.unshift({ when: new Date().toLocaleTimeString('zh-HK'), actor: 'SML', from: e.version - 1, to: e.version, reason: e.reason, bh: before, ah: after, val: 'PASS\uff08warning ' + v.warns.length + '\uff09' });
-          e.reason = ''; e.modal = null; e.lastUpd = '\u525b Publish v' + e.version; window.CRFX.toast('Published v' + e.version); window.CRFX.renderScreen(); },
+          const after = hash(snap + e.version);
+          e.audit.unshift({ when: new Date().toLocaleTimeString('zh-HK'), actor: 'SML', from: e.version - 1, to: e.version, reason: e.reason, bh: before, ah: after, val: 'PASS（warning ' + v.warns.length + '）' });
+          const f = w.flows.find(x => x.id === e.flowId); if (f) { f.status = 'published'; f.version = e.version; f.lastPubBy = 'Samuel Lai'; f.lastPub = 'Dec 31, 2026'; }
+          e.reason = ''; e.modal = null; e.lastUpd = '剛 Publish v' + e.version; window.CRFX.toast('Published v' + e.version); window.CRFX.renderScreen(); },
         test() { const e = W().ed; const lines = [];
-          lines.push(['Trigger', 'Button Reply (Quick Reply) \u6536\u5230 \u2014 $message.button_id = "followup_yes"', 'OK']);
-          lines.push(['Wait', '\u7b49\u5019 ' + (e.waitH || '\u2014') + ' \u5c0f\u6642 \u2192 Check Idle\uff08Dry-Run \u5373\u6642\u6a21\u64ec\uff0c\u5514\u771f\u7b49\uff09', 'OK']);
-          lines.push(['Send Template', '\u6703\u5411 $contact.phone\uff08+852 9111 1111\uff09\u767c Template #t7' + (e.fb3 ? '\uff1b\u5931\u6557\u884c failure branch' : '\uff1b\u5187 failure branch\uff0c\u5931\u6557\u5373 exit'), e.fb3 ? 'OK' : 'WARN']);
-          if (!e.removedN4) lines.push(['HTTP Request', 'GATED \u2014 \u57f7\u884c\u672a\u958b\uff0cDry-Run \u8df3\u904e\uff08Publish \u4ea6\u6703\u4ff2 validator \u64cb\uff09', 'BLOCKED']); else lines.push(['HTTP Request', '\u5df2\u558a\u756b\u5e03\u79fb\u9664\uff0c\u5514\u5165 run', 'SKIP']);
+          e.nodes.forEach(n => { if (n.removed) { lines.push([n.label, '已喺畫布移除，唔入 run', 'SKIP']); return; }
+            if (n.kind === 'trigger') lines.push([n.label, '觸發收到 — $message.button_id = "followup_yes"', 'OK']);
+            else if (n.kind === 'wait') lines.push([n.label, '等候 ' + (n.config.hours || '—') + ' 小時 → Check Idle（Dry-Run 即時模擬，唔真等）', 'OK']);
+            else if (n.kind === 'assign') lines.push([n.label, n.config.team ? '會派俾 ' + n.config.team + '（' + (n.config.strategy === 'least_open' ? 'Least Open' : 'Round Robin') + '）' : '未綁定 team — 真行會失敗', n.config.team ? 'OK' : 'BLOCKED']);
+            else if (n.kind === 'send_template' || n.kind === 'send_message') lines.push([n.label, '會向 $contact.phone（+852 9111 1111）發出' + (n.config.fb ? '；失敗行 failure branch' : '；冇 failure branch，失敗即 exit'), n.config.fb ? 'OK' : 'WARN']);
+            else if (n.tier !== 'GA') lines.push([n.label, n.tier + ' — 執行未開，Dry-Run 跳過（Publish 亦會俾 validator 擋）', 'BLOCKED']);
+            else lines.push([n.label, '模擬行過', 'OK']); });
           e.dry = { lines, vars: [['$contact.name', 'Chan Tai Man'], ['$contact.phone', '+852 9111 1111'], ['$message.button_id', 'followup_yes'], ['$conversation.id', 'conv_8841'], ['$workflow.version', 'v' + e.version]] };
           e.modal = 'dry'; window.CRFX.renderScreen(); },
-        setWait(v) { const w = W(), e = w.ed; e.waitH = v; e.dirty = true; e.saveState = 'DIRTY_UNSAVED'; window.__WF_DIRTY = true;
+        node(id) { return W().ed.nodes.find(n => n.id === id); },
+        setWait(id, v) { const w = W(), n = this.node(id); if (!n) return; n.config.hours = v; n.label = 'Wait ' + (v === '' ? '—' : v) + ' Hours → Check Idle'; w.ed.dirty = true; w.ed.saveState = 'DIRTY_UNSAVED'; window.__WF_DIRTY = true;
           const c = document.getElementById('wfSaveChip'); if (c) { c.textContent = 'DIRTY_UNSAVED'; c.style.background = '#fdf3e0'; c.style.color = '#7a5410'; }
           const errs = this.validate(w).errs; const pb = document.getElementById('wfPubBtn');
           if (pb) { pb.disabled = errs.length > 0; pb.innerHTML = 'Publish' + (errs.length ? ' <span style="display:inline-block;background:#d64545;color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px;font-size:11px;text-align:center;font-weight:700;">!' + errs.length + '</span>' : ''); }
           const vl = document.getElementById('wfValidator'); if (vl) vl.innerHTML = this.vHtml(w); },
-        setFb(chk) { W().ed.fb3 = chk; this.dirty(true); },
-        removeN4() { W().ed.removedN4 = true; this.dirty(true); },
-        undoN4() { W().ed.removedN4 = false; this.dirty(true); },
-        sim() { const e = W().ed; e.server++; window.CRFX.toast('\u5df2\u6a21\u64ec\u53e6\u4e00\u908a\u5b58\u6a94\uff1aserver \u800c\u5bb6 v' + e.server + '\uff0c\u518d Save \u6703\u51fa 409'); },
+        setFb(id, chk) { const n = this.node(id); if (n) n.config.fb = chk; this.dirty(true); },
+        setTeam(id, v) { const n = this.node(id); if (n) { n.config.team = v; n.sub = v || 'Select team'; } this.dirty(true); },
+        setStrat(id, v) { const n = this.node(id); if (n) n.config.strategy = v; this.dirty(true); },
+        removeNode(id) { const n = this.node(id); if (n) n.removed = true; this.dirty(true); },
+        undoNode(id) { const n = this.node(id); if (n) n.removed = false; this.dirty(true); },
+        sim() { const e = W().ed; e.server++; window.CRFX.toast('已模擬另一邊存檔：server 而家 v' + e.server + '，再 Save 會出 409'); },
         debug() { W().ed.debug = !W().ed.debug; window.CRFX.renderScreen(); },
-        reset() { const w = W(); w.ed = { version: 3, base: 3, server: 3, status: 'draft', saveState: 'CLEAN_SAVED', dirty: false, removedN4: false, fb3: false, waitH: 2, modal: null, pendingTab: null, pendingFn: null, reason: '', audit: [], lastUpd: '\u2014', dry: null, debug: true }; window.__WF_DIRTY = false; window.CRFX.renderScreen(); }
+        reset() { const w = W(); const f = w.flows.find(x => x.id === w.ed.flowId) || w.flows[0]; w.ed = this.freshEd(f); w.ed.debug = true; window.__WF_DIRTY = false; window.CRFX.renderScreen(); }
       };
       const origGo = window.CRFX.go.bind(window.CRFX);
-      window.CRFX.go = function (...a) { const w = window.CRFX.state.workflows; if (w && w.ed && w.ed.dirty && a[0] !== 'workflows' && location.hash.includes('workflows')) { window.WFED.requestLeave(() => origGo(...a)); return; } return origGo(...a); };
+      window.CRFX.go = function (...a) { const w = window.CRFX.state.workflows; if (w && w.ed && w.ed.dirty && w.view === 'editor' && a[0] !== 'workflows' && location.hash.includes('workflows')) { window.WFED.requestLeave(() => origGo(...a)); return; } return origGo(...a); };
     }
-    if (!wf.ed) { wf.ed = { version: 3, base: 3, server: 3, status: 'draft', saveState: 'CLEAN_SAVED', dirty: false, removedN4: false, fb3: false, waitH: 2, modal: null, pendingTab: null, pendingFn: null, reason: '', audit: [], lastUpd: '\u2014', dry: null, debug: false }; }
+    if (!window.__TPLMETA) { window.__TPLMETA = {
+      'Missed Call Follow-up': { cat: 'Assignment & Routing', tier: 'GA', trigger: 'Call Ended', steps: ['Open Conversation', 'Assign To', 'Send Message'], desc: 'Automatically send a follow-up message to Contacts who called but reached no one, and assign the conversation to the right agent. Every missed call gets a response — without manual effort.', benefits: ['Re-engage Contacts before they reach out to a competitor.', 'Automatically assign every missed call to an agent for timely follow-up.', 'Stop tracking missed calls manually.'], how: ['A contact\u2019s incoming call goes unanswered.', 'A new conversation is opened.', 'The conversation is assigned to the relevant agent or team.', 'A follow-up message is sent to the contact.'], requires: '需要 Call 渠道 — 未接通 Call Channel 嗰陣，呢個 trigger 會出提示（對照 respond.io 原版行為）。' },
+      'Round-Robin HK Sales': { cat: 'Assignment & Routing', tier: 'GA', trigger: 'Conversation Opened', steps: ['Send Message', 'Assign To'], desc: 'Greet new conversations and assign them to the HK sales team in round-robin order.', benefits: ['Even workload across the sales team.', 'No new lead waits unassigned.'] },
+      'Welcome New Lead': { cat: 'Welcome & Follow-up', tier: 'GA', trigger: 'Conversation Opened', steps: ['Send Message'], desc: 'Send a welcome message the moment a new lead opens a conversation.', benefits: ['First response in seconds, day or night.', 'Consistent greeting for every new lead.'] },
+      'Button Follow-up (Idle 2h)': { cat: 'Welcome & Follow-up', tier: 'GA', trigger: 'Button Reply', steps: ['Wait', 'Send Template'], desc: 'When a contact taps a quick-reply button and then goes idle for 2 hours, send a template follow-up.', benefits: ['Recover stalled conversations automatically.', 'Uses an approved template, safe outside the 24h window.'] },
+      'Out-of-Hours Auto Reply': { cat: 'Welcome & Follow-up', tier: 'GA', trigger: 'Conversation Opened', steps: ['Business Hours Gate', 'Send Message'], desc: 'Reply instantly outside business hours and set expectations for the next working day.', benefits: ['No message goes unanswered overnight.', 'Expectations set before the team is back.'] },
+      'STOP Unsubscribe Guard': { cat: 'Support & Service', tier: 'GA', trigger: 'Conversation Opened', steps: ['Branch', 'Send Message', 'Add / Remove Label'], desc: 'Detect STOP-style opt-out messages, confirm the unsubscribe and label the contact so broadcasts exclude them.', benefits: ['Compliance-safe opt-out handling.', 'Broadcast lists stay clean automatically.'] },
+      'Order Status Webhook': { cat: 'E-commerce & Orders', tier: 'GATED', trigger: 'Incoming Webhook', steps: ['HTTP Request', 'Send Message'], desc: 'Receive an order-status webhook from your store system and message the customer.', benefits: ['Customers stop asking where their order is.'], requires: '需要 HTTP Request（GATED）— 安全合約已定版，執行 Phase 2 先開。' },
+      'VIP Fast-track Routing': { cat: 'Assignment & Routing', tier: 'GATED', trigger: 'Conversation Opened', steps: ['Branch', 'HTTP Request', 'Ask a Question', 'Send Message'], desc: 'Check the CRM over HTTP and fast-track VIP contacts to senior agents.', benefits: ['VIPs skip the general queue.'], requires: '需要 HTTP Request（GATED）— 安全合約已定版，執行 Phase 2 先開。' },
+      'Cart Event (Pending Source)': { cat: 'E-commerce & Orders', tier: 'PLANNED', trigger: 'Lifecycle Updated', steps: ['Send Conversions API Event'], desc: 'Send a Conversions API event when a cart converts.', benefits: ['Ad attribution stays accurate.'], requires: '需要 Meta CAPI（PLANNED）— integration 未接通。' },
+      'Browse Abandonment (Pending)': { cat: 'E-commerce & Orders', tier: 'PLANNED', trigger: 'Lifecycle Updated', steps: ['Send Message', 'Send Conversions API Event'], desc: 'Follow up contacts who browsed but did not buy.', benefits: ['Recover browsing intent while it is warm.'], requires: '需要 Meta CAPI（PLANNED）— integration 未接通。' }
+    }; }
+    if (!wf.flows) { wf.flows = [
+      { id: 'f1', name: 'Button Follow-up (Idle 2h)', status: 'draft', version: 3, enabled: false, lastPubBy: '—', lastPub: '—', createdBy: 'Samuel Lai', created: 'Dec 28, 2026' },
+      { id: 'f2', name: 'Assignment: Round Robin', status: 'draft', version: 1, enabled: false, lastPubBy: '—', lastPub: '—', createdBy: 'Samuel Lai', created: 'Dec 31, 2026' },
+      { id: 'f3', name: 'SML testing flow', status: 'draft', version: 1, enabled: false, lastPubBy: '—', lastPub: '—', createdBy: 'Samuel Lai', created: 'Dec 31, 2026' },
+      { id: 'f4', name: 'Welcome New Lead', status: 'published', version: 5, enabled: true, lastPubBy: 'Samuel Lai', lastPub: 'Dec 30, 2026', createdBy: 'Samuel Lai', created: 'Dec 27, 2026' },
+      { id: 'f5', name: 'STOP Unsubscribe Guard', status: 'published', version: 2, enabled: true, lastPubBy: 'Samuel Lai', lastPub: 'Dec 29, 2026', createdBy: 'Samuel Lai', created: 'Dec 27, 2026' },
+      { id: 'f6', name: 'Out-of-Hours Auto Reply', status: 'disabled', version: 4, enabled: false, lastPubBy: 'Samuel Lai', lastPub: 'Dec 28, 2026', createdBy: 'Samuel Lai', created: 'Dec 27, 2026' } ]; }
+    if (!wf.view) wf.view = 'list';
+    if (!wf.tplCat) wf.tplCat = 'All Templates';
+    if (wf.tplSearch === undefined) wf.tplSearch = '';
+    if (!wf.ed) { wf.ed = window.WFED.freshEd(wf.flows[0]); }
     const ed = wf.ed;
     const wfV = window.WFED.validate(wf); const wfErrs = wfV.errs; const wfWarns = wfV.warns;
+    const TPLCATS = ['All Templates', 'Assignment & Routing', 'Welcome & Follow-up', 'Support & Service', 'E-commerce & Orders', 'Bookings & Events', 'Marketing & Retention', 'AI & Automation'];
+    const tplMeta = n => window.WFED.meta(n);
     root.innerHTML = `
       <div class="page-scroll">
         <div class="page-inner wide">
@@ -1696,9 +1779,67 @@
             </div>
           ` : ''}
 
-                    ${wf.tab === 'builder' ? `
+                              ${wf.tab === 'builder' ? `
+            ${wf.view === 'list' ? `
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+              <strong style="font-size:14px;">Workflows</strong><span class="muted" style="font-size:12px;">${wf.flows.length} 條 workflow</span>
+              <span style="flex:1"></span>
+              <button class="btn" onclick="window.WFED.toTemplates()">Browse Templates</button>
+              <button class="btn btn-primary" onclick="window.CRFX.state.workflows.addMenu=true;window.CRFX.renderScreen()">+ Add Workflow</button>
+            </div>
+            <div class="table-wrap"><table class="data-table">
+              <thead><tr><th>Status</th><th>Name</th><th>Version</th><th>Last Published By</th><th>Last Published</th><th>Created By</th><th>Date Created</th><th>Enabled</th><th>Actions</th></tr></thead>
+              <tbody>${wf.flows.map(f => `<tr>
+                <td><span class="pill" style="${f.status === 'published' ? 'background:#e7f6ee;color:#14663f;' : f.status === 'disabled' ? 'background:#eef1f5;color:#68707d;' : 'background:#fdf3e0;color:#7a5410;'}">${f.status}</span></td>
+                <td><a href="javascript:void(0)" onclick="window.WFED.openFlow('${f.id}')" style="color:var(--accent, #2f72f6);font-weight:600;">${f.name}</a></td>
+                <td>v${f.version}</td><td>${f.lastPubBy}</td><td>${f.lastPub}</td><td>${f.createdBy}</td><td>${f.created}</td>
+                <td><label class="switch"><input type="checkbox" ${f.enabled ? 'checked' : ''} ${f.status !== 'published' ? 'disabled' : ''} onchange="window.WFED.toggleFlow('${f.id}', this.checked)"><span class="switch-track"></span></label></td>
+                <td style="white-space:nowrap;"><button class="btn btn-sm" onclick="window.WFED.openFlow('${f.id}')">Edit</button> <button class="btn btn-sm" onclick="window.WFED.duplicate('${f.id}')">Duplicate</button> <button class="btn btn-sm" onclick="window.WFED.archive('${f.id}')">Archive</button></td>
+              </tr>`).join('')}</tbody>
+            </table></div>` : ''}
+            ${wf.view === 'templates' ? `
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+              <button class="btn btn-sm" onclick="window.WFED.toList()">← Workflow Listing</button>
+              <strong style="font-size:14px;">Browse Workflow Templates</strong><span class="muted" style="font-size:12px;">37 條範本 · 㩒卡入詳情</span>
+              <span style="flex:1"></span>
+              <input class="search-input" id="wfTplSearch" style="width:260px;" placeholder="Search templates..." value="${wf.tplSearch}" oninput="window.WFED.setSearch(this.value)">
+            </div>
+            <div style="display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:start;">
+              <div class="card" style="padding:10px;">
+                ${TPLCATS.map(c => `<div style="padding:7px 9px;border-radius:8px;cursor:pointer;font-size:12.5px;${wf.tplCat === c ? 'background:#eef2fb;font-weight:700;' : ''}" onclick="window.WFED.setCat('${c}')">${c}</div>`).join('')}
+              </div>
+              <div id="wfTplGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;">${window.WFED.gridHtml(wf)}</div>
+            </div>` : ''}
+            ${wf.view === 'detail' && wf.tplSel ? `
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+              <button class="btn btn-sm" onclick="window.CRFX.state.workflows.view='templates';window.CRFX.renderScreen()">← Templates</button>
+              <strong style="font-size:14px;">${wf.tplSel}</strong>
+              <span class="pill" style="${tplMeta(wf.tplSel).tier === 'GA' ? 'background:#e7f6ee;color:#14663f;' : tplMeta(wf.tplSel).tier === 'GATED' ? 'background:#fdf3e0;color:#7a5410;' : 'background:#fdeeee;color:#8f2b2b;'}">${tplMeta(wf.tplSel).tier}</span>
+              <span style="flex:1"></span>
+              <button class="btn btn-primary" onclick="window.WFED.useTemplate('${wf.tplSel.replace(/'/g, "\\'")}')">Use Template</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:12px;align-items:start;">
+              <div class="card">
+                <p style="margin-top:0;font-size:13px;">${tplMeta(wf.tplSel).desc}</p>
+                <h2 class="card-title" style="margin:12px 0 6px;">Benefits</h2>
+                <ul style="margin:0;padding-left:18px;font-size:12.5px;">${tplMeta(wf.tplSel).benefits.map(b => `<li style="margin-bottom:4px;">${b}</li>`).join('')}</ul>
+                <h2 class="card-title" style="margin:12px 0 6px;">How It Works</h2>
+                <ol style="margin:0;padding-left:18px;font-size:12.5px;">${(tplMeta(wf.tplSel).how || ['Workflow starts on: ' + tplMeta(wf.tplSel).trigger + '.'].concat(tplMeta(wf.tplSel).steps.map(s => 'Step: ' + s + '.'))).map(h => `<li style="margin-bottom:4px;">${h}</li>`).join('')}</ol>
+                ${tplMeta(wf.tplSel).requires ? `<div class="notice-bar" style="background:#fdf3e0;color:#7a5410;margin-top:12px;">⚠️ ${tplMeta(wf.tplSel).requires}</div>` : ''}
+                <div class="muted" style="font-size:11.5px;margin-top:10px;">Category: ${tplMeta(wf.tplSel).cat} · Trigger: ${tplMeta(wf.tplSel).trigger}</div>
+              </div>
+              <div class="card">
+                <h2 class="card-title" style="margin-bottom:8px;">Fixed Flow Preview（唯讀）</h2>
+                <div class="canvas-bg" style="padding:14px;border-radius:8px;">
+                  ${[tplMeta(wf.tplSel).trigger].concat(tplMeta(wf.tplSel).steps).map((s, i) => `${i ? '<div class="wf-connector"></div>' : ''}<div class="wf-node" style="pointer-events:none;"><span class="pill">${i === 0 ? 'Trigger' : 'Step'}</span><div style="font-weight:700;margin-top:4px;">${s}</div></div>`).join('')}
+                </div>
+                <div class="muted" style="font-size:11.5px;margin-top:8px;">Steps: ${tplMeta(wf.tplSel).steps.length} / 100 · 預覽唯讀 — Use Template 之後先可以改</div>
+              </div>
+            </div>` : ''}
+            ${wf.view === 'editor' ? `
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-              <strong style="font-size:13px;">Button Follow-up (Idle 2h)</strong>
+              <button class="btn btn-sm" onclick="window.WFED.toList()">← Workflow Listing</button>
+              <strong style="font-size:13px;">${ed.flowName}</strong>
               <span class="pill">${ed.status} · v${ed.version}</span>
               <span class="pill" id="wfSaveChip" style="${ed.saveState === 'CLEAN_SAVED' ? 'background:#e7f6ee;color:#14663f;' : ed.saveState === 'SAVE_ERROR' ? 'background:#fdeeee;color:#8f2b2b;' : 'background:#fdf3e0;color:#7a5410;'}">${ed.saveState}</span>
               <span class="muted" style="font-size:11.5px;">Last updated: ${ed.lastUpd}</span>
@@ -1708,24 +1849,19 @@
               <button class="btn btn-primary" id="wfPubBtn" ${wfErrs.length ? 'disabled' : ''} onclick="window.WFED.openPublish()">Publish${wfErrs.length ? ` <span style="display:inline-block;background:#d64545;color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px;font-size:11px;text-align:center;font-weight:700;">!${wfErrs.length}</span>` : ''}</button>
             </div>
             ${ed.saveState === 'SAVE_ERROR' ? `<div class="notice-bar" style="background:#fdeeee;border:1px solid #f2c1c1;color:#8f2b2b;margin-bottom:10px;"><span>⛔ <strong>409 Conflict</strong> — server 已係 v${ed.server}，你手上 base_version = v${ed.base}。唔會靜默覆寫。</span><button class="btn btn-sm" onclick="window.WFED.reload()">載入最新版（放棄本地未存改動）</button></div>` : ''}
-<div style="display:grid;grid-template-columns:250px 1fr 270px;border:1px solid var(--border);border-radius:12px;overflow:hidden;min-height:460px;background:var(--bg-surface);">
+            <div style="display:grid;grid-template-columns:250px 1fr 270px;border:1px solid var(--border);border-radius:12px;overflow:hidden;min-height:460px;background:var(--bg-surface);">
               <div class="crfx-scroll" style="border-right:1px solid var(--border);padding:12px;overflow:auto;">
                 <div style="font-weight:700;font-size:12px;margin-bottom:8px;">Step Catalog (19 Steps) ${fn(80)}</div>
                 ${window.CRFX_SEED.workflowSteps19.map(st => `<div style="padding:6px 8px;border:1px solid var(--border);border-radius:6px;margin-bottom:5px;font-size:11.5px;cursor:pointer;" onclick="window.CRFX.toast('Added step: ${esc(st.name)}')"><strong>${esc(st.name)}</strong><div class="muted" style="font-size:10px;">${esc(st.cat)} &middot; ${esc(st.desc)}</div></div>`).join('')}
               </div>
               <div class="canvas-bg">
-                <div class="wf-node ${wf.selectedNode === 'n1' ? 'active' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n1';window.CRFX.renderScreen()"><span class="pill">Trigger · GA</span><div style="font-weight:700;margin-top:4px;">Button Reply (Quick Reply)</div></div>
-                <div class="wf-connector"></div>
-                <div class="wf-node ${wf.selectedNode === 'n2' ? 'active' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n2';window.CRFX.renderScreen()"><span class="pill">Logic · GA</span><div style="font-weight:700;margin-top:4px;">Wait ${ed.waitH === '' ? '—' : ed.waitH} Hours &rarr; Check Idle</div></div>
-                <div class="wf-connector"></div>
-                <div class="wf-node ${wf.selectedNode === 'n3' ? 'active' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n3';window.CRFX.renderScreen()"><span class="pill">Action · GA</span><div style="font-weight:700;margin-top:4px;">Send Template #t7</div></div>
-                <div class="wf-connector"></div>
-                <div class="wf-node ${wf.selectedNode === 'n4' ? 'active' : ''}" style="${ed.removedN4 ? 'opacity:.45;' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n4';window.CRFX.renderScreen()"><span class="pill">Developer · GATED</span><div style="font-weight:700;margin-top:4px;">HTTP Request ${fn(83)}${ed.removedN4 ? '（已移除）' : ''}</div></div>
+                ${ed.nodes.map((n, i) => `${i ? '<div class="wf-connector"></div>' : ''}<div class="wf-node ${wf.selectedNode === n.id ? 'active' : ''}" style="${n.removed ? 'opacity:.45;' : ''}" onclick="window.CRFX.state.workflows.selectedNode='${n.id}';window.CRFX.renderScreen()"><span class="pill">${n.pill} · ${n.tier}</span><div style="font-weight:700;margin-top:4px;">${n.label}${n.removed ? '（已移除）' : ''}</div>${n.kind === 'assign' ? `<div class="muted" style="font-size:11px;">${n.config.team || 'Select team'}</div>` : n.sub ? `<div class="muted" style="font-size:11px;">${n.sub}</div>` : ''}</div>`).join('')}
               </div>
               <div class="crfx-scroll" style="border-left:1px solid var(--border);padding:12px;overflow:auto;">
                 <div style="font-weight:700;font-size:12px;margin-bottom:8px;">Template Library (37) ${fn(81)}</div>
-                ${window.CRFX_SEED.workflowTemplates37.slice(0, 12).map(t => `<div style="padding:6px 8px;border:1px solid var(--border);border-radius:6px;margin-bottom:5px;font-size:11.5px;">${esc(t)}</div>`).join('')}
+                ${window.CRFX_SEED.workflowTemplates37.slice(0, 12).map(t => `<div style="padding:6px 8px;border:1px solid var(--border);border-radius:6px;margin-bottom:5px;font-size:11.5px;cursor:pointer;" onclick="window.WFED.openDetail('${t.replace(/'/g, "\\'")}')">${esc(t)}</div>`).join('')}
                 <div class="muted" style="font-size:11px;">+ ${window.CRFX_SEED.workflowTemplates37.length - 12} more templates seeded in registry</div>
+                <button class="btn btn-sm" style="margin-top:8px;" onclick="window.WFED.toTemplates()">Browse Templates →</button>
               </div>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
@@ -1735,36 +1871,44 @@
                 ${ed.audit.length ? `<h2 class="card-title" style="margin:12px 0 6px;">Publish 審計紀錄</h2>` + ed.audit.map(a => `<div style="font-size:12px;border-bottom:1px solid var(--border);padding:5px 0;"><strong>v${a.from} → v${a.to}</strong> · ${a.when} · ${a.actor}<div class="muted" style="font-size:11px;">reason：${a.reason}｜before ${a.bh} → after ${a.ah}｜validation：${a.val}</div></div>`).join('') : ''}
               </div>
               <div class="card">
-                <h2 class="card-title" style="margin-bottom:8px;">Inspector — ${wf.selectedNode === 'n1' ? 'Trigger' : wf.selectedNode === 'n2' ? 'Wait' : wf.selectedNode === 'n3' ? 'Send Template' : 'HTTP Request'}</h2>
-                ${wf.selectedNode === 'n1' ? `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:6px;"><div><strong>Button Reply (Quick Reply)</strong></div><div class="muted">canonical：event.inbound_message（button payload）· 變數：$message.button_id、$contact.name、$conversation.id</div></div>` : ''}
-                ${wf.selectedNode === 'n2' ? `<label style="font-size:12px;color:var(--text-muted);">等候時間（小時，必填）</label><input class="search-input" style="width:120px;margin-left:8px;" type="number" min="0" value="${ed.waitH}" oninput="window.WFED.setWait(this.value)"><div class="muted" style="font-size:11.5px;margin-top:6px;">到時行 state.idle 檢查；期間有新訊息可以取消（跟凍結版 Wait 語意）。</div>` : ''}
-                ${wf.selectedNode === 'n3' ? `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div>Template：<strong>#t7</strong>（Approved WhatsApp template）</div><label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" ${ed.fb3 ? 'checked' : ''} onchange="window.WFED.setFb(this.checked)"> Add Message Failure Branch</label></div>` : ''}
-                ${wf.selectedNode === 'n4' ? (ed.removedN4 ? `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div>HTTP Request <strong>已移除</strong> — 唔入 Publish／Dry-Run。</div><div><button class="btn btn-sm" onclick="window.WFED.undoN4()">復原節點</button></div></div>` : `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div><span class="pill" style="background:#fdf3e0;color:#7a5410;">GATED</span> 安全合約已定版（白名單／SSRF／timeout 照凍結版 §7），但執行未開 — 留喺畫布就會俾 validator 擋 Publish。</div><div><button class="btn btn-sm" onclick="window.WFED.removeN4()">移除節點</button></div></div>`) : ''}
+                <h2 class="card-title" style="margin-bottom:8px;">Inspector — ${(ed.nodes.find(x => x.id === wf.selectedNode) || ed.nodes[0] || {}).label || ''}</h2>
+                ${(() => { const n = ed.nodes.find(x => x.id === wf.selectedNode) || ed.nodes[0]; if (!n) return '<span class="muted">冇節點</span>';
+                  if (n.removed) return `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div>呢個節點 <strong>已移除</strong> — 唔入 Publish／Dry-Run。</div><div><button class="btn btn-sm" onclick="window.WFED.undoNode('${n.id}')">復原節點</button></div></div>`;
+                  if (n.kind === 'trigger') return `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:6px;"><div><strong>${n.label}</strong></div><div class="muted">變數：$message.button_id、$contact.name、$conversation.id（跟 trigger 類型出返對應嗰套）</div></div>`;
+                  if (n.kind === 'wait') return `<label style="font-size:12px;color:var(--text-muted);">等候時間（小時，必填）</label><input class="search-input" style="width:120px;margin-left:8px;" type="number" min="0" value="${n.config.hours}" oninput="window.WFED.setWait('${n.id}', this.value)"><div class="muted" style="font-size:11.5px;margin-top:6px;">到時行 state.idle 檢查；期間有新訊息可以取消（跟凍結版 Wait 語意）。</div>`;
+                  if (n.kind === 'assign') return `<label style="font-size:12px;color:var(--text-muted);">Team（必填）</label><select class="search-input" style="width:100%;margin-top:4px;" onchange="window.WFED.setTeam('${n.id}', this.value)"><option value="">Select team</option>${['Support Team', 'Sales Team', 'HK Sales Team'].map(t => `<option value="${t}" ${n.config.team === t ? 'selected' : ''}>${t}</option>`).join('')}</select><label style="font-size:12px;color:var(--text-muted);margin-top:8px;display:block;">派法</label><select class="search-input" style="width:100%;margin-top:4px;" onchange="window.WFED.setStrat('${n.id}', this.value)"><option value="round_robin" ${n.config.strategy === 'round_robin' ? 'selected' : ''}>Round Robin</option><option value="least_open" ${n.config.strategy === 'least_open' ? 'selected' : ''}>Least Open Contacts</option></select><label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;"><input type="checkbox"> Only assign to online users</label>`;
+                  if (n.kind === 'send_template' || n.kind === 'send_message') return `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;">${n.sub ? `<div class="muted">${n.sub}</div>` : ''}<label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" ${n.config.fb ? 'checked' : ''} onchange="window.WFED.setFb('${n.id}', this.checked)"> Add Message Failure Branch</label></div>`;
+                  if (n.kind === 'http') return `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div><span class="pill" style="background:#fdf3e0;color:#7a5410;">${n.tier}</span> 安全合約已定版（白名單／SSRF／timeout 照凍結版 §7），但執行未開 — 留喺畫布就會俾 validator 擋 Publish。</div><div><button class="btn btn-sm" onclick="window.WFED.removeNode('${n.id}')">移除節點</button></div></div>`;
+                  return `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div class="muted">類型：${n.kind}（${n.tier}）</div><div><button class="btn btn-sm" onclick="window.WFED.removeNode('${n.id}')">移除節點</button></div></div>`; })()}
               </div>
             </div>
+            <div style="position:fixed;right:14px;bottom:14px;z-index:85;text-align:right;">
+              ${ed.debug ? `<div class="card" style="margin-bottom:8px;text-align:left;box-shadow:var(--shadow-modal);"><div style="font-weight:700;font-size:12px;margin-bottom:6px;">Debug（驗收用，平時收起）</div><button class="btn btn-sm" onclick="window.WFED.sim()">模擬：另一邊已存檔（server +1）</button> <button class="btn btn-sm" onclick="window.WFED.reset()">重設編輯器狀態</button></div>` : ''}
+              <button class="btn btn-sm" onclick="window.WFED.debug()">${ed.debug ? '收起 Debug' : 'Debug'}</button>
+            </div>` : ''}
+            ${wf.addMenu ? `<div class="modal-bg open"><div class="modal-card"><div class="modal-hd"><h3>Add Workflow</h3></div><div class="modal-bd">
+              <button class="btn" style="text-align:left;" onclick="window.WFED.scratch()"><strong>Start From Scratch</strong><div class="muted" style="font-size:11.5px;">空白 draft，直接入 Editor</div></button>
+              <button class="btn" style="text-align:left;" onclick="window.CRFX.state.workflows.addMenu=false;window.WFED.toTemplates()"><strong>Start With A Template</strong><div class="muted" style="font-size:11.5px;">去範本庫揀（37 條）</div></button>
+              </div><div class="modal-ft"><button class="btn" onclick="window.CRFX.state.workflows.addMenu=false;window.CRFX.renderScreen()">取消</button></div></div></div>` : ''}
             ${ed.modal === 'publish' ? `<div class="modal-bg open"><div class="modal-card"><div class="modal-hd"><h3>Publish Workflow</h3></div><div class="modal-bd">
               <p class="muted" style="margin:0;">Publish 會即時出新版，舊版唔會俾覆寫。</p>
+              <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>Workflow</span><strong>${ed.flowName}</strong></div>
               <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>版本</span><strong>v${ed.version} → v${ed.version + 1}</strong></div>
-              <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>Trigger</span><strong>Button Reply (Quick Reply)</strong></div>
-              <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>節點數</span><strong>${4 - (ed.removedN4 ? 1 : 0)} 步（上限 200）</strong></div>
+              <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>節點數</span><strong>${ed.nodes.filter(n => !n.removed).length} 步（上限 200）</strong></div>
               <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>Validator</span><strong>PASS（warning ${wfWarns.length} 項，唔擋）</strong></div>
               <label style="font-size:12px;color:var(--text-muted);">更改原因 reason（必填）</label>
               <textarea id="wfReason" rows="3" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px;" placeholder="例：首次發佈 Idle follow-up flow" oninput="window.WFED.reason(this.value)">${ed.reason}</textarea>
               <div class="notice-bar" style="background:#fdf3e0;color:#7a5410;">⚠️ 副作用聲明：Rollback 只可以還原 workflow 定義；已經發出嘅訊息、已改嘅聯絡人資料等外部副作用還原唔到。</div>
               </div><div class="modal-ft"><button class="btn" onclick="window.WFED.close()">取消</button><button class="btn btn-primary" id="wfPubConfirm" ${ed.reason.trim() ? '' : 'disabled'} onclick="window.WFED.confirmPublish()">確認 Publish</button></div></div></div>` : ''}
             ${ed.modal === 'leave' ? `<div class="modal-bg open"><div class="modal-card"><div class="modal-hd"><h3>未儲存嘅改動</h3></div><div class="modal-bd"><p style="margin:0;">你有未 Save 嘅改動（DIRTY_UNSAVED）。離開嘅話會冇咗。</p></div><div class="modal-ft"><button class="btn" onclick="window.WFED.close()">留低繼續編輯</button><button class="btn" onclick="window.WFED.leaveDiscard()">唔 Save 直接離開</button><button class="btn btn-primary" onclick="window.WFED.leaveSave()">Save 後離開</button></div></div></div>` : ''}
-            ${ed.modal === 'dry' && ed.dry ? `<div class="modal-bg open"><div class="modal-card wide"><div class="modal-hd"><h3>Dry-Run Test — Button Follow-up (Idle 2h)</h3></div><div class="modal-bd">
-              ${ed.dry.lines.map(l => `<div style="display:flex;gap:8px;font-size:12.5px;border-bottom:1px solid var(--border);padding:5px 0;"><strong style="min-width:110px;">${l[0]}</strong><span style="flex:1">${l[1]}</span><span class="pill" style="${l[2] === 'OK' ? 'background:#e7f6ee;color:#14663f;' : l[2] === 'WARN' ? 'background:#fdf3e0;color:#7a5410;' : 'background:#fdeeee;color:#8f2b2b;'}">${l[2]}</span></div>`).join('')}
+            ${ed.modal === 'dry' && ed.dry ? `<div class="modal-bg open"><div class="modal-card wide"><div class="modal-hd"><h3>Dry-Run Test — ${ed.flowName}</h3></div><div class="modal-bd">
+              ${ed.dry.lines.map(l => `<div style="display:flex;gap:8px;font-size:12.5px;border-bottom:1px solid var(--border);padding:5px 0;"><strong style="min-width:130px;">${l[0]}</strong><span style="flex:1">${l[1]}</span><span class="pill" style="${l[2] === 'OK' ? 'background:#e7f6ee;color:#14663f;' : l[2] === 'WARN' ? 'background:#fdf3e0;color:#7a5410;' : 'background:#fdeeee;color:#8f2b2b;'}">${l[2]}</span></div>`).join('')}
               <h2 class="card-title" style="margin-top:6px;">變數（模擬值）</h2>
               ${ed.dry.vars.map(v => `<div style="display:flex;justify-content:space-between;font-size:12.5px;border-bottom:1px solid var(--border);padding:4px 0;"><span class="mono">${v[0]}</span><strong>${v[1]}</strong></div>`).join('')}
               <p class="muted" style="margin:0;font-size:11.5px;">Dry-Run 唔會真發訊息、唔會真呼叫 HTTP；Wait 係即時模擬。</p>
               </div><div class="modal-ft"><button class="btn btn-primary" onclick="window.WFED.close()">完成</button></div></div></div>` : ''}
-            <div style="position:fixed;right:14px;bottom:14px;z-index:85;text-align:right;">
-              ${ed.debug ? `<div class="card" style="margin-bottom:8px;text-align:left;box-shadow:var(--shadow-modal);"><div style="font-weight:700;font-size:12px;margin-bottom:6px;">Debug（驗收用，平時收起）</div><button class="btn btn-sm" onclick="window.WFED.sim()">模擬：另一邊已存檔（server +1）</button> <button class="btn btn-sm" onclick="window.WFED.reset()">重設編輯器狀態</button></div>` : ''}
-              <button class="btn btn-sm" onclick="window.WFED.debug()">${ed.debug ? '收起 Debug' : 'Debug'}</button>
-            </div>
           ` : ''}
-${wf.tab === 'chatbot' ? `
+          ${wf.tab === 'chatbot' ? `
             <div class="grid-2">
               <div class="card">
                 <div class="card-head"><h2 class="card-title">Chatbot Node Tree ${fn(82)}</h2><span class="pill">${stLbl('missing')}</span></div>
