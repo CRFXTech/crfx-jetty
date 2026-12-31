@@ -1932,7 +1932,7 @@
               <span style="flex:1"></span>
               <button class="btn btn-primary" onclick="window.WFED.useTemplate('${wf.tplSel.replace(/'/g, "\\'")}')">Use Template</button>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:12px;align-items:start;">
+            <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:12px;align-items:stretch;min-height:calc(100vh - 300px);">
               <div class="card">
                 <p style="margin-top:0;font-size:13px;">${tplMeta(wf.tplSel).desc}</p>
                 <h2 class="card-title" style="margin:12px 0 6px;">Benefits</h2>
@@ -1942,12 +1942,12 @@
                 ${tplMeta(wf.tplSel).requires ? `<div class="notice-bar" style="background:#fdf3e0;color:#7a5410;margin-top:12px;">⚠️ ${tplMeta(wf.tplSel).requires}</div>` : ''}
                 <div class="muted" style="font-size:11.5px;margin-top:10px;">Category: ${tplMeta(wf.tplSel).cat} · Trigger: ${tplMeta(wf.tplSel).trigger}</div>
               </div>
-              <div class="card">
+              <div class="card" style="display:flex;flex-direction:column;">
                 <h2 class="card-title" style="margin-bottom:8px;">Fixed Flow Preview（唯讀）</h2>
-                <div class="canvas-bg" style="padding:14px;border-radius:8px;">
+                <div class="canvas-bg" style="padding:14px;border-radius:8px;flex:1;">
                   ${[tplMeta(wf.tplSel).trigger].concat(tplMeta(wf.tplSel).steps).map((s, i) => `${i ? '<div class="wf-connector"></div>' : ''}<div class="wf-node" style="pointer-events:none;"><span class="pill">${i === 0 ? 'Trigger' : 'Step'}</span><div style="font-weight:700;margin-top:4px;">${s}</div></div>`).join('')}
                 </div>
-                <div class="muted" style="font-size:11.5px;margin-top:8px;">Steps: ${tplMeta(wf.tplSel).steps.length} / 100 · 預覽唯讀 — Use Template 之後先可以改</div>
+                <div class="muted" style="font-size:11.5px;margin-top:auto;padding-top:8px;">Steps: ${tplMeta(wf.tplSel).steps.length} / 100 · 預覽唯讀 — Use Template 之後先可以改</div>
               </div>
             </div>` : ''}
                         ${wf.view === 'editor' ? `<div class="wfe-root" id="wfe-mount" style="height:calc(100vh - 235px);min-height:560px;border:1px solid var(--border);border-radius:12px;overflow:hidden;position:relative;background:var(--bg-surface);"></div>` : ''}
