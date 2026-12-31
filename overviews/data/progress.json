@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 17:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 18:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2026-12-31 17:52 HKT｜Live <b>v2026.12.31-204</b>（#225 落地、run 52938977684 success、探針全 200；前序 v-201 #5／v-202 N6／v-203 Scrollbar 連續落地）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2026-12-31 18:52 HKT｜Live <b>v2026.12.31-204</b>（本輪冇新落地；#226 甲形包已交包等組成）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -24,7 +24,7 @@
    "items": "3 項：#38／#40／#41（#24 散入）",
    "pillCls": "chg",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：Overlay Minimal Scrollbar 包 開發中 → 已落地 v-203 等判</b>（run 52937157184 success、組成 md5 對位、探針全 200；真機 G2 hover 漆面嗰格留 QA 判）<br>支撐格：#219／#216 Retest Pass close case 維持；包本體維持未排期"
+   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：支撐格 #226 甲形包 未開 → 已交包等組成</b>（SML 18:28 拍板甲形：頂磚移走、me-card 㩒開出工作區清單＋Sign out；branch pr-fix-226-wss-fold tip 44f77363、CDP 22/22＋基底 7/7、基底 v-204 樹；遮擋用 portal 解）<br>前序支撐格：Scrollbar 已落地 v-203 等判；#219／#216 Retest Pass close case 維持；包本體維持未排期"
   },
   {
    "name": "包 4 — Broadcast／追擊",
@@ -136,7 +136,7 @@
      "title": "#40 Composer 工具列",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格 176／189／#216／214／#219 維持 Pass close case；Scrollbar 包已落地 v-203 等判（真機 G2 hover 留 QA）；包 brief 未出、未排期"
+     "note": "支撐格 176／189／#216／214／#219 維持 Pass close case；Scrollbar 包已落地 v-203 等判；#226 甲形包已交包等組成（CDP 22/22、portal 解遮擋）；包 brief 未出、未排期"
     },
     {
      "title": "#41 Snippets",
@@ -245,7 +245,8 @@
     "#225 Retest conduct — 座位 READY（舊 permission record 已刪、讀回處女態 status=none／can_request=true／requests 0/0）；等 SML 行五步：電話向 Test 號 +1 555-148-5530 發訊息開窗 → Console 主 ws Samuel 苗對話㩒「Ask permission to call」→ 講聲「出左」→ 電話申請卡「Choose preference」揀「Not now」",
     "Workflow spec — SML 17:34 講「我搞 workflow builder 先」；spec 到手，生產線種子 fixture brief 即開",
     "AI Bot setup app — 已交凍結（smoke 36/36）；等 SML 睇面回話",
-    "ai_usage 入價微包 — 等 SML 點頭（gemini-3.5-flash-lite 官方價嗰粒，Product 收亂對帳第 4 格）"
+    "ai_usage 入價微包 — 等 SML 點頭（gemini-3.5-flash-lite 官方價嗰粒，Product 收亂對帳第 4 格）",
+    "Minimal Dark Tooltip 決策格 — 對齊 Console demo v6 已交；等 SML 拍 Class B 長形／10 個冇 title 掣／Class C，先開 code"
    ]
   },
   {
@@ -261,24 +262,31 @@
     "customers RCU 一面 — 等 AWS 帳面數先判到（owner：QA／Infra）",
     "外部閘 — Login-as Leg D 等連線 API 實物（過期碼 error 原文）（owner：公司 Channel 連線）",
     "Meta case 30106467712370246 — 17:09 實查冇新回覆、狀態 Open（owner：公司 Channel 連線每日檢查）",
-    "Templates #193 send-block 深半 — 差一個 approved template fixture 先判到（owner：QA／外部批核）"
+    "Templates #193 send-block 深半 — 差一個 approved template fixture 先判到（owner：QA／外部批核）",
+    "#226 甲形包組成 — 已交包等組成嗌（owner：Infra 組成；落地後 QA 照四樣 Retest）"
    ]
   },
   {
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
+    "#226 甲形包 — 已交包等組成，組成落地後 QA Retest 四樣（owner：組成／QA）（圖：包正本截圖 8 張喺 pr-fix-226-wss-fold 夾）",
     "#225 Retest — 座位 ready、前線企定即讀 record 兩段數，等 SML 開行即判（owner：QA 前線）（圖待補：SML 未開行）",
     "QA 判列清積壓 — v-195 至 v-204 等判嗰批逐格判緊（owner：QA）（圖待補：判錄未返）",
     "#73 十項意見 — Product 總部起草中、18:30 前交（owner：Product 總部）（圖待補：交件未返）",
     "broadcast-flag／66-reconcile — 生產線補測試數中（owner：生產線）（圖待補：測試數未返）",
-    "欄位對照表 6 項 schema 補料 — Product 總部對緊（owner：Product 總部）（圖待補：補料未交）"
+    "欄位對照表 6 項 schema 補料 — Product 總部對緊（owner：Product 總部）（圖待補：補料未交）",
+    "Minimal Dark Tooltip — 計畫對齊 v6 完成、等 SML 拍決策格＋總部開 code 令（owner：Product 總部）（圖待補：對齊正本 ALIGNMENT-V6.md 未附圖）"
    ]
   },
   {
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "#226 甲形包交包 — SML 拍板甲形後生產線即開包：頂磚移走＋me-card 㩒開出工作區清單＋Sign out＋頭像跟 demo v4＋portal 解遮擋，自驗 CDP 22/22＋基底 7/7（圖：包正本截圖 8 張喺 pr-fix-226-wss-fold 夾）",
+    "#226 評估＋拍板完成 — QA 證到 highlight 係 .wss-btn 常駐藍邊、duplicate 係頂 C／底 CL 兩粒、遮擋係 rail stacking context 困住 dropdown；SML 18:28 揀甲形、18:29 確認 workspace = tenant 照行（圖：~/workspace/qa-cdp-g3/226-dropdown.png）",
+    "Tooltip 計畫對齊 v6 完成 — 計畫跟 SML 親改 Console demo v6 改齊（Option B 靜態共用 div、淨左右出、值照 demo 實讀）、demo vs spec 出入 6 格照名列（圖待補：正本 ALIGNMENT-V6.md）",
+    "新 demo 定版 — SML 親改 Console demo v6＋Platform Admin demo v4 已 publish（PMO 驗 200）（圖：https://crfxtech.github.io/crfx-jetty/demos/console-demo/v6/）",
     "Live 升 v-201 — #5 試用包落地（run 52934792052 success、自驗 46/46＋CDP 22/22）（圖待補：證據為 deploy run＋探針）",
     "Live 升 v-202 — N6 自訂欄位必填旗落地（run 52935731999 success、探針 contacts 200）（圖待補：證據為 deploy run＋md5）",
     "Live 升 v-203 — Overlay Minimal Scrollbar 包落地（run 52937157184 success、組成 md5 對位、探針全 200）（圖待補：證據為 deploy run＋md5）",
@@ -316,6 +324,6 @@
   "6 包：完成 2 包（包 1、包 4）／未排期 4 包（包 2／3／5／6；支撐格多格已 Pass、包本體未判）",
   "逐項分佈（Breakdown 計）：有 12／部分 10／冇 3（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（#61 喺 STAGE2 其餘範圍未判、照舊標部分，177 數不變）",
-  "同上輪（2026-12-31 16:52、v-200）對比：Live v-200 → v-204（v-201 #5／v-202 N6／v-203 Scrollbar／v-204 #225 四級）；#5 組成中 → 已落地等判；Scrollbar 開發中 → 已落地等判；#225 未交包 → 已落地＋座位 READY 等 SML 行 Retest；P0 conduct 判緊 → Pass close case；包數不變（完成 2／未排期 4）"
+  "同上輪（2026-12-31 17:52、v-204）對比：Live 維持 v-204；#226 新 item：SML 實報 → QA 評估 → SML 拍板甲形 → 已交包等組成；Tooltip 計畫對齊 v6 完成、等 SML 拍決策格；Console demo v6／PA demo v4 成新定版；包數不變（完成 2／未排期 4）"
  ]
 }
