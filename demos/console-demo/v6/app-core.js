@@ -81,6 +81,7 @@
     searchQuery: '',
     leftCollapsed: false,
     leftAutoCollapsed: false,
+    leftAutoCollapsedWf: false,
     flowStep: 10, // Default to step 10 (Dashboard all set) matching live screenshot
     showFnRefs: false,
     dashVariant: 'done', // 'done' (DEFAULT per spec) | 'getting-started'
@@ -685,6 +686,16 @@
       state.leftAutoCollapsed = false;
     }
 
+    // Auto-collapse left rail on workflows (canvas needs the room); restore on leave
+    if (page !== 'workflows' && state.leftAutoCollapsedWf) {
+      state.leftCollapsed = false;
+      state.leftAutoCollapsedWf = false;
+    }
+    if (page === 'workflows' && !state.leftCollapsed) {
+      state.leftCollapsed = true;
+      state.leftAutoCollapsedWf = true;
+    }
+
     const shell = document.getElementById('appShell');
     const isFull = page === 'auth' || page === 'public';
     shell.classList.toggle('fullscreen-mode', isFull);
@@ -717,6 +728,7 @@
   function toggleLeftRail() {
     state.leftCollapsed = !state.leftCollapsed;
     state.leftAutoCollapsed = false;
+    state.leftAutoCollapsedWf = false;
     renderLeftRail();
   }
 
