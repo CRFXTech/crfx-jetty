@@ -2435,3 +2435,12 @@ body.show-fn-refs .fn-ref { display: inline-flex; align-items: center; }
     pointer-events: none;
   }
 }
+
+/* v1.1 workflow editor refinements */
+.wf-node-wrap { position: relative; }
+.wf-node-tools { position: absolute; top: -11px; right: -4px; display: flex; gap: 4px; opacity: 0; transition: opacity .15s; z-index: 6; }
+.wf-node-wrap:hover .wf-node-tools { opacity: 1; }
+.wf-node-tools button { font-size: 10.5px; padding: 2px 8px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-surface); box-shadow: var(--shadow-modal); cursor: pointer; color: var(--text); }
+.wf-node-tools button.danger { color: #b02a2a; }
+.wf-list td { padding-top: 6px; padding-bottom: 6px; }
+.wf-list .pill { font-size: 10.5px; padding: 2px 8px; }
