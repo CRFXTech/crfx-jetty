@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRFX / Contacts — Chan Siu Ming (M-2026-0842)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2f72f6',
+            'primary-hover': '#1d5ed8',
+            'soft-blue': '#eef4ff',
+            canvas: '#F6F8FC',
+            card: '#ffffff',
+            hairline: '#e5e9f2',
+            'ink-primary': '#0f172a',
+            'ink-secondary': '#475569',
+            'ink-muted': '#64748b',
+            success: '#10b981',
+            'success-bg': '#ecfdf5',
+            warning: '#f59e0b',
+            'warning-bg': '#fffbeb',
+            danger: '#ef4444',
+            'danger-bg': '#fef2f2',
+            vip: '#7c3aed',
+            'vip-bg': '#f5f3ff',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'PingFang HK', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(15, 23, 42, 0.04)',
+            drawer: '-12px 0 36px rgba(15, 23, 42, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #F6F8FC;
+      color: #0f172a;
+      font-family: 'Inter', 'Noto Sans TC', 'PingFang HK', system-ui, sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Space Grotesk', 'Inter', 'Noto Sans TC', sans-serif; }
+    .app-tooltip {
+      position: fixed;
+      z-index: 1100;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #2d3135;
+      color: #fff;
+      font: 500 13px/1.2 'Inter', 'Noto Sans TC', sans-serif;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-3px, -50%);
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    .app-tooltip::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -10px;
+      transform: translateY(-50%);
+      border: 5px solid transparent;
+      border-right-color: #2d3135;
+    }
+    .app-tooltip[data-side="left"] { transform: translate(3px, -50%); }
+    .app-tooltip[data-side="left"]::before {
+      left: auto;
+      right: -10px;
+      border-right-color: transparent;
+      border-left-color: #2d3135;
+    }
+    .app-tooltip.is-visible { opacity: 1; visibility: visible; transform: translate(0, -50%); }
+    [data-tooltip]:focus-visible { background-color: #eef0f4; outline: 2px solid rgba(47, 114, 246, 0.28); outline-offset: 1px; }
+    @media (prefers-reduced-motion: reduce) { .app-tooltip { transition: none; } }
+
+    /* Custom Scrollbar for crisp SaaS look */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 34px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.2s;
+      border-radius: 9999px;
+    }
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.18);
+    }
+    .toggle-switch input:checked + .toggle-slider { background-color: #10b981; }
+    .toggle-switch input:checked + .toggle-slider:before { transform: translateX(16px); }
+
+    /* Slide-over Drawer */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    /* Tab underline transition */
+    .tab-btn {
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .tab-btn.active {
+      color: #2f72f6;
+      font-weight: 600;
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: #2f72f6;
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      animation: toastIn 0.22s ease forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-[13px] leading-snug antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 h-14 bg-white border-b border-hairline px-4 lg:px-6 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2 shrink-0 group">
+        <div class="w-7 h-7 rounded-lg bg-primary text-white flex items-center justify-center font-display font-bold text-sm shadow-sm">C</div>
+        <span class="font-display font-bold text-[15px] tracking-tight text-ink-primary hidden sm:inline">CRFX</span>
+      </a>
+      <span class="text-slate-300 hidden sm:inline">/</span>
+      <nav class="flex items-center gap-1.5 text-[13px] min-w-0 truncate">
+        <a href="#" class="text-ink-muted hover:text-primary transition">Contacts</a>
+        <span class="text-slate-300">/</span>
+        <span class="font-semibold text-ink-primary truncate">Chan Siu Ming <span class="text-ink-muted font-normal">(M-2026-0842)</span></span>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-2.5 shrink-0">
+      <!-- Live Connection Status Pill -->
+      <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-full bg-success-bg border border-emerald-200 text-[12px] font-medium text-emerald-700">
+        <span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+        <span>+852 5550-1079</span>
+        <span class="text-emerald-400">•</span>
+        <span>Connected</span>
+      </div>
+
+      <!-- Global Search -->
+      <div class="relative hidden sm:block">
+        <svg class="w-3.5 h-3.5 text-ink-muted absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search contacts, orders..." class="w-44 lg:w-56 pl-8 pr-3 py-1.5 text-[12px] bg-canvas border border-hairline rounded-lg focus:outline-none focus:border-primary focus:bg-white transition" />
+      </div>
+
+      <!-- Notifications -->
+      <button onclick="showToast('No unread system alerts', 'info')" class="relative w-8 h-8 rounded-lg border border-hairline bg-white hover:bg-canvas flex items-center justify-center text-ink-secondary transition" data-tooltip="Notifications" aria-label="Notifications">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-danger"></span>
+      </button>
+
+      <!-- Help -->
+      <button onclick="showToast('CRFX CRM Help Center v2.4', 'info')" class="w-8 h-8 rounded-lg border border-hairline bg-white hover:bg-canvas flex items-center justify-center text-ink-secondary transition" data-tooltip="Help" aria-label="Help">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- CUSTOMER HEADER CARD -->
+  <section class="bg-white border-b border-hairline px-4 lg:px-6 py-4">
+    <div class="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+        <!-- Avatar -->
+        <div class="relative shrink-0">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-display font-bold text-lg flex items-center justify-center shadow-sm">CM</div>
+          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-success border-2 border-white" role="img" aria-label="WhatsApp active" data-tooltip="WhatsApp active"></span>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-display font-bold text-[19px] text-ink-primary tracking-tight leading-none">Chan Siu Ming <span class="text-ink-muted font-medium text-[14px]">陳小明</span></h1>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+              <svg class="w-3 h-3 fill-amber-500 text-amber-500" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              Gold Member
+            </span>
+            <span id="header-lifecycle-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-success-bg text-emerald-700 border border-emerald-200">Active Customer</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[12px] text-ink-muted">
+            <span class="font-medium text-ink-secondary">ID: M-2026-0842</span>
+            <span>•</span>
+            <span>Causeway Bay Flagship</span>
+            <span>•</span>
+            <span>Joined 14 Jan 2025</span>
+            <span>•</span>
+            <span class="text-emerald-600 font-medium">WhatsApp Opted-in</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button onclick="showToast('Opening WhatsApp conversation with Chan Siu Ming...', 'info')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-white font-medium text-[12px] transition shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Open in Inbox
+        </button>
+        <button onclick="switchTab('profile'); showToast('Switched to Profile editor', 'info')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-canvas text-ink-primary border border-hairline font-medium text-[12px] transition">
+          Edit Profile
+        </button>
+        <button onclick="switchTab('timeline'); document.getElementById('note-input')?.focus()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-canvas text-ink-primary border border-hairline font-medium text-[12px] transition">
+          Add Note
+        </button>
+        <button onclick="openAdjustPointsModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-soft-blue hover:bg-blue-100 text-primary border border-blue-200 font-medium text-[12px] transition">
+          Adjust Points
+        </button>
+        <button onclick="showToast('Merge contact dialog ready', 'info')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-canvas text-ink-secondary border border-hairline font-medium text-[12px] transition">
+          Merge
+        </button>
+        <button onclick="showToast('Block action requires Manager approval', 'warning')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-danger-bg text-danger border border-red-200 font-medium text-[12px] transition">
+          Block
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-COLUMN WORKSPACE -->
+  <main class="max-w-[1600px] mx-auto px-4 lg:px-6 py-4">
+    <div class="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)_260px] gap-4 items-start">
+
+      <!-- 1. LEFT STICKY RAIL (280px) -->
+      <aside class="space-y-3 lg:sticky lg:top-[72px]">
+        <!-- Quick Identity Card -->
+        <div class="bg-white border border-hairline rounded-xl p-4 shadow-card">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Quick Identity</h2>
+            <span class="text-[11px] text-primary font-medium cursor-pointer hover:underline" onclick="switchTab('profile')">Full Profile</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-[11px] text-ink-muted mb-1">Owner / Assignee</label>
+              <select onchange="showToast('Assignee updated to ' + this.value, 'success')" class="w-full px-2.5 py-1.5 text-[12px] font-medium bg-canvas border border-hairline rounded-lg focus:outline-none focus:border-primary">
+                <option selected>John Lai (VIP Concierge)</option>
+                <option>Cherry Ho (CS Team)</option>
+                <option>Marcus Wong (Sales)</option>
+                <option>Unassigned</option>
+              </select>
+            </div>
+
+            <div class="pt-2 border-t border-hairline space-y-2 text-[12px]">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-ink-muted shrink-0">Phone (HK)</span>
+                <span class="font-medium text-ink-primary text-right">+852 9123 4567</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-ink-muted shrink-0">Email</span>
+                <span class="font-medium text-ink-primary text-right truncate">siuming.chan@example.com</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-ink-muted shrink-0">Country</span>
+                <span class="font-medium text-ink-primary">Hong Kong</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-ink-muted shrink-0">Language</span>
+                <span class="font-medium text-ink-primary">繁體中文 / English</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-ink-muted shrink-0">Birthday</span>
+                <span class="font-medium text-ink-primary">14 May 1991</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-ink-muted shrink-0">Gender</span>
+                <span class="font-medium text-ink-primary">Male</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connected Channels Summary -->
+        <div class="bg-white border border-hairline rounded-xl p-4 shadow-card">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Connected Channels</h2>
+            <span class="text-[11px] text-primary font-medium cursor-pointer hover:underline" onclick="switchTab('channels')">Manage</span>
+          </div>
+          <div class="space-y-2 text-[12px]">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-success shrink-0"></span>
+                <span class="font-medium text-ink-primary truncate">WhatsApp</span>
+              </div>
+              <span class="text-[11px] text-emerald-700 bg-success-bg px-1.5 py-0.5 rounded font-medium">Linked</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-pink-500 shrink-0"></span>
+                <span class="font-medium text-ink-primary truncate">Instagram</span>
+              </div>
+              <span class="text-[11px] text-ink-secondary truncate max-w-[110px]">@siuming.chan</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
+                <span class="font-medium text-ink-primary truncate">FB Messenger</span>
+              </div>
+              <span class="text-[11px] text-emerald-700 bg-success-bg px-1.5 py-0.5 rounded font-medium">Linked</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+                <span class="font-medium text-ink-primary truncate">Email</span>
+              </div>
+              <span class="text-[11px] text-emerald-700 bg-success-bg px-1.5 py-0.5 rounded font-medium">Verified</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                <span class="font-medium text-ink-primary truncate">SMS</span>
+              </div>
+              <span class="text-[11px] text-ink-secondary">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opt-in Quick Status -->
+        <div class="bg-white border border-hairline rounded-xl p-4 shadow-card">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Opt-in Quick Status</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+            <div class="px-2 py-1.5 rounded-lg bg-success-bg text-emerald-800 border border-emerald-200 font-medium flex items-center justify-between">
+              <span>WhatsApp</span><span>IN</span>
+            </div>
+            <div class="px-2 py-1.5 rounded-lg bg-success-bg text-emerald-800 border border-emerald-200 font-medium flex items-center justify-between">
+              <span>Email</span><span>IN</span>
+            </div>
+            <div class="px-2 py-1.5 rounded-lg bg-danger-bg text-red-700 border border-red-200 font-medium flex items-center justify-between">
+              <span>SMS Mktg</span><span>OUT</span>
+            </div>
+            <div class="px-2 py-1.5 rounded-lg bg-success-bg text-emerald-800 border border-emerald-200 font-medium flex items-center justify-between">
+              <span>IG DM</span><span>IN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Tags Card -->
+        <div class="bg-white border border-hairline rounded-xl p-4 shadow-card">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Tags</h2>
+          </div>
+          <div id="tags-container" class="flex flex-wrap gap-1.5 mb-2.5"></div>
+          <form onsubmit="addTag(event)" class="flex gap-1.5">
+            <input id="new-tag-input" type="text" placeholder="+ Add tag..." class="flex-1 min-w-0 px-2.5 py-1 text-[12px] bg-canvas border border-hairline rounded-lg focus:outline-none focus:border-primary" />
+            <button type="submit" class="px-2.5 py-1 bg-canvas hover:bg-soft-blue hover:text-primary border border-hairline rounded-lg text-[12px] font-medium transition">Add</button>
+          </form>
+        </div>
+      </aside>
+
+      <!-- 2. CENTER MAIN AREA (fluid, min-width: 0) -->
+      <section class="min-w-0 bg-white border border-hairline rounded-xl shadow-card overflow-hidden">
+        <!-- Horizontal Tab Bar -->
+        <div class="border-b border-hairline px-4 flex items-center gap-5 overflow-x-auto bg-white">
+          <button class="tab-btn active py-3 text-[13px] text-ink-secondary" data-tab="timeline" onclick="switchTab('timeline')">Timeline</button>
+          <button class="tab-btn py-3 text-[13px] text-ink-secondary" data-tab="profile" onclick="switchTab('profile')">Profile</button>
+          <button class="tab-btn py-3 text-[13px] text-ink-secondary" data-tab="channels" onclick="switchTab('channels')">Channels & Consent</button>
+          <button class="tab-btn py-3 text-[13px] text-ink-secondary" data-tab="orders" onclick="switchTab('orders')">Orders <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-canvas text-ink-muted font-semibold">10</span></button>
+          <button class="tab-btn py-3 text-[13px] text-ink-secondary" data-tab="loyalty" onclick="switchTab('loyalty')">Loyalty & Points</button>
+          <button class="tab-btn py-3 text-[13px] text-ink-secondary" data-tab="surveys" onclick="switchTab('surveys')">Surveys <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-canvas text-ink-muted font-semibold">4</span></button>
+        </div>
+
+        <!-- TAB 1: TIMELINE -->
+        <div id="tab-timeline" class="tab-panel p-4 space-y-4">
+          <!-- Add Internal Note -->
+          <div class="bg-canvas border border-hairline rounded-xl p-3">
+            <label class="block text-[11px] font-semibold text-ink-secondary mb-1.5">Add Internal Note (visible to CRFX team only)</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <textarea id="note-input" rows="2" placeholder="Record call summary, VIP preference, or follow-up reminder..." class="flex-1 px-3 py-2 text-[12px] bg-white border border-hairline rounded-lg focus:outline-none focus:border-primary resize-none"></textarea>
+              <button onclick="addInternalNote()" class="sm:self-end px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white text-[12px] font-medium transition shrink-0">Save Note</button>
+            </div>
+          </div>
+
+          <!-- Sub-filter pills -->
+          <div id="timeline-filters" class="flex flex-wrap items-center gap-1.5">
+            <button data-filter="all" class="tl-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary text-white">All</button>
+            <button data-filter="messages" class="tl-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary hover:bg-soft-blue hover:text-primary border border-hairline">Messages</button>
+            <button data-filter="orders" class="tl-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary hover:bg-soft-blue hover:text-primary border border-hairline">Orders</button>
+            <button data-filter="points" class="tl-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary hover:bg-soft-blue hover:text-primary border border-hairline">Points</button>
+            <button data-filter="surveys" class="tl-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary hover:bg-soft-blue hover:text-primary border border-hairline">Surveys</button>
+            <button data-filter="lifecycle" class="tl-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary hover:bg-soft-blue hover:text-primary border border-hairline">Lifecycle</button>
+            <button data-filter="notes" class="tl-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary hover:bg-soft-blue hover:text-primary border border-hairline">Notes</button>
+          </div>
+
+          <!-- Chronological Entries -->
+          <div id="timeline-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 2: PROFILE -->
+        <div id="tab-profile" class="tab-panel hidden p-4 space-y-5">
+          <!-- Basic Information -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-semibold text-[14px] text-ink-primary">Basic Information</h3>
+              <button onclick="showToast('Profile edits saved to CRFX database', 'success')" class="px-3 py-1 rounded-lg bg-soft-blue text-primary hover:bg-blue-100 text-[12px] font-medium transition">Save Changes</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 bg-canvas/60 border border-hairline rounded-xl p-4">
+              <div><label class="block text-[11px] text-ink-muted mb-1">Full Name</label><input type="text" value="Chan Siu Ming (陳小明)" class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary" /></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Nickname</label><input type="text" value="Siu Ming" class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary" /></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Member ID</label><input type="text" value="M-2026-0842" readonly class="w-full px-2.5 py-1.5 bg-slate-100 border border-hairline rounded-lg text-[12px] font-medium text-ink-secondary" /></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Salutation</label><select class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary"><option selected>Mr.</option><option>Ms.</option><option>Mrs.</option><option>Dr.</option></select></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Birthday</label><input type="date" value="1991-05-14" class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary" /></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Age Group</label><input type="text" value="30–39" readonly class="w-full px-2.5 py-1.5 bg-slate-100 border border-hairline rounded-lg text-[12px] font-medium text-ink-secondary" /></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Gender</label><select class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary"><option selected>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Nationality / Region</label><input type="text" value="Hong Kong SAR" class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary" /></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Preferred Store</label><input type="text" value="Causeway Bay Flagship" class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary" /></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Preferred Language</label><select class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary"><option selected>繁體中文 / English</option><option>繁體中文</option><option>English</option><option>简体中文</option></select></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Registration Date</label><input type="text" value="14 Jan 2025 (Web Checkout)" readonly class="w-full px-2.5 py-1.5 bg-slate-100 border border-hairline rounded-lg text-[12px] font-medium text-ink-secondary" /></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Acquisition Source</label><input type="text" value="Instagram Ad — Winter Campaign" readonly class="w-full px-2.5 py-1.5 bg-slate-100 border border-hairline rounded-lg text-[12px] font-medium text-ink-secondary" /></div>
+            </div>
+          </div>
+
+          <!-- Custom CRM Fields -->
+          <div>
+            <h3 class="font-display font-semibold text-[14px] text-ink-primary mb-3">Custom CRM Fields</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-canvas/60 border border-hairline rounded-xl p-4">
+              <div><label class="block text-[11px] text-ink-muted mb-1">Skin / Product Preference</label><input type="text" value="Hydrating, Fragrance-free, Sensitive Skin" class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary" /></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Member Referral Code</label><div class="flex gap-1.5"><input id="ref-code" type="text" value="CRFX-CSM88" readonly class="flex-1 px-2.5 py-1.5 bg-slate-100 border border-hairline rounded-lg text-[12px] font-semibold text-primary" /><button onclick="copyText('CRFX-CSM88')" class="px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[11px] font-medium hover:bg-soft-blue hover:text-primary transition">Copy</button></div></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">VIP Concierge Assigned</label><input type="text" value="John Lai (ext. 204)" class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary" /></div>
+              <div><label class="block text-[11px] text-ink-muted mb-1">Tax / Corporate Info</label><input type="text" value="Individual Account (No Corporate BR)" class="w-full px-2.5 py-1.5 bg-white border border-hairline rounded-lg text-[12px] font-medium focus:outline-none focus:border-primary" /></div>
+            </div>
+          </div>
+
+          <!-- Saved Addresses -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-semibold text-[14px] text-ink-primary">Saved Addresses</h3>
+              <button onclick="showToast('Add Address dialog opened', 'info')" class="px-3 py-1 rounded-lg border border-hairline bg-white hover:bg-canvas text-[12px] font-medium text-ink-primary transition">+ Add Address</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="border border-blue-200 bg-soft-blue/40 rounded-xl p-3.5 relative">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-semibold text-[12px] text-ink-primary">Home — Tai Koo Shing</span>
+                  <span class="px-1.5 py-0.5 rounded bg-primary text-white text-[10px] font-semibold">Default Shipping</span>
+                </div>
+                <p class="text-[12px] text-ink-secondary leading-relaxed">Flat B, 18/F, Block 4, Taikoo Shing,<br/>Quarry Bay, Hong Kong</p>
+                <p class="text-[11px] text-ink-muted mt-1.5">Receiver: Chan Siu Ming • +852 9123 4567</p>
+                <div class="flex gap-3 mt-2.5 pt-2 border-t border-blue-100 text-[11px] font-medium">
+                  <button onclick="showToast('Editing Home address', 'info')" class="text-primary hover:underline">Edit</button>
+                  <button onclick="showToast('Cannot delete default address', 'warning')" class="text-danger hover:underline">Delete</button>
+                </div>
+              </div>
+              <div class="border border-hairline bg-white rounded-xl p-3.5">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-semibold text-[12px] text-ink-primary">Office — Central</span>
+                  <span class="px-1.5 py-0.5 rounded bg-canvas text-ink-muted text-[10px] font-semibold">Shipping</span>
+                </div>
+                <p class="text-[12px] text-ink-secondary leading-relaxed">Suite 1205, 12/F, Two Exchange Square,<br/>Central, Hong Kong</p>
+                <p class="text-[11px] text-ink-muted mt-1.5">Receiver: Chan Siu Ming • +852 2810 4421</p>
+                <div class="flex gap-3 mt-2.5 pt-2 border-t border-hairline text-[11px] font-medium">
+                  <button onclick="showToast('Editing Office address', 'info')" class="text-primary hover:underline">Edit</button>
+                  <button onclick="showToast('Office address removed (demo)', 'warning')" class="text-danger hover:underline">Delete</button>
+                </div>
+              </div>
+              <div class="border border-hairline bg-white rounded-xl p-3.5">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-semibold text-[12px] text-ink-primary">Billing Address</span>
+                  <span class="px-1.5 py-0.5 rounded bg-canvas text-ink-muted text-[10px] font-semibold">Default Billing</span>
+                </div>
+                <p class="text-[12px] text-ink-secondary leading-relaxed">Flat B, 18/F, Block 4, Taikoo Shing,<br/>Quarry Bay, Hong Kong</p>
+                <p class="text-[11px] text-ink-muted mt-1.5">Same as default shipping</p>
+                <div class="flex gap-3 mt-2.5 pt-2 border-t border-hairline text-[11px] font-medium">
+                  <button onclick="showToast('Editing Billing address', 'info')" class="text-primary hover:underline">Edit</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: CHANNELS & CONSENT -->
+        <div id="tab-channels" class="tab-panel hidden p-4 space-y-5">
+          <!-- Social Media Connected Channels Grid -->
+          <div>
+            <h3 class="font-display font-semibold text-[14px] text-ink-primary mb-3">Social Media & Messaging Connected Channels</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+              <!-- WhatsApp -->
+              <div class="border border-hairline rounded-xl p-3.5 bg-white">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[12px]">WA</div>
+                    <div>
+                      <div class="font-semibold text-[13px] text-ink-primary">WhatsApp Business</div>
+                      <div class="text-[11px] text-ink-muted">+852 9123 4567</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-success-bg text-emerald-700 text-[10px] font-semibold">Connected</span>
+                </div>
+                <div class="text-[11px] text-ink-secondary space-y-0.5 mb-3">
+                  <div>Status: Verified • WABA #1049281</div>
+                  <div>Last active: <span class="font-medium text-ink-primary">2 mins ago</span></div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="showToast('Opening WhatsApp thread...', 'info')" class="flex-1 py-1 rounded-lg bg-soft-blue text-primary hover:bg-blue-100 text-[11px] font-semibold">Message</button>
+                  <button onclick="showToast('Unlink requires confirmation', 'warning')" class="px-2.5 py-1 rounded-lg border border-hairline text-ink-secondary hover:text-danger text-[11px] font-medium">Unlink</button>
+                </div>
+              </div>
+              <!-- Instagram -->
+              <div class="border border-hairline rounded-xl p-3.5 bg-white">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center font-bold text-[12px]">IG</div>
+                    <div>
+                      <div class="font-semibold text-[13px] text-ink-primary">Instagram</div>
+                      <div class="text-[11px] text-ink-muted">@siuming.chan</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-success-bg text-emerald-700 text-[10px] font-semibold">Connected</span>
+                </div>
+                <div class="text-[11px] text-ink-secondary space-y-0.5 mb-3">
+                  <div>Followers: 2.4K • Public Profile</div>
+                  <div>Last DM: <span class="font-medium text-ink-primary">Yesterday</span></div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="showToast('Opening Instagram DM...', 'info')" class="flex-1 py-1 rounded-lg bg-soft-blue text-primary hover:bg-blue-100 text-[11px] font-semibold">View DM</button>
+                  <button onclick="showToast('Unlink requires confirmation', 'warning')" class="px-2.5 py-1 rounded-lg border border-hairline text-ink-secondary hover:text-danger text-[11px] font-medium">Unlink</button>
+                </div>
+              </div>
+              <!-- FB Messenger -->
+              <div class="border border-hairline rounded-xl p-3.5 bg-white">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[12px]">FB</div>
+                    <div>
+                      <div class="font-semibold text-[13px] text-ink-primary">Facebook Messenger</div>
+                      <div class="text-[11px] text-ink-muted">Chan Siu Ming</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-success-bg text-emerald-700 text-[10px] font-semibold">Connected</span>
+                </div>
+                <div class="text-[11px] text-ink-secondary space-y-0.5 mb-3">
+                  <div>Page Scoped ID: 4920184711</div>
+                  <div>Last active: <span class="font-medium text-ink-primary">18 Dec 2026</span></div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="showToast('Opening Messenger thread...', 'info')" class="flex-1 py-1 rounded-lg bg-soft-blue text-primary hover:bg-blue-100 text-[11px] font-semibold">Message</button>
+                  <button onclick="showToast('Unlink requires confirmation', 'warning')" class="px-2.5 py-1 rounded-lg border border-hairline text-ink-secondary hover:text-danger text-[11px] font-medium">Unlink</button>
+                </div>
+              </div>
+              <!-- Email -->
+              <div class="border border-hairline rounded-xl p-3.5 bg-white">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[12px]">EM</div>
+                    <div>
+                      <div class="font-semibold text-[13px] text-ink-primary">Email</div>
+                      <div class="text-[11px] text-ink-muted">siuming.chan@example.com</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-success-bg text-emerald-700 text-[10px] font-semibold">Verified</span>
+                </div>
+                <div class="text-[11px] text-ink-secondary space-y-0.5 mb-3">
+                  <div>Deliverability: 100% • Bounce: 0%</div>
+                  <div>Last opened: <span class="font-medium text-ink-primary">26 Dec 2026</span></div>
+                </div>
+                <button onclick="showToast('Compose Email dialog opened', 'info')" class="w-full py-1 rounded-lg bg-canvas hover:bg-soft-blue hover:text-primary border border-hairline text-[11px] font-semibold">Send Email</button>
+              </div>
+              <!-- SMS -->
+              <div class="border border-hairline rounded-xl p-3.5 bg-white">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-[12px]">SM</div>
+                    <div>
+                      <div class="font-semibold text-[13px] text-ink-primary">SMS</div>
+                      <div class="text-[11px] text-ink-muted">+852 9123 4567</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-success-bg text-emerald-700 text-[10px] font-semibold">Active</span>
+                </div>
+                <div class="text-[11px] text-ink-secondary space-y-0.5 mb-3">
+                  <div>Transactional: Enabled</div>
+                  <div>Marketing: <span class="text-danger font-semibold">Opted-out (STOP)</span></div>
+                </div>
+                <button onclick="showToast('SMS template selector opened', 'info')" class="w-full py-1 rounded-lg bg-canvas hover:bg-soft-blue hover:text-primary border border-hairline text-[11px] font-semibold">Send Transactional SMS</button>
+              </div>
+              <!-- WeChat -->
+              <div class="border border-dashed border-slate-300 rounded-xl p-3.5 bg-canvas/60 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-[12px]">WC</div>
+                    <div>
+                      <div class="font-semibold text-[13px] text-ink-primary">WeChat</div>
+                      <div class="text-[11px] text-ink-muted">Official Account</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px] font-semibold">Not Linked</span>
+                </div>
+                <p class="text-[11px] text-ink-muted mb-3">Send an account binding QR link via WhatsApp or Email to link WeChat.</p>
+                <button onclick="showToast('WeChat binding link sent to customer via WhatsApp', 'success')" class="w-full py-1 rounded-lg bg-white hover:bg-soft-blue hover:text-primary border border-hairline text-[11px] font-semibold text-ink-primary transition">Connect Account</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Opt-in / Opt-out Matrix -->
+          <div>
+            <h3 class="font-display font-semibold text-[14px] text-ink-primary mb-2.5">Communication Preferences & Opt-in / Opt-out Matrix</h3>
+            <div class="border border-hairline rounded-xl overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead class="bg-canvas text-[11px] uppercase tracking-wider text-ink-muted">
+                  <tr>
+                    <th class="px-3 py-2.5 font-semibold">Channel</th>
+                    <th class="px-3 py-2.5 font-semibold text-center">Transactional</th>
+                    <th class="px-3 py-2.5 font-semibold text-center">Marketing & Promo</th>
+                    <th class="px-3 py-2.5 font-semibold text-center">Point Alerts</th>
+                    <th class="px-3 py-2.5 font-semibold text-center">Surveys</th>
+                    <th class="px-3 py-2.5 font-semibold">Last Updated</th>
+                    <th class="px-3 py-2.5 font-semibold">Source</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline text-[12px]" id="consent-matrix-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Consent Audit Log -->
+          <div>
+            <h3 class="font-display font-semibold text-[14px] text-ink-primary mb-2.5">Consent Audit Log</h3>
+            <div class="border border-hairline rounded-xl divide-y divide-hairline text-[12px]" id="consent-audit-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: ORDERS (History + Slide-over Details) -->
+        <div id="tab-orders" class="tab-panel hidden p-4 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5" id="order-filters">
+              <button data-status="all" class="ord-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary text-white">All (6)</button>
+              <button data-status="Processing" class="ord-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary">Processing</button>
+              <button data-status="Completed" class="ord-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary">Completed</button>
+              <button data-status="Cancelled" class="ord-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary">Cancelled / Refunded</button>
+            </div>
+            <input id="order-search" type="text" oninput="renderOrders()" placeholder="Search Order ID or channel..." class="px-3 py-1.5 text-[12px] bg-canvas border border-hairline rounded-lg focus:outline-none focus:border-primary sm:w-52" />
+          </div>
+
+          <div class="border border-hairline rounded-xl overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[660px]">
+              <thead class="bg-canvas text-[11px] uppercase tracking-wider text-ink-muted">
+                <tr>
+                  <th class="px-3 py-2.5 font-semibold">Order ID</th>
+                  <th class="px-3 py-2.5 font-semibold">Date</th>
+                  <th class="px-3 py-2.5 font-semibold">Channel</th>
+                  <th class="px-3 py-2.5 font-semibold text-center">Items</th>
+                  <th class="px-3 py-2.5 font-semibold">Payment</th>
+                  <th class="px-3 py-2.5 font-semibold text-right">Total (HK$)</th>
+                  <th class="px-3 py-2.5 font-semibold">Status</th>
+                  <th class="px-3 py-2.5 font-semibold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody" class="divide-y divide-hairline text-[12px]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 5: LOYALTY & POINTS -->
+        <div id="tab-loyalty" class="tab-panel hidden p-4 space-y-4">
+          <!-- Gold Tier Banner -->
+          <div class="rounded-xl bg-gradient-to-r from-amber-50 via-yellow-50/70 to-white border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-display font-bold text-[15px] text-amber-900">Gold Membership Tier</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-semibold">Valid until 31 Dec 2027</span>
+              </div>
+              <p class="text-[12px] text-amber-800/90 mb-2">Earn <strong id="banner-pts-needed">520 pts</strong> more to unlock <strong>Platinum Tier</strong> (10% extra discount + free SF Express).</p>
+              <div class="w-full h-2.5 bg-amber-200/70 rounded-full overflow-hidden">
+                <div id="tier-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-500 rounded-full transition-all duration-300" style="width: 82.6%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] font-medium text-amber-800 mt-1">
+                <span id="banner-pts-current">2,480 pts</span>
+                <span>Platinum: 3,000 pts</span>
+              </div>
+            </div>
+            <button onclick="openAdjustPointsModal()" class="px-3.5 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white text-[12px] font-semibold shrink-0 transition shadow-sm">+ Adjust Points</button>
+          </div>
+
+          <!-- 3 Mini KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="border border-hairline rounded-xl p-3 bg-white">
+              <div class="text-[11px] text-ink-muted">Available Points</div>
+              <div id="loyalty-avail-pts" class="font-display font-bold text-[22px] text-ink-primary mt-0.5">2,480</div>
+              <div class="text-[11px] text-emerald-600 font-medium">≈ HK$248.00 value</div>
+            </div>
+            <div class="border border-hairline rounded-xl p-3 bg-white">
+              <div class="text-[11px] text-ink-muted">Pending Points</div>
+              <div class="font-display font-bold text-[22px] text-ink-primary mt-0.5">180</div>
+              <div class="text-[11px] text-ink-muted">From processing order #884</div>
+            </div>
+            <div class="border border-amber-200 rounded-xl p-3 bg-warning-bg">
+              <div class="text-[11px] text-amber-800 font-medium">Expiring Soon</div>
+              <div class="font-display font-bold text-[22px] text-amber-900 mt-0.5">320 pts</div>
+              <div class="text-[11px] text-amber-700">Expires on 31 Mar 2027</div>
+            </div>
+          </div>
+
+          <!-- Filter pills -->
+          <div id="points-filters" class="flex flex-wrap items-center gap-1.5">
+            <button data-type="all" class="pts-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary text-white">All</button>
+            <button data-type="Earned" class="pts-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary">Earned</button>
+            <button data-type="Redeemed" class="pts-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary">Redeemed</button>
+            <button data-type="Expired" class="pts-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary">Expired</button>
+            <button data-type="Adjusted" class="pts-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary">Adjusted</button>
+          </div>
+
+          <!-- Ledger Table -->
+          <div class="border border-hairline rounded-xl overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[660px]">
+              <thead class="bg-canvas text-[11px] uppercase tracking-wider text-ink-muted">
+                <tr>
+                  <th class="px-3 py-2.5 font-semibold">Date</th>
+                  <th class="px-3 py-2.5 font-semibold">Transaction ID</th>
+                  <th class="px-3 py-2.5 font-semibold">Type</th>
+                  <th class="px-3 py-2.5 font-semibold">Description / Related Order</th>
+                  <th class="px-3 py-2.5 font-semibold text-right">Points</th>
+                  <th class="px-3 py-2.5 font-semibold text-right">Balance After</th>
+                  <th class="px-3 py-2.5 font-semibold">Expiry Date</th>
+                </tr>
+              </thead>
+              <tbody id="points-tbody" class="divide-y divide-hairline text-[12px]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 6: SURVEYS -->
+        <div id="tab-surveys" class="tab-panel hidden p-4 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="border border-hairline rounded-xl p-3 bg-white">
+              <div class="text-[11px] text-ink-muted">Avg CSAT</div>
+              <div class="font-display font-bold text-[22px] text-ink-primary mt-0.5">4.8 <span class="text-[14px] text-amber-500">/ 5.0 ★</span></div>
+              <div class="text-[11px] text-emerald-600 font-medium">Top 15% of Gold Members</div>
+            </div>
+            <div class="border border-hairline rounded-xl p-3 bg-white">
+              <div class="text-[11px] text-ink-muted">Latest NPS Score</div>
+              <div class="font-display font-bold text-[22px] text-ink-primary mt-0.5">9 <span class="text-[12px] font-semibold px-1.5 py-0.5 rounded bg-success-bg text-emerald-700 align-middle">Promoter</span></div>
+              <div class="text-[11px] text-ink-muted">Annual NPS 2026</div>
+            </div>
+            <div class="border border-hairline rounded-xl p-3 bg-white">
+              <div class="text-[11px] text-ink-muted">Response Rate</div>
+              <div class="font-display font-bold text-[22px] text-ink-primary mt-0.5">80%</div>
+              <div class="text-[11px] text-ink-muted">4 completed / 5 sent</div>
+            </div>
+          </div>
+
+          <div id="survey-filters" class="flex flex-wrap items-center gap-1.5">
+            <button data-stype="all" class="srv-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary text-white">All (4)</button>
+            <button data-stype="Post-Purchase CSAT" class="srv-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary">Post-Purchase CSAT</button>
+            <button data-stype="Support CSAT" class="srv-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary">Support CSAT</button>
+            <button data-stype="Annual NPS" class="srv-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary">Annual NPS</button>
+          </div>
+
+          <div id="surveys-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 3. RIGHT STICKY SUMMARY RAIL (260px) -->
+      <aside class="space-y-3 lg:sticky lg:top-[72px]">
+        <!-- Total Spend LTV -->
+        <div class="bg-white border border-hairline rounded-xl p-4 shadow-card">
+          <div class="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">Total Spend (LTV)</div>
+          <div class="font-display font-bold text-[22px] text-ink-primary mt-1">HK$18,450.00</div>
+          <div class="flex items-center justify-between text-[11px] mt-1.5">
+            <span class="text-emerald-600 font-semibold">↑ 24% YoY</span>
+            <span class="text-ink-muted">AOV: HK$1,845</span>
+          </div>
+        </div>
+
+        <!-- Order Counts -->
+        <div class="bg-white border border-hairline rounded-xl p-4 shadow-card">
+          <div class="text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-2">Order Counts</div>
+          <div class="space-y-1.5 text-[12px]">
+            <div class="flex justify-between"><span class="text-ink-secondary">Completed</span><span class="font-display font-bold text-ink-primary">8</span></div>
+            <div class="flex justify-between"><span class="text-ink-secondary">Processing</span><span class="font-display font-bold text-primary">1</span></div>
+            <div class="flex justify-between"><span class="text-ink-secondary">Cancelled / Refunded</span><span class="font-display font-bold text-ink-muted">1</span></div>
+          </div>
+        </div>
+
+        <!-- Loyalty Points -->
+        <div class="bg-white border border-hairline rounded-xl p-4 shadow-card">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">Loyalty Points</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">GOLD</span>
+          </div>
+          <div id="rail-pts-balance" class="font-display font-bold text-[22px] text-ink-primary mt-1">2,480 pts</div>
+          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden my-2">
+            <div id="rail-tier-bar" class="h-full bg-amber-500 rounded-full transition-all" style="width: 82.6%"></div>
+          </div>
+          <div class="text-[11px] text-ink-secondary space-y-0.5">
+            <div><span id="rail-pts-needed" class="font-semibold text-ink-primary">520 pts</span> to Platinum</div>
+            <div class="text-amber-700 font-medium">320 pts expiring 31 Mar 2027</div>
+          </div>
+        </div>
+
+        <!-- Last Order Date -->
+        <div class="bg-white border border-hairline rounded-xl p-4 shadow-card">
+          <div class="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">Last Order Date</div>
+          <div class="font-display font-bold text-[15px] text-ink-primary mt-1">26 Dec 2026</div>
+          <div class="text-[11px] text-ink-muted mt-0.5">4 days ago • #ORD-20261226-884</div>
+        </div>
+
+        <!-- Lifecycle Stage (Interactive) -->
+        <div class="bg-white border border-hairline rounded-xl p-4 shadow-card">
+          <label class="block text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-1.5">Lifecycle Stage</label>
+          <select id="lifecycle-select" onchange="updateLifecycle(this.value)" class="w-full px-2.5 py-1.5 bg-canvas border border-hairline rounded-lg text-[12px] font-semibold text-ink-primary focus:outline-none focus:border-primary">
+            <option>New Lead</option>
+            <option>Qualified</option>
+            <option selected>Active Customer</option>
+            <option>VIP</option>
+            <option>At Risk</option>
+          </select>
+        </div>
+
+        <!-- CSAT / NPS -->
+        <div class="bg-white border border-hairline rounded-xl p-4 shadow-card">
+          <div class="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">CSAT / NPS</div>
+          <div class="flex items-baseline justify-between mt-1">
+            <span class="font-display font-bold text-[18px] text-ink-primary">4.8 <span class="text-amber-500 text-[13px]">/ 5.0 ★</span></span>
+            <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-success-bg text-emerald-700">NPS 9</span>
+          </div>
+          <div class="text-[11px] text-ink-muted mt-1">Promoter • 4 surveys completed</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ORDER DETAILS SLIDE-OVER DRAWER -->
+  <div id="order-drawer-backdrop" class="drawer-backdrop fixed inset-0 bg-slate-900/40 z-50" onclick="closeOrderDrawer(event)">
+    <div id="order-drawer-panel" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-[560px] bg-white shadow-drawer flex flex-col" onclick="event.stopPropagation()">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-hairline flex items-center justify-between shrink-0 bg-canvas/50">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 id="drw-order-id" class="font-display font-bold text-[16px] text-ink-primary">#ORD-20261226-884</h2>
+            <span id="drw-order-status" class="px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
+          </div>
+          <div id="drw-order-meta" class="text-[11px] text-ink-muted mt-0.5"></div>
+        </div>
+        <button onclick="closeOrderDrawer()" class="w-8 h-8 rounded-lg border border-hairline bg-white hover:bg-canvas flex items-center justify-center text-ink-secondary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div id="drw-body" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+
+      <!-- Drawer Footer -->
+      <div class="px-5 py-3.5 border-t border-hairline bg-canvas/50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <button onclick="showToast('Invoice PDF generated & downloaded', 'success')" class="px-3 py-1.5 rounded-lg bg-white border border-hairline hover:bg-canvas text-[12px] font-medium text-ink-primary">Download Invoice</button>
+        <div class="flex gap-2">
+          <button onclick="showToast('Support ticket created for this order', 'info')" class="px-3 py-1.5 rounded-lg bg-white border border-hairline hover:bg-canvas text-[12px] font-medium text-ink-secondary">Create Ticket</button>
+          <button onclick="showToast('Refund workflow opened (Finance approval required)', 'warning')" class="px-3 py-1.5 rounded-lg bg-danger-bg border border-red-200 hover:bg-red-100 text-[12px] font-semibold text-danger">Issue Refund</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUAL ADJUST POINTS MODAL -->
+  <div id="points-modal" class="modal-backdrop fixed inset-0 bg-slate-900/40 z-50 flex items-center justify-center p-4" onclick="closeAdjustPointsModal(event)">
+    <div class="bg-white rounded-2xl shadow-2xl border border-hairline w-full max-w-md overflow-hidden" onclick="event.stopPropagation()">
+      <div class="px-5 py-4 border-b border-hairline flex items-center justify-between">
+        <h3 class="font-display font-bold text-[15px] text-ink-primary">Manual Adjust Loyalty Points</h3>
+        <button onclick="closeAdjustPointsModal()" class="text-ink-muted hover:text-ink-primary">✕</button>
+      </div>
+      <form onsubmit="submitPointsAdjustment(event)" class="p-5 space-y-3.5 text-[12px]">
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 p-2.5 border border-hairline rounded-lg cursor-pointer hover:bg-soft-blue">
+            <input type="radio" name="adjType" value="add" checked class="accent-primary" />
+            <span class="font-semibold text-emerald-700">+ Add Points</span>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 border border-hairline rounded-lg cursor-pointer hover:bg-danger-bg">
+            <input type="radio" name="adjType" value="deduct" class="accent-danger" />
+            <span class="font-semibold text-danger">− Deduct Points</span>
+          </label>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-ink-secondary mb-1">Points Amount</label>
+          <input id="adj-amount" type="number" min="1" max="50000" required placeholder="e.g. 200" class="w-full px-3 py-2 bg-canvas border border-hairline rounded-lg focus:outline-none focus:border-primary" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-ink-secondary mb-1">Reason</label>
+          <select id="adj-reason" class="w-full px-3 py-2 bg-canvas border border-hairline rounded-lg focus:outline-none focus:border-primary">
+            <option>VIP Goodwill Compensation</option>
+            <option>Manual Receipt Back-claim</option>
+            <option>Birthday Bonus Adjustment</option>
+            <option>Refund Clawback</option>
+            <option>Duplicate Entry Correction</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-ink-secondary mb-1">Internal Remark</label>
+          <textarea id="adj-remark" rows="2" placeholder="Optional reference ticket or approval note..." class="w-full px-3 py-2 bg-canvas border border-hairline rounded-lg focus:outline-none focus:border-primary resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAdjustPointsModal()" class="px-3.5 py-1.5 rounded-lg border border-hairline bg-white text-ink-secondary font-medium hover:bg-canvas">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-white font-semibold">Apply Adjustment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container"></div>
+
+  <script>
+    // ---------- STATE ----------
+    let availablePoints = 2480;
+    const PLATINUM_TARGET = 3000;
+    let tags = ['VIP-Gold', 'Causeway-Bay', 'Sensitive-Skin', 'Winter-Campaign', 'High-LTV'];
+    let activeTimelineFilter = 'all';
+    let activeOrderFilter = 'all';
+    let activePointsFilter = 'all';
+    let activeSurveyFilter = 'all';
+
+    let timelineEntries = [
+      { id: 1, type: 'messages', channel: 'WhatsApp', badge: 'Read', badgeClass: 'bg-soft-blue text-primary', sender: 'Chan Siu Ming', time: '29 Dec 2026, 14:22', text: 'Hi John, I received my order notification for #ORD-20261226-884. Could you please ask SF Express to leave it at the lobby locker?' },
+      { id: 2, type: 'orders', channel: 'Online Store', badge: 'Processing', badgeClass: 'bg-soft-blue text-primary', sender: 'System', time: '26 Dec 2026, 19:08', text: 'Order #ORD-20261226-884 placed (HK$2,180.00, 3 items via PayMe). Pending warehouse packing.' },
+      { id: 3, type: 'points', channel: 'Loyalty Engine', badge: '+420 pts', badgeClass: 'bg-success-bg text-emerald-700', sender: 'CRFX Rewards', time: '26 Dec 2026, 19:09', text: '420 loyalty points queued (pending delivery confirmation) for #ORD-20261226-884.' },
+      { id: 4, type: 'surveys', channel: 'WhatsApp', badge: 'CSAT 5/5 ★', badgeClass: 'bg-amber-50 text-amber-700', sender: 'Survey Bot', time: '04 Dec 2026, 11:30', text: 'Post-Purchase CSAT completed for #ORD-20261202-719: "Fast delivery and packaging was spotless."' },
+      { id: 5, type: 'messages', channel: 'Instagram', badge: 'Delivered', badgeClass: 'bg-success-bg text-emerald-700', sender: 'John Lai', time: '02 Dec 2026, 16:45', text: 'Sent exclusive Gold Member early-access code for Winter Hydration Set via IG DM.' },
+      { id: 6, type: 'notes', channel: 'Internal Note', badge: 'Pinned', badgeClass: 'bg-vip-bg text-vip', sender: 'John Lai', time: '20 Nov 2026, 10:15', text: 'Customer prefers fragrance-free moisturizers and usually shops at Causeway Bay Flagship on weekends.' },
+      { id: 7, type: 'lifecycle', channel: 'CRM Automation', badge: 'Upgraded', badgeClass: 'bg-amber-50 text-amber-700', sender: 'System', time: '14 Nov 2026, 18:02', text: 'Tier upgraded from Silver → Gold Member after cumulative spend crossed HK$15,000.' },
+      { id: 8, type: 'messages', channel: 'WhatsApp', badge: 'Failed #131030', badgeClass: 'bg-danger-bg text-danger', sender: 'Broadcast', time: '01 Nov 2026, 09:00', text: 'Template message delivery failed on legacy test allowlist number (resolved on retry).' }
+    ];
+
+    let consentMatrix = [
+      { channel: 'WhatsApp Business', trans: true, mkt: true, pts: true, srv: true, updated: '28 Dec 2026', source: 'Double Opt-in Reply YES' },
+      { channel: 'Email', trans: true, mkt: true, pts: true, srv: true, updated: '14 Jan 2025', source: 'Website Checkout' },
+      { channel: 'SMS', trans: true, mkt: false, pts: true, srv: false, updated: '09 Oct 2026', source: 'SMS Reply STOP' },
+      { channel: 'Instagram DM', trans: true, mkt: true, pts: false, srv: true, updated: '02 Dec 2026', source: 'IG Story Interaction' },
+      { channel: 'Facebook Messenger', trans: true, mkt: false, pts: false, srv: false, updated: '18 Dec 2026', source: 'Admin Update (John Lai)' }
+    ];
+
+    let consentAudit = [
+      { time: '28 Dec 2026, 10:12', channel: 'WhatsApp Business', action: 'Opted-in to Marketing & Promotions', source: 'Double Opt-in Reply YES' },
+      { time: '18 Dec 2026, 15:40', channel: 'Facebook Messenger', action: 'Opted-out of Marketing & Promotions', source: 'Admin Update by John Lai' },
+      { time: '09 Oct 2026, 20:05', channel: 'SMS', action: 'Opted-out of Marketing & Surveys', source: 'Customer SMS Reply STOP' },
+      { time: '14 Jan 2025, 19:33', channel: 'Email', action: 'Opted-in to All Communications', source: 'Website Checkout' }
+    ];
+
+    const orders = [
+      {
+        id: 'ORD-20261226-884', date: '26 Dec 2026', channel: 'Online Store', itemsCount: 3, payment: 'PayMe', total: 2180, status: 'Processing',
+        step: 2, tracking: 'SF1029384756HK', ref: 'PM-20261226-9910', ptsEarned: 420, discount: 220, ptsRedeemed: 0, shipping: 0,
+        address: 'Flat B, 18/F, Block 4, Taikoo Shing, Quarry Bay, Hong Kong',
+        items: [
+          { sku: 'HYD-SER-50', name: 'Deep Hydration Serum', variant: '50ml', qty: 2, price: 890, disc: 180 },
+          { sku: 'BAR-CRM-30', name: 'Barrier Repair Cream', variant: '30ml Fragrance-free', qty: 1, price: 620, disc: 40 }
+        ]
+      },
+      {
+        id: 'ORD-20261202-719', date: '02 Dec 2026', channel: 'Causeway Bay Store', itemsCount: 2, payment: 'Visa •• 4821', total: 1680, status: 'Completed',
+        step: 4, tracking: 'In-Store Pickup', ref: 'VS-20261202-3318', ptsEarned: 336, discount: 170, ptsRedeemed: 500, shipping: 0,
+        address: 'Causeway Bay Flagship — SOGO East Wing',
+        items: [
+          { sku: 'WIN-SET-01', name: 'Winter Hydration Gift Set', variant: 'Limited Box', qty: 1, price: 1900, disc: 170 }
+        ]
+      },
+      {
+        id: 'ORD-20261114-605', date: '14 Nov 2026', channel: 'WhatsApp', itemsCount: 4, payment: 'AlipayHK', total: 3420, status: 'Completed',
+        step: 4, tracking: 'SF1028812340HK', ref: 'AP-20261114-7724', ptsEarned: 684, discount: 380, ptsRedeemed: 0, shipping: 0,
+        address: 'Flat B, 18/F, Block 4, Taikoo Shing, Quarry Bay, Hong Kong',
+        items: [
+          { sku: 'HYD-MSK-10', name: 'Soothing Sheet Mask Pack', variant: '10 pcs', qty: 2, price: 540, disc: 80 },
+          { sku: 'EY-CON-15', name: 'Peptide Eye Concentrate', variant: '15ml', qty: 2, price: 1360, disc: 300 }
+        ]
+      },
+      {
+        id: 'ORD-20260928-441', date: '28 Sep 2026', channel: 'Online Store', itemsCount: 1, payment: 'FPS', total: 890, status: 'Completed',
+        step: 4, tracking: 'SF1026554122HK', ref: 'FPS-20260928-112', ptsEarned: 178, discount: 0, ptsRedeemed: 0, shipping: 0,
+        address: 'Suite 1205, Two Exchange Square, Central, Hong Kong',
+        items: [{ sku: 'HYD-SER-50', name: 'Deep Hydration Serum', variant: '50ml', qty: 1, price: 890, disc: 0 }]
+      },
+      {
+        id: 'ORD-20260812-302', date: '12 Aug 2026', channel: 'Online Store', itemsCount: 2, payment: 'Visa •• 4821', total: 1240, status: 'Cancelled',
+        step: 1, tracking: '—', ref: 'VS-20260812-9012 (Refunded)', ptsEarned: 0, discount: 0, ptsRedeemed: 0, shipping: 0,
+        address: 'Flat B, 18/F, Block 4, Taikoo Shing, Quarry Bay, Hong Kong',
+        items: [{ sku: 'SUN-GEL-50', name: 'UV Shield Aqua Gel', variant: 'SPF50+ PA++++', qty: 2, price: 620, disc: 0 }]
+      },
+      {
+        id: 'ORD-20260605-190', date: '05 Jun 2026', channel: 'Causeway Bay Store', itemsCount: 3, payment: 'PayMe', total: 2650, status: 'Completed',
+        step: 4, tracking: 'In-Store Pickup', ref: 'PM-20260605-4410', ptsEarned: 530, discount: 150, ptsRedeemed: 0, shipping: 0,
+        address: 'Causeway Bay Flagship — SOGO East Wing',
+        items: [{ sku: 'CLN-OIL-200', name: 'Gentle Cleansing Oil', variant: '200ml', qty: 2, price: 480, disc: 0 }, { sku: 'BAR-CRM-50', name: 'Barrier Repair Cream', variant: '50ml', qty: 2, price: 920, disc: 150 }]
+      }
+    ];
+
+    let pointsLedger = [
+      { date: '02 Dec 2026', tx: 'PT-20261202-41', type: 'Earned', desc: 'Order #ORD-20261202-719 completed', orderId: 'ORD-20261202-719', delta: 336, bal: 2480, expiry: '31 Dec 2027' },
+      { date: '02 Dec 2026', tx: 'PT-20261202-40', type: 'Redeemed', desc: 'HK$50 off voucher on #ORD-20261202-719', orderId: 'ORD-20261202-719', delta: -500, bal: 2144, expiry: '—' },
+      { date: '14 Nov 2026', tx: 'PT-20261114-18', type: 'Earned', desc: 'Order #ORD-20261114-605 completed', orderId: 'ORD-20261114-605', delta: 684, bal: 2644, expiry: '31 Dec 2027' },
+      { date: '28 Sep 2026', tx: 'PT-20260928-09', type: 'Earned', desc: 'Order #ORD-20260928-441 completed', orderId: 'ORD-20260928-441', delta: 178, bal: 1960, expiry: '30 Sep 2027' },
+      { date: '15 Jul 2026', tx: 'PT-20260715-03', type: 'Adjusted', desc: 'VIP Goodwill Bonus by John Lai', orderId: null, delta: 200, bal: 1782, expiry: '31 Mar 2027' },
+      { date: '31 Mar 2026', tx: 'PT-20260331-01', type: 'Expired', desc: '2025 Q1 promo points expired', orderId: null, delta: -120, bal: 1582, expiry: 'Expired' }
+    ];
+
+    const surveys = [
+      {
+        id: 'SRV-401', type: 'Post-Purchase CSAT', date: '04 Dec 2026', score: '5 / 5 ★', sentiment: 'Positive', channel: 'WhatsApp', orderId: 'ORD-20261202-719',
+        qa: [
+          { q: 'How satisfied were you with your in-store pickup experience?', a: '5/5 — Very fast pickup and friendly staff at Causeway Bay.' },
+          { q: 'Any additional comments for our team?', a: 'Packaging was spotless and samples matched my skin preference!' }
+        ]
+      },
+      {
+        id: 'SRV-388', type: 'Annual NPS', date: '20 Nov 2026', score: '9 / 10 (Promoter)', sentiment: 'Positive', channel: 'Email', orderId: null,
+        qa: [
+          { q: 'How likely are you to recommend CRFX to a friend or colleague?', a: '9/10' },
+          { q: 'What is the main reason for your score?', a: 'Consistent product quality and super responsive WhatsApp concierge.' }
+        ]
+      },
+      {
+        id: 'SRV-352', type: 'Post-Purchase CSAT', date: '16 Nov 2026', score: '5 / 5 ★', sentiment: 'Positive', channel: 'WhatsApp', orderId: 'ORD-20261114-605',
+        qa: [
+          { q: 'How was the SF Express delivery speed?', a: '5/5 — Arrived the next afternoon.' }
+        ]
+      },
+      {
+        id: 'SRV-290', type: 'Support CSAT', date: '14 Aug 2026', score: '4 / 5 ★', sentiment: 'Neutral', channel: 'Email', orderId: 'ORD-20260812-302',
+        qa: [
+          { q: 'Was your cancellation & refund handled smoothly?', a: '4/5 — Refund took 4 business days, slightly slower than expected, otherwise helpful.' }
+        ]
+      }
+    ];
+
+    // ---------- HELPERS ----------
+    function showToast(msg, type = 'success') {
+      const colors = {
+        success: 'bg-emerald-700 text-white',
+        info: 'bg-slate-900 text-white',
+        warning: 'bg-amber-600 text-white',
+        danger: 'bg-red-600 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `toast-item px-4 py-2.5 rounded-xl shadow-lg text-[12px] font-medium flex items-center gap-2 ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2800);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Copied: ' + text, 'success');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tabName));
+    }
+
+    function updateLifecycle(val) {
+      const badge = document.getElementById('header-lifecycle-badge');
+      badge.textContent = val;
+      const styles = {
+        'New Lead': 'bg-slate-100 text-slate-700 border-slate-200',
+        'Qualified': 'bg-soft-blue text-primary border-blue-200',
+        'Active Customer': 'bg-success-bg text-emerald-700 border-emerald-200',
+        'VIP': 'bg-vip-bg text-vip border-purple-200',
+        'At Risk': 'bg-danger-bg text-danger border-red-200'
+      };
+      badge.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${styles[val] || styles['Active Customer']}`;
+      showToast(`Lifecycle stage updated to "${val}"`, 'success');
+    }
+
+    // ---------- TAGS ----------
+    function renderTags() {
+      const c = document.getElementById('tags-container');
+      c.innerHTML = tags.map((t, i) => `
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-soft-blue text-primary border border-blue-200 text-[11px] font-medium">
+          ${t}
+          <button onclick="removeTag(${i})" class="hover:text-danger ml-0.5 font-bold" aria-label="Remove tag" data-tooltip="Remove">×</button>
+        </span>
+      `).join('');
+    }
+    function addTag(e) {
+      e.preventDefault();
+      const inp = document.getElementById('new-tag-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!tags.includes(val)) {
+        tags.push(val);
+        renderTags();
+        showToast(`Tag "${val}" added`, 'success');
+      }
+      inp.value = '';
+    }
+    function removeTag(idx) {
+      const removed = tags.splice(idx, 1);
+      renderTags();
+      showToast(`Removed tag "${removed}"`, 'info');
+    }
+
+    // ---------- TIMELINE ----------
+    function renderTimeline() {
+      const list = document.getElementById('timeline-list');
+      const items = activeTimelineFilter === 'all' ? timelineEntries : timelineEntries.filter(e => e.type === activeTimelineFilter);
+      list.innerHTML = items.map(e => `
+        <div class="border border-hairline rounded-xl p-3 bg-white hover:border-blue-200 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-[12px] text-ink-primary">${e.channel}</span>
+              <span class="text-ink-muted text-[11px]">• ${e.sender}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${e.badgeClass}">${e.badge}</span>
+            </div>
+            <span class="text-[11px] text-ink-muted">${e.time}</span>
+          </div>
+          <p class="text-[12px] text-ink-secondary leading-relaxed">${e.text}</p>
+        </div>
+      `).join('');
+    }
+    function addInternalNote() {
+      const inp = document.getElementById('note-input');
+      const text = inp.value.trim();
+      if (!text) return showToast('Please enter a note first', 'warning');
+      timelineEntries.unshift({
+        id: Date.now(), type: 'notes', channel: 'Internal Note', badge: 'New', badgeClass: 'bg-vip-bg text-vip',
+        sender: 'John Lai', time: 'Just now', text
+      });
+      inp.value = '';
+      renderTimeline();
+      showToast('Internal note saved to timeline', 'success');
+    }
+
+    // ---------- CONSENT MATRIX ----------
+    function renderConsentMatrix() {
+      const body = document.getElementById('consent-matrix-body');
+      body.innerHTML = consentMatrix.map((row, rIdx) => `
+        <tr class="hover:bg-canvas/50">
+          <td class="px-3 py-2.5 font-semibold text-ink-primary">${row.channel}</td>
+          ${['trans', 'mkt', 'pts', 'srv'].map(k => `
+            <td class="px-3 py-2.5 text-center">
+              <label class="toggle-switch">
+                <input type="checkbox" ${row[k] ? 'checked' : ''} onchange="toggleConsent(${rIdx}, '${k}', this.checked)" />
+                <span class="toggle-slider"></span>
+              </label>
+            </td>
+          `).join('')}
+          <td class="px-3 py-2.5 text-ink-muted">${row.updated}</td>
+          <td class="px-3 py-2.5 text-ink-secondary">${row.source}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('consent-audit-list').innerHTML = consentAudit.map(a => `
+        <div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white">
+          <div>
+            <span class="font-semibold text-ink-primary">${a.channel}</span>
+            <span class="text-ink-muted mx-1.5">—</span>
+            <span class="text-ink-secondary">${a.action}</span>
+          </div>
+          <div class="text-[11px] text-ink-muted shrink-0">${a.source} • ${a.time}</div>
+        </div>
+      `).join('');
+    }
+    function toggleConsent(rIdx, key, checked) {
+      const labels = { trans: 'Transactional', mkt: 'Marketing & Promo', pts: 'Point Alerts', srv: 'Surveys' };
+      consentMatrix[rIdx][key] = checked;
+      consentMatrix[rIdx].updated = '30 Dec 2026';
+      consentMatrix[rIdx].source = 'Admin Update (John Lai)';
+      const action = `${checked ? 'Opted-in to' : 'Opted-out of'} ${labels[key]}`;
+      consentAudit.unshift({ time: 'Just now', channel: consentMatrix[rIdx].channel, action, source: 'Admin Update (John Lai)' });
+      renderConsentMatrix();
+      showToast(`${consentMatrix[rIdx].channel}: ${action}`, checked ? 'success' : 'warning');
+    }
+
+    // ---------- ORDERS & DRAWER ----------
+    function renderOrders() {
+      const q = (document.getElementById('order-search')?.value || '').toLowerCase();
+      const filtered = orders.filter(o => {
+        const matchStatus = activeOrderFilter === 'all' || o.status === activeOrderFilter;
+        const matchQ = !q || o.id.toLowerCase().includes(q) || o.channel.toLowerCase().includes(q);
+        return matchStatus && matchQ;
+      });
+      const statusCls = {
+        Completed: 'bg-success-bg text-emerald-700',
+        Processing: 'bg-soft-blue text-primary',
+        Cancelled: 'bg-danger-bg text-danger'
+      };
+      document.getElementById('orders-tbody').innerHTML = filtered.map(o => `
+        <tr class="hover:bg-soft-blue/40 cursor-pointer transition" onclick="openOrderDrawer('${o.id}')">
+          <td class="px-3 py-2.5 font-semibold text-primary">#${o.id}</td>
+          <td class="px-3 py-2.5 text-ink-secondary">${o.date}</td>
+          <td class="px-3 py-2.5 text-ink-secondary">${o.channel}</td>
+          <td class="px-3 py-2.5 text-center">${o.itemsCount}</td>
+          <td class="px-3 py-2.5 text-ink-secondary">${o.payment}</td>
+          <td class="px-3 py-2.5 text-right font-display font-semibold text-ink-primary">HK$${o.total.toLocaleString()}</td>
+          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${statusCls[o.status]}">${o.status}</span></td>
+          <td class="px-3 py-2.5 text-right"><button class="text-primary font-semibold hover:underline">View Details</button></td>
+        </tr>
+      `).join('') || `<tr><td colspan="8" class="px-3 py-6 text-center text-ink-muted">No matching orders found.</td></tr>`;
+    }
+
+    function openOrderDrawer(orderId) {
+      const o = orders.find(x => x.id === orderId);
+      if (!o) return;
+      const statusCls = { Completed: 'bg-success-bg text-emerald-700', Processing: 'bg-soft-blue text-primary', Cancelled: 'bg-danger-bg text-danger' };
+      document.getElementById('drw-order-id').textContent = '#' + o.id;
+      const stEl = document.getElementById('drw-order-status');
+      stEl.textContent = o.status;
+      stEl.className = `px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusCls[o.status]}`;
+      document.getElementById('drw-order-meta').textContent = `${o.date} • ${o.channel} • Ref: ${o.ref}`;
+
+      const steps = ['Placed', 'Paid', 'Packed', 'Shipped', 'Delivered'];
+      const subtotal = o.items.reduce((s, i) => s + (i.price * i.qty), 0);
+
+      document.getElementById('drw-body').innerHTML = `
+        <!-- Stepper -->
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-2.5">Fulfillment Progress</div>
+          <div class="flex items-center justify-between gap-1">
+            ${steps.map((s, idx) => `
+              <div class="flex-1 flex flex-col items-center">
+                <div class="w-6 h-6 rounded-full text-[10px] font-bold flex items-center justify-center ${idx <= o.step ? 'bg-primary text-white' : 'bg-slate-200 text-slate-500'}">${idx + 1}</div>
+                <span class="text-[10px] mt-1 font-medium ${idx <= o.step ? 'text-ink-primary' : 'text-ink-muted'}">${s}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Line Items -->
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-2">Line Items</div>
+          <div class="border border-hairline rounded-xl divide-y divide-hairline">
+            ${o.items.map(it => `
+              <div class="p-3 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-slate-100 border border-hairline shrink-0 flex items-center justify-center text-[10px] font-bold text-slate-400">IMG</div>
+                <div class="flex-1 min-w-0">
+                  <div class="font-semibold text-[12px] text-ink-primary truncate">${it.name}</div>
+                  <div class="text-[11px] text-ink-muted">${it.sku} • ${it.variant} • Qty ${it.qty}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-display font-semibold text-[12px]">HK$${(it.price * it.qty - it.disc).toLocaleString()}</div>
+                  ${it.disc ? `<div class="text-[10px] text-emerald-600">-HK$${it.disc} disc</div>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Payment Breakdown -->
+        <div class="bg-canvas/70 border border-hairline rounded-xl p-3.5 space-y-1.5 text-[12px]">
+          <div class="flex justify-between"><span class="text-ink-secondary">Subtotal</span><span>HK$${subtotal.toLocaleString()}</span></div>
+          <div class="flex justify-between"><span class="text-ink-secondary">Gold Member Discount</span><span class="text-emerald-600">-HK$${o.discount.toLocaleString()}</span></div>
+          <div class="flex justify-between"><span class="text-ink-secondary">Points Redeemed</span><span class="text-emerald-600">${o.ptsRedeemed ? '-' + o.ptsRedeemed + ' pts' : '0 pts'}</span></div>
+          <div class="flex justify-between"><span class="text-ink-secondary">Shipping</span><span>${o.shipping ? 'HK$' + o.shipping : 'Free'}</span></div>
+          <div class="flex justify-between pt-2 border-t border-hairline font-bold text-[13px] text-ink-primary"><span>Total Paid (${o.payment})</span><span class="font-display">HK$${o.total.toLocaleString()}</span></div>
+          <div class="text-[11px] text-emerald-700 font-medium pt-1">Points earned on this order: +${o.ptsEarned} pts</div>
+        </div>
+
+        <!-- Shipping & Tracking -->
+        <div class="border border-hairline rounded-xl p-3.5 space-y-2 text-[12px]">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Shipping & Tracking</div>
+          <p class="text-ink-secondary">${o.address}</p>
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-semibold text-ink-primary">SF Express: <span class="font-mono text-primary">${o.tracking}</span></span>
+            ${o.tracking !== '—' && o.tracking !== 'In-Store Pickup' ? `<button onclick="copyText('${o.tracking}')" class="px-2 py-0.5 rounded bg-soft-blue text-primary text-[11px] font-semibold hover:bg-blue-100">Copy</button>` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('order-drawer-backdrop').classList.add('open');
+      document.getElementById('order-drawer-panel').classList.add('open');
+    }
+
+    function closeOrderDrawer() {
+      document.getElementById('order-drawer-backdrop').classList.remove('open');
+      document.getElementById('order-drawer-panel').classList.remove('open');
+    }
+
+    // ---------- LOYALTY & POINTS ----------
+    function syncPointsUI() {
+      const needed = Math.max(0, PLATINUM_TARGET - availablePoints);
+      const pct = Math.min(100, (availablePoints / PLATINUM_TARGET) * 100);
+      document.getElementById('loyalty-avail-pts').textContent = availablePoints.toLocaleString();
+      document.getElementById('rail-pts-balance').textContent = availablePoints.toLocaleString() + ' pts';
+      document.getElementById('banner-pts-current').textContent = availablePoints.toLocaleString() + ' pts';
+      document.getElementById('banner-pts-needed').textContent = needed.toLocaleString() + ' pts';
+      document.getElementById('rail-pts-needed').textContent = needed.toLocaleString() + ' pts';
+      document.getElementById('tier-progress-bar').style.width = pct + '%';
+      document.getElementById('rail-tier-bar').style.width = pct + '%';
+    }
+
+    function renderPointsLedger() {
+      const list = activePointsFilter === 'all' ? pointsLedger : pointsLedger.filter(p => p.type === activePointsFilter);
+      const badgeCls = {
+        Earned: 'bg-success-bg text-emerald-700',
+        Redeemed: 'bg-soft-blue text-primary',
+        Expired: 'bg-slate-100 text-slate-600',
+        Adjusted: 'bg-vip-bg text-vip'
+      };
+      document.getElementById('points-tbody').innerHTML = list.map(p => `
+        <tr class="hover:bg-canvas/50">
+          <td class="px-3 py-2.5 text-ink-secondary whitespace-nowrap">${p.date}</td>
+          <td class="px-3 py-2.5 font-mono text-[11px] text-ink-muted">${p.tx}</td>
+          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeCls[p.type]}">${p.type}</span></td>
+          <td class="px-3 py-2.5 text-ink-primary">${p.orderId ? `${p.desc} <button onclick="openOrderDrawer('${p.orderId}')" class="text-primary font-semibold hover:underline ml-1">View</button>` : p.desc}</td>
+          <td class="px-3 py-2.5 text-right font-display font-bold ${p.delta >= 0 ? 'text-emerald-600' : 'text-danger'}">${p.delta >= 0 ? '+' : ''}${p.delta}</td>
+          <td class="px-3 py-2.5 text-right font-display font-medium">${p.bal.toLocaleString()}</td>
+          <td class="px-3 py-2.5 text-ink-muted">${p.expiry}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openAdjustPointsModal() { document.getElementById('points-modal').classList.add('open'); }
+    function closeAdjustPointsModal() { document.getElementById('points-modal').classList.remove('open'); }
+    function submitPointsAdjustment(e) {
+      e.preventDefault();
+      const type = document.querySelector('input[name="adjType"]:checked').value;
+      const amt = parseInt(document.getElementById('adj-amount').value, 10);
+      const reason = document.getElementById('adj-reason').value;
+      const remark = document.getElementById('adj-remark').value.trim();
+      const delta = type === 'add' ? amt : -amt;
+      availablePoints = Math.max(0, availablePoints + delta);
+      pointsLedger.unshift({
+        date: '30 Dec 2026', tx: 'PT-' + Date.now().toString().slice(-6), type: 'Adjusted',
+        desc: `${reason}${remark ? ' — ' + remark : ''}`, orderId: null, delta, bal: availablePoints, expiry: delta > 0 ? '31 Dec 2027' : '—'
+      });
+      syncPointsUI();
+      renderPointsLedger();
+      closeAdjustPointsModal();
+      e.target.reset();
+      showToast(`Points adjusted (${delta > 0 ? '+' : ''}${delta} pts). New balance: ${availablePoints.toLocaleString()} pts`, 'success');
+    }
+
+    // ---------- SURVEYS ----------
+    function renderSurveys() {
+      const list = activeSurveyFilter === 'all' ? surveys : surveys.filter(s => s.type === activeSurveyFilter);
+      document.getElementById('surveys-list').innerHTML = list.map((s, idx) => `
+        <div class="border border-hairline rounded-xl overflow-hidden bg-white">
+          <button onclick="document.getElementById('srv-qa-${idx}').classList.toggle('hidden')" class="w-full px-4 py-3 flex flex-wrap items-center justify-between gap-2 hover:bg-canvas/50 text-left">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-[13px] text-ink-primary">${s.type}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${s.sentiment === 'Positive' ? 'bg-success-bg text-emerald-700' : 'bg-amber-50 text-amber-700'}">${s.sentiment}</span>
+              <span class="text-[11px] text-ink-muted">via ${s.channel} • ${s.date}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-display font-bold text-[12px] text-ink-primary">${s.score}</span>
+              <span class="text-ink-muted text-[11px]">▼</span>
+            </div>
+          </button>
+          <div id="srv-qa-${idx}" class="${idx === 0 ? '' : 'hidden'} px-4 py-3 border-t border-hairline bg-canvas/40 space-y-2.5 text-[12px]">
+            ${s.qa.map(item => `
+              <div>
+                <div class="text-[11px] font-semibold text-ink-muted">Q: ${item.q}</div>
+                <div class="text-ink-primary mt-0.5">${item.a}</div>
+              </div>
+            `).join('')}
+            ${s.orderId ? `<button onclick="openOrderDrawer('${s.orderId}')" class="text-primary font-semibold text-[11px] hover:underline">View Related Order #${s.orderId} →</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- FILTER PILLS ----------
+    function bindFilterGroup(containerId, selector, attr, setter, renderFn) {
+      document.getElementById(containerId).addEventListener('click', (e) => {
+        const btn = e.target.closest(selector);
+        if (!btn) return;
+        document.querySelectorAll(selector).forEach(b => {
+          b.className = b.className.replace('bg-primary text-white font-semibold', 'bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary font-medium');
+        });
+        btn.className = btn.className.replace('bg-canvas text-ink-secondary border border-hairline hover:bg-soft-blue hover:text-primary font-medium', 'bg-primary text-white font-semibold');
+        setter(btn.getAttribute(attr));
+        renderFn();
+      });
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTags();
+      renderTimeline();
+      renderConsentMatrix();
+      renderOrders();
+      renderPointsLedger();
+      renderSurveys();
+      syncPointsUI();
+
+      bindFilterGroup('timeline-filters', '.tl-pill', 'data-filter', v => activeTimelineFilter = v, renderTimeline);
+      bindFilterGroup('order-filters', '.ord-pill', 'data-status', v => activeOrderFilter = v, renderOrders);
+      bindFilterGroup('points-filters', '.pts-pill', 'data-type', v => activePointsFilter = v, renderPointsLedger);
+      bindFilterGroup('survey-filters', '.srv-pill', 'data-stype', v => activeSurveyFilter = v, renderSurveys);
+    });
+  </script>
+  <div class="app-tooltip" id="appTooltip" role="tooltip" aria-hidden="true"></div>
+  <script>
+    (() => {
+      const tooltip = document.getElementById('appTooltip');
+      let activeTrigger = null;
+      let originalDescribedBy = '';
+
+      function hide(trigger) {
+        if (!activeTrigger || (trigger && trigger !== activeTrigger)) return;
+        if (originalDescribedBy) activeTrigger.setAttribute('aria-describedby', originalDescribedBy);
+        else activeTrigger.removeAttribute('aria-describedby');
+        activeTrigger = null;
+        originalDescribedBy = '';
+        tooltip.classList.remove('is-visible');
+        tooltip.setAttribute('aria-hidden', 'true');
+      }
+
+      function show(trigger) {
+        if (activeTrigger !== trigger) {
+          if (activeTrigger) hide(activeTrigger);
+          activeTrigger = trigger;
+          originalDescribedBy = trigger.getAttribute('aria-describedby') || '';
+        }
+        tooltip.textContent = trigger.dataset.tooltip;
+        tooltip.setAttribute('aria-hidden', 'false');
+        tooltip.classList.add('is-visible');
+        const rect = trigger.getBoundingClientRect();
+        const tip = tooltip.getBoundingClientRect();
+        const side = rect.right + tip.width + 20 > window.innerWidth ? 'left' : 'right';
+        tooltip.dataset.side = side;
+        tooltip.style.top = `${Math.max(tip.height / 2 + 8, Math.min(window.innerHeight - tip.height / 2 - 8, rect.top + rect.height / 2))}px`;
+        if (side === 'left') {
+          tooltip.style.left = 'auto';
+          tooltip.style.right = `${Math.max(8, window.innerWidth - rect.left + 10)}px`;
+        } else {
+          tooltip.style.right = 'auto';
+          tooltip.style.left = `${rect.right + 10}px`;
+        }
+        const ids = originalDescribedBy.split(/\s+/).filter(Boolean);
+        if (!ids.includes(tooltip.id)) ids.push(tooltip.id);
+        trigger.setAttribute('aria-describedby', ids.join(' '));
+      }
+
+      document.addEventListener('pointerover', event => {
+        if (event.pointerType === 'touch' || !window.matchMedia('(hover: hover)').matches) return;
+        const trigger = event.target.closest && event.target.closest('[data-tooltip]');
+        if (trigger) show(trigger);
+      });
+      document.addEventListener('pointerout', event => {
+        const trigger = event.target.closest && event.target.closest('[data-tooltip]');
+        if (trigger && !trigger.contains(event.relatedTarget) && !trigger.matches(':focus-visible')) hide(trigger);
+      });
+      document.addEventListener('focusin', event => {
+        const trigger = event.target.closest && event.target.closest('[data-tooltip]');
+        if (trigger && trigger.matches(':focus-visible')) show(trigger);
+      });
+      document.addEventListener('focusout', event => {
+        const trigger = event.target.closest && event.target.closest('[data-tooltip]');
+        if (trigger && !trigger.contains(event.relatedTarget)) hide(trigger);
+      });
+      window.addEventListener('scroll', () => hide(), true);
+      window.addEventListener('resize', () => hide());
+    })();
+  </script>
+</body>
+</html>

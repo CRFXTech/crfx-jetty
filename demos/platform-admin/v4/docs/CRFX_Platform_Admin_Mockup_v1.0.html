@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRFX Platform Admin — Control Plane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2f72f6;
+    --primary-hover: #215fd9;
+    --primary-soft: #eef4ff;
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --rail-bg: #0f172a;
+    --rail-border: #1e293b;
+    --rail-text: #94a3b8;
+    --rail-active: #1e293b;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --radius: 10px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.16);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Control Plane Top Strip */
+  .platform-strip {
+    height: 28px;
+    background: #0b1120;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+    border-bottom: 1px solid #1e293b;
+  }
+  .platform-strip .pill {
+    background: rgba(47, 114, 246, 0.22);
+    color: #93c5fd;
+    border: 1px solid rgba(47, 114, 246, 0.45);
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  /* Impersonation Banner */
+  .impersonate-banner {
+    display: none;
+    height: 36px;
+    background: linear-gradient(90deg, #b45309, #d97706);
+    color: #fff;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(180, 83, 9, 0.2);
+    z-index: 40;
+  }
+  .impersonate-banner.active { display: flex; }
+  .impersonate-banner button {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.45);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .impersonate-banner button:hover { background: rgba(255,255,255,0.28); }
+
+  /* Workspace Shell */
+  .shell {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Dark Left Rail */
+  .rail {
+    width: 244px;
+    background: var(--rail-bg);
+    color: var(--rail-text);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 1px solid var(--rail-border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--rail-border);
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(47, 114, 246, 0.4);
+  }
+  .brand-text strong {
+    display: block;
+    color: #f8fafc;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    line-height: 1.1;
+  }
+  .brand-text span {
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .nav {
+    flex: 1;
+    padding: 12px 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nav-section {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #475569;
+    text-transform: uppercase;
+    padding: 10px 10px 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    color: var(--rail-text);
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.05); color: #e2e8f0; }
+  .nav-item.active {
+    background: var(--rail-active);
+    color: #fff;
+    box-shadow: inset 2px 0 0 var(--primary);
+  }
+  .nav-item .left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .nav-item .count {
+    background: #1e293b;
+    color: #cbd5e1;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .nav-item.active .count {
+    background: rgba(47, 114, 246, 0.25);
+    color: #93c5fd;
+  }
+  .nav-item .count.warn { background: rgba(217, 119, 6, 0.2); color: #fbbf24; }
+
+  .rail-health {
+    margin: 10px 12px;
+    padding: 10px 12px;
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+  .rail-health .title {
+    color: #cbd5e1;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .health-row {
+    display: flex;
+    justify-content: space-between;
+    color: #64748b;
+    padding: 2px 0;
+  }
+  .health-row .ok { color: #34d399; font-weight: 600; }
+
+  .rail-user {
+    padding: 12px 14px;
+    border-top: 1px solid var(--rail-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #1e293b;
+    color: #93c5fd;
+    font-weight: 700;
+    font-size: 11px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #334155;
+    flex-shrink: 0;
+  }
+  .rail-user strong { display: block; color: #f1f5f9; font-size: 12px; }
+  .rail-user span { color: #64748b; font-size: 11px; }
+
+  /* Main Area */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .topbar {
+    height: 54px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid #a7f3d0;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .search-box {
+    position: relative;
+    width: 280px;
+  }
+  .search-box input {
+    width: 100%;
+    height: 32px;
+    padding: 0 12px 0 32px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--bg);
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--primary); background: #fff; }
+  .search-box svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #f8fafc; border-color: var(--border-strong); }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn-danger { color: var(--danger); border-color: #fecaca; background: #fff; }
+  .btn-danger:hover { background: var(--danger-bg); }
+  .btn-sm { height: 26px; padding: 0 9px; font-size: 11px; border-radius: 6px; }
+
+  /* Content */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 24px 36px;
+  }
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .breadcrumb {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .page-header h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .page-header p {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .kpi-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 6px 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .kpi-sub .up { color: var(--success); font-weight: 600; }
+  .kpi-sub .warn { color: var(--warning); font-weight: 600; }
+
+  /* Card / Table */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .tabs-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab {
+    padding: 11px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border: none;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  select {
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 960px;
+  }
+  th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 10px 14px;
+    background: #f9fafb;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tbody tr:hover { background: #f8fafc; }
+  .tenant-name {
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .slug { font-size: 11px; color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: #475569;
+    margin-right: 4px;
+    margin-top: 3px;
+  }
+  .tag.ent { background: #eef4ff; color: var(--primary); }
+  .tag.growth { background: #ecfdf5; color: var(--success); }
+  .tag.starter { background: #f3f4f6; color: #374151; }
+  .tag.vip { background: #fef3c7; color: #b45309; }
+  .tag.risk { background: var(--danger-bg); color: var(--danger); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge.active { background: var(--success-bg); color: var(--success); }
+  .badge.trial { background: var(--warning-bg); color: var(--warning); }
+  .badge.suspended { background: var(--danger-bg); color: var(--danger); }
+
+  .bar-bg {
+    width: 110px;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+  .bar-fill.high { background: var(--warning); }
+  .bar-fill.crit { background: var(--danger); }
+
+  .actions-cell { display: flex; gap: 6px; align-items: center; }
+
+  /* Two-column Overview layout */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .card-head {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-head h3 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .list-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .list-item:last-child { border-bottom: none; }
+
+  /* Views */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 60;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: -520px;
+    width: 500px;
+    max-width: 96vw;
+    height: 100vh;
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+    transition: right 0.22s ease;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer.open { right: 0; }
+  .drawer-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .drawer-head h2 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+  }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+  }
+  .drawer-foot {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9fafb;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+  }
+  .form-group input[type="text"],
+  .form-group input[type="number"],
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-family: inherit;
+  }
+  .form-group textarea { height: 70px; padding: 8px 10px; resize: vertical; }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .switch {
+    position: relative;
+    width: 34px;
+    height: 19px;
+    display: inline-block;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .slider:before {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider:before { transform: translateX(15px); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 90;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 430px;
+    max-width: 94vw;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-head h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; }
+  .modal-body { padding: 16px 18px; }
+  .modal-foot {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: #f9fafb;
+  }
+
+  /* Toast */
+  .toast-wrap {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 120;
+  }
+  .toast {
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-left: 3px solid var(--primary);
+  }
+
+  @media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .rail { width: 64px; }
+    .brand-text, .nav-item .label, .nav-section, .rail-health, .rail-user div:last-child { display: none; }
+    .search-box { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Platform Admin Strip -->
+  <div class="platform-strip">
+    <span>CRFX PLATFORM CONTROL</span>
+    <span class="pill">SUPER ADMIN · CONTROL PLANE</span>
+  </div>
+
+  <!-- Impersonation Warning Banner -->
+  <div class="impersonate-banner" id="impersonateBanner">
+    <div>
+      <strong>IMPERSONATING:</strong> <span id="impTenantName">—</span> · Reason: <span id="impReason">—</span> · All actions are audited
+    </div>
+    <button onclick="exitImpersonate()">Exit Impersonation</button>
+  </div>
+
+  <div class="shell">
+    <!-- Dark Left Rail -->
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-mark">CX</div>
+        <div class="brand-text">
+          <strong>CRFX</strong>
+          <span>Platform Admin</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-section">Control Plane</div>
+        <button class="nav-item active" data-view="tenants" onclick="switchView('tenants', this)">
+          <span class="left"><span>▦</span><span class="label">Tenants & Workspaces</span></span>
+          <span class="count" id="navTenantCount">7</span>
+        </button>
+        <button class="nav-item" data-view="overview" onclick="switchView('overview', this)">
+          <span class="left"><span>◒</span><span class="label">Overview & Risk Queue</span></span>
+        </button>
+        <button class="nav-item" data-view="channels" onclick="switchView('channels', this)">
+          <span class="left"><span>☎</span><span class="label">Numbers & WABA Pool</span></span>
+          <span class="count warn">2</span>
+        </button>
+        <button class="nav-item" data-view="flags" onclick="switchView('flags', this)">
+          <span class="left"><span>⚑</span><span class="label">Feature Flags</span></span>
+        </button>
+        <div class="nav-section">Governance</div>
+        <button class="nav-item" data-view="audit" onclick="switchView('audit', this)">
+          <span class="left"><span>≡</span><span class="label">System Logs & Audit</span></span>
+          <span class="count" id="navAuditCount">4</span>
+        </button>
+      </nav>
+
+      <div class="rail-health">
+        <div class="title"><span>Platform SRE Health</span><span style="color:#34d399;">99.98%</span></div>
+        <div class="health-row"><span>Webhook Queue</span><span class="ok">Healthy</span></div>
+        <div class="health-row"><span>Meta Cloud API</span><span class="ok">100%</span></div>
+        <div class="health-row"><span>AI Gateway</span><span class="ok">142ms</span></div>
+      </div>
+
+      <div class="rail-user">
+        <div class="avatar">SL</div>
+        <div>
+          <strong>Samuel Lai</strong>
+          <span>samuel.lai@crufex.com</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main">
+      <header class="topbar">
+        <div class="status-pill"><span class="dot"></span> All Services: Healthy (99.98% Webhook)</div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="globalSearch" placeholder="Search tenants, owners, slugs, WABA..." oninput="renderTenants()">
+          </div>
+          <button class="btn" onclick="openExportToast()">Export Audit</button>
+          <button class="btn btn-primary" onclick="openProvisionModal()">+ Provision Tenant</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- VIEW: TENANTS -->
+        <section class="view active" id="view-tenants">
+          <div class="page-header">
+            <div>
+              <div class="breadcrumb">CRFX / Platform Admin / Tenants</div>
+              <h1>Tenants & Platform Control</h1>
+              <p>Manage tenant lifecycle, WABA bindings, quota overrides, suspension, and audited impersonation.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn" onclick="switchView('audit', document.querySelector('[data-view=audit]'))">View Audit Log</button>
+              <button class="btn" onclick="openImpersonateModal(tenants[0].id)">Impersonate Tenant</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Total Tenants</span><span>All Plans</span></div>
+              <div class="kpi-val" id="kpiTotal">7</div>
+              <div class="kpi-sub"><span class="up">+2 this week</span> · <span id="kpiActiveSub">5 active</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Monthly Messages (MTD)</span><span>Quota Pool</span></div>
+              <div class="kpi-val">1.64M</div>
+              <div class="kpi-sub">WA: 1.31M · FB: 210K · IG: 120K</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Connected WABA / Numbers</span><span>Live</span></div>
+              <div class="kpi-val">11 / 12</div>
+              <div class="kpi-sub"><span class="warn">1 suspended</span> · 1 trial pending</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>AI Tokens & Agents</span><span>MTD</span></div>
+              <div class="kpi-val">26.9M</div>
+              <div class="kpi-sub">32 Active AI Agents across workspaces</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="tabs-bar" id="statusTabs">
+              <button class="tab active" data-filter="all" onclick="setTabFilter('all', this)">All Tenants</button>
+              <button class="tab" data-filter="Enterprise" onclick="setTabFilter('Enterprise', this)">Enterprise</button>
+              <button class="tab" data-filter="Growth" onclick="setTabFilter('Growth', this)">Growth</button>
+              <button class="tab" data-filter="Starter" onclick="setTabFilter('Starter', this)">Starter</button>
+              <button class="tab" data-filter="Suspended" onclick="setTabFilter('Suspended', this)">Suspended & Flagged</button>
+            </div>
+
+            <div class="toolbar">
+              <div class="filters">
+                <select id="statusSelect" onchange="renderTenants()">
+                  <option value="">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Trial">Trial</option>
+                  <option value="Suspended">Suspended</option>
+                </select>
+                <select id="channelSelect" onchange="renderTenants()">
+                  <option value="">All Channels</option>
+                  <option value="WA">WhatsApp</option>
+                  <option value="FB">Facebook</option>
+                  <option value="IG">Instagram</option>
+                </select>
+              </div>
+              <span style="font-size:11.5px; color:var(--text-muted);" id="showingText">Showing 7 of 7</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tenant / Workspace</th>
+                    <th>Owner</th>
+                    <th>Channels & WABA</th>
+                    <th>Monthly Usage / Quota</th>
+                    <th>AI Agents & Tokens</th>
+                    <th>Status & Health</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tenantTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: OVERVIEW -->
+        <section class="view" id="view-overview">
+          <div class="page-header">
+            <div>
+              <div class="breadcrumb">CRFX / Platform Admin / Overview</div>
+              <h1>Overview & Attention Queue</h1>
+              <p>Cross-tenant operational anomalies requiring immediate admin review.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>Attention Queue (Action Required)</h3>
+                <span class="badge suspended">3 open</span>
+              </div>
+              <div class="list-item">
+                <div>
+                  <strong>Hanson Trading Co.</strong> <span class="tag risk">Spam Flagged</span>
+                  <div class="slug">Outbound broadcasts paused · Overdue invoice & Meta quality drop</div>
+                </div>
+                <button class="btn btn-sm" onclick="openDrawer('hanson-trade')">Inspect</button>
+              </div>
+              <div class="list-item">
+                <div>
+                  <strong>Koegao Workspace</strong> <span class="tag vip">84% Quota</span>
+                  <div class="slug">842.5K / 1.0M monthly messages used · Consider temporary override</div>
+                </div>
+                <button class="btn btn-sm" onclick="openDrawer('koegao')">Override</button>
+              </div>
+              <div class="list-item">
+                <div>
+                  <strong>Samuel Miu Store</strong> <span class="tag">Trial Expiring</span>
+                  <div class="slug">Trial ends in 4 days · Coexistence test number connected</div>
+                </div>
+                <button class="btn btn-sm" onclick="openDrawer('sam-miu')">Manage</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Quick Plan Breakdown</h3></div>
+              <div class="list-item"><span>Enterprise</span><strong>3 workspaces</strong></div>
+              <div class="list-item"><span>Growth</span><strong>2 workspaces</strong></div>
+              <div class="list-item"><span>Starter</span><strong>2 workspaces</strong></div>
+              <div class="list-item"><span>Global Webhook Success</span><strong style="color:var(--success);">99.98%</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: CHANNELS -->
+        <section class="view" id="view-channels">
+          <div class="page-header">
+            <div>
+              <div class="breadcrumb">CRFX / Platform Admin / Numbers & WABA Pool</div>
+              <h1>Numbers & WABA Pool</h1>
+              <p>Inspect Meta Business Manager phone bindings, coexistence status, and webhook health.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Phone Number</th><th>Bound Tenant</th><th>Channel</th><th>Quality Rating</th><th>Webhook Status</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>+1 555-148-5530</strong><div class="slug">Test Number · Coexistence</div></td>
+                    <td>Koegao Workspace</td><td>WhatsApp</td>
+                    <td><span class="badge active">Green · High</span></td>
+                    <td>200 OK (88ms)</td>
+                    <td><button class="btn btn-sm" onclick="toast('Webhook ping sent to +1 555-148-5530')">Test Ping</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>+852 9531 8452</strong><div class="slug">Production HK</div></td>
+                    <td>SML Retail HK</td><td>WhatsApp</td>
+                    <td><span class="badge active">Green · High</span></td>
+                    <td>200 OK (104ms)</td>
+                    <td><button class="btn btn-sm" onclick="toast('Webhook ping sent to +852 9531 8452')">Test Ping</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>+852 9021 4507</strong><div class="slug">Production HK</div></td>
+                    <td>Hanson Trading Co.</td><td>WhatsApp</td>
+                    <td><span class="badge suspended">Red · Blocked</span></td>
+                    <td>Paused by Admin</td>
+                    <td><button class="btn btn-sm" onclick="openDrawer('hanson-trade')">Review</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: FLAGS -->
+        <section class="view" id="view-flags">
+          <div class="page-header">
+            <div>
+              <div class="breadcrumb">CRFX / Platform Admin / Feature Flags</div>
+              <h1>Global Feature Flags & Rollouts</h1>
+              <p>Control staged releases across all tenants without redeploying the portal.</p>
+            </div>
+          </div>
+          <div class="card" style="padding:16px;">
+            <div class="toggle-row">
+              <div><strong>Voice & Call Tab (Unified Inbox)</strong><div class="slug">Beta rollout for Enterprise workspaces only</div></div>
+              <label class="switch"><input type="checkbox" checked onchange="logAudit('Toggle Flag', 'Global', 'Voice & Call Tab set to ' + (this.checked ? 'ON' : 'OFF'))"><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><strong>Onboarding Flow v4 (Koegao Setup)</strong><div class="slug">New 4-step workspace setup checklist</div></div>
+              <label class="switch"><input type="checkbox" checked onchange="logAudit('Toggle Flag', 'Global', 'Onboarding v4 set to ' + (this.checked ? 'ON' : 'OFF'))"><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><strong>LINE Official Account Connector</strong><div class="slug">Internal QA only — marked "Coming soon" for tenants</div></div>
+              <label class="switch"><input type="checkbox" onchange="logAudit('Toggle Flag', 'Global', 'LINE Connector set to ' + (this.checked ? 'ON' : 'OFF'))"><span class="slider"></span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: AUDIT -->
+        <section class="view" id="view-audit">
+          <div class="page-header">
+            <div>
+              <div class="breadcrumb">CRFX / Platform Admin / System Logs & Audit</div>
+              <h1>System Logs & Audit Trail</h1>
+              <p>Immutable record of impersonations, quota overrides, suspensions, and flag changes.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Target</th><th>Details / Reason</th></tr></thead>
+                <tbody id="auditTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Tenant Detail Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+<aside class="drawer" id="tenantDrawer">
+  <div class="drawer-head">
+    <div>
+      <h2 id="dTitle">Tenant</h2>
+      <div class="slug" id="dSlug">slug</div>
+    </div>
+    <button class="btn btn-sm" onclick="closeDrawer()">Close</button>
+  </div>
+  <div class="drawer-body">
+    <div class="form-group">
+      <label>Plan Tier</label>
+      <select id="dPlan">
+        <option value="Enterprise">Enterprise</option>
+        <option value="Growth">Growth</option>
+        <option value="Starter">Starter</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Account Status</label>
+      <select id="dStatus">
+        <option value="Active">Active</option>
+        <option value="Trial">Trial</option>
+        <option value="Suspended">Suspended</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Monthly Message Quota Override (K)</label>
+      <input type="number" id="dQuota" min="10" step="10">
+    </div>
+    <div class="form-group">
+      <label>AI Agents Cap</label>
+      <input type="number" id="dAgents" min="0" max="100">
+    </div>
+    <div class="form-group">
+      <label>Tenant-Specific Feature Flags</label>
+      <div class="toggle-row">
+        <div><strong>Freeze Outbound Broadcasts</strong><div class="slug">Keep Inbox receiving, block Broadcast sending</div></div>
+        <label class="switch"><input type="checkbox" id="dFreeze"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong>Enable Voice / Call Beta</strong><div class="slug">Show Voice tab inside tenant Inbox</div></div>
+        <label class="switch"><input type="checkbox" id="dVoice"><span class="slider"></span></label>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" onclick="openImpersonateModal(currentDrawerId)">Impersonate</button>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="closeDrawer()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDrawer()">Save Changes</button>
+    </div>
+  </div>
+</aside>
+
+<!-- Impersonate Modal -->
+<div class="modal-backdrop" id="impModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Start Audited Impersonation</h3>
+      <button class="btn btn-sm" onclick="closeModal('impModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0; color:var(--text-secondary);">You are about to view <strong id="impTargetLabel">—</strong> as an owner. This session will be recorded in the Audit Log.</p>
+      <div class="form-group">
+        <label>Reason / Ticket Reference *</label>
+        <input type="text" id="impReasonInput" placeholder="e.g. Ticket #1042 - Verify WABA coexistence">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('impModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmImpersonate()">Enter Workspace</button>
+    </div>
+  </div>
+</div>
+
+<!-- Provision Tenant Modal -->
+<div class="modal-backdrop" id="provModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Provision New Tenant</h3>
+      <button class="btn btn-sm" onclick="closeModal('provModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Workspace Name *</label>
+        <input type="text" id="pName" placeholder="e.g. Harbour Retail HK">
+      </div>
+      <div class="form-group">
+        <label>Slug *</label>
+        <input type="text" id="pSlug" placeholder="e.g. harbour-retail">
+      </div>
+      <div class="form-group">
+        <label>Owner Email *</label>
+        <input type="text" id="pOwner" placeholder="owner@company.com">
+      </div>
+      <div class="form-group">
+        <label>Initial Plan</label>
+        <select id="pPlan">
+          <option value="Enterprise">Enterprise</option>
+          <option value="Growth" selected>Growth</option>
+          <option value="Starter">Starter</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('provModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmProvision()">Create Tenant</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+  const tenants = [
+    { id: 'koegao', name: 'Koegao Workspace', slug: 'koegao', owner: 'samuel.lai@crufex.com', plan: 'Enterprise', tags: ['VIP'], channels: ['WA','FB','IG'], phone: '+1 555-148-5530', usedK: 842.5, quotaK: 1000, agents: 14, tokens: '12.4M', status: 'Active', health: '100%', freeze: false, voice: true },
+    { id: 'crufex-demo', name: 'Crufex Limited', slug: 'crufex-demo', owner: 'internal-test@crufex.com', plan: 'Enterprise', tags: ['Internal'], channels: ['WA'], phone: '+1 555-010-7998', usedK: 24.1, quotaK: 100, agents: 2, tokens: '1.1M', status: 'Active', health: '100%', freeze: false, voice: true },
+    { id: 'sml-hk', name: 'SML Retail HK', slug: 'sml-hk', owner: 'samuel.lai@crufex.com', plan: 'Growth', tags: ['hk-retail'], channels: ['WA','IG'], phone: '+852 9531 8452', usedK: 142.3, quotaK: 250, agents: 4, tokens: '3.2M', status: 'Active', health: '99.8%', freeze: false, voice: false },
+    { id: 'apex-logistics', name: 'Apex Logistics Group', slug: 'apex-logistics', owner: 'david.leung@apex.com', plan: 'Enterprise', tags: [], channels: ['WA'], phone: '+852 2956 3686', usedK: 450.8, quotaK: 1000, agents: 8, tokens: '8.1M', status: 'Active', health: '100%', freeze: false, voice: true },
+    { id: 'golden-jade', name: 'Golden Jade F&B', slug: 'golden-jade', owner: 'admin@goldenjade.hk', plan: 'Growth', tags: ['fnb'], channels: ['WA','FB'], phone: '+852 9730 6513', usedK: 89.2, quotaK: 250, agents: 3, tokens: '1.9M', status: 'Active', health: '98.2%', freeze: false, voice: false },
+    { id: 'sam-miu', name: 'Samuel Miu Store', slug: 'sam-miu', owner: 'samuel.miu@gmail.com', plan: 'Starter', tags: [], channels: ['WA'], phone: '+852 7000 0099', usedK: 8.4, quotaK: 25, agents: 1, tokens: '210K', status: 'Trial', health: '100%', freeze: false, voice: false },
+    { id: 'hanson-trade', name: 'Hanson Trading Co.', slug: 'hanson-trade', owner: 'hanson.t@hansontrade.com', plan: 'Starter', tags: ['Spam Flagged'], channels: ['WA'], phone: '+852 9021 4507', usedK: 120.5, quotaK: 250, agents: 0, tokens: '0', status: 'Suspended', health: '0%', freeze: true, voice: false }
+  ];
+
+  const auditLogs = [
+    { time: '2026-12-30 21:42', actor: 'Samuel Lai', action: 'Suspend Tenant', target: 'Hanson Trading Co.', details: 'Meta quality drop & overdue invoice' },
+    { time: '2026-12-30 18:15', actor: 'Samuel Lai', action: 'Impersonate', target: 'Koegao Workspace', details: 'Reason: QA DB11 retest check' },
+    { time: '2026-12-29 14:20', actor: 'Samuel Lai', action: 'Quota Override', target: 'Apex Logistics Group', details: 'Monthly quota set to 1,000K' },
+    { time: '2026-12-28 11:05', actor: 'System SRE', action: 'Health Check', target: 'All Services', details: 'Webhook success rate 99.98%' }
+  ];
+
+  let tabFilter = 'all';
+  let currentDrawerId = null;
+  let pendingImpId = null;
+
+  function renderTenants() {
+    const q = (document.getElementById('globalSearch').value || '').toLowerCase();
+    const st = document.getElementById('statusSelect').value;
+    const ch = document.getElementById('channelSelect').value;
+
+    const filtered = tenants.filter(t => {
+      if (tabFilter === 'Suspended' && t.status !== 'Suspended') return false;
+      if (['Enterprise','Growth','Starter'].includes(tabFilter) && t.plan !== tabFilter) return false;
+      if (st && t.status !== st) return false;
+      if (ch && !t.channels.includes(ch)) return false;
+      if (q && !(t.name + ' ' + t.slug + ' ' + t.owner + ' ' + t.phone).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const tbody = document.getElementById('tenantTbody');
+    tbody.innerHTML = filtered.map(t => {
+      const pct = Math.min(100, Math.round((t.usedK / t.quotaK) * 100));
+      const barCls = t.status === 'Suspended' ? 'crit' : (pct >= 80 ? 'high' : '');
+      const badgeCls = t.status === 'Active' ? 'active' : (t.status === 'Trial' ? 'trial' : 'suspended');
+      const planCls = t.plan === 'Enterprise' ? 'ent' : (t.plan === 'Growth' ? 'growth' : 'starter');
+      const extraTags = t.tags.map(tg => `<span class="tag ${tg === 'VIP' ? 'vip' : (tg === 'Spam Flagged' ? 'risk' : '')}">${tg}</span>`).join('');
+      return `
+        <tr>
+          <td>
+            <div class="tenant-name">${t.name} <span class="slug">(${t.slug})</span></div>
+            <div><span class="tag ${planCls}">${t.plan}</span>${extraTags}</div>
+          </td>
+          <td>${t.owner}</td>
+          <td>
+            <div><strong>${t.phone}</strong></div>
+            <div class="slug">${t.channels.join(' · ')} connected</div>
+          </td>
+          <td>
+            <div style="display:flex; justify-content:space-between; width:110px; font-size:11px;">
+              <span>${t.usedK}K / ${t.quotaK}K</span><strong>${pct}%</strong>
+            </div>
+            <div class="bar-bg"><div class="bar-fill ${barCls}" style="width:${pct}%"></div></div>
+          </td>
+          <td>${t.agents} Agents<div class="slug">${t.tokens} tokens</div></td>
+          <td>
+            <span class="badge ${badgeCls}"><span class="dot"></span>${t.status}</span>
+            <div class="slug" style="margin-top:3px;">Health: ${t.health}</div>
+          </td>
+          <td>
+            <div class="actions-cell">
+              <button class="btn btn-sm" onclick="openImpersonateModal('${t.id}')">Impersonate</button>
+              <button class="btn btn-sm" onclick="openDrawer('${t.id}')">Manage</button>
+              <button class="btn btn-sm ${t.status === 'Suspended' ? '' : 'btn-danger'}" onclick="toggleSuspend('${t.id}')">
+                ${t.status === 'Suspended' ? 'Resume' : 'Pause'}
+              </button>
+            </div>
+          </td>
+        </tr>`;
+    }).join('');
+
+    document.getElementById('showingText').textContent = `Showing ${filtered.length} of ${tenants.length}`;
+    document.getElementById('kpiTotal').textContent = tenants.length;
+    document.getElementById('navTenantCount').textContent = tenants.length;
+    const activeCnt = tenants.filter(x => x.status === 'Active').length;
+    document.getElementById('kpiActiveSub').textContent = `${activeCnt} active`;
+  }
+
+  function renderAudit() {
+    document.getElementById('auditTbody').innerHTML = auditLogs.map(a => `
+      <tr>
+        <td class="slug">${a.time}</td>
+        <td><strong>${a.actor}</strong></td>
+        <td><span class="tag">${a.action}</span></td>
+        <td>${a.target}</td>
+        <td style="color:var(--text-secondary);">${a.details}</td>
+      </tr>
+    `).join('');
+    document.getElementById('navAuditCount').textContent = auditLogs.length;
+  }
+
+  function logAudit(action, target, details) {
+    const now = new Date();
+    const ts = now.toISOString().slice(0,16).replace('T',' ');
+    auditLogs.unshift({ time: ts, actor: 'Samuel Lai', action, target, details });
+    renderAudit();
+  }
+
+  function setTabFilter(filter, el) {
+    tabFilter = filter;
+    document.querySelectorAll('#statusTabs .tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    renderTenants();
+  }
+
+  function switchView(viewName, btn) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + viewName).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function openDrawer(id) {
+    const t = tenants.find(x => x.id === id);
+    if (!t) return;
+    currentDrawerId = id;
+    document.getElementById('dTitle').textContent = t.name;
+    document.getElementById('dSlug').textContent = `${t.slug} · ${t.owner}`;
+    document.getElementById('dPlan').value = t.plan;
+    document.getElementById('dStatus').value = t.status;
+    document.getElementById('dQuota').value = t.quotaK;
+    document.getElementById('dAgents').value = t.agents;
+    document.getElementById('dFreeze').checked = t.freeze;
+    document.getElementById('dVoice').checked = t.voice;
+    document.getElementById('drawerBackdrop').classList.add('open');
+    document.getElementById('tenantDrawer').classList.add('open');
+  }
+
+  function closeDrawer() {
+    document.getElementById('drawerBackdrop').classList.remove('open');
+    document.getElementById('tenantDrawer').classList.remove('open');
+  }
+
+  function saveDrawer() {
+    const t = tenants.find(x => x.id === currentDrawerId);
+    if (!t) return;
+    t.plan = document.getElementById('dPlan').value;
+    t.status = document.getElementById('dStatus').value;
+    t.quotaK = Number(document.getElementById('dQuota').value) || t.quotaK;
+    t.agents = Number(document.getElementById('dAgents').value);
+    t.freeze = document.getElementById('dFreeze').checked;
+    t.voice = document.getElementById('dVoice').checked;
+    logAudit('Update Tenant', t.name, `Plan: ${t.plan}, Status: ${t.status}, Quota: ${t.quotaK}K`);
+    renderTenants();
+    closeDrawer();
+    toast(`Saved changes for ${t.name}`);
+  }
+
+  function toggleSuspend(id) {
+    const t = tenants.find(x => x.id === id);
+    if (!t) return;
+    t.status = t.status === 'Suspended' ? 'Active' : 'Suspended';
+    t.health = t.status === 'Suspended' ? '0%' : '100%';
+    logAudit(t.status === 'Suspended' ? 'Suspend Tenant' : 'Resume Tenant', t.name, 'Quick action from Tenants list');
+    renderTenants();
+    toast(`${t.name} is now ${t.status}`);
+  }
+
+  function openImpersonateModal(id) {
+    const t = tenants.find(x => x.id === id);
+    if (!t) return;
+    pendingImpId = id;
+    document.getElementById('impTargetLabel').textContent = t.name;
+    document.getElementById('impReasonInput').value = '';
+    document.getElementById('impModal').classList.add('open');
+  }
+
+  function confirmImpersonate() {
+    const reason = document.getElementById('impReasonInput').value.trim();
+    if (!reason) { toast('Please enter a reason / ticket reference.'); return; }
+    const t = tenants.find(x => x.id === pendingImpId);
+    document.getElementById('impTenantName').textContent = t.name;
+    document.getElementById('impReason').textContent = reason;
+    document.getElementById('impersonateBanner').classList.add('active');
+    closeModal('impModal');
+    closeDrawer();
+    logAudit('Impersonate', t.name, `Reason: ${reason}`);
+    toast(`Impersonating ${t.name}`);
+  }
+
+  function exitImpersonate() {
+    const name = document.getElementById('impTenantName').textContent;
+    document.getElementById('impersonateBanner').classList.remove('active');
+    logAudit('Exit Impersonation', name, 'Returned to Platform Admin');
+    toast('Exited impersonation session');
+  }
+
+  function openProvisionModal() {
+    document.getElementById('pName').value = '';
+    document.getElementById('pSlug').value = '';
+    document.getElementById('pOwner').value = '';
+    document.getElementById('provModal').classList.add('open');
+  }
+
+  function confirmProvision() {
+    const name = document.getElementById('pName').value.trim();
+    const slug = document.getElementById('pSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-');
+    const owner = document.getElementById('pOwner').value.trim();
+    const plan = document.getElementById('pPlan').value;
+    if (!name || !slug || !owner) { toast('Please fill in all required fields.'); return; }
+    tenants.unshift({
+      id: slug, name, slug, owner, plan, tags: ['New'], channels: ['WA'],
+      phone: 'Pending WABA', usedK: 0, quotaK: plan === 'Enterprise' ? 1000 : (plan === 'Growth' ? 250 : 25),
+      agents: 0, tokens: '0', status: 'Trial', health: '100%', freeze: false, voice: false
+    });
+    logAudit('Provision Tenant', name, `Plan: ${plan}, Owner: ${owner}`);
+    closeModal('provModal');
+    renderTenants();
+    toast(`Provisioned ${name}`);
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function openExportToast() { toast('Audit log CSV export prepared (demo).'); }
+
+  function toast(msg) {
+    const wrap = document.getElementById('toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
+  renderTenants();
+  renderAudit();
+</script>
+</body>
+</html>
