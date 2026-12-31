@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 09:54 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 10:54 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2026-12-31 09:54 HKT｜Live <b>v2026.12.30-188</b>（清理包落地：deploy commit 466ed90d、run 52878829069、PR #266）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2026-12-31 10:54 HKT｜Live <b>v2026.12.30-188</b>（本輪冇新落地、版本不變）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -30,8 +30,8 @@
    "name": "包 4 — Broadcast／追擊",
    "items": "8 項：#66／#60／#61／#63／#67／#69／#174／#161",
    "pillCls": "chg",
-   "pillLabel": "部分",
-   "noteHtml": "功能半：#66／#67／#69／#174／#161／#63／#60 逐項 Pass<br><b>本輪跳格：#61 未判 → 三面 Pass + 一面 Fail</b> — 入值／preview 代入／send payload 一致三面 Pass；欠值（2/4）照起 broadcast 嗰面 Fail、開 <b>#212</b>（Non-blocker、broadcast bcast_277351a378324b7fb476、sent 0）<br>修包 212 已交包（branch pr-fix-212-broadcast-missing-vars、commit e361066、後端 25/25＋FE 8/8）；落地／Retest 狀態待核實（生產線 remote 實證已落地 v-185、QA checkpoint 仍寫等組成）— 包 4 未齊，計部分"
+   "pillLabel": "完成",
+   "noteHtml": "功能半：8 項逐項全 Pass（#66／#60／#63／#67／#69／#174／#161 早判齊）<br>樣半：跟 Broadcast 定版、#60 範本 editor 手機 preview 八形 Pass<br><b>本輪跳格：#61 部分 → Pass 全數搞掂</b> — 欠值面 Fail 修包 #212 Retest <b>六面全 Pass、close case</b>（後端 2/4 值 → 422 點名欠 {{3}},{{4}}／超額 422／draft・recurring 同尺／FE 㩒 Create 出街 POST = 0／4 值齊 201 冇回歸；QA 生產線判錄、總部 10:03 ratify、證據 retest212-api.json／retest212-fe.json）<br>包 4 兩半判語齊 Pass、計完成"
   },
   {
    "name": "包 5 — 自動回應",
@@ -164,9 +164,9 @@
     },
     {
      "title": "#61 變數",
-     "pillCls": "part",
-     "pillLabel": "部分",
-     "note": "三面 Pass（入值／preview 代入／send payload 一致）+ 欠值面 Fail → #212；修包已交（e361066）、Retest 未判；STAGE2 其餘範圍（具名變數等）未判、照舊標部分"
+     "pillCls": "done",
+     "pillLabel": "有",
+     "note": "Pass 全數搞掂 — 三面 Pass（入值／preview 代入／send payload 一致）+ 欠值面 #212 Retest 六面全 Pass close case；STAGE2 其餘範圍（具名變數等）未判、177 背景數照舊標部分"
     },
     {
      "title": "#63 種子範本包",
@@ -245,7 +245,8 @@
     "153 BYOK Revoke — 等 SML 俾一條真 provider key 行一次 verify 先判得",
     "185 autofill 真機半 — 等 SML 喺 Notebook 登入嗰眼先判得",
     "189 at-cap 一態 — 等真發一次通話權限申請去 SML 電話先造得出嗰態",
-    "（本輪清走：128 深判、C-09 綜合場 — 兩項今日已判齊 close case，移出等緊清單）"
+    "未起版起版組 scope — 等 SML 過目範圍紙批次拍板先起版（#73 定義草案未定三格連建議、冇代定）",
+    "Audit 面設定 — 等 SML 批開唔開 Streams／CloudTrail data events（#217 盲點既真修法、設定變更）"
    ]
   },
   {
@@ -255,25 +256,28 @@
     "外部閘 — Login-as Leg D 等連線 API 實物（過期碼 error 原文）（owner：公司 Channel 連線）",
     "Meta case 30106467712370246 — 等 Meta 回覆（owner：公司 Channel 連線每日檢查）",
     "Broadcast probe5 record 歸屬 — 等連線讀數定性（owner：公司 Channel 連線）",
-    "#212 Retest — 落地狀態待核實：生產線 remote 實證 v-185 已落地、QA checkpoint 仍寫等組成（owner：QA／Infra 對帳）",
-    "#217 殘餘 — deployed code 對位 + merge_history 窗口核查（owner：Infra；#217 本身已降 Non-blocker）",
-    "Templates send-block 深半 — 差一個 approved template fixture 先判到（owner：QA／外部批核）"
+    "Templates send-block 深半 — 差一個 approved template fixture 先判到（owner：QA／外部批核）",
+    "（本輪清走：#212 Retest、#217 殘餘核查 — 兩項今日已判齊 close case，移出等緊清單）"
    ]
   },
   {
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "#212 Retest — 修包已交、判未開，落地狀態對帳中（圖待補：判語未返）",
-    "#217 跟進核查 — Infra 判死兩樣進行中：deployed code hash 對位、merge_history 窗口（圖待補：INFRA-DEPLOYED-CHECK.md 未返）",
-    "栗饅 N2 code QA 證據包 ratify — 15 個 item：對得返 11／缺口 3／未驗 1（owner：QA 總部）（圖待補：判語未返）",
-    "未起版 7 項起版範圍一頁紙 — #73／#83／#84／#133／#136／#140／#148 已成組派（owner：Product 總部）（圖待補：一頁紙未返）"
+    "栗饅 N2 code QA 證據包 ratify — 15 個 item：對得返 11／缺口 3／未驗 1（owner：QA 總部、10:00 Pulse 列做下一關格）（圖待補：判語未返）",
+    "未起版 7 項範圍紙批次 — #73 定義草案 + #217 加固範圍紙已交收 Pass（Zion 2papers.zip、sha 87baff28）、交總部審，等 SML scope 拍板（owner：Product 總部）（圖待補：紙本喺 Zion、未附圖）",
+    "DynamoDB 成本 P0／P1 兩包 — 開發中：P0 止血（ringing poll 合併單一來源＋visibility 閘＋sweep 改 5 分鐘）／P1 根治（scan_messages 改 GSI Query＋刪 silent fallback＋sessions 鍵值・TTL），Tech 10:44 已 ACK 並行開工、海獺師傅 advise thread 089／090 已併（圖待補：兩包未交包）",
+    "DDB ticket 帳面半 — Infra 拉緊 12 月 top tables 單位 + EC2 遺留清單（owner：Infra）（圖待補：數未返）"
    ]
   },
   {
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "#212 close case — Retest 六面全 Pass：後端 2/4 值 422 點名欠 {{3}},{{4}}、FE 出街 POST = 0、4 值齊 201 即刻 cancel 零發送（圖：~/workspace/qa-cdp-g3/212-fe-blocked.png）",
+    "#61 全數搞掂 → 包 4 Broadcast 完成 — 8 項逐項全 Pass、兩半判語齊（圖：~/workspace/qa-cdp-g3/retest212-fe.json）",
+    "#217 close case — 入案注釋結案：deployed code 同樹逐字一致、merge_history 窗口內冇 unmerge、寫手不可歸屬、存量 9/9 B 形乾淨（圖待補：INFRA-DEPLOYED-CHECK.md 喺 Infra 線）",
+    "qa-log 補登收齊 — 12-30 00:52 打後判語逐條入正本（1796 → 1899 行）、總部抽查 Verified（圖待補：正本 qa-log.md、冇截圖）",
     "#61 判完 — 三面 Pass + 欠值面 Fail 開 #212（QA 生產線判錄、總部 ratify）（圖：QA 生產線 checkpoint #61 判錄）",
     "162 item 4 Pass — Agents roster + Skills 四 tag 同 API 一致、162 成包全判齊（圖待補：判語截圖喺 QA 線）",
     "C-09 close case — reopen 主格 Pass（08:38 第二發）+ trail 半 store 直讀證齊（service_log_no=2）（圖：~/workspace/qa-cdp-g3/c09-reopened.png）",
@@ -293,9 +297,9 @@
  ],
  "totalsLines": [
   "<b>合計</b>",
-  "6 包：完成 1 包（包 1）／部分 1 包（包 4、剩 #61 欠值面 #212 未 Retest）／未排期 4 包（包 2／3／5／6；支撐格多格已 Pass、包本體未判）",
-  "逐項分佈（Breakdown 計）：有 11／部分 10／冇 4（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
+  "6 包：完成 2 包（包 1、包 4）／未排期 4 包（包 2／3／5／6；支撐格多格已 Pass、包本體未判）",
+  "逐項分佈（Breakdown 計）：有 12／部分 9／冇 4（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（#61 喺 STAGE2 其餘範圍未判、照舊標部分，177 數不變）",
-  "同上輪（2026-12-30 23:52）對比：live v-177 → v-188；#61 未判 → 三面 Pass + #212 Fail 開修包；162 item 4 Pass；C-09／128 移出等 SML；214／216／#213 close case；清理包落地 + 輕 Retest Pass；等 SML 剩 153／185／189 三項"
+  "同上輪（2026-12-31 09:54）對比：live v-188 不變；#212 Retest 六面 Pass close case → #61 全數搞掂、包 4 部分 → 完成；#217 close case 移出等緊清單；未起版範圍紙 2 份交收、等 SML scope 拍板；DDB 成本 P0／P1 兩包開工；等 SML 剩 153／185／189 + scope 拍板 + audit 設定 5 項"
  ]
 }
