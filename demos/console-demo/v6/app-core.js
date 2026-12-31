@@ -13,6 +13,9 @@
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
     template: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>',
     briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+    fileText: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>',
+    dollar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.5-1.5-3-1.5-2 0-3 1-3 2s1 1.7 3 2 3 1 3 2-1.2 2-3 2c-1.5 0-2.5-.5-3-1.5"/><path d="M12 6v2m0 8v2"/></svg>',
+    kanban: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></svg>',
     broadcast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
     bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
     workflow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><rect x="3" y="5" width="6" height="6" rx="1"/><rect x="15" y="5" width="6" height="6" rx="1"/><rect x="15" y="13" width="6" height="6" rx="1"/><path d="M9 8h6M12 8v8h3"/></svg>',
@@ -50,8 +53,12 @@
     { key: 'inbox', label: 'Inbox', icon: 'inbox', page: 'inbox', badgeFn: () => unreadOpenCount() },
     { key: 'contacts', label: 'Contacts', icon: 'users', page: 'contacts' },
     { key: 'customers', label: 'Customers (Ordered)', icon: 'user', page: 'contacts', sub: 'customers-ordered', alias: 'contacts' },
+    { key: 'tickets', label: 'Cases / Tickets', icon: 'briefcase', page: 'tickets' },
+    { key: 'logs', label: 'Service Logs', icon: 'fileText', page: 'logs' },
+    { key: 'deals', label: 'Deals / Leads', icon: 'dollar', page: 'deals' },
+    { key: 'pipeline', label: 'Sales Pipeline', icon: 'kanban', page: 'pipeline' },
     { key: 'templates', label: 'Templates', icon: 'template', page: 'broadcasts', sub: 'templates' },
-    { key: 'cases', label: 'Cases', icon: 'briefcase', page: 'academy', sub: 'cases' },
+    { key: 'cases', label: 'Case Studies', icon: 'book', page: 'academy', sub: 'cases' },
     { key: 'broadcasts', label: 'Broadcast', icon: 'broadcast', page: 'broadcasts', sub: 'list' },
     { key: 'automation', label: 'Automation', icon: 'bolt', page: 'workflows', sub: 'rules' },
     { key: 'workflows', label: 'Workflows', icon: 'workflow', page: 'workflows', sub: 'builder' },
@@ -650,6 +657,10 @@
     if (page === 'dashboard') state.navKey = 'dashboard';
     else if (page === 'inbox') state.navKey = 'inbox';
     else if (page === 'contacts') state.navKey = state.navKey === 'customers' ? 'customers' : 'contacts';
+    else if (page === 'tickets') state.navKey = 'tickets';
+    else if (page === 'logs') state.navKey = 'logs';
+    else if (page === 'deals') state.navKey = 'deals';
+    else if (page === 'pipeline') state.navKey = 'pipeline';
     else if (page === 'catalog') state.navKey = 'catalog';
     else if (page === 'broadcasts') {
       if (sub === 'templates') { state.broadcasts.view = 'templates'; state.navKey = 'templates'; }
@@ -701,13 +712,13 @@
     shell.classList.toggle('fullscreen-mode', isFull);
 
     const crumbMap = {
-      dashboard: 'Home', inbox: 'Inbox', contacts: 'Contacts', broadcasts: state.broadcasts.view === 'templates' ? 'Templates' : 'Broadcasts',
+      dashboard: 'Home', inbox: 'Inbox', contacts: 'Contacts', tickets: 'Cases / Tickets', logs: 'Service Logs', deals: 'Deals / Leads', pipeline: 'Sales Pipeline', broadcasts: state.broadcasts.view === 'templates' ? 'Templates' : 'Broadcasts',
       workflows: state.workflows.tab === 'rules' ? 'Automation' : 'Workflows',
       ai: state.ai.view === 'kb' ? 'Knowledge Base' : 'AI Agents',
       analytics: 'Analytics & Reports', channels: 'Channels', catalog: 'Catalog & Ecommerce',
       'calls-ads': 'Calls & Ads', onboarding: 'Onboarding',
       settings: state.settings.tab === 'security' ? 'Security' : (state.settings.tab === 'admin' ? 'Admin' : 'Settings'),
-      academy: state.academy.tab === 'cases' ? 'Cases' : 'Academy & Help',
+      academy: state.academy.tab === 'cases' ? 'Case Studies' : 'Academy & Help',
       auth: 'Sign in', public: 'Public Site'
     };
     document.getElementById('crumbActive').textContent = crumbMap[page] || page;
@@ -1148,7 +1159,7 @@
 
     renderFlowBar();
     const h = (location.hash || '').replace(/^#\/?/, '');
-    const valid = ['dashboard','inbox','contacts','broadcasts','workflows','ai','analytics','channels','catalog','calls-ads','settings','academy','public','onboarding','auth'];
+    const valid = ['dashboard','inbox','contacts','tickets','logs','deals','pipeline','broadcasts','workflows','ai','analytics','channels','catalog','calls-ads','settings','academy','public','onboarding','auth'];
     go(valid.includes(h) ? h : 'dashboard');
   }
 
