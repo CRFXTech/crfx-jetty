@@ -1932,7 +1932,7 @@
               <span style="flex:1"></span>
               <button class="btn btn-primary" onclick="window.WFED.useTemplate('${wf.tplSel.replace(/'/g, "\\'")}')">Use Template</button>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:12px;align-items:stretch;min-height:calc(100vh - 300px);">
+            <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:12px;align-items:stretch;min-height:calc(100vh - 268px);">
               <div class="card">
                 <p style="margin-top:0;font-size:13px;">${tplMeta(wf.tplSel).desc}</p>
                 <h2 class="card-title" style="margin:12px 0 6px;">Benefits</h2>
