@@ -1594,6 +1594,78 @@
         if (s.includes('close conversation')) return 'close_conv'; if (s.includes('comment')) return 'comment'; if (s.includes('tag') || s.includes('label')) return 'tag';
         if (s.includes('branch')) return 'branch'; return 'generic'; };
       const PILL = { trigger: 'Trigger', assign: 'Action', send_message: 'Action', send_template: 'Action', wait: 'Logic', branch: 'Logic', ask: 'Action', http: 'Developer', open_conv: 'Action', close_conv: 'Action', comment: 'Action', tag: 'Action', generic: 'Action' };
+
+      window.BIZH = {
+        ensure(w) {
+          if (!w.hours2) {
+            const R = (f, t, n) => ({ from: f, to: t, note: n || '' });
+            w.hours2 = [
+              { day: 'Monday', on: true, ranges: [R('09:30', '13:00'), R('14:00', '18:30')] },
+              { day: 'Tuesday', on: true, ranges: [R('09:30', '13:00'), R('14:00', '18:30')] },
+              { day: 'Wednesday', on: true, ranges: [R('09:30', '13:00'), R('14:00', '18:30')] },
+              { day: 'Thursday', on: true, ranges: [R('09:30', '13:00'), R('14:00', '18:30')] },
+              { day: 'Friday', on: true, ranges: [R('09:30', '13:00'), R('14:00', '18:30')] },
+              { day: 'Saturday', on: true, ranges: [R('11:00', '20:00', 'TST Pickup')] },
+              { day: 'Sunday', on: false, ranges: [] }
+            ];
+            w.holidays = [
+              { name: "New Year's Day (元旦)", date: 'Jan 01, 2027', reply: 'Out-of-Office Template #2' },
+              { name: 'Lunar New Year (農曆年初一)', date: 'Feb 06, 2027', reply: 'Out-of-Office Template #2' }
+            ];
+            w.tz = 'GMT+08:00 Hong Kong (HKT)';
+            w.hoursSaved = JSON.stringify({ h: w.hours2, hol: w.holidays, hm: w.holidayMode, tz: w.tz });
+          }
+          return '';
+        },
+        W() { return window.CRFX.state.workflows; },
+        dirty() { this.W().hoursDirty = true; },
+        rr() { window.CRFX.renderScreen(); },
+        toggleDay(i, on) { const w = this.W(); w.hours2[i].on = on; this.dirty(); this.rr(); },
+        setHolidayMode(on) { const w = this.W(); w.holidayMode = on; this.dirty(); window.CRFX.toast(on ? 'Holiday Mode 已開 — 將自動套用假期自動回覆' : 'Holiday Mode 已關'); this.rr(); },
+        setTz(v) { const w = this.W(); w.tz = v; this.dirty(); window.CRFX.toast('Timezone 已改做 ' + v); },
+        removeRange(i, j) { const w = this.W(); w.hours2[i].ranges.splice(j, 1); if (!w.hours2[i].ranges.length) w.hours2[i].on = false; this.dirty(); this.rr(); },
+        addRange(i) { const w = this.W(); w.hours2[i].ranges.push({ from: '09:00', to: '18:00', note: '' }); w.hours2[i].on = true; w.rangeEdit = { i, j: w.hours2[i].ranges.length - 1 }; this.dirty(); this.rr(); },
+        editRange(i, j) { this.W().rangeEdit = { i, j }; this.rr(); },
+        cancelEdit() { this.W().rangeEdit = null; this.rr(); },
+        saveRange(i, j) { const w = this.W(); const f = document.getElementById('bzFrom').value, t = document.getElementById('bzTo').value; if (!f || !t) { window.CRFX.toast('要入齊開始同結束時間'); return; } w.hours2[i].ranges[j].from = f; w.hours2[i].ranges[j].to = t; w.rangeEdit = null; this.dirty(); this.rr(); },
+        copyWeekdays(i) { const w = this.W(); const src = JSON.parse(JSON.stringify(w.hours2[i].ranges)); for (let d = 0; d < 5; d++) { if (d !== i) { w.hours2[d].ranges = JSON.parse(JSON.stringify(src)); w.hours2[d].on = src.length > 0; } } this.dirty(); window.CRFX.toast('已將 ' + w.hours2[i].day + ' 既時段複製到平日 (Mon–Fri)'); this.rr(); },
+        applyTo(i, v) { if (v === '') return; const w = this.W(); const j = parseInt(v, 10); w.hours2[j].ranges = JSON.parse(JSON.stringify(w.hours2[i].ranges)); w.hours2[j].on = w.hours2[i].ranges.length > 0; this.dirty(); window.CRFX.toast('已套用 ' + w.hours2[i].day + ' 時段到 ' + w.hours2[j].day); this.rr(); },
+        more() { window.CRFX.toast('更多操作（demo 佔位）'); },
+        save() { const w = this.W(); w.hoursSaved = JSON.stringify({ h: w.hours2, hol: w.holidays, hm: w.holidayMode, tz: w.tz }); w.hoursDirty = false; window.CRFX.toast('Business Hours 已儲存'); this.rr(); },
+        discard() { const w = this.W(); if (!w.hoursSaved) return; const s = JSON.parse(w.hoursSaved); w.hours2 = s.h; w.holidays = s.hol; w.holidayMode = s.hm; w.tz = s.tz; w.hoursDirty = false; w.rangeEdit = null; window.CRFX.toast('已還原未儲存既更改'); this.rr(); },
+        holForm(edit) { const w = this.W(); w.holForm = true; w.holEdit = (edit === undefined ? null : edit); this.rr(); },
+        holCancel() { const w = this.W(); w.holForm = false; w.holEdit = null; this.rr(); },
+        holSave() { const w = this.W(); const name = document.getElementById('bzHolName').value.trim(); const date = document.getElementById('bzHolDate').value; const reply = document.getElementById('bzHolReply').value; if (!name || !date) { window.CRFX.toast('假期名同日期都要入'); return; } const d = new Date(date + 'T00:00:00'); const label = d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).replace(',', '').replace(' ', ' ').replace(/(\w{3}) (\d{2}) (\d{4})/, '$1 $2, $3'); const rec = { name, date: label, reply }; if (w.holEdit !== null && w.holEdit !== undefined) w.holidays[w.holEdit] = rec; else w.holidays.push(rec); w.holForm = false; w.holEdit = null; this.dirty(); this.rr(); },
+        holDel(i) { const w = this.W(); w.holidays.splice(i, 1); this.dirty(); this.rr(); },
+        chip(w, h, i, j) {
+          const r = h.ranges[j];
+          if (w.rangeEdit && w.rangeEdit.i === i && w.rangeEdit.j === j) {
+            return '<span style="display:inline-flex;align-items:center;gap:5px;border:1px solid #2f72f6;border-radius:8px;padding:3px 6px;background:var(--bg-surface);"><input type="time" id="bzFrom" value="' + r.from + '" style="border:0;font:inherit;font-size:12px;">–<input type="time" id="bzTo" value="' + r.to + '" style="border:0;font:inherit;font-size:12px;"><button class="btn btn-sm btn-primary" onclick="window.BIZH.saveRange(' + i + ',' + j + ')">✓</button><button class="btn btn-sm btn-ghost" onclick="window.BIZH.cancelEdit()">✕</button></span>';
+          }
+          return '<span style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:8px;padding:4px 9px;font-size:12px;background:var(--bg-surface);"><span style="cursor:pointer;" title="㩒一下改時間" onclick="window.BIZH.editRange(' + i + ',' + j + ')">🕐 ' + r.from + ' – ' + r.to + '</span>' + (r.note ? '<span class="pill" style="background:#fdf3e0;color:#7a5410;">' + r.note + '</span>' : '') + '<button class="btn btn-sm btn-ghost" style="padding:0 3px;" onclick="window.BIZH.removeRange(' + i + ',' + j + ')">✕</button></span>';
+        },
+        dayRows(w) {
+          return w.hours2.map((h, i) => {
+            const chips = h.on && h.ranges.length ? h.ranges.map((r, j) => this.chip(w, h, i, j)).join('') : '<span class="muted" style="font-size:12px;">Closed • No operational hours</span>';
+            const others = w.hours2.map((d, j) => j === i ? '' : '<option value="' + j + '">' + d.day + '</option>').join('');
+            return '<div style="display:grid;grid-template-columns:104px 52px 62px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #f1f5f9;">'
+              + '<strong style="font-size:13px;">' + h.day + '</strong>'
+              + '<label class="switch"><input type="checkbox" ' + (h.on ? 'checked' : '') + ' onchange="window.BIZH.toggleDay(' + i + ',this.checked)"><span class="switch-track"></span></label>'
+              + (h.on ? '<span class="pill" style="background:#e7f6ee;color:#14663f;">Open</span>' : '<span class="pill">Closed</span>')
+              + '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' + chips + '<button class="btn btn-sm" style="border-style:dashed;" onclick="window.BIZH.addRange(' + i + ')">+ Add Hours</button></div>'
+              + '<div style="display:flex;gap:6px;align-items:center;"><button class="btn btn-sm btn-ghost" onclick="window.BIZH.copyWeekdays(' + i + ')">⧉ Copy to all weekdays</button>'
+              + '<select class="search-input" style="width:104px;padding:4px 6px;font-size:12px;" onchange="window.BIZH.applyTo(' + i + ',this.value)"><option value="">Apply to…</option>' + others + '</select>'
+              + '<button class="btn btn-sm btn-ghost" onclick="window.BIZH.more()">⋯</button></div></div>';
+          }).join('');
+        },
+        holidayRows(w) {
+          if (!w.holidays.length) return '<div class="muted" style="font-size:12.5px;padding:8px 4px;">未有假期／特別休息日。</div>';
+          return w.holidays.map((hd, i) => '<div style="display:grid;grid-template-columns:1.3fr .6fr .45fr .5fr 1.1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #f1f5f9;font-size:12.5px;">'
+            + '<strong>' + hd.name + '</strong><span>' + hd.date + '</span><span>All Day</span><span class="pill">Closed</span>'
+            + '<span class="muted">Auto-reply: ' + hd.reply + '</span>'
+            + '<span style="display:flex;gap:2px;"><button class="btn btn-sm btn-ghost" onclick="window.BIZH.holForm(' + i + ')">✎</button><button class="btn btn-sm btn-ghost" onclick="window.BIZH.holDel(' + i + ')">🗑</button></span></div>').join('');
+        }
+      };
       window.WFED = {
         meta(name) { const M = window.__TPLMETA || {}; const d = M[name] || {};
           const CATS = { 'Round-Robin HK Sales': 'Assignment & Routing', 'VIP Fast-track Routing': 'Assignment & Routing', 'Missed Call Follow-up': 'Assignment & Routing', 'Multi-language Route': 'Assignment & Routing', 'SLA Escalation 15m': 'Assignment & Routing', 'Weekly Internal Escalation': 'Assignment & Routing', 'Welcome New Lead': 'Welcome & Follow-up', 'Button Follow-up (Idle 2h)': 'Welcome & Follow-up', 'Out-of-Hours Auto Reply': 'Welcome & Follow-up', 'Reopen Dormant Lead': 'Welcome & Follow-up', 'Post-Delivery Check-in': 'Welcome & Follow-up', 'No-show Re-engagement': 'Welcome & Follow-up', 'Birthday Greeting': 'Welcome & Follow-up', 'STOP Unsubscribe Guard': 'Support & Service', 'Warranty Registration': 'Support & Service', 'Return & Exchange Intake': 'Support & Service', 'Branch Locator Flow': 'Support & Service', 'Negative Sentiment Alert': 'Support & Service', 'FPS Payment Check': 'E-commerce & Orders', 'Delivery ETA Inquiry': 'E-commerce & Orders', 'Order Status Webhook': 'E-commerce & Orders', 'Catalog Inquiry Handoff': 'E-commerce & Orders', 'Wholesale Quote Intake': 'E-commerce & Orders', 'Invoice Reminder 3d': 'E-commerce & Orders', 'Store Pickup Ready': 'E-commerce & Orders', 'Stock Back-in Alert': 'E-commerce & Orders', 'Cart Event (Pending Source)': 'E-commerce & Orders', 'Browse Abandonment (Pending)': 'E-commerce & Orders', 'Promo Code Redemption': 'E-commerce & Orders', 'Booking Reminder 24h': 'Bookings & Events', 'Booking Confirmation': 'Bookings & Events', 'Event Registration': 'Bookings & Events', 'Seminar Countdown': 'Bookings & Events', 'Lead Qualification 3-Q': 'Marketing & Retention', 'Referral Reward Intake': 'Marketing & Retention', 'Survey Follow-up': 'Marketing & Retention', 'AI Receptionist Handoff': 'AI & Automation' };
@@ -2014,19 +2086,45 @@
           ` : ''}
 
           ${wf.tab === 'hours' ? `
+            ${window.BIZH.ensure(wf)}
             <div class="card">
-              <div class="card-head">
-                <h2 class="card-title">Business Hours Editor ${fn(85)}</h2>
-                <label class="switch"><input type="checkbox" ${wf.holidayMode ? 'checked' : ''} onchange="window.CRFX.state.workflows.holidayMode=this.checked;window.CRFX.toast('Holiday mode updated')"><span class="switch-track"></span><span>Holiday Mode</span></label>
+              <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start;">
+                <div>
+                  <h2 class="card-title" style="font-size:15px;">Business Hours &amp; Holidays</h2>
+                  <p class="muted" style="font-size:12.5px;margin:6px 0 0;max-width:540px;line-height:1.55;">Set your company operating hours to route incoming messages, trigger auto-replies, and manage agent shifts.<br>(Timezone: GMT+8 Hong Kong)</p>
+                </div>
+                <div style="display:flex;gap:12px;align-items:flex-start;flex-shrink:0;">
+                  <div>
+                    <label class="switch"><input type="checkbox" ${wf.holidayMode ? 'checked' : ''} onchange="window.BIZH.setHolidayMode(this.checked)"><span class="switch-track"></span><span>Holiday Mode</span></label>
+                    <div class="muted" style="font-size:11px;margin-top:4px;">💡 假期模式開啟時將自動套用假期自動回覆</div>
+                  </div>
+                  <button class="btn btn-primary" onclick="window.BIZH.save()">Save Changes</button>
+                  <button class="btn" onclick="window.BIZH.discard()">Discard</button>
+                </div>
               </div>
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                ${wf.hours.map((h, i) => `
-                  <div style="display:grid;grid-template-columns:130px 70px 1fr;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;">
-                    <strong>${h.day}</strong>
-                    <label class="switch"><input type="checkbox" ${h.on ? 'checked' : ''} onchange="window.CRFX.state.workflows.hours[${i}].on=this.checked;window.CRFX.renderScreen()"><span class="switch-track"></span></label>
-                    <input class="search-input" style="width:100%;" value="${esc(h.slots)}" oninput="window.CRFX.state.workflows.hours[${i}].slots=this.value" />
-                  </div>`).join('')}
+              ${wf.hoursDirty ? '<div class="notice-bar" style="margin-top:10px;">有未儲存既更改 — 㩒 Save Changes 先會生效。</div>' : ''}
+              <div style="border:1px solid var(--border);border-radius:12px;padding:6px 12px 2px;margin-top:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0 4px;">
+                  <strong style="font-size:13px;">🕐 Work Hours Scheduler UI</strong>
+                  <select class="search-input" style="width:250px;padding:5px 8px;font-size:12px;" onchange="window.BIZH.setTz(this.value)">
+                    ${['GMT+08:00 Hong Kong (HKT)', 'GMT+08:00 Singapore (SGT)', 'GMT+09:00 Tokyo (JST)', 'GMT+00:00 UTC'].map(z => `<option ${wf.tz === z ? 'selected' : ''}>${z}</option>`).join('')}
+                  </select>
+                </div>
+                ${window.BIZH.dayRows(wf)}
               </div>
+            </div>
+            <div class="card" style="margin-top:12px;">
+              <strong style="font-size:13px;">📅 Upcoming Holidays &amp; Exceptions</strong>
+              <div style="margin-top:6px;">${window.BIZH.holidayRows(wf)}</div>
+              ${wf.holForm ? `
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:10px;border:1px dashed var(--border);border-radius:10px;">
+                <input class="search-input" id="bzHolName" style="width:230px;" placeholder="假期名 (e.g. Christmas Day)" value="${wf.holEdit !== null && wf.holEdit !== undefined ? esc(wf.holidays[wf.holEdit].name) : ''}">
+                <input class="search-input" id="bzHolDate" type="date" style="width:160px;">
+                <select class="search-input" id="bzHolReply" style="width:230px;"><option>Out-of-Office Template #2</option><option>Out-of-Office Template #1</option><option>Holiday Notice (Short)</option></select>
+                <button class="btn btn-sm btn-primary" onclick="window.BIZH.holSave()">${wf.holEdit !== null && wf.holEdit !== undefined ? '儲存假期' : '加入假期'}</button>
+                <button class="btn btn-sm" onclick="window.BIZH.holCancel()">取消</button>
+              </div>` : `
+              <button class="btn btn-sm" style="border-style:dashed;margin-top:10px;" onclick="window.BIZH.holForm()">📅 Add Special Holiday / Closure</button>`}
             </div>
           ` : ''}
 
