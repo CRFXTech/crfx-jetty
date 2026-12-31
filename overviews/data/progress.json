@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 13:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 14:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2026-12-31 13:52 HKT｜Live <b>v2026.12.31-192</b>（153 BYOK 修包已落地 v-192、run 52906790427 success、pages-core 31ce3109、探針全 200；第 2 組 v-193 deploy 已觸發等落地核實）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2026-12-31 14:52 HKT｜Live <b>v2026.12.31-193</b>（第 2 組已落地核實、run 52908524980 success、pages-core fa479ab9、探針全 200）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -17,14 +17,14 @@
    "items": "6 項：#2／#3／#55／#6／#5／#1（#24 散入包 2／3）",
    "pillCls": "chg",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（Onboarding v2 版面已過版、包本體未判）｜功能半：未判（scenario 未開）<br><b>本輪跳格：#218 登入 banner 修包 等組成 → 已入第 2 組 v-193 deploy</b>（branch deploy/fix218-220-219-v193／run 52908524980 已觸發、等 Infra 落地核實）；185 autofill 真機半 Pass 維持<br>#5／#55 定性「未起版」維持、交 Product 排產；包本體維持未排期"
+   "noteHtml": "樣半：未判（Onboarding v2 版面已過版、包本體未判）｜功能半：未判（scenario 未開）<br><b>本輪跳格：#218 已落地等判 → 前線造唔到真 autofill、轉等 SML 真機一眼</b>（QA rig 冇 Chrome 儲存登入、兩格 autofill 冇觸發、照實交返唔扮判；襟埋 153 嗰程、登入前望 email 框）<br><b>登入牌 Pass</b>：未登入三頁冇「Connected」假牌；185 autofill 真機半 Pass 維持；#5／#55「未起版」維持、包本體未排期"
   },
   {
    "name": "包 3 — Inbox 收客／回覆",
    "items": "3 項：#38／#40／#41（#24 散入）",
    "pillCls": "chg",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：#219 NAV 闊度修包 等組成 → 已入第 2 組 v-193 deploy</b>（run 52908524980 已觸發、等落地核實＋QA Retest）<br>支撐格：#216 Shortest Open Retest 三面 Pass close case 維持；包本體維持未排期"
+   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：#219 等組成／已入 v-193 deploy → Retest Pass、close case</b>（~1280 闊 NAV scrollWidth 220 == clientWidth 220、橫 scrollbar 冇長期企；QA 總部 Verified 入冊）<br>支撐格：#216 Shortest Open Retest 三面 Pass close case 維持；包本體維持未排期"
   },
   {
    "name": "包 4 — Broadcast／追擊",
@@ -118,7 +118,7 @@
      "title": "#1 登入補完",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格：187／188／191／192／193／194 全 Pass；#133 改密碼週期 Pass；185 autofill 真機半 Pass（QA 總部 12:31 裁）；email 框洗色另開 #218 等組成；包本體未判"
+     "note": "支撐格：187／188／191／192／193／194 全 Pass；#133 改密碼週期 Pass；185 真機半 Pass；#218 已落地 v-193、前線造唔到真 autofill 轉等 SML 一眼；登入牌 Pass；包本體未判"
     }
    ]
   },
@@ -136,7 +136,7 @@
      "title": "#40 Composer 工具列",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格 176 成包收口；189 Calls 面四面 Pass close case；#216 Shortest Open Retest 三面 Pass close case；214 detail 三格 Pass close case；包 brief 未出、未排期"
+     "note": "支撐格 176 成包收口；189 Calls 四面 Pass close case；#216 三面 Pass close case；214 detail 三格 Pass close case；#219 NAV Retest Pass close case；包 brief 未出、未排期"
     },
     {
      "title": "#41 Snippets",
@@ -242,8 +242,9 @@
    "barLabel": "[Blocker] 等 SML",
    "barCls": "red",
    "rows": [
-    "153 Retest 三步 — 等 SML 重貼一次 Gemini key → Save providers → 㩒 Verify & restore BYOK（v-192 已落地；watch 第一輪 10 分鐘狀態未變＝未行到）",
-    "P0 conduct 真打 — 等 SML 用手機打 +1 555-148-5530 一通（席已驗齊四核、企 14 分鐘未有來電已收觀察；嗌一聲 1 分鐘重企）",
+    "153 Retest 三步 — 等 SML 重貼一次 Gemini key → Save providers → 㩒 Verify & restore BYOK（v-192 已落地；watch 五輪約 55 分鐘狀態全程冇郁、已轉嗌聲即開 watch）",
+    "#218 autofill 最後一面 — 等 SML 下次登入前望一眼 email 框係咪純白（前線造唔到真 autofill、照實交返；同 153 同一程）",
+    "P0 conduct 真打 — 等 SML 用手機打 +1 555-148-5530 一通（席已驗齊、嗌一聲 1 分鐘重企）",
     "189 at-cap 一態 — 等真發一次通話權限申請去 SML 電話先造得出嗰態",
     "未起版起版組 scope — 等 SML 過目範圍紙批次拍板先起版",
     "Audit 面設定 — 等 SML 批開唔開 Streams／CloudTrail data events（#217 盲點既真修法、設定變更）"
@@ -253,25 +254,23 @@
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "第 2 組 v-193 deploy — 218／220／219 已觸發（run 52908524980）、等 Infra 落地核實先開 QA Retest（owner：Infra／QA）",
-    "chat BYOK＋#221 兩包等組成 — 閘＝153 Retest Pass；兩包同改 vector_search.py／api_v2.py、組成必須逐段 port 唔准成檔覆蓋（owner：組成／QA）",
+    "chat BYOK＋#221 deploy 閘 — 合併樹已備（prep-merge-chat-byok-221／ba28799）、閘＝153 Retest Pass＋QA 判，先 deploy（owner：組成／QA）",
     "P1 殘餘淨返 TTL 真刪除一面 — config 已證、等有 session 過期先觀察到（owner：Infra／QA）",
+    "customers RCU 一面 — 行為面已判齊、RCU 跌幅等帳面數先判到（owner：QA／Infra）",
     "外部閘 — Login-as Leg D 等連線 API 實物（過期碼 error 原文）（owner：公司 Channel 連線）",
     "Meta case 30106467712370246 — 等 Meta 回覆（owner：公司 Channel 連線每日檢查）",
     "Broadcast probe5 record 歸屬 — 等連線讀數定性（owner：公司 Channel 連線）",
     "Templates send-block 深半 — 差一個 approved template fixture 先判到（owner：QA／外部批核）",
-    "（本輪清走：sweep tick — 已補判 Pass；153 等組成 — 已落地 v-192）"
+    "（本輪清走：第 2 組 v-193 deploy — 已落地核實＋三包判齊）"
    ]
   },
   {
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "153 Retest watch 第二輪 — QA 前線企席盯 /ai/providers、狀態一轉即補判 Revoke 三面（owner：QA）（圖待補：判語未返）",
-    "第 2 組 v-193 deploy 進行中 — run 52908524980、等落地核實（owner：Infra）（圖待補：落地截圖未附）",
-    "customers N+1 包 Retest — P0 包已判齊、呢包未見判語返（owner：QA）（圖待補：判語未返）",
-    "chat BYOK 交包後等判 — tip c53e37b、自驗 42/42、等 153 Retest 後組成＋QA（owner：組成／QA）（圖待補：判語未返）",
-    "#221 Settings AI Providers 等判 — tip 29d8215、自驗後端 38/38＋CDP 23/23、等 153 Retest 後組成＋QA（owner：組成／QA）（圖：包正本對圖截圖 3 張）",
+    "153 Retest watch（嗌聲即開形） — QA 前線唔再空轉、SML 一去登入頁即十秒開 watch 接轉變、verify 通補判 Revoke 三面（owner：QA）（圖待補：判語未返）",
+    "chat BYOK＋#221 合併樹企定等 deploy — 三套件重行齊（42/42、38/38、19/19、CDP 23/23；153 套件唯一 FAIL＝K2 有意翻轉照申報）（owner：組成）（圖待補：MERGE-REPORT 喺包正本）",
+    "customers N+1 包 Retest 尾格 — 行為面判齊、淨 RCU 等帳面（owner：QA）（圖待補：判語喺 QA 線）",
     "未起版 7 項範圍紙批次 — 等 SML scope 拍板（owner：Product 總部）（圖待補：紙本喺 Zion、未附圖）",
     "栗饅 N2 code QA 證據包 ratify — 15 個 item：對得返 11／缺口 3／未驗 1（owner：QA 總部）（圖待補：判語未返）"
    ]
@@ -280,13 +279,18 @@
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "Live 升 v-193 — 第 2 組落地核實（run 52908524980 success、e2075f2、pages-core fa479ab9／app.js ef0a2937／pages-auth a43bef8c、探針全 200）（圖待補：落地截圖未附、證據為 deploy run＋md5）",
+    "#220 close case — Retest Pass：#/agents 兩 workspace 硬重載都冇「Request failed (200)」假紅字（圖：~/workspace/qa-cdp-158/193-agents-mfa.png）",
+    "#219 close case — Retest Pass：~1280 闊 NAV scrollWidth 220 == clientWidth 220、橫 scrollbar 冇長期企（圖：~/workspace/qa-cdp-g3/193-login-page.png 同判錄）",
+    "登入牌 Pass — 未登入三頁（登入／登記／忘記密碼）冇寫死「Connected」假牌（圖：~/workspace/qa-cdp-g3/193-login-page.png）",
+    "chat BYOK＋#221 組成預備完成 — 合併樹 prep-merge-chat-byok-221 tip ba28799、逐段 port 冇成檔覆蓋、三套件重行齊、企定等 153 Retest Pass 先 deploy（圖待補：MERGE-REPORT.md 喺組成包正本）",
+    "customers 包行為面判齊 — 人手改既 name／tags 保留到下次真 contact 變動先蓋、照設計判（Infra 14:35 對 QA 總部最新狀態確認；RCU 一面等帳面）（圖待補：判語喺 QA 線）",
     "Live 升 v-192 — 153 BYOK 修包落地（run 52906790427 success、pages-core 31ce3109、login／providers／online／conversations／customers 全 200）（圖待補：落地截圖未附、證據為 deploy run＋探針）",
     "P0 止血包 Retest CDP 面判齊 — leader-lock Pass／visibility Pass／follower 舊值 Pass／173 抽面 Pass／七面 smoke 零 error；③ 背景照響 CDP 半 Pass、真打半等 SML conduct（圖：~/workspace/qa-cdp-g3/retest-p0.json）",
     "sweep tick 補判 Pass — 慢 rule 真 5 分鐘 cadence 六格（04:23–04:48 UTC）、每格掃齊 16 workspace、04:14 tick reassigned=2 真做嘢、due gate 照行；P0 ⑥ 成面判齊、P1 殘餘淨返 TTL 一面（圖待補：CloudWatch log 段喺 Infra 線）",
     "KMS 補權完成 — SML 13:08 批、Infra 補 cfn-kms-manage（15 個 KMS action 讀回齊）後重行 153 deploy 成功（圖待補：讀回證據喺 Infra 線）",
     "#221 交包 — Settings AI Providers 新頁照圖 2、tip 29d8215、自驗後端 38/38＋FE 19/19＋CDP 23/23、153 全鏈喺本包樹 0 failures（圖：包正本對圖截圖 3 張）",
     "chat BYOK 交包 — 五 provider 全真接＋單一 dispatch、tip c53e37b、自驗 42/42（圖待補：自驗證據喺包正本）",
-    "Live 升 v-190／v-191 — P0 止血包＋customers N+1 包齊落地（QA 生產線 12:21 明文：P0 v-190 + customers v-191 已落地）（圖待補：落地截圖未附、證據為台帳／判錄）",
     "185 autofill 真機半 Pass — 密碼框面乾淨企實、像素證據齊（QA 總部 12:31 裁）；email 框洗色另開 #218（圖待補：判語截圖喺 QA 線）",
     "153 真 key 實測判 Fail（Blocker）— SML 12:26 親行：Save 有收（尾碼 mAyQ）、Verify 彈 key_not_available_in_runtime、search 跌 keyword_fallback（圖：QA 線 153-after-save-verify.png）",
     "153 根因三層判死＋修包交包 — key 本體從未落 store／runtime 讀未設過既 env／gemini embedding 未接線；修包 ee700f5 自驗 40/40、retest 入口 = 重貼 key → Save → Verify（圖待補：申報喺生產線包正本）",
@@ -320,6 +324,6 @@
   "6 包：完成 2 包（包 1、包 4）／未排期 4 包（包 2／3／5／6；支撐格多格已 Pass、包本體未判）",
   "逐項分佈（Breakdown 計）：有 12／部分 9／冇 4（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（#61 喺 STAGE2 其餘範圍未判、照舊標部分，177 數不變）",
-  "同上輪（2026-12-31 12:52）對比：live v-191 → v-192（153 落地、KMS 補權後重行成功）；153 由等組成變等 SML Retest 三步；P0 Retest CDP 面判齊＋sweep tick Pass、P1 殘餘淨返 TTL；第 2 組 v-193 deploy 已觸發；chat BYOK＋#221 兩包新交；包數不變（完成 2／未排期 4）"
+  "同上輪（2026-12-31 13:52）對比：live v-192 → v-193（第 2 組落地核實）；#219／#220 Retest Pass close case、登入牌 Pass；#218 轉等 SML 真機一眼；153 watch 五輪未郁轉嗌聲即開；chat BYOK＋#221 合併樹預備完成等 deploy 閘；包數不變（完成 2／未排期 4）"
  ]
 }
