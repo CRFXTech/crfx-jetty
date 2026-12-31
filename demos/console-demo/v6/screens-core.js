@@ -1619,8 +1619,8 @@
           (w.ed.nodes || []).forEach(n => { if (n.removed) return;
             if (n.kind === 'trigger' && n.config.event) { const t = this.trigMeta(n.config.event); if (t.tier !== 'GA') items.push({ id: n.id, level: 'err', msg: 'Trigger（' + t.label + '）係 ' + t.tier + (t.tier === 'GATED' ? ' — 執行未開' : ' — 需接通渠道/帳戶') + '，擋 Publish' }); }
             if (n.kind === 'assign' && !n.config.team) items.push({ id: n.id, level: 'err', msg: '「' + n.label + '」未綁定 team（Select team）— 必填未填' });
-            if (n.tier === 'GATED') items.push({ id: n.id, level: 'err', msg: '「' + n.label + '」係 GATED 節點 — 安全合約已定版，但執行未開（Phase 2），擋 Publish' });
-            if (n.tier === 'PLANNED') items.push({ id: n.id, level: 'err', msg: '「' + n.label + '」係 PLANNED 節點 — integration 未接通，擋 Publish' });
+            if (n.tier === 'GATED' && !(n.kind === 'trigger' && n.config.event)) items.push({ id: n.id, level: 'err', msg: '「' + n.label + '」係 GATED 節點 — 安全合約已定版，但執行未開（Phase 2），擋 Publish' });
+            if (n.tier === 'PLANNED' && !(n.kind === 'trigger' && n.config.event)) items.push({ id: n.id, level: 'err', msg: '「' + n.label + '」係 PLANNED 節點 — integration 未接通，擋 Publish' });
             if (n.kind === 'wait' && !(Number(n.config.hours) > 0)) items.push({ id: n.id, level: 'err', msg: '「' + n.label + '」未設定等候時間 — 必填未填' });
             if ((n.kind === 'send_message' || n.kind === 'send_template') && !n.config.fb) items.push({ id: n.id, level: 'warn', msg: '「' + n.label + '」冇開 failure branch — 失敗嗰陣個 contact 會直接 exit workflow' }); });
           items.push({ id: null, level: 'warn', msg: 'Trigger 未排除 source = workflow — 有自觸風險（建議加 filter）' });
@@ -1629,8 +1629,8 @@
           const out = [];
           if (n.kind === 'trigger' && n.config.event) { const t = this.trigMeta(n.config.event); if (t.tier !== 'GA') out.push(t.tier + ' — 未就緒'); }
           if (n.kind === 'assign' && !n.config.team) out.push('未綁定 team');
-          if (n.tier === 'GATED') out.push('GATED — 執行未開');
-          if (n.tier === 'PLANNED') out.push('PLANNED — 未接通');
+          if (n.tier === 'GATED' && !(n.kind === 'trigger' && n.config.event)) out.push('GATED — 執行未開');
+          if (n.tier === 'PLANNED' && !(n.kind === 'trigger' && n.config.event)) out.push('PLANNED — 未接通');
           if (n.kind === 'wait' && !(Number(n.config.hours) > 0)) out.push('未設定時間');
           return out; },
         freshEd(flow) { return { flowId: flow.id, flowName: flow.name, version: flow.version, base: flow.version, server: flow.version, status: flow.status, saveState: 'CLEAN_SAVED', dirty: false, nodes: this.nodesFor(flow), modal: null, pendingTab: null, pendingFn: null, reason: '', audit: [], lastUpd: '—', dry: null, debug: false, zoom: 1, pickerFor: null, valOpen: false, pickQ: '', advOpen: false, acc: { cond: true, vars: true, msg: true } }; },
@@ -1658,7 +1658,7 @@
         save() { const e = W().ed;
           if (e.base !== e.server) { e.saveState = 'SAVE_ERROR'; window.CRFX.renderScreen(); return; }
           e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = new Date().toLocaleTimeString('zh-HK'); window.CRFX.toast('Saved'); window.CRFX.renderScreen(); },
-        reload() { const e = W().ed; e.base = e.server; e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = '已同步 server v' + e.server; window.CRFX.renderScreen(); },
+        reload() { const e = W().ed; e.base = e.server; e.version = e.server; e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = '已同步 server v' + e.server; window.CRFX.renderScreen(); },
         nav(k) { const w = W(); if (k === w.tab) return; if (w.view === 'editor' && w.ed.dirty) { w.ed.modal = 'leave'; w.ed.pendingTab = k; window.CRFX.renderScreen(); } else { w.tab = k; window.CRFX.renderScreen(); } },
         requestLeave(fn) { const w = W(); w.ed.modal = 'leave'; w.ed.pendingFn = fn; window.CRFX.renderScreen(); },
         proceed() { const w = W(), e = w.ed, pt = e.pendingTab, pf = e.pendingFn; e.modal = null; e.pendingTab = null; e.pendingFn = null; if (pt) { w.tab = pt; window.CRFX.renderScreen(); } else if (pf) { pf(); } },
@@ -1675,16 +1675,36 @@
           e.audit.unshift({ when: new Date().toLocaleTimeString('zh-HK'), actor: 'SML', from: e.version - 1, to: e.version, reason: e.reason, bh: before, ah: after, val: 'PASS（warning ' + v.warns.length + '）' });
           const f = w.flows.find(x => x.id === e.flowId); if (f) { f.name = e.flowName; f.status = 'published'; f.version = e.version; f.lastPubBy = 'Samuel Lai'; f.lastPub = 'Dec 31, 2026'; }
           e.reason = ''; e.modal = null; e.lastUpd = '剛 Publish v' + e.version; window.CRFX.toast('Published v' + e.version); window.CRFX.renderScreen(); },
-        test() { const e = W().ed; const lines = [];
+        test() { const e = W().ed; const lines = []; let blockedSeen = false;
           e.nodes.forEach(n => { if (n.removed) { lines.push([n.label, '已喺畫布移除，唔入 run', 'SKIP']); return; }
-            if (n.kind === 'trigger') lines.push([n.label, '觸發收到 — $message.button_id = "followup_yes"', 'OK']);
-            else if (n.kind === 'wait') lines.push([n.label, '等候 ' + (n.config.hours || '—') + ' 小時 → Check Idle（Dry-Run 即時模擬，唔真等）', 'OK']);
-            else if (n.kind === 'assign') lines.push([n.label, n.config.team ? '會派俾 ' + n.config.team + '（' + (n.config.strategy === 'least_open' ? 'Least Open' : 'Round Robin') + '）' : '未綁定 team — 真行會失敗', n.config.team ? 'OK' : 'BLOCKED']);
-            else if (n.kind === 'send_template' || n.kind === 'send_message') lines.push([n.label, '會向 $contact.phone（+852 9111 1111）發出' + (n.config.fb ? '；失敗行 failure branch' : '；冇 failure branch，失敗即 exit'), n.config.fb ? 'OK' : 'WARN']);
-            else if (n.tier !== 'GA') lines.push([n.label, n.tier + ' — 執行未開，Dry-Run 跳過（Publish 亦會俾 validator 擋）', 'BLOCKED']);
-            else lines.push([n.label, '模擬行過', 'OK']); });
-          e.dry = { lines, vars: [['$contact.name', 'Chan Tai Man'], ['$contact.phone', '+852 9111 1111'], ['$message.button_id', 'followup_yes'], ['$conversation.id', 'conv_8841'], ['$workflow.version', 'v' + e.version]] };
+            let line;
+            if (n.kind === 'trigger') line = [n.label, '觸發收到 — $message.button_id = "followup_yes"', 'OK'];
+            else if (n.kind === 'wait') line = [n.label, '等候 ' + (n.config.hours || '—') + ' 小時 → Check Idle（Dry-Run 即時模擬，唔真等）', 'OK'];
+            else if (n.kind === 'assign') line = [n.label, n.config.team ? '會派俾 ' + n.config.team + '（' + (n.config.strategy === 'least_open' ? 'Least Open' : 'Round Robin') + '）' : '未綁定 team — 真行會失敗', n.config.team ? 'OK' : 'BLOCKED'];
+            else if (n.kind === 'send_template' || n.kind === 'send_message') line = [n.label, '會向 $contact.phone（+852 911* **11）發出' + (n.config.fb ? '；失敗行 failure branch' : '；冇 failure branch，失敗即 exit'), n.config.fb ? 'OK' : 'WARN'];
+            else if (n.tier !== 'GA') line = [n.label, n.tier + ' — 執行未開，Dry-Run 跳過（Publish 亦會俾 validator 擋）', 'BLOCKED'];
+            else line = [n.label, '模擬行過', 'OK'];
+            if (blockedSeen && line[2] !== 'SKIP') line = [n.label, '前置節點 BLOCKED — 未執行', 'SKIP'];
+            if (line[2] === 'BLOCKED') blockedSeen = true;
+            lines.push(line); });
+          e.dry = { lines, vars: [['$contact.name', 'Chan Tai Man'], ['$contact.phone', '+852 911* **11'], ['$message.button_id', 'followup_yes'], ['$conversation.id', 'conv_8841'], ['$workflow.version', 'v' + e.version]] };
           e.modal = 'dry'; window.CRFX.renderScreen(); },
+        PAGE: 5,
+        rowHtml(f) { return `<tr>
+                <td><span class="pill" style="${f.status === 'published' ? 'background:#e7f6ee;color:#14663f;' : f.status === 'disabled' ? 'background:#eef1f5;color:#68707d;' : 'background:#fdf3e0;color:#7a5410;'}">${f.status}</span></td>
+                <td><a href="javascript:void(0)" onclick="window.WFED.openFlow('${f.id}')" style="color:var(--accent, #2f72f6);font-weight:600;">${f.name}</a></td>
+                <td>v${f.version}</td><td>${f.lastPubBy}</td><td>${f.lastPub}</td><td>${f.createdBy}</td><td>${f.created}</td>
+                <td><label class="switch"><input type="checkbox" ${f.enabled ? 'checked' : ''} ${f.status !== 'published' ? 'disabled' : ''} onchange="window.WFED.toggleFlow('${f.id}', this.checked)"><span class="switch-track"></span></label></td>
+                <td style="white-space:nowrap;"><button class="btn btn-sm" onclick="window.WFED.openFlow('${f.id}')">Edit</button> <button class="btn btn-sm" onclick="window.WFED.duplicate('${f.id}')">Duplicate</button> <button class="btn btn-sm" onclick="window.WFED.archive('${f.id}')">Archive</button></td>
+              </tr>`; },
+        listFiltered(w) { const q = (w.listQ || '').toLowerCase(); const st = w.listStatus || 'All'; return (w.flows || []).filter(f => (!q || f.name.toLowerCase().includes(q)) && (st === 'All' || f.status === st)); },
+        listRows(w) { const all = this.listFiltered(w); const pages = Math.max(1, Math.ceil(all.length / this.PAGE)); if ((w.listPage || 1) > pages) w.listPage = pages; const pg = w.listPage || 1; return all.slice((pg - 1) * this.PAGE, pg * this.PAGE); },
+        listPageInfo(w) { const all = this.listFiltered(w); const pages = Math.max(1, Math.ceil(all.length / this.PAGE)); return '第 ' + (w.listPage || 1) + ' / ' + pages + ' 頁'; },
+        listRowsHtml(w) { const rows = this.listRows(w); return rows.length ? rows.map(f => this.rowHtml(f)).join('') : '<tr><td colspan="9" class="muted" style="text-align:center;padding:18px;">冇符合嘅 workflow — 清除搜尋／篩選再試。</td></tr>'; },
+        listPatch() { const w = W(); const b = document.getElementById('wfListBody'); if (b) b.innerHTML = this.listRowsHtml(w); const c = document.getElementById('wfListCount'); if (c) c.textContent = '顯示 ' + this.listFiltered(w).length + ' / ' + (w.flows || []).length; const pi = document.getElementById('wfPgInfo'); if (pi) pi.textContent = this.listPageInfo(w); },
+        listSearch(v) { const w = W(); w.listQ = v; w.listPage = 1; this.listPatch(); },
+        listStatus(v) { const w = W(); w.listStatus = v; w.listPage = 1; this.listPatch(); },
+        listPage(d) { const w = W(); const pages = Math.max(1, Math.ceil(this.listFiltered(w).length / this.PAGE)); w.listPage = Math.min(pages, Math.max(1, (w.listPage || 1) + d)); this.listPatch(); },
         node(id) { return W().ed.nodes.find(n => n.id === id); },
         setWait(id, v) { const w = W(), n = this.node(id); if (!n) return; n.config.hours = v; n.label = 'Wait ' + (v === '' ? '—' : v) + ' Hours → Check Idle'; w.ed.dirty = true; w.ed.saveState = 'DIRTY_UNSAVED'; window.__WF_DIRTY = true;
           const c = document.getElementById('wfSaveChip'); if (c) { c.textContent = 'DIRTY_UNSAVED'; c.style.background = '#fdf3e0'; c.style.color = '#7a5410'; }
@@ -1844,21 +1864,25 @@
 
                               ${wf.tab === 'builder' ? `
             ${wf.view === 'list' ? `
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-              <strong style="font-size:14px;">Workflows</strong><span class="muted" style="font-size:12px;">${wf.flows.length} 條 workflow</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div class="muted" style="font-size:12.5px;">共 ${wf.flows.length} 條 workflow — 㩒 Edit 入 Editor；draft 要 Publish 先會行，published 先開得啟停。</div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn" onclick="window.CRFX.state.workflows.view='templates';window.CRFX.renderScreen()">Browse Templates</button>
+                <button class="btn btn-primary" onclick="window.CRFX.state.workflows.addMenu=true;window.CRFX.renderScreen()">+ Add Workflow</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+              <input class="search-input" style="width:260px;" placeholder="搜尋 workflow 名…" value="${wf.listQ || ''}" oninput="window.WFED.listSearch(this.value)">
+              <select class="search-input" style="width:150px;" onchange="window.WFED.listStatus(this.value)">${['All', 'draft', 'published', 'disabled'].map(o => `<option value="${o}" ${(wf.listStatus || 'All') === o ? 'selected' : ''}>${o === 'All' ? '全部狀態' : o}</option>`).join('')}</select>
+              <span class="muted" id="wfListCount" style="font-size:12px;">顯示 ${window.WFED.listFiltered(wf).length} / ${wf.flows.length}</span>
               <span style="flex:1"></span>
-              <button class="btn" onclick="window.WFED.toTemplates()">Browse Templates</button>
-              <button class="btn btn-primary" onclick="window.CRFX.state.workflows.addMenu=true;window.CRFX.renderScreen()">+ Add Workflow</button>
+              <button class="btn btn-sm" onclick="window.WFED.listPage(-1)">← 上一頁</button>
+              <span class="muted" id="wfPgInfo" style="font-size:12px;">${window.WFED.listPageInfo(wf)}</span>
+              <button class="btn btn-sm" onclick="window.WFED.listPage(1)">下一頁 →</button>
             </div>
             <div class="table-wrap"><table class="data-table wf-list">
               <thead><tr><th>Status</th><th>Name</th><th>Version</th><th>Last Published By</th><th>Last Published</th><th>Created By</th><th>Date Created</th><th>Enabled</th><th>Actions</th></tr></thead>
-              <tbody>${wf.flows.map(f => `<tr>
-                <td><span class="pill" style="${f.status === 'published' ? 'background:#e7f6ee;color:#14663f;' : f.status === 'disabled' ? 'background:#eef1f5;color:#68707d;' : 'background:#fdf3e0;color:#7a5410;'}">${f.status}</span></td>
-                <td><a href="javascript:void(0)" onclick="window.WFED.openFlow('${f.id}')" style="color:var(--accent, #2f72f6);font-weight:600;">${f.name}</a></td>
-                <td>v${f.version}</td><td>${f.lastPubBy}</td><td>${f.lastPub}</td><td>${f.createdBy}</td><td>${f.created}</td>
-                <td><label class="switch"><input type="checkbox" ${f.enabled ? 'checked' : ''} ${f.status !== 'published' ? 'disabled' : ''} onchange="window.WFED.toggleFlow('${f.id}', this.checked)"><span class="switch-track"></span></label></td>
-                <td style="white-space:nowrap;"><button class="btn btn-sm" onclick="window.WFED.openFlow('${f.id}')">Edit</button> <button class="btn btn-sm" onclick="window.WFED.duplicate('${f.id}')">Duplicate</button> <button class="btn btn-sm" onclick="window.WFED.archive('${f.id}')">Archive</button></td>
-              </tr>`).join('')}</tbody>
+              <tbody id="wfListBody">${window.WFED.listRowsHtml(wf)}</tbody>
             </table></div>` : ''}
             ${wf.view === 'templates' ? `
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
