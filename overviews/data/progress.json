@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 10:54 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 11:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2026-12-31 10:54 HKT｜Live <b>v2026.12.30-188</b>（本輪冇新落地、版本不變）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2026-12-31 11:52 HKT｜Live <b>v2026.12.31-189</b>（P1 根治包落地；/online 503 deploy 閘企住、P0／customers 兩包泊閘外）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -257,6 +257,7 @@
     "Meta case 30106467712370246 — 等 Meta 回覆（owner：公司 Channel 連線每日檢查）",
     "Broadcast probe5 record 歸屬 — 等連線讀數定性（owner：公司 Channel 連線）",
     "Templates send-block 深半 — 差一個 approved template fixture 先判到（owner：QA／外部批核）",
+    "deploy 閘 — /assignment/online 出 503（v-189 後 sessions 新 GSI 未對齊、fail fast 照設計觸發）：P0 組成 deploy 同 customers 包獨立上都泊喺呢個閘；根因收窄到 GSI 層、最終定性 TBD（owner：Infra 查緊）",
     "（本輪清走：#212 Retest、#217 殘餘核查 — 兩項今日已判齊 close case，移出等緊清單）"
    ]
   },
@@ -266,7 +267,7 @@
    "rows": [
     "栗饅 N2 code QA 證據包 ratify — 15 個 item：對得返 11／缺口 3／未驗 1（owner：QA 總部、10:00 Pulse 列做下一關格）（圖待補：判語未返）",
     "未起版 7 項範圍紙批次 — #73 定義草案 + #217 加固範圍紙已交收 Pass（Zion 2papers.zip、sha 87baff28）、交總部審，等 SML scope 拍板（owner：Product 總部）（圖待補：紙本喺 Zion、未附圖）",
-    "DynamoDB 成本 P0／P1 兩包 — 開發中：P0 止血（ringing poll 合併單一來源＋visibility 閘＋sweep 改 5 分鐘）／P1 根治（scan_messages 改 GSI Query＋刪 silent fallback＋sessions 鍵值・TTL），Tech 10:44 已 ACK 並行開工、海獺師傅 advise thread 089／090 已併（圖待補：兩包未交包）",
+    "DynamoDB 成本三包 — P1 根治已落地 v-189、QA 判面 6 樣已預寫等判（組成通知嗰格 QA 未收到、標待核實）；P0 止血已交包（tip 0c81ea3、CDP 32/32）等組成 port 上 v-189（目標 v-190）、泊 deploy 閘外；customers N+1 修復已交包（tip 55cbe8b、自驗 52/52）等閘解獨立上（圖待補：判語未返）",
     "DDB ticket 帳面半 — Infra 拉緊 12 月 top tables 單位 + EC2 遺留清單（owner：Infra）（圖待補：數未返）"
    ]
   },
@@ -291,7 +292,9 @@
     "Live 升 v-188 — 214（v-186）／216（v-187）／清理包（v-188、466ed90d、PR #266）齊落地（圖待補：落地截圖未附、證據為各版 run／台帳）",
     "清理包輕 Retest Pass — inbound 語音入帳／預覽播到 3.07s／20,749 bytes 逐字一致冇轉碼（圖：~/workspace/qa-cdp-g3/retest188-preview2.png）",
     "#217 降格 — Blocker → Non-blocker：舊 fixture 形殘存、全枱 9 條 A 形 0 條（圖待補：INFRA-TRACE.md 喺 Infra 線）",
-    "26 項證據缺口清單判齊 — Pass／判齊 9、未起版交 Product 8、demo 組 10 項照名標未綁（圖：~/workspace/qa-cdp-g3/r2-rules.png 等）"
+    "26 項證據缺口清單判齊 — Pass／判齊 9、未起版交 Product 8、demo 組 10 項照名標未綁（圖：~/workspace/qa-cdp-g3/r2-rules.png 等）",
+    "Live 升 v-189 — DDB P1 根治包落地（deploy 5f2806c／run 52890912286）：scan_messages 改 GSI Query、刪 silent fallback 改 fail fast、sessions 鍵值＋TTL（圖待補：落地截圖未附、證據為 deploy run）",
+    "customers N+1 修復包交包 — branch pr-fix-ddb-customers-n1／tip 55cbe8b、自驗 52/52、兩樹 response diff 淨缺陷本身兩處；推算 RCU /customers 30,075 → 37.5、/segments 90,375 → 37.5；漏客 bug 實證修好（7 客 4 頁全取齊）；等 deploy 閘解獨立上（圖待補：自驗證據喺包正本）"
    ]
   }
  ],
@@ -300,6 +303,6 @@
   "6 包：完成 2 包（包 1、包 4）／未排期 4 包（包 2／3／5／6；支撐格多格已 Pass、包本體未判）",
   "逐項分佈（Breakdown 計）：有 12／部分 9／冇 4（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（#61 喺 STAGE2 其餘範圍未判、照舊標部分，177 數不變）",
-  "同上輪（2026-12-31 09:54）對比：live v-188 不變；#212 Retest 六面 Pass close case → #61 全數搞掂、包 4 部分 → 完成；#217 close case 移出等緊清單；未起版範圍紙 2 份交收、等 SML scope 拍板；DDB 成本 P0／P1 兩包開工；等 SML 剩 153／185／189 + scope 拍板 + audit 設定 5 項"
+  "同上輪（2026-12-31 10:54）對比：live v-188 → v-189（P1 根治落地）；P0 交包等組成、customers 包交包等閘；新 Blocker：/online 503 deploy 閘（owner Infra、定性 TBD）；包數不變（完成 2／未排期 4）；等 SML 剩 153／185／189 + scope 拍板 + audit 設定 5 項"
  ]
 }
