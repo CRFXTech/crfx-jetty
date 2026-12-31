@@ -1891,9 +1891,9 @@
 
                               ${wf.tab === 'builder' ? `
             ${wf.view === 'list' ? `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <div class="muted" style="font-size:12.5px;">共 ${wf.flows.length} 條 workflow — 㩒 Edit 入 Editor；draft 要 Publish 先會行，published 先開得啟停。</div>
-              <div style="display:flex;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+              <div class="muted" style="font-size:12.5px;min-width:0;">共 ${wf.flows.length} 條 workflow — 㩒 Edit 入 Editor；draft 要 Publish 先會行，published 先開得啟停。</div>
+              <div style="display:flex;gap:8px;flex-shrink:0;">
                 <button class="btn" onclick="window.CRFX.state.workflows.view='templates';window.CRFX.renderScreen()">Browse Templates</button>
                 <button class="btn btn-primary" onclick="window.CRFX.state.workflows.addMenu=true;window.CRFX.renderScreen()">+ Add Workflow</button>
               </div>
@@ -1951,10 +1951,28 @@
               </div>
             </div>` : ''}
                         ${wf.view === 'editor' ? `<div class="wfe-root" id="wfe-mount" style="height:calc(100vh - 235px);min-height:560px;border:1px solid var(--border);border-radius:12px;overflow:hidden;position:relative;background:var(--bg-surface);"></div>` : ''}
-            ${wf.addMenu ? `<div class="modal-bg open"><div class="modal-card"><div class="modal-hd"><h3>Add Workflow</h3></div><div class="modal-bd">
-              <button class="btn" style="text-align:left;" onclick="window.WFED.scratch()"><strong>Start From Scratch</strong><div class="muted" style="font-size:11.5px;">空白 draft，直接入 Editor</div></button>
-              <button class="btn" style="text-align:left;" onclick="window.CRFX.state.workflows.addMenu=false;window.WFED.toTemplates()"><strong>Start With A Template</strong><div class="muted" style="font-size:11.5px;">去範本庫揀（37 條）</div></button>
-              </div><div class="modal-ft"><button class="btn" onclick="window.CRFX.state.workflows.addMenu=false;window.CRFX.renderScreen()">取消</button></div></div></div>` : ''}
+            ${wf.addMenu ? `<div class="modal-bg open"><div class="modal-card" style="max-width:560px;width:92vw;"><div class="modal-hd"><div><h3>Add Workflow</h3><div class="muted" style="font-size:12px;margin-top:2px;">選擇建立方式，開始設定自動化流程（上限 200 步）</div></div><span style="flex:1"></span><button class="btn btn-sm btn-ghost" onclick="window.CRFX.state.workflows.addMenu=false;window.CRFX.renderScreen()">✕</button></div><div class="modal-bd">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <button onclick="window.WFED.scratch()" style="text-align:left;background:var(--bg-surface);border:1.5px solid #2f72f6;box-shadow:0 0 0 3px rgba(47,114,246,.15);border-radius:12px;padding:14px;cursor:pointer;font:inherit;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                    <span style="width:36px;height:36px;border-radius:50%;background:#e8f0fe;color:#2f72f6;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">✎</span>
+                    <span class="pill" style="background:#e8f0fe;color:#2f72f6;">Recommended for custom</span>
+                  </div>
+                  <div style="font-weight:700;margin-top:10px;font-size:13.5px;">Start From Scratch</div>
+                  <div class="muted" style="font-size:12px;margin-top:4px;">建立空白 draft，直接進入 Editor 自訂節點</div>
+                  <div style="color:#2f72f6;font-size:12.5px;font-weight:600;margin-top:10px;">立即建立空白流程 →</div>
+                </button>
+                <button onclick="window.CRFX.state.workflows.addMenu=false;window.WFED.toTemplates()" style="text-align:left;background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;font:inherit;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                    <span style="width:36px;height:36px;border-radius:50%;background:var(--bg-app);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">▦</span>
+                    <span class="pill">37 templates</span>
+                  </div>
+                  <div style="font-weight:700;margin-top:10px;font-size:13.5px;">Start With A Template</div>
+                  <div class="muted" style="font-size:12px;margin-top:4px;">從 37 個預設範本揀選並預覽流程</div>
+                  <div style="color:#2f72f6;font-size:12.5px;font-weight:600;margin-top:10px;">瀏覽範本庫 →</div>
+                </button>
+              </div>
+              </div><div class="modal-ft" style="justify-content:space-between;"><span class="muted" style="font-size:12px;">💡 新建立嘅 Workflow 預設為 draft (enabled: false)</span><button class="btn" onclick="window.CRFX.state.workflows.addMenu=false;window.CRFX.renderScreen()">取消</button></div></div></div>` : ''}
             ${ed.modal === 'publish' ? `<div class="modal-bg open"><div class="modal-card"><div class="modal-hd"><h3>Publish Workflow</h3></div><div class="modal-bd">
               <p class="muted" style="margin:0;">Publish 會即時出新版，舊版唔會俾覆寫。</p>
               <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>Workflow</span><strong>${ed.flowName}</strong></div>
