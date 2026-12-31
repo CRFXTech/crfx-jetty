@@ -1758,7 +1758,7 @@
           if (e.base !== e.server) { e.saveState = 'SAVE_ERROR'; window.CRFX.renderScreen(); return; }
           e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = new Date().toLocaleTimeString('zh-HK'); window.CRFX.toast('Saved'); window.CRFX.renderScreen(); },
         reload() { const e = W().ed; e.base = e.server; e.version = e.server; e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = '已同步 server v' + e.server; window.CRFX.renderScreen(); },
-        nav(k) { const w = W(); if (k === w.tab) return; if (w.view === 'editor' && w.ed.dirty) { w.ed.modal = 'leave'; w.ed.pendingTab = k; window.CRFX.renderScreen(); } else { w.tab = k; window.CRFX.renderScreen(); } },
+        nav(k) { const w = W(); if (k === 'chatbot') k = 'builder'; if (k === w.tab) return; if (w.view === 'editor' && w.ed.dirty) { w.ed.modal = 'leave'; w.ed.pendingTab = k; window.CRFX.renderScreen(); } else { w.tab = k; window.CRFX.renderScreen(); } },
         requestLeave(fn) { const w = W(); w.ed.modal = 'leave'; w.ed.pendingFn = fn; window.CRFX.renderScreen(); },
         proceed() { const w = W(), e = w.ed, pt = e.pendingTab, pf = e.pendingFn; e.modal = null; e.pendingTab = null; e.pendingFn = null; if (pt) { w.tab = pt; window.CRFX.renderScreen(); } else if (pf) { pf(); } },
         leaveSave() { const e = W().ed; if (window.WFE && window.WFE.isMounted()) { window.WFE.saveThen(ok => { if (!ok) { e.modal = null; window.CRFX.renderScreen(); return; } e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; this.proceed(); }); return; } if (e.base !== e.server) { e.modal = null; e.saveState = 'SAVE_ERROR'; window.CRFX.renderScreen(); return; } e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = new Date().toLocaleTimeString('zh-HK'); this.proceed(); },
@@ -1919,7 +1919,7 @@
           </div>
 
           <div class="sub-tabs">
-            ${[['rules', 'Automation Rules'], ['builder', 'Visual Workflow (19 Steps)'], ['chatbot', 'Chatbot Builder'], ['hours', 'Business Hours'], ['log', 'Execution Log']].map(([k, lbl]) => `<button class="sub-tab ${wf.tab === k ? 'active' : ''}" onclick="window.WFED.nav('${k}')">${lbl}</button>`).join('')}
+            ${[['rules', 'Automation Rules'], ['builder', 'Visual Workflow (19 Steps)'], ['hours', 'Business Hours'], ['log', 'Execution Log']].map(([k, lbl]) => `<button class="sub-tab ${wf.tab === k ? 'active' : ''}" onclick="window.WFED.nav('${k}')">${lbl}</button>`).join('')}
           </div>
 
           ${wf.tab === 'rules' ? `
@@ -2063,28 +2063,6 @@
               <p class="muted" style="margin:0;font-size:11.5px;">Dry-Run 唔會真發訊息、唔會真呼叫 HTTP；Wait 係即時模擬。</p>
               </div><div class="modal-ft"><button class="btn btn-primary" onclick="window.WFED.close()">完成</button></div></div></div>` : ''}
           ` : ''}
-          ${wf.tab === 'chatbot' ? `
-            <div class="grid-2">
-              <div class="card">
-                <div class="card-head"><h2 class="card-title">Chatbot Node Tree ${fn(82)}</h2><span class="pill">${stLbl('missing')}</span></div>
-                <div style="font-size:12px;display:flex;flex-direction:column;gap:6px;">
-                  <div style="padding:8px;border:1px solid var(--border);border-radius:6px;"><strong>Root:</strong> Greeting Menu (zh_HK / en)</div>
-                  <div style="padding:8px;border:1px solid var(--border);border-radius:6px;margin-left:18px;">&#8627; <strong>Node 1:</strong> Shipping &amp; Pickup FAQ</div>
-                  <div style="padding:8px;border:1px solid var(--border);border-radius:6px;margin-left:18px;">&#8627; <strong>Node 2:</strong> FPS Payment Handoff</div>
-                  <div style="padding:8px;border:1px solid var(--border);border-radius:6px;margin-left:18px;">&#8627; <strong>Node 3:</strong> Fallback to Agent</div>
-                </div>
-              </div>
-              <div class="card">
-                <h2 class="card-title" style="margin-bottom:8px;">Version History</h2>
-                <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
-                  <div class="notice-bar"><strong>v1.4 (Current)</strong><span class="muted">28 Dec 2026 &middot; Samuel Lai</span></div>
-                  <div class="notice-bar"><strong>v1.3</strong><span class="muted">21 Dec 2026 &middot; John Lai</span></div>
-                  <div class="notice-bar"><strong>v1.2</strong><span class="muted">14 Dec 2026 &middot; Mia Chan</span></div>
-                </div>
-              </div>
-            </div>
-          ` : ''}
-
           ${wf.tab === 'hours' ? `
             ${window.BIZH.ensure(wf)}
             <div class="card">
