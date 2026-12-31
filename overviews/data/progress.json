@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 21:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 22:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2026-12-31 21:52 HKT｜Live <b>v2026.12.31-215</b>（v-212 Tooltip／v-213 ai_usage＋Lambda 1024／v-214 Bootstrap／v-215 #73 連續落地）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2026-12-31 22:52 HKT｜Live <b>v2026.12.31-215</b>（本輪冇新 deploy、Live 維持 v-215）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -24,7 +24,7 @@
    "items": "3 項：#38／#40／#41（#24 散入）",
    "pillCls": "chg",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：Call History 專頁 等判 → Pass close case</b>（QA 總部 21:46 判隊全清名單）<br><b>Tooltip（v-212）開發中 → 已落地＋全 Pass close case</b>（SML Notebook hover 真機驗最後一格 Pass）<br><b>Scrollbar（v-211）等判 → 申報兩格 Pass＋缺口一格</b>：SML 捉到 .ib-nav 未覆蓋；全站普查（12 頁）證未覆蓋共 3 支（.ib-nav／#ibDwBody／.qr-row）；補包已轉 scope 做全站所有 scrollbar、工人已重開、開發中；包本體維持未排期"
+   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：P1-B Log 深格 等 Infra 讀 store → 成包 Pass close case</b>（Infra 21:58 全分區讀回：歸因 organic 已寫、waiting 鐘未入 Waiting Customer 狀態照設計 Pass；QA 總部 21:59 判 P1-A／B／C／D 四包全數判齊）<br><b>Scrollbar 全站補包 開發中 → 已交包等組成</b>（branch pr-fix-scrollbar-nav tip 0107770、自驗 CDP 164/164＋基底 65/65、截圖 4 張、新入組 13 支）；包本體維持未排期"
   },
   {
    "name": "包 4 — Broadcast／追擊",
@@ -136,7 +136,7 @@
      "title": "#40 Composer 工具列",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格 176／189／#216／214／#219 維持 Pass close case；#226 v-205 Retest Pass close case；Call History v-210 Pass close case；Tooltip v-212 全 Pass close case；Scrollbar v-211 申報兩格 Pass＋缺口格（未覆蓋 3 支、補包轉全站 scope 開發中）；包 brief 未出、未排期"
+     "note": "支撐格 176／189／#216／214／#219 維持 Pass close case；#226／Call History／Tooltip Pass close case 維持；P1-B 成包 Pass close case（21:59）；Scrollbar 全站補包已交包等組成（0107770、CDP 164/164＋65/65）；包 brief 未出、未排期"
     },
     {
      "title": "#41 Snippets",
@@ -249,13 +249,12 @@
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "Scrollbar 全站補包 — 普查證未覆蓋 3 支（.ib-nav／#ibDwBody.ib-dw-body／.qr-row）；補包已轉 scope（全站所有 scrollbar 跟 demo v6）、工人已重開、開發中（owner：生產線）",
-    "P1-B Log 深格 — 觸發面成立（conv 13 service_log_no=1）；歸因／Waiting 連票兩格等 Infra 讀 store 原文補判（owner：Infra 讀、QA 判）",
+    "Scrollbar 全站補包 — 已交包等組成、未落地未判；組成後 QA 照全站普查清單逐支 Retest（owner：Product 總部組成／QA）",
     "Audit 餘格 — tickets／members 兩枱 Pass；providers 枱待補判；crm 枱 Not run（冇真觸發、要起真 candidate 對 fixture）（owner：QA）",
     "#73 Broadcast Analytics — 已落地 v-215 等判（後端 29/0、探針 200；缺口照名：2b 冇快照回算路、3a FE create 冇送 channel_id）（owner：QA）",
     "Bootstrap（v-214）— 已落地、CloudFront /inbox* 分流已補、探針 200；等 QA 判 Inbox 開頁嗰半（owner：QA）",
     "外部閘 — Login-as Leg D 等連線 API 實物；Meta case 30106467712370246 維持 Open、冇新回覆（owner：公司 Channel 連線）",
-    "Templates #193 send-block 深半 — 差 approved template fixture（owner：QA／外部批核）",
+    "Templates #193 send-block 深半 — 已查實唔係等 Meta 批：目標 tenant 從未綁 WABA、冇 submit 過範本，冇 fixture 存在；起 fixture 等於真 onboarding，唔喺團隊手（owner：QA／外部）",
     "broadcast-flag／66-reconcile 兩包 — 未有測試數、未驗未落地（owner：生產線補數）"
    ]
   },
@@ -263,8 +262,7 @@
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "Scrollbar 全站補包 — 工人已按新 scope 重開、開發中、未有 commit（owner：生產線）（圖待補：未交包）",
-    "P1-B Log 深格 — Infra 讀緊 store（主 ws conv 13 service_log 本體）（owner：Infra）（圖待補：讀回未返）",
+    "Scrollbar 全站補包 — 已交包、等組成落地（branch pr-fix-scrollbar-nav 0107770）（owner：Product 總部）（圖：包正本截圖 4 張喺 pr-fix-scrollbar-nav 夾）",
     "#73 判 — v-215 已落地、等 QA 開判（owner：QA）（圖待補：判錄未返）",
     "Bootstrap 判 — v-214 已落地、等 QA 判（owner：QA）（圖待補：判錄未返）"
    ]
@@ -273,6 +271,10 @@
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "P1-B close case — 成包 Pass：Infra store 全分區讀回（歸因 organic／waiting_seconds=0 照設計）＋ Product waiting 定義對位 Pass；P1-A／B／C／D 四包全數判齊（QA 總部 21:59）（圖待補：判錄喺 QA 線）",
+    "Scrollbar 全站補包交包 — pr-fix-scrollbar-nav 0107770：新入組 13 支（QA 基線 3 支＋普查額外 10 支）、自驗 CDP 164/164＋基底 65/65（圖：包正本截圖 4 張喺 pr-fix-scrollbar-nav 夾）",
+    "probe5 定性完成 — qa_dur_probe5 係 QA #100 durability probe 測試數據、冇本地 record、活喺 Test WABA 層；清單照 WABA 拉所以各 workspace 都見到（公司連線 21:58 實讀）（圖待補：讀數喺連線線）",
+    "#193 查實完成 — 唔係未 approve：目標 tenant 從未綁 WABA／冇 submit 範本，系統 approved 7 隻全喺主 workspace Test WABA（公司連線 22:01）（圖待補：讀數喺連線線）",
     "Live 升 v-212 — Tooltip 包二落地（5f916838、成品 30/0＋基底 4/0）（圖待補：證據為 deploy＋套件）",
     "Live 升 v-213 — ai_usage 入價落地＋Lambda memory 升 1024MB（量到 p50 78ms → 37ms、長尾 3.3% → 0.5%）（圖待補：證據為 CloudWatch 讀數喺 Infra 線）",
     "Live 升 v-214 — Bootstrap 開頁合成包落地（後端 15/15、CDP 6/6+4/4）；CloudFront /inbox* 分流補完、探針 200（圖待補：證據為 deploy run＋探針）",
@@ -341,6 +343,6 @@
   "6 包：完成 2 包（包 1、包 4）／未排期 4 包（包 2／3／5／6；支撐格多格已 Pass、包本體未判）",
   "逐項分佈（Breakdown 計）：有 12／部分 10／冇 3（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（#61 喺 STAGE2 其餘範圍未判、照舊標部分，177 數不變）",
-  "同上輪（2026-12-31 20:52、v-211）對比：Live v-211 → v-215（Tooltip v-212／ai_usage＋Lambda v-213／Bootstrap v-214／#73 v-215）；#224／#225／Call History／Tooltip／P1-C／P1-D 由等判／等 conduct → Pass close case；Scrollbar 由等判 → 申報兩格 Pass＋缺口格、補包轉全站 scope 開發中；P1-B 淨返 Log 深格等 Infra 讀 store；包數不變（完成 2／未排期 4）"
+  "同上輪（2026-12-31 21:52、v-215）對比：Live 維持 v-215、冇新 deploy；P1-B 由等 Infra 讀 store → 成包 Pass close case（P1 四包全判齊）；Scrollbar 全站補包由開發中 → 已交包等組成（0107770、164/164＋65/65）；probe5 定性完成、#193 卡因查實（tenant 未綁 WABA、非 Meta 未批）；包數不變（完成 2／未排期 4）"
  ]
 }
