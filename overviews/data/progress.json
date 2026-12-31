@@ -1,30 +1,30 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 18:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2026-12-31 19:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2026-12-31 18:52 HKT｜Live <b>v2026.12.31-204</b>（本輪冇新落地；#226 甲形包已交包等組成）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2026-12-31 19:52 HKT｜Live <b>v2026.12.31-208</b>（v-205 #226／v-206 P1-B／v-207 P1-C／v-208 P1-D 連續落地）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
    "name": "包 1 — Contacts",
    "items": "4 項：#46／#47／#49／#50（套 MondayStudy v3 版面）",
-   "pillCls": "done",
+   "pillCls": "chg",
    "pillLabel": "完成",
-   "noteHtml": "功能半：全格 Pass（QA 總部 ratify、124 COMPLETE）<br>樣半：對 v3 mockup Pass、#186 Retest Pass close case<br><b>本輪跳格：支撐格 N6 自訂欄位必填旗 開發中 → 已落地 v-202 等判</b>（run 52935731999 success、探針 contacts 200）；包 1 本體維持完成<br>包 1 兩半判語齊 Pass、計完成"
+   "noteHtml": "功能半：全格 Pass（QA 總部 ratify、124 COMPLETE）<br>樣半：對 v3 mockup Pass、#186 Retest Pass close case<br><b>本輪跳格：支撐格 N6 自訂欄位必填旗 已落地 v-202 等判 → Pass close case</b>（定義／擋空值／擋清空逐格對申報、探針已清）；包 1 本體維持完成<br>包 1 兩半判語齊 Pass、計完成"
   },
   {
    "name": "包 2 — 入口／開戶",
    "items": "6 項：#2／#3／#55／#6／#5／#1（#24 散入包 2／3）",
    "pillCls": "chg",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（Onboarding v2 版面已過版、包本體未判）｜功能半：未判（scenario 未開）<br><b>本輪跳格：#5 試用 banner 已交包組成中 → 已落地 v-201 等判</b>（run 52934792052 success、自驗後端 46/46＋CDP 22/22；尾數一格：PA app 本體接真線另排）<br>支撐格：Chat verify 三面 Pass close case 維持；#218 像素判未有新判語"
+   "noteHtml": "樣半：未判（Onboarding v2 版面已過版、包本體未判）｜功能半：未判（scenario 未開）<br><b>本輪跳格：支撐格 #222 Remember me 等判 → Pass close case；#223 Settings 門 等判 → Pass close case；#224 已落地 v-200 等判 → Retest Fail（Blocker）</b>（providers 寫路 PUT／verify 三支全 500；分界證實 #224 本包舊基底成檔覆蓋刪左 audit 接線；修包 pr-fix-224b 已開、基底 v-199 audit 正本）<br>#5 試用 banner 已落地 v-201 等判維持；包本體維持未排期"
   },
   {
    "name": "包 3 — Inbox 收客／回覆",
    "items": "3 項：#38／#40／#41（#24 散入）",
    "pillCls": "chg",
    "pillLabel": "未排期",
-   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：支撐格 #226 甲形包 未開 → 已交包等組成</b>（SML 18:28 拍板甲形：頂磚移走、me-card 㩒開出工作區清單＋Sign out；branch pr-fix-226-wss-fold tip 44f77363、CDP 22/22＋基底 7/7、基底 v-204 樹；遮擋用 portal 解）<br>前序支撐格：Scrollbar 已落地 v-203 等判；#219／#216 Retest Pass close case 維持；包本體維持未排期"
+   "noteHtml": "樣半：未判（跟現行 Inbox 定版）｜功能半：未判（scenario 未開）<br><b>本輪跳格：支撐格 #226 甲形包 已交包等組成 → 已落地 v-205、Retest 四面全 Pass close case</b>（QA 總部 ratify；live md5 三檔對包成品、切換真行、menu portal 冇遮擋、頭像對 demo v4）<br><b>Scrollbar 新跳格：對 demo v6 diff = 本體零落後；但點名兩面覆蓋缺口（#ibConvs 對話 list／.ib-tree-body 左 filter panel 行原生 bar）— 包一 pr-fix-scrollbar-coverage 已開</b>；包本體維持未排期"
   },
   {
    "name": "包 4 — Broadcast／追擊",
@@ -118,7 +118,7 @@
      "title": "#1 登入補完",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格：#222 已落地 v-197／#223 已落地 v-198／#224 已落地 v-200，三格 Retest 判錄未返；Chat verify 三面 Pass close case；包本體未判"
+     "note": "支撐格：#222 Pass close case（tick 重開直入／冇 tick 要登入）；#223 Pass close case（Settings 有門入 providers）；#224 Retest Fail Blocker、修包已開；Chat verify 三面 Pass close case；包本體未判"
     }
    ]
   },
@@ -136,7 +136,7 @@
      "title": "#40 Composer 工具列",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格 176／189／#216／214／#219 維持 Pass close case；Scrollbar 包已落地 v-203 等判；#226 甲形包已交包等組成（CDP 22/22、portal 解遮擋）；包 brief 未出、未排期"
+     "note": "支撐格 176／189／#216／214／#219 維持 Pass close case；#226 已落地 v-205、Retest 四面 Pass close case；Scrollbar 對 v6 本體零落後、覆蓋缺口包一已開；包 brief 未出、未排期"
     },
     {
      "title": "#41 Snippets",
@@ -242,47 +242,53 @@
    "barLabel": "[Blocker] 等 SML",
    "barCls": "red",
    "rows": [
-    "#225 Retest conduct — 座位 READY（舊 permission record 已刪、讀回處女態 status=none／can_request=true／requests 0/0）；等 SML 行五步：電話向 Test 號 +1 555-148-5530 發訊息開窗 → Console 主 ws Samuel 苗對話㩒「Ask permission to call」→ 講聲「出左」→ 電話申請卡「Choose preference」揀「Not now」",
-    "Workflow spec — SML 17:34 講「我搞 workflow builder 先」；spec 到手，生產線種子 fixture brief 即開",
+    "#225 Retest conduct — 座位 READY（處女態 status=none／can_request=true）；等 SML 行五步：電話向 Test 號 +1 555-148-5530 發訊息開窗 → Console 主 ws Samuel 苗對話㩒「Ask permission to call」→ 講聲「出左」→ 電話申請卡揀「Not now」",
     "AI Bot setup app — 已交凍結（smoke 36/36）；等 SML 睇面回話",
-    "ai_usage 入價微包 — 等 SML 點頭（gemini-3.5-flash-lite 官方價嗰粒，Product 收亂對帳第 4 格）",
-    "Minimal Dark Tooltip 決策格 — 對齊 Console demo v6 已交；等 SML 拍 Class B 長形／10 個冇 title 掣／Class C，先開 code"
+    "ai_usage 入價微包 — 等 SML 點頭（gemini-3.5-flash-lite 官方價嗰粒）"
    ]
   },
   {
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "QA 判列未清 — v-196 Audit 寫入面／v-197 #222／v-198 #223／v-200 #224／v-201 #5／v-202 N6／v-203 Scrollbar 全部已落地等判或 Retest（owner：QA 前線判、總部 ratify）",
-    "#225 讀數半 — 修法 ① 已證 Pass 形（v-204 重讀 requests_today=1）；覆訊息 fold 半要 Retest 新覆先證到（owner：QA）",
-    "#73 十項意見 — 閘住 P1-B/C/D 同 P1-E；Product 總部今日 18:30 前交（owner：Product 總部）",
+    "#224 修包 — Retest Fail Blocker 分界已定（本包舊基底覆蓋刪 audit 接線）；修包 pr-fix-224b 已開、基底 v-199、套件經真 dispatch 行四支連 revoke（owner：生產線）",
+    "Audit 餘格 — tickets／members 兩枱 Pass；providers 枱等 #224 修好補判；crm 枱 Not run（冇真觸發、要起真 candidate 對 fixture）（owner：QA）",
+    "QA 判列 — P1-B v-206／P1-C v-207／P1-D v-208 三包已落地等判；#5 v-201 等判（owner：QA 前線判、總部 ratify）",
+    "Scrollbar 覆蓋包一 — #ibConvs＋.ib-tree-body 兩面入組修包已開、基底 v-208（owner：生產線）",
+    "Tooltip 包二 — brief 已寫、工人已派；Class B 決策格已解除（照 v6／AUDIT 處置、唔再等 SML 逐格拍）（owner：生產線）",
+    "Live 慢實測 — FE 查數已到（poll 8 支、Inbox 開頁 11 支、bcTimer 一支冇 quiet）；Infra 量緊後端 latency／CloudWatch（owner：Infra）",
     "broadcast-flag／66-reconcile 兩包 — 未有測試數、未驗未落地（owner：生產線補數）",
-    "欄位對照表 6 項 schema 資料 — Product 總部已開工對 P1-A 包＋spec＋code 逐項俾欄名（owner：Product 總部）",
-    "P1 殘餘 TTL 真刪除一面 — 等有 session 過期先觀察到（owner：Infra／QA）",
-    "customers RCU 一面 — 等 AWS 帳面數先判到（owner：QA／Infra）",
-    "外部閘 — Login-as Leg D 等連線 API 實物（過期碼 error 原文）（owner：公司 Channel 連線）",
-    "Meta case 30106467712370246 — 17:09 實查冇新回覆、狀態 Open（owner：公司 Channel 連線每日檢查）",
-    "Templates #193 send-block 深半 — 差一個 approved template fixture 先判到（owner：QA／外部批核）",
-    "#226 甲形包組成 — 已交包等組成嗌（owner：Infra 組成；落地後 QA 照四樣 Retest）"
+    "#73 十項意見 — 本輪來源未見交件實證、照舊列團隊自解（owner：Product 總部）",
+    "外部閘 — Login-as Leg D 等連線 API 實物；Meta case 30106467712370246 維持 Open、冇新回覆（owner：公司 Channel 連線）",
+    "Templates #193 send-block 深半 — 差 approved template fixture（owner：QA／外部批核）"
    ]
   },
   {
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "#226 甲形包 — 已交包等組成，組成落地後 QA Retest 四樣（owner：組成／QA）（圖：包正本截圖 8 張喺 pr-fix-226-wss-fold 夾）",
-    "#225 Retest — 座位 ready、前線企定即讀 record 兩段數，等 SML 開行即判（owner：QA 前線）（圖待補：SML 未開行）",
-    "QA 判列清積壓 — v-195 至 v-204 等判嗰批逐格判緊（owner：QA）（圖待補：判錄未返）",
-    "#73 十項意見 — Product 總部起草中、18:30 前交（owner：Product 總部）（圖待補：交件未返）",
-    "broadcast-flag／66-reconcile — 生產線補測試數中（owner：生產線）（圖待補：測試數未返）",
-    "欄位對照表 6 項 schema 補料 — Product 總部對緊（owner：Product 總部）（圖待補：補料未交）",
-    "Minimal Dark Tooltip — 計畫對齊 v6 完成、等 SML 拍決策格＋總部開 code 令（owner：Product 總部）（圖待補：對齊正本 ALIGNMENT-V6.md 未附圖）"
+    "#224 修包 — 生產線起包中、基底 v-199 audit 正本段 port pairing delta（owner：生產線）（圖待補：修包未交）",
+    "Scrollbar 包一＋Tooltip 包二 — 兩包並行開發中、組成嗰陣 app.css／index 段串行（owner：生產線）（圖待補：未交包）",
+    "P1-B／C／D 判列 — v-206／207／208 等 QA 開判（owner：QA）（圖待補：判錄未返）",
+    "Live 慢分科 — Infra 量 API latency／Lambda／DynamoDB 中、FE 數已交對照（owner：Infra）（圖待補：全份數未返）",
+    "#225 Retest — 座位 ready、等 SML 開行即判（owner：QA 前線）（圖待補：SML 未開行）"
    ]
   },
   {
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "#226 close case — 已落地 v-205、Retest 四面全 Pass、QA 總部 ratify（圖：~/workspace/qa-cdp-g3/226-retest-menu3.png）",
+    "#222 close case — Retest Pass：tick Remember me 重開直入、冇 tick 重開要登入（圖待補：判錄喺 QA 線）",
+    "#223 close case — Pass：冷載 #/settings 有門、㩒 AI Providers 直入（圖待補：判錄喺 QA 線）",
+    "N6 close case — Pass 全格：必填定義 201／冇俾值 422／清空 422 逐格對申報（圖待補：判錄喺 QA 線）",
+    "Audit 部分 Pass — tickets 枱＋members 枱真觸發落行證齊；crm Not run、providers 待 #224 修（圖待補：判錄喺 QA 線）",
+    "Live 升 v-206／v-207／v-208 — P1-B／C／D 三包連續落地（run 齊 success、套件 B 35/35／C 83/83／D 67/67＋回歸全綠、探針 200）（圖待補：證據為 deploy run＋md5）",
+    "#224 分界完成 — CloudWatch traceback 證 TypeError actor、根因係本包舊基底覆蓋；修包已開、LL-049 已入冊（圖待補：traceback 喺 Infra 線）",
+    "Workflow 種子 fixture 交包 — 29 份全 PASS、0 FAIL（MANIFEST／validate 輸出齊）（圖：sandbox://workspace/workflow-seed-fixtures/MANIFEST.md）",
+    "Scrollbar diff 完成 — 對 demo v6 本體零落後（v5→v6 scrollbar 段 byte-identical）；兩面覆蓋缺口照名、包一已開（圖：~/workspace/whatsapp-webhook/audit-scrollbar-demo-v6/DIFF-REPORT.md）",
+    "FE poll 查數完成 — poll 8 支清單＋Inbox 開頁 11 支；bcTimer 一支冇 quiet／冇 leader-lock 照名（圖：~/workspace/whatsapp-webhook/investigation-fe-poll-audit/POLL-AUDIT.md）",
+    "Tooltip 決策格解除 — 分兩包照行、brief 已寫工人已派、唔再等 SML 逐格拍（圖待補：brief 正本 brief-minimal-dark-tooltip-20261231.md）",
     "#226 甲形包交包 — SML 拍板甲形後生產線即開包：頂磚移走＋me-card 㩒開出工作區清單＋Sign out＋頭像跟 demo v4＋portal 解遮擋，自驗 CDP 22/22＋基底 7/7（圖：包正本截圖 8 張喺 pr-fix-226-wss-fold 夾）",
     "#226 評估＋拍板完成 — QA 證到 highlight 係 .wss-btn 常駐藍邊、duplicate 係頂 C／底 CL 兩粒、遮擋係 rail stacking context 困住 dropdown；SML 18:28 揀甲形、18:29 確認 workspace = tenant 照行（圖：~/workspace/qa-cdp-g3/226-dropdown.png）",
     "Tooltip 計畫對齊 v6 完成 — 計畫跟 SML 親改 Console demo v6 改齊（Option B 靜態共用 div、淨左右出、值照 demo 實讀）、demo vs spec 出入 6 格照名列（圖待補：正本 ALIGNMENT-V6.md）",
@@ -324,6 +330,6 @@
   "6 包：完成 2 包（包 1、包 4）／未排期 4 包（包 2／3／5／6；支撐格多格已 Pass、包本體未判）",
   "逐項分佈（Breakdown 計）：有 12／部分 10／冇 3（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（#61 喺 STAGE2 其餘範圍未判、照舊標部分，177 數不變）",
-  "同上輪（2026-12-31 17:52、v-204）對比：Live 維持 v-204；#226 新 item：SML 實報 → QA 評估 → SML 拍板甲形 → 已交包等組成；Tooltip 計畫對齊 v6 完成、等 SML 拍決策格；Console demo v6／PA demo v4 成新定版；包數不變（完成 2／未排期 4）"
+  "同上輪（2026-12-31 18:52、v-204）對比：Live v-204 → v-208（#226 v-205＋P1-B/C/D v-206–208）；#226／#222／#223／N6 Retest Pass close case；#224 Retest Fail Blocker、修包已開；Tooltip 決策格解除、分兩包開工；包數不變（完成 2／未排期 4）"
  ]
 }
