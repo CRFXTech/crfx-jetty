@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設定 — Closing 模板 + Promise Guard — Cuppily Console mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:#f4f6f9; color:#22314d; font-size:13.5px; }
+h1,h2,h3,.sg { font-family:'Space Grotesk',sans-serif; }
+.app { display:flex; min-height:100vh; }
+/* sidebar */
+.sb { width:234px; flex:none; background:#fff; border-right:1px solid #e3e8f0; display:flex; flex-direction:column; }
+.ws { margin:14px 14px 10px; border:1px solid #e3e8f0; border-radius:10px; padding:10px 12px; display:flex; align-items:center; gap:9px; cursor:pointer; }
+.ws .av { width:30px; height:30px; border-radius:8px; background:#2f72f6; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:14px; }
+.ws .nm { font-weight:600; font-size:13.5px; } .ws .pl { font-size:11px; color:#8494ad; } .ws .cv { margin-left:auto; color:#8494ad; }
+.nav { padding:4px 10px; }
+.nav a { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:#41516e; text-decoration:none; font-size:13.5px; margin-bottom:1px; }
+.nav a.on { background:#eaf1fe; color:#2f72f6; font-weight:600; }
+.nav a .ct { margin-left:auto; background:#eef2f8; color:#5b6a84; font-size:11px; border-radius:999px; padding:1px 8px; }
+.nav a.on .ct { background:#2f72f6; color:#fff; }
+.sb .cap { padding:12px 20px 5px; font-size:10.5px; letter-spacing:.12em; color:#98a4b8; font-weight:600; }
+.ch { padding:0 10px; } .ch a { display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; color:#41516e; text-decoration:none; font-size:13px; }
+.dot { width:8px; height:8px; border-radius:50%; flex:none; } .g{background:#22b573}.y{background:#f5a623}.gr{background:#c3ccd9}
+.ch .soon { margin-left:auto; font-size:10.5px; color:#98a4b8; }
+.sb .me { margin-top:auto; border-top:1px solid #eef1f6; padding:12px 16px; display:flex; gap:10px; align-items:center; }
+.sb .me .av { width:30px;height:30px;border-radius:50%;background:#dce7fd;color:#2f72f6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px; }
+.sb .me .nm { font-size:13px; font-weight:600; } .sb .me .rl { font-size:11px; color:#8494ad; }
+/* main */
+.main { flex:1; padding:22px 26px 30px; min-width:0; }
+.crumbs { font-size:12.5px; color:#8494ad; margin-bottom:6px; }
+.ptitle { display:flex; align-items:center; gap:14px; margin-bottom:4px; }
+.ptitle h1 { font-size:23px; font-weight:700; color:#14263f; }
+.psub { color:#5b6a84; font-size:13px; margin-bottom:16px; }
+.btn { display:inline-flex; align-items:center; gap:7px; border-radius:9px; padding:8px 15px; font-size:13px; font-weight:600; border:1px solid #d9e0ec; background:#fff; color:#22314d; cursor:pointer; }
+.btn.pri { background:#2f72f6; border-color:#2f72f6; color:#fff; }
+.btn.danger { background:#e5484d; border-color:#e5484d; color:#fff; }
+.btn.sm { padding:5px 11px; font-size:12.5px; }
+.btn:disabled { opacity:.45; cursor:default; }
+.card { background:#fff; border:1px solid #e3e8f0; border-radius:12px; }
+.pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:2.5px 10px; font-size:11.5px; font-weight:600; white-space:nowrap; }
+.pill i { width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block; }
+.p-open { background:#eaf1fe; color:#2f72f6; } .p-prog { background:#fdf0dc; color:#a86a08; }
+.p-res { background:#e2f6ec; color:#12805c; } .p-closed { background:#edf0f5; color:#5b6a84; }
+.p-sub { background:#fff; border:1px solid #d9e0ec; color:#5b6a84; font-weight:500; }
+.p-mode { background:#f0eafd; color:#6a3df0; } .p-off { background:#edf0f5; color:#8494ad; }
+.p-promise { background:#fdecec; color:#c62f35; } .p-paused { background:#edf0f5; color:#8494ad; }
+.p-on { background:#e2f6ec; color:#12805c; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; font-size:11px; letter-spacing:.08em; color:#8494ad; font-weight:600; padding:10px 14px; border-bottom:1px solid #edf0f5; }
+td { padding:11px 14px; border-bottom:1px solid #f2f4f8; vertical-align:middle; }
+tr:last-child td { border-bottom:none; }
+tr.click { cursor:pointer; } tr.click:hover td { background:#f7faff; }
+.mono { font-family:'Space Grotesk'; font-weight:600; color:#2f72f6; }
+.mut { color:#8494ad; } .sm { font-size:12.5px; }
+.empty { text-align:center; padding:52px 20px; color:#8494ad; }
+.empty .big { font-size:15px; font-weight:600; color:#41516e; margin-bottom:5px; }
+.tagchip { display:inline-block; background:#eef2f8; border-radius:6px; padding:1.5px 8px; font-size:11.5px; color:#41516e; margin-right:4px; }
+.note { background:#fff8e6; border:1px solid #f3dfae; color:#7a5b12; border-radius:10px; padding:10px 14px; font-size:12.5px; }
+.tbd { background:#fdf3ff; border:1px dashed #c99ae8; color:#7c3aed; border-radius:8px; padding:2px 9px; font-size:11.5px; font-weight:600; display:inline-block; }
+input.inp, select.inp, textarea.inp { width:100%; border:1px solid #d9e0ec; border-radius:9px; padding:9px 12px; font-size:13.5px; font-family:'Inter'; background:#fff; color:#22314d; }
+textarea.inp { resize:none; line-height:1.55; }
+label.fl { display:block; font-size:12px; font-weight:600; color:#41516e; margin:14px 0 6px; }
+label.fl:first-child { margin-top:0; }
+.radio { display:flex; gap:11px; border:1px solid #d9e0ec; border-radius:10px; padding:12px 14px; margin-bottom:9px; cursor:pointer; align-items:flex-start; }
+.radio.sel { border-color:#2f72f6; background:#f4f8ff; box-shadow:0 0 0 1px #2f72f6; }
+.radio .rd { width:17px; height:17px; border-radius:50%; border:2px solid #b9c4d6; flex:none; margin-top:1px; }
+.radio.sel .rd { border-color:#2f72f6; background:#2f72f6; box-shadow:inset 0 0 0 3.5px #fff; }
+.modalwrap { background:rgba(20,38,63,.45); min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:44px 20px; }
+.modal { background:#fff; border-radius:14px; width:640px; max-width:100%; padding:24px 26px; box-shadow:0 18px 50px rgba(20,38,63,.25); }
+.modal h2 { font-size:18px; color:#14263f; margin-bottom:4px; }
+.kv { display:flex; gap:8px; font-size:12.5px; } .kv b { color:#41516e; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.secttl { font-size:12px; letter-spacing:.09em; color:#8494ad; font-weight:600; margin:18px 0 9px; }
+.secttl:first-child { margin-top:0; }
+</style></head>
+<body><div class="app">
+<aside class="sb">
+  <div class="ws"><div class="av">G</div><div><div class="nm">Glow Beauty 美容中心</div><div class="pl">Growth Plan</div></div><span class="cv">⌄</span></div>
+  <nav class="nav"><a class="" href="#">Dashboard</a><a class="" href="#">Inbox<span class=ct>12</span></a><a class="" href="#">Contacts</a><a class="" href="#">Tickets<span class=ct>5</span></a><a class="" href="#">Tasks<span class=ct>3</span></a><a class="" href="#">Broadcasts</a><a class="" href="#">Reports</a><a class="" href="#">AI Assistant</a><a class="on" href="#">Settings</a></nav>
+  <div class="cap">CHANNELS</div>
+  <div class="ch">
+    <a href="#"><span class="dot g"></span>WhatsApp</a>
+    <a href="#"><span class="dot g"></span>Facebook</a>
+    <a href="#"><span class="dot y"></span>Instagram</a>
+    <a href="#"><span class="dot gr"></span>LINE<span class="soon">Coming soon</span></a>
+  </div>
+  <div class="me"><div class="av">AM</div><div><div class="nm">CS - Amy</div><div class="rl">Agent</div></div></div>
+</aside>
+<main class="main">
+  <div class="crumbs">Settings / Closing 模板</div>
+  <div class="ptitle"><h1>設定 — Closing 模板 + Promise Guard</h1></div>
+  <div class="psub">Zero-Config：安全預設開箱即用；日常見清單同內容，精調入進階</div>
+  
+<div style="display:flex; gap:10px; align-items:center; margin-bottom:14px;"><span class="pill p-off"><i></i>Promise Guard: OFF (Auto-Task Disabled)</span>
+  <span class="sm mut">日常入嚟先見模板清單 + 內容 + Preview；精調嘢入進階 Mode</span>
+  <span style="margin-left:auto; display:flex; gap:8px;"><button class="btn">Cancel</button><button class="btn pri">Save Changes</button></span></div>
+<div class="note" style="margin-bottom:14px;">Promise Guard 而家係<b>關閉</b>：揀到承諾回電模板都<b>唔會</b>自動建立 Follow-up Task。右欄進階設定已收起／停用，要開返去進階 Mode。</div>
+<div style="display:grid; grid-template-columns:300px 1fr 300px; gap:16px; align-items:start;">
+  <div class="card" style="overflow:hidden;">
+    <div style="display:flex; gap:6px; padding:12px 14px 4px;">
+      <button class="btn pri sm">Support</button><button class="btn sm">Sales Lead</button></div>
+    <div style="display:flex; gap:6px; padding:8px 14px 10px;">
+      <button class="btn sm">All Languages</button><button class="btn sm">EN</button><button class="btn pri sm">ZH-HK</button></div>
+    <div class="secttl" style="padding:0 14px;">繁體中文 (ZH-HK)</div>
+    <div style="padding:11px 14px; border-bottom:1px solid #f2f4f8; background:#f4f8ff;">
+    <div style="display:flex; gap:8px; align-items:center;"><span class="mono">TC-002</span><b class="sm">一般完結</b></div>
+    <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;"><span class="tagchip">Support</span><span class="tagchip">ZH-HK</span><span class="pill p-on">預設 · 生效中</span></div></div>
+    <div style="padding:11px 14px; border-bottom:1px solid #f2f4f8; ">
+    <div style="display:flex; gap:8px; align-items:center;"><span class="mono">TC-007</span><b class="sm">承諾回電</b></div>
+    <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;"><span class="tagchip">Support</span><span class="tagchip">ZH-HK</span><span class="pill p-paused">Paused (Guard OFF)</span></div></div>
+    <div style="padding:11px 14px; border-bottom:1px solid #f2f4f8; ">
+    <div style="display:flex; gap:8px; align-items:center;"><span class="mono">TC-015</span><b class="sm">等待客人回覆</b></div>
+    <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;"><span class="tagchip">Support</span><span class="tagchip">ZH-HK</span></div></div>
+    <div style="padding:11px 14px; border-bottom:1px solid #f2f4f8; ">
+    <div style="display:flex; gap:8px; align-items:center;"><span class="mono">TC-016</span><b class="sm">合約跟進完結</b></div>
+    <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;"><span class="tagchip">Support</span><span class="tagchip">ZH-HK</span></div></div>
+    <div class="secttl" style="padding:10px 14px 0;">ENGLISH (EN)</div>
+    <div style="padding:11px 14px; border-bottom:1px solid #f2f4f8; ">
+    <div style="display:flex; gap:8px; align-items:center;"><span class="mono">TC-001</span><b class="sm">General closing</b></div>
+    <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;"><span class="tagchip">Support</span><span class="tagchip">EN</span></div></div>
+    <div style="padding:11px 14px; border-bottom:1px solid #f2f4f8; ">
+    <div style="display:flex; gap:8px; align-items:center;"><span class="mono">TC-008</span><b class="sm">Callback promise</b></div>
+    <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;"><span class="tagchip">Support</span><span class="tagchip">EN</span><span class="pill p-paused">Paused (Guard OFF)</span></div></div>
+    <div style="padding:11px 14px; border-bottom:1px solid #f2f4f8; ">
+    <div style="display:flex; gap:8px; align-items:center;"><span class="mono">TC-011</span><b class="sm">Waiting for customer</b></div>
+    <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;"><span class="tagchip">Support</span><span class="tagchip">EN</span></div></div>
+    <div style="padding:11px 14px; border-bottom:1px solid #f2f4f8; ">
+    <div style="display:flex; gap:8px; align-items:center;"><span class="mono">TC-020</span><b class="sm">Contract follow-up close</b></div>
+    <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;"><span class="tagchip">Support</span><span class="tagchip">EN</span></div></div>
+    <div class="sm mut" style="padding:11px 14px;">守門：任何場景至少有一條可用模板 — 最後一條刪唔到（fallback 守門）。編號示例。</div>
+  </div>
+  <div class="card" style="padding:18px 20px;">
+    <div style="display:flex; gap:8px; align-items:center;">
+      <span class="mono" style="font-size:15px;">TC-002</span><b>一般完結</b>
+      <span class="pill p-on">預設 · 生效中</span>
+      <span style="margin-left:auto; display:flex; gap:6px;"><button class="btn pri sm">中文 ZH-HK</button><button class="btn sm">English</button></span></div>
+    <label class="fl">模板內容</label>
+    <textarea class="inp" rows="4">多謝你既查詢。你既跟進票號係 [票號]，我哋會按呢張票繼續跟進；如果之後有任何需要，隨時再聯絡我哋。</textarea>
+    <div style="margin-top:10px; display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+      <span class="sm mut">變數：</span><span class="tagchip">客人姓名</span><span class="tagchip">票號</span><span class="tagchip">公司名</span>
+      <span class="tbd">變數符號寫法 TBD-1 未定 — 唔跟舊 mockup 嗰款，定咗先落真符號</span></div>
+    <div style="margin-top:14px; display:flex; gap:8px; align-items:center;">
+      <span class="pill p-sub">requires_callback：否</span>
+      <span class="sm mut">連住 Open Ticket 嗰陣帶票號 + 引用句（唔齋出個號）</span></div>
+  </div>
+  <div class="card" style="padding:16px 18px;">
+    <div class="secttl">PREVIEW（恆常可見）</div>
+    <div style="background:#e9f5ee; border-radius:12px; padding:14px 12px;">
+      <div style="background:#fff; border-radius:9px; padding:11px 13px; line-height:1.6; box-shadow:0 1px 3px rgba(20,38,63,.08);">
+      多謝你既查詢。你既跟進票號係 <b>TKT-20251231-0042</b>，我哋會按呢張票繼續跟進；如果之後有任何需要，隨時再聯絡我哋。
+      <div class="sm mut" style="text-align:right; margin-top:5px;">09:41 ✓✓</div></div>
+      <div class="sm mut" style="text-align:center; margin-top:10px;">WhatsApp 預覽 · Marcus Chen 視角</div>
+    </div>
+  </div>
+</div>
+<div class="card" style="padding:15px 18px; margin-top:16px; opacity:.55;">
+      <div style="display:flex; align-items:center;"><b>進階 Mode — Promise Guard 設定</b><span class="pill p-off" style="margin-left:9px">已停用（Guard OFF）</span><span class="mut" style="margin-left:auto">▸ 展開</span></div>
+      <div class="sm mut" style="margin-top:7px;">Guard 開關／Auto-Create Follow-up／Promise 標記規則／Follow-up 預設 due — 全部停用中。</div></div>
+</main></div></body></html>

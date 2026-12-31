@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>Tickets 票列表 — Cuppily Console mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:#f4f6f9; color:#22314d; font-size:13.5px; }
+h1,h2,h3,.sg { font-family:'Space Grotesk',sans-serif; }
+.app { display:flex; min-height:100vh; }
+/* sidebar */
+.sb { width:234px; flex:none; background:#fff; border-right:1px solid #e3e8f0; display:flex; flex-direction:column; }
+.ws { margin:14px 14px 10px; border:1px solid #e3e8f0; border-radius:10px; padding:10px 12px; display:flex; align-items:center; gap:9px; cursor:pointer; }
+.ws .av { width:30px; height:30px; border-radius:8px; background:#2f72f6; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:14px; }
+.ws .nm { font-weight:600; font-size:13.5px; } .ws .pl { font-size:11px; color:#8494ad; } .ws .cv { margin-left:auto; color:#8494ad; }
+.nav { padding:4px 10px; }
+.nav a { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:#41516e; text-decoration:none; font-size:13.5px; margin-bottom:1px; }
+.nav a.on { background:#eaf1fe; color:#2f72f6; font-weight:600; }
+.nav a .ct { margin-left:auto; background:#eef2f8; color:#5b6a84; font-size:11px; border-radius:999px; padding:1px 8px; }
+.nav a.on .ct { background:#2f72f6; color:#fff; }
+.sb .cap { padding:12px 20px 5px; font-size:10.5px; letter-spacing:.12em; color:#98a4b8; font-weight:600; }
+.ch { padding:0 10px; } .ch a { display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; color:#41516e; text-decoration:none; font-size:13px; }
+.dot { width:8px; height:8px; border-radius:50%; flex:none; } .g{background:#22b573}.y{background:#f5a623}.gr{background:#c3ccd9}
+.ch .soon { margin-left:auto; font-size:10.5px; color:#98a4b8; }
+.sb .me { margin-top:auto; border-top:1px solid #eef1f6; padding:12px 16px; display:flex; gap:10px; align-items:center; }
+.sb .me .av { width:30px;height:30px;border-radius:50%;background:#dce7fd;color:#2f72f6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px; }
+.sb .me .nm { font-size:13px; font-weight:600; } .sb .me .rl { font-size:11px; color:#8494ad; }
+/* main */
+.main { flex:1; padding:22px 26px 30px; min-width:0; }
+.crumbs { font-size:12.5px; color:#8494ad; margin-bottom:6px; }
+.ptitle { display:flex; align-items:center; gap:14px; margin-bottom:4px; }
+.ptitle h1 { font-size:23px; font-weight:700; color:#14263f; }
+.psub { color:#5b6a84; font-size:13px; margin-bottom:16px; }
+.btn { display:inline-flex; align-items:center; gap:7px; border-radius:9px; padding:8px 15px; font-size:13px; font-weight:600; border:1px solid #d9e0ec; background:#fff; color:#22314d; cursor:pointer; }
+.btn.pri { background:#2f72f6; border-color:#2f72f6; color:#fff; }
+.btn.danger { background:#e5484d; border-color:#e5484d; color:#fff; }
+.btn.sm { padding:5px 11px; font-size:12.5px; }
+.btn:disabled { opacity:.45; cursor:default; }
+.card { background:#fff; border:1px solid #e3e8f0; border-radius:12px; }
+.pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:2.5px 10px; font-size:11.5px; font-weight:600; white-space:nowrap; }
+.pill i { width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block; }
+.p-open { background:#eaf1fe; color:#2f72f6; } .p-prog { background:#fdf0dc; color:#a86a08; }
+.p-res { background:#e2f6ec; color:#12805c; } .p-closed { background:#edf0f5; color:#5b6a84; }
+.p-sub { background:#fff; border:1px solid #d9e0ec; color:#5b6a84; font-weight:500; }
+.p-mode { background:#f0eafd; color:#6a3df0; } .p-off { background:#edf0f5; color:#8494ad; }
+.p-promise { background:#fdecec; color:#c62f35; } .p-paused { background:#edf0f5; color:#8494ad; }
+.p-on { background:#e2f6ec; color:#12805c; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; font-size:11px; letter-spacing:.08em; color:#8494ad; font-weight:600; padding:10px 14px; border-bottom:1px solid #edf0f5; }
+td { padding:11px 14px; border-bottom:1px solid #f2f4f8; vertical-align:middle; }
+tr:last-child td { border-bottom:none; }
+tr.click { cursor:pointer; } tr.click:hover td { background:#f7faff; }
+.mono { font-family:'Space Grotesk'; font-weight:600; color:#2f72f6; }
+.mut { color:#8494ad; } .sm { font-size:12.5px; }
+.empty { text-align:center; padding:52px 20px; color:#8494ad; }
+.empty .big { font-size:15px; font-weight:600; color:#41516e; margin-bottom:5px; }
+.tagchip { display:inline-block; background:#eef2f8; border-radius:6px; padding:1.5px 8px; font-size:11.5px; color:#41516e; margin-right:4px; }
+.note { background:#fff8e6; border:1px solid #f3dfae; color:#7a5b12; border-radius:10px; padding:10px 14px; font-size:12.5px; }
+.tbd { background:#fdf3ff; border:1px dashed #c99ae8; color:#7c3aed; border-radius:8px; padding:2px 9px; font-size:11.5px; font-weight:600; display:inline-block; }
+input.inp, select.inp, textarea.inp { width:100%; border:1px solid #d9e0ec; border-radius:9px; padding:9px 12px; font-size:13.5px; font-family:'Inter'; background:#fff; color:#22314d; }
+textarea.inp { resize:none; line-height:1.55; }
+label.fl { display:block; font-size:12px; font-weight:600; color:#41516e; margin:14px 0 6px; }
+label.fl:first-child { margin-top:0; }
+.radio { display:flex; gap:11px; border:1px solid #d9e0ec; border-radius:10px; padding:12px 14px; margin-bottom:9px; cursor:pointer; align-items:flex-start; }
+.radio.sel { border-color:#2f72f6; background:#f4f8ff; box-shadow:0 0 0 1px #2f72f6; }
+.radio .rd { width:17px; height:17px; border-radius:50%; border:2px solid #b9c4d6; flex:none; margin-top:1px; }
+.radio.sel .rd { border-color:#2f72f6; background:#2f72f6; box-shadow:inset 0 0 0 3.5px #fff; }
+.modalwrap { background:rgba(20,38,63,.45); min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:44px 20px; }
+.modal { background:#fff; border-radius:14px; width:640px; max-width:100%; padding:24px 26px; box-shadow:0 18px 50px rgba(20,38,63,.25); }
+.modal h2 { font-size:18px; color:#14263f; margin-bottom:4px; }
+.kv { display:flex; gap:8px; font-size:12.5px; } .kv b { color:#41516e; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.secttl { font-size:12px; letter-spacing:.09em; color:#8494ad; font-weight:600; margin:18px 0 9px; }
+.secttl:first-child { margin-top:0; }
+</style></head>
+<body><div class="app">
+<aside class="sb">
+  <div class="ws"><div class="av">G</div><div><div class="nm">Glow Beauty 美容中心</div><div class="pl">Growth Plan</div></div><span class="cv">⌄</span></div>
+  <nav class="nav"><a class="" href="#">Dashboard</a><a class="" href="#">Inbox<span class=ct>12</span></a><a class="" href="#">Contacts</a><a class="on" href="#">Tickets<span class=ct>5</span></a><a class="" href="#">Tasks<span class=ct>3</span></a><a class="" href="#">Broadcasts</a><a class="" href="#">Reports</a><a class="" href="#">AI Assistant</a><a class="" href="#">Settings</a></nav>
+  <div class="cap">CHANNELS</div>
+  <div class="ch">
+    <a href="#"><span class="dot g"></span>WhatsApp</a>
+    <a href="#"><span class="dot g"></span>Facebook</a>
+    <a href="#"><span class="dot y"></span>Instagram</a>
+    <a href="#"><span class="dot gr"></span>LINE<span class="soon">Coming soon</span></a>
+  </div>
+  <div class="me"><div class="av">AM</div><div><div class="nm">CS - Amy</div><div class="rl">Agent</div></div></div>
+</aside>
+<main class="main">
+  <div class="crumbs">Tickets</div>
+  <div class="ptitle"><h1>Tickets 票列表</h1></div>
+  <div class="psub">Support case 列表（簡單 ticketing：CS 落票、連返客人）— Lead／Sales 係另一條線，唔喺呢版</div>
+  <div class="card" style="padding:14px 18px; margin-bottom:16px; display:flex; gap:12px; align-items:center;">
+        <span class="pill p-off"><i></i>Multi-Ticket Guard: OFF</span>
+        <span class="sm" style="color:#5b6a84">Guard 已關閉 — 開票嗰陣唔會再檢查現有 Open 票。開關喺 設定 → 進階。</span></div>
+    <div style="display:flex; gap:10px; margin-bottom:14px;">
+      <input class="inp" style="max-width:300px" placeholder="搜尋票號 / Title / Contact…">
+      <select class="inp" style="max-width:170px"><option>Status：全部</option></select>
+      <select class="inp" style="max-width:170px"><option>Mode：support</option></select>
+      <span style="flex:1"></span>
+      <button class="btn pri">+ New Ticket</button>
+    </div>
+    <div class="card"><table><tr><th>票號</th><th>Title</th><th>Contact</th><th>Status</th><th>Sub-status</th><th>Mode</th><th>Category</th><th>Sub-Category</th><th>Priority</th><th>Created</th><th>Owner</th></tr><tr class="click"><td class="mono">TKT-20251231-0042</td><td style="font-weight:600">送貨延遲跟進</td><td>Marcus Chen</td><td><span class="pill p-prog"><i></i>In Progress</span></td><td><span class=mut>—</span></td><td><span class="pill p-mode">support</span></td><td>送貨查詢</td><td class="sm">延遲</td><td>Normal</td><td class="mut">2026-12-31 09:12</td><td>CS - Amy</td></tr><tr class="click"><td class="mono">TKT-20251231-0039</td><td style="font-weight:600">產品成份查詢</td><td>Marcus Chen</td><td><span class="pill p-open"><i></i>Open</span></td><td><span class="pill p-sub">Waiting Customer</span></td><td><span class="pill p-mode">support</span></td><td>產品查詢</td><td class="sm">成份</td><td>Normal</td><td class="mut">2026-12-31 08:47</td><td>CS - Amy</td></tr><tr class="click"><td class="mono">TKT-20251231-0041</td><td style="font-weight:600">預約改期</td><td>Marcus Chen</td><td><span class="pill p-open"><i></i>Open</span></td><td><span class="pill p-sub">Waiting Customer</span></td><td><span class="pill p-mode">support</span></td><td>預約</td><td class="sm">改期</td><td>Low</td><td class="mut">2026-12-31 09:02</td><td>CS - Ben</td></tr><tr class="click"><td class="mono">TKT-20251230-0031</td><td style="font-weight:600">月結對數跟進</td><td><span class="pill p-sub">內部票 Internal Ticket · 未連結客人</span></td><td><span class="pill p-open"><i></i>Open</span></td><td><span class="pill p-sub">Waiting Internal</span></td><td><span class="pill p-mode">support</span></td><td>內部跟進</td><td class="sm">對數</td><td>Normal</td><td class="mut">2026-12-30 17:20</td><td>CS Team 隊列</td></tr><tr class="click"><td class="mono">TKT-20251231-0038</td><td style="font-weight:600">療程後皮膚敏感跟進</td><td>Wong Tai Mei</td><td><span class="pill p-open"><i></i>Open</span></td><td><span class=mut>—</span></td><td><span class="pill p-mode">support</span></td><td>投訴</td><td class="sm">產品反應</td><td>High</td><td class="mut">2026-12-31 09:02</td><td>CS - Amy</td></tr></table></div>
+</main></div></body></html>

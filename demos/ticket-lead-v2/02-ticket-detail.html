@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>票詳情（a）回電票 — Cuppily Console mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:#f4f6f9; color:#22314d; font-size:13.5px; }
+h1,h2,h3,.sg { font-family:'Space Grotesk',sans-serif; }
+.app { display:flex; min-height:100vh; }
+/* sidebar */
+.sb { width:234px; flex:none; background:#fff; border-right:1px solid #e3e8f0; display:flex; flex-direction:column; }
+.ws { margin:14px 14px 10px; border:1px solid #e3e8f0; border-radius:10px; padding:10px 12px; display:flex; align-items:center; gap:9px; cursor:pointer; }
+.ws .av { width:30px; height:30px; border-radius:8px; background:#2f72f6; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:14px; }
+.ws .nm { font-weight:600; font-size:13.5px; } .ws .pl { font-size:11px; color:#8494ad; } .ws .cv { margin-left:auto; color:#8494ad; }
+.nav { padding:4px 10px; }
+.nav a { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:#41516e; text-decoration:none; font-size:13.5px; margin-bottom:1px; }
+.nav a.on { background:#eaf1fe; color:#2f72f6; font-weight:600; }
+.nav a .ct { margin-left:auto; background:#eef2f8; color:#5b6a84; font-size:11px; border-radius:999px; padding:1px 8px; }
+.nav a.on .ct { background:#2f72f6; color:#fff; }
+.sb .cap { padding:12px 20px 5px; font-size:10.5px; letter-spacing:.12em; color:#98a4b8; font-weight:600; }
+.ch { padding:0 10px; } .ch a { display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; color:#41516e; text-decoration:none; font-size:13px; }
+.dot { width:8px; height:8px; border-radius:50%; flex:none; } .g{background:#22b573}.y{background:#f5a623}.gr{background:#c3ccd9}
+.ch .soon { margin-left:auto; font-size:10.5px; color:#98a4b8; }
+.sb .me { margin-top:auto; border-top:1px solid #eef1f6; padding:12px 16px; display:flex; gap:10px; align-items:center; }
+.sb .me .av { width:30px;height:30px;border-radius:50%;background:#dce7fd;color:#2f72f6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px; }
+.sb .me .nm { font-size:13px; font-weight:600; } .sb .me .rl { font-size:11px; color:#8494ad; }
+/* main */
+.main { flex:1; padding:22px 26px 30px; min-width:0; }
+.crumbs { font-size:12.5px; color:#8494ad; margin-bottom:6px; }
+.ptitle { display:flex; align-items:center; gap:14px; margin-bottom:4px; }
+.ptitle h1 { font-size:23px; font-weight:700; color:#14263f; }
+.psub { color:#5b6a84; font-size:13px; margin-bottom:16px; }
+.btn { display:inline-flex; align-items:center; gap:7px; border-radius:9px; padding:8px 15px; font-size:13px; font-weight:600; border:1px solid #d9e0ec; background:#fff; color:#22314d; cursor:pointer; }
+.btn.pri { background:#2f72f6; border-color:#2f72f6; color:#fff; }
+.btn.danger { background:#e5484d; border-color:#e5484d; color:#fff; }
+.btn.sm { padding:5px 11px; font-size:12.5px; }
+.btn:disabled { opacity:.45; cursor:default; }
+.card { background:#fff; border:1px solid #e3e8f0; border-radius:12px; }
+.pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:2.5px 10px; font-size:11.5px; font-weight:600; white-space:nowrap; }
+.pill i { width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block; }
+.p-open { background:#eaf1fe; color:#2f72f6; } .p-prog { background:#fdf0dc; color:#a86a08; }
+.p-res { background:#e2f6ec; color:#12805c; } .p-closed { background:#edf0f5; color:#5b6a84; }
+.p-sub { background:#fff; border:1px solid #d9e0ec; color:#5b6a84; font-weight:500; }
+.p-mode { background:#f0eafd; color:#6a3df0; } .p-off { background:#edf0f5; color:#8494ad; }
+.p-promise { background:#fdecec; color:#c62f35; } .p-paused { background:#edf0f5; color:#8494ad; }
+.p-on { background:#e2f6ec; color:#12805c; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; font-size:11px; letter-spacing:.08em; color:#8494ad; font-weight:600; padding:10px 14px; border-bottom:1px solid #edf0f5; }
+td { padding:11px 14px; border-bottom:1px solid #f2f4f8; vertical-align:middle; }
+tr:last-child td { border-bottom:none; }
+tr.click { cursor:pointer; } tr.click:hover td { background:#f7faff; }
+.mono { font-family:'Space Grotesk'; font-weight:600; color:#2f72f6; }
+.mut { color:#8494ad; } .sm { font-size:12.5px; }
+.empty { text-align:center; padding:52px 20px; color:#8494ad; }
+.empty .big { font-size:15px; font-weight:600; color:#41516e; margin-bottom:5px; }
+.tagchip { display:inline-block; background:#eef2f8; border-radius:6px; padding:1.5px 8px; font-size:11.5px; color:#41516e; margin-right:4px; }
+.note { background:#fff8e6; border:1px solid #f3dfae; color:#7a5b12; border-radius:10px; padding:10px 14px; font-size:12.5px; }
+.tbd { background:#fdf3ff; border:1px dashed #c99ae8; color:#7c3aed; border-radius:8px; padding:2px 9px; font-size:11.5px; font-weight:600; display:inline-block; }
+input.inp, select.inp, textarea.inp { width:100%; border:1px solid #d9e0ec; border-radius:9px; padding:9px 12px; font-size:13.5px; font-family:'Inter'; background:#fff; color:#22314d; }
+textarea.inp { resize:none; line-height:1.55; }
+label.fl { display:block; font-size:12px; font-weight:600; color:#41516e; margin:14px 0 6px; }
+label.fl:first-child { margin-top:0; }
+.radio { display:flex; gap:11px; border:1px solid #d9e0ec; border-radius:10px; padding:12px 14px; margin-bottom:9px; cursor:pointer; align-items:flex-start; }
+.radio.sel { border-color:#2f72f6; background:#f4f8ff; box-shadow:0 0 0 1px #2f72f6; }
+.radio .rd { width:17px; height:17px; border-radius:50%; border:2px solid #b9c4d6; flex:none; margin-top:1px; }
+.radio.sel .rd { border-color:#2f72f6; background:#2f72f6; box-shadow:inset 0 0 0 3.5px #fff; }
+.modalwrap { background:rgba(20,38,63,.45); min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:44px 20px; }
+.modal { background:#fff; border-radius:14px; width:640px; max-width:100%; padding:24px 26px; box-shadow:0 18px 50px rgba(20,38,63,.25); }
+.modal h2 { font-size:18px; color:#14263f; margin-bottom:4px; }
+.kv { display:flex; gap:8px; font-size:12.5px; } .kv b { color:#41516e; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.secttl { font-size:12px; letter-spacing:.09em; color:#8494ad; font-weight:600; margin:18px 0 9px; }
+.secttl:first-child { margin-top:0; }
+</style></head>
+<body><div class="app">
+<aside class="sb">
+  <div class="ws"><div class="av">G</div><div><div class="nm">Glow Beauty 美容中心</div><div class="pl">Growth Plan</div></div><span class="cv">⌄</span></div>
+  <nav class="nav"><a class="" href="#">Dashboard</a><a class="" href="#">Inbox<span class=ct>12</span></a><a class="" href="#">Contacts</a><a class="on" href="#">Tickets<span class=ct>5</span></a><a class="" href="#">Tasks<span class=ct>3</span></a><a class="" href="#">Broadcasts</a><a class="" href="#">Reports</a><a class="" href="#">AI Assistant</a><a class="" href="#">Settings</a></nav>
+  <div class="cap">CHANNELS</div>
+  <div class="ch">
+    <a href="#"><span class="dot g"></span>WhatsApp</a>
+    <a href="#"><span class="dot g"></span>Facebook</a>
+    <a href="#"><span class="dot y"></span>Instagram</a>
+    <a href="#"><span class="dot gr"></span>LINE<span class="soon">Coming soon</span></a>
+  </div>
+  <div class="me"><div class="av">AM</div><div><div class="nm">CS - Amy</div><div class="rl">Agent</div></div></div>
+</aside>
+<main class="main">
+  <div class="crumbs">Tickets / TKT-20251231-0044</div>
+  <div class="ptitle"><h1>票詳情（a）回電票</h1></div>
+  <div class="psub">一張票既來龍去脈：連住既 Service Log、狀態點變、邊個跟</div>
+  
+<div class="card" style="padding:18px 20px; margin-bottom:16px;">
+  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <span class="mono" style="font-size:17px">TKT-20251231-0044</span>
+    <span style="font-size:16px; font-weight:700; color:#14263f">收到貨漏配件 — 要求回電確認補寄</span>
+    <span class="pill p-prog"><i></i>In Progress</span> <span class="pill p-sub">—</span> <span class="pill p-mode">support</span>
+    <span class="tagchip">Origin: Inbound</span>
+    <span style="margin-left:auto; display:flex; gap:8px;">
+      <button class="btn sm">改狀態</button><button class="btn sm">轉派</button>
+      <button class="btn sm">連去另一張票</button><button class="btn pri sm">+ 開 Task</button>
+    </span></div>
+  <div style="display:flex; gap:26px; margin-top:13px; flex-wrap:wrap;">
+    <span class="kv">Contact：<b><a href="#" style="color:#2f72f6">Marcus Chen</a></b></span>
+    <span class="kv">Assignee：<b>CS - Amy</b></span>
+    <span class="kv">Priority：<b>Normal</b> <span class="tbd">值表 TBD-8</span></span>
+    <span class="kv">Category：<b>送貨查詢</b></span>
+    <span class="kv">Sub-Category：<b>漏件</b> <span class="sm mut">（AI 分類，基本大類 + 客人 custom category）</span></span>
+    <span class="kv">Deal：<b>—（未掛）</b></span>
+    <span class="kv">Created：<b>2026-12-31 09:12</b></span>
+  </div>
+</div>
+
+<div class="card" style="padding:18px 20px; margin-bottom:16px;">
+  <div class="secttl">案件內容 CASE DETAILS</div>
+  <div class="grid2" style="margin-bottom:14px;">
+    <div style="border:1px solid #e3e8f0; border-radius:10px; padding:13px 15px;">
+      <div class="sm" style="color:#8494ad; font-weight:600;">客人問緊乜 CUSTOMER'S QUESTION（原話摘要）</div>
+      <div style="margin-top:6px; line-height:1.65;">「琴日收到貨，開箱發現少咗一盒替換刷頭，想知係咪漏咗。」</div></div>
+    <div style="border:1px solid #e3e8f0; border-radius:10px; padding:13px 15px;">
+      <div class="sm" style="color:#8494ad; font-weight:600;">想做乜 期望結果 DESIRED OUTCOME</div>
+      <div style="margin-top:6px; line-height:1.65;">想客服打返去確認漏發原因，安排補寄返嗰盒刷頭 — <b>唔使退整張單</b>。</div></div>
+  </div>
+  <div style="display:flex; gap:26px; flex-wrap:wrap;">
+    <span class="kv">案件類型 Case Type：<b>漏件 Missing Item</b></span>
+    <span class="kv">Product／Plan：<b>深層清潔療程套裝（家用版）</b> <span class="sm mut">SKU GB-DC-SET-01 · 漏配件：替換刷頭 SKU GB-BH-02</span></span>
+  </div>
+  <div style="display:flex; gap:26px; flex-wrap:wrap; margin-top:9px;">
+    <span class="kv">關聯訂單：<b class="mono">ORD-20251230-118</b></span>
+    <span class="kv">關聯發票：<b class="mono">INV-20251230-118</b></span>
+    <span class="kv">上次工單：<b>冇</b></span>
+  </div>
+  <div style="display:flex; gap:26px; flex-wrap:wrap; margin-top:9px;">
+    <span class="kv">有冇問價 Price Asked：<b>冇問價</b></span>
+    <span class="kv">入線 Channel：<b>WhatsApp</b> <span class="sm mut">（轉入要求電話回撥 — 跨渠道轉入記原點）</span></span>
+    <span class="kv">回電窗口 Callback Window：<b>+852 •••• ••21 · 今日 14:00–18:00 · 廣東話 · 可留言（WhatsApp 補覆）</b></span>
+  </div>
+</div>
+<div class="card" style="padding:18px 20px; margin-bottom:16px;">
+  <div class="secttl">處理狀態 HANDLING STATUS</div>
+  <div class="grid2" style="margin-bottom:13px;">
+    <div style="border:1px solid #e3e8f0; border-radius:10px; padding:13px 15px;">
+      <div class="sm" style="color:#1d7a43; font-weight:600;">已核實事實 VERIFIED FACTS</div>
+      <div class="sm" style="margin-top:6px; line-height:1.7; color:#41516e;">• 訂單 ORD-20251230-118 已出貨、已簽收（物流紀錄）<br>• 客人提供開箱相：包裝入面冇替換刷頭盒</div></div>
+    <div style="border:1px solid #e3e8f0; border-radius:10px; padding:13px 15px;">
+      <div class="sm" style="color:#b25e09; font-weight:600;">待核實問題 OPEN QUESTIONS</div>
+      <div class="sm" style="margin-top:6px; line-height:1.7; color:#41516e;">• 係出貨漏發定運輸途中遺失 — 未定<br>• 出貨重量紀錄同標準重量差幾多 — 待倉務覆</div></div>
+  </div>
+  <div style="display:flex; gap:26px; flex-wrap:wrap;">
+    <span class="kv">阻塞點 Blocker：<b>等倉務核實出貨重量紀錄</b></span>
+    <span class="kv">等待方 Waiting On：<b>倉務</b></span>
+    <span class="kv">下一步負責方：<b>CS - Amy（回電）</b></span>
+  </div>
+  <div style="display:flex; gap:26px; flex-wrap:wrap; margin-top:9px;">
+    <span class="kv">處理限期 SLA Due：<b>今日 20:00 前回電</b></span>
+    <span class="kv">已作承諾 Commitment：<b>今日內回電確認；屬實即免費補寄（免運費）— 喺承諾上限內，唔使 Supervisor 簽批</b></span>
+  </div>
+  <div class="sm" style="margin-top:11px; color:#5b6a84; line-height:1.7;"><b>核對紀錄 Verification Notes：</b>已 check 物流系統（簽收 ✓）· 已 check 訂單系統（SKU 對版 ✓）· 未 check 倉務出貨重量（等緊）<br>
+  <b>回電結果 Callback Result：</b>未回電（待執行）</div>
+</div>
+<div class="note" style="margin-bottom:16px;"><b>分流邊界：</b>升級 Supervisor 條件 — 倉務核實「冇漏發」同客人講法有爭議嗰陣先升。轉做 Lead：<b>否</b> — 留 Support 原因：純售後補寄、客人冇購買意圖（冇問價、冇問加購）。</div>
+<div style="display:flex; gap:8px; margin-bottom:14px;">
+  <button class="btn pri sm">今次 Log</button><button class="btn sm">Full Record（主檔全部 Log）</button>
+  <span class="sm mut" style="margin-left:8px; align-self:center">Ticket 視圖 = 所有連住既 Log 按時間排</span>
+</div>
+<div class="card" style="padding:18px 20px;">
+  <div class="secttl">時間線 TIMELINE</div>
+  <div style="border-left:2px solid #e3e8f0; margin-left:6px; padding-left:20px;">
+    <div style="margin-bottom:14px;"><span class="pill p-open"><i></i>Ticket 建立</span> <span class="sm mut">2026-12-31 09:12 · 由 Log #3 開票（CS - Amy）</span></div>
+    <div style="border:1px solid #e3e8f0; border-radius:10px; padding:13px 16px; margin-bottom:10px;">
+  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <span class="mono">LOG-20261231-0118</span><span class="tagchip">WhatsApp</span><span class="tagchip">Inbound</span>
+    <span class="sm mut">09:12 – 09:24 · 歷時 12 分鐘</span><span class="sm">接手：CS - Amy</span>
+    <span style="margin-left:auto"><span class="pill p-res">AI 分類：送貨查詢 ✓ 已分類</span></span></div>
+  <div class="sm" style="margin-top:7px; color:#5b6a84">結案方式：idle 自動結案 — <b>auto — 客冇回覆</b>（30 分鐘 idle 到點）</div></div>
+    <div style="border:1px solid #e3e8f0; border-radius:10px; padding:13px 16px; margin-bottom:10px;">
+  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <span class="mono">LOG-20261231-0102</span><span class="tagchip">WhatsApp</span><span class="tagchip">Inbound</span>
+    <span class="sm mut">08:31 – 08:39 · 歷時 8 分鐘</span><span class="sm">接手：CS - Ben</span>
+    <span style="margin-left:auto"><span class="pill p-prog">AI 分類：未確認（信心低過 0.7）</span></span></div>
+  <div class="sm" style="margin-top:7px; color:#5b6a84">結案方式：人手 close（CS - Ben 手動 Resolved）</div></div>
+    <div style="margin-bottom:14px;"><span class="pill p-prog"><i></i>狀態轉 In Progress</span> <span class="sm mut">2026-12-31 08:40 · 客人回覆，Waiting 票自動重開</span></div>
+    <div style="border:1px solid #e3e8f0; border-radius:10px; padding:13px 16px; margin-bottom:10px;">
+  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <span class="mono">LOG-20261230-0987</span><span class="tagchip">WhatsApp</span><span class="tagchip">Inbound</span>
+    <span class="sm mut">2026-12-30 16:05 – 16:11 · 歷時 6 分鐘</span><span class="sm">接手：CS - Amy</span>
+    <span style="margin-left:auto"><span class="pill p-res">AI 分類：送貨查詢 ✓ 已分類</span></span></div>
+  <div class="sm" style="margin-top:7px; color:#5b6a84">結案方式：idle 自動結案 — <b>auto — 客冇回覆</b></div></div>
+    <div class="sm mut" style="padding:6px 0 2px;">▸ 仲有 9 個較早 Log（長命票摺起顯示 — 㩒展開睇全部）</div>
+  </div>
+</div>
+</main></div></body></html>

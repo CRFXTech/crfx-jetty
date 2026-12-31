@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>Contact — Customer 視圖 — Cuppily Console mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:#f4f6f9; color:#22314d; font-size:13.5px; }
+h1,h2,h3,.sg { font-family:'Space Grotesk',sans-serif; }
+.app { display:flex; min-height:100vh; }
+/* sidebar */
+.sb { width:234px; flex:none; background:#fff; border-right:1px solid #e3e8f0; display:flex; flex-direction:column; }
+.ws { margin:14px 14px 10px; border:1px solid #e3e8f0; border-radius:10px; padding:10px 12px; display:flex; align-items:center; gap:9px; cursor:pointer; }
+.ws .av { width:30px; height:30px; border-radius:8px; background:#2f72f6; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:14px; }
+.ws .nm { font-weight:600; font-size:13.5px; } .ws .pl { font-size:11px; color:#8494ad; } .ws .cv { margin-left:auto; color:#8494ad; }
+.nav { padding:4px 10px; }
+.nav a { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:#41516e; text-decoration:none; font-size:13.5px; margin-bottom:1px; }
+.nav a.on { background:#eaf1fe; color:#2f72f6; font-weight:600; }
+.nav a .ct { margin-left:auto; background:#eef2f8; color:#5b6a84; font-size:11px; border-radius:999px; padding:1px 8px; }
+.nav a.on .ct { background:#2f72f6; color:#fff; }
+.sb .cap { padding:12px 20px 5px; font-size:10.5px; letter-spacing:.12em; color:#98a4b8; font-weight:600; }
+.ch { padding:0 10px; } .ch a { display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; color:#41516e; text-decoration:none; font-size:13px; }
+.dot { width:8px; height:8px; border-radius:50%; flex:none; } .g{background:#22b573}.y{background:#f5a623}.gr{background:#c3ccd9}
+.ch .soon { margin-left:auto; font-size:10.5px; color:#98a4b8; }
+.sb .me { margin-top:auto; border-top:1px solid #eef1f6; padding:12px 16px; display:flex; gap:10px; align-items:center; }
+.sb .me .av { width:30px;height:30px;border-radius:50%;background:#dce7fd;color:#2f72f6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px; }
+.sb .me .nm { font-size:13px; font-weight:600; } .sb .me .rl { font-size:11px; color:#8494ad; }
+/* main */
+.main { flex:1; padding:22px 26px 30px; min-width:0; }
+.crumbs { font-size:12.5px; color:#8494ad; margin-bottom:6px; }
+.ptitle { display:flex; align-items:center; gap:14px; margin-bottom:4px; }
+.ptitle h1 { font-size:23px; font-weight:700; color:#14263f; }
+.psub { color:#5b6a84; font-size:13px; margin-bottom:16px; }
+.btn { display:inline-flex; align-items:center; gap:7px; border-radius:9px; padding:8px 15px; font-size:13px; font-weight:600; border:1px solid #d9e0ec; background:#fff; color:#22314d; cursor:pointer; }
+.btn.pri { background:#2f72f6; border-color:#2f72f6; color:#fff; }
+.btn.danger { background:#e5484d; border-color:#e5484d; color:#fff; }
+.btn.sm { padding:5px 11px; font-size:12.5px; }
+.btn:disabled { opacity:.45; cursor:default; }
+.card { background:#fff; border:1px solid #e3e8f0; border-radius:12px; }
+.pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:2.5px 10px; font-size:11.5px; font-weight:600; white-space:nowrap; }
+.pill i { width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block; }
+.p-open { background:#eaf1fe; color:#2f72f6; } .p-prog { background:#fdf0dc; color:#a86a08; }
+.p-res { background:#e2f6ec; color:#12805c; } .p-closed { background:#edf0f5; color:#5b6a84; }
+.p-sub { background:#fff; border:1px solid #d9e0ec; color:#5b6a84; font-weight:500; }
+.p-mode { background:#f0eafd; color:#6a3df0; } .p-off { background:#edf0f5; color:#8494ad; }
+.p-promise { background:#fdecec; color:#c62f35; } .p-paused { background:#edf0f5; color:#8494ad; }
+.p-on { background:#e2f6ec; color:#12805c; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; font-size:11px; letter-spacing:.08em; color:#8494ad; font-weight:600; padding:10px 14px; border-bottom:1px solid #edf0f5; }
+td { padding:11px 14px; border-bottom:1px solid #f2f4f8; vertical-align:middle; }
+tr:last-child td { border-bottom:none; }
+tr.click { cursor:pointer; } tr.click:hover td { background:#f7faff; }
+.mono { font-family:'Space Grotesk'; font-weight:600; color:#2f72f6; }
+.mut { color:#8494ad; } .sm { font-size:12.5px; }
+.empty { text-align:center; padding:52px 20px; color:#8494ad; }
+.empty .big { font-size:15px; font-weight:600; color:#41516e; margin-bottom:5px; }
+.tagchip { display:inline-block; background:#eef2f8; border-radius:6px; padding:1.5px 8px; font-size:11.5px; color:#41516e; margin-right:4px; }
+.note { background:#fff8e6; border:1px solid #f3dfae; color:#7a5b12; border-radius:10px; padding:10px 14px; font-size:12.5px; }
+.tbd { background:#fdf3ff; border:1px dashed #c99ae8; color:#7c3aed; border-radius:8px; padding:2px 9px; font-size:11.5px; font-weight:600; display:inline-block; }
+input.inp, select.inp, textarea.inp { width:100%; border:1px solid #d9e0ec; border-radius:9px; padding:9px 12px; font-size:13.5px; font-family:'Inter'; background:#fff; color:#22314d; }
+textarea.inp { resize:none; line-height:1.55; }
+label.fl { display:block; font-size:12px; font-weight:600; color:#41516e; margin:14px 0 6px; }
+label.fl:first-child { margin-top:0; }
+.radio { display:flex; gap:11px; border:1px solid #d9e0ec; border-radius:10px; padding:12px 14px; margin-bottom:9px; cursor:pointer; align-items:flex-start; }
+.radio.sel { border-color:#2f72f6; background:#f4f8ff; box-shadow:0 0 0 1px #2f72f6; }
+.radio .rd { width:17px; height:17px; border-radius:50%; border:2px solid #b9c4d6; flex:none; margin-top:1px; }
+.radio.sel .rd { border-color:#2f72f6; background:#2f72f6; box-shadow:inset 0 0 0 3.5px #fff; }
+.modalwrap { background:rgba(20,38,63,.45); min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:44px 20px; }
+.modal { background:#fff; border-radius:14px; width:640px; max-width:100%; padding:24px 26px; box-shadow:0 18px 50px rgba(20,38,63,.25); }
+.modal h2 { font-size:18px; color:#14263f; margin-bottom:4px; }
+.kv { display:flex; gap:8px; font-size:12.5px; } .kv b { color:#41516e; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.secttl { font-size:12px; letter-spacing:.09em; color:#8494ad; font-weight:600; margin:18px 0 9px; }
+.secttl:first-child { margin-top:0; }
+</style></head>
+<body><div class="app">
+<aside class="sb">
+  <div class="ws"><div class="av">G</div><div><div class="nm">Glow Beauty 美容中心</div><div class="pl">Growth Plan</div></div><span class="cv">⌄</span></div>
+  <nav class="nav"><a class="" href="#">Dashboard</a><a class="" href="#">Inbox<span class=ct>12</span></a><a class="on" href="#">Contacts</a><a class="" href="#">Tickets<span class=ct>5</span></a><a class="" href="#">Tasks<span class=ct>3</span></a><a class="" href="#">Broadcasts</a><a class="" href="#">Reports</a><a class="" href="#">AI Assistant</a><a class="" href="#">Settings</a></nav>
+  <div class="cap">CHANNELS</div>
+  <div class="ch">
+    <a href="#"><span class="dot g"></span>WhatsApp</a>
+    <a href="#"><span class="dot g"></span>Facebook</a>
+    <a href="#"><span class="dot y"></span>Instagram</a>
+    <a href="#"><span class="dot gr"></span>LINE<span class="soon">Coming soon</span></a>
+  </div>
+  <div class="me"><div class="av">AM</div><div><div class="nm">CS - Amy</div><div class="rl">Agent</div></div></div>
+</aside>
+<main class="main">
+  <div class="crumbs">Contacts / Marcus Chen</div>
+  <div class="ptitle"><h1>Contact — Customer 視圖</h1></div>
+  <div class="psub">一位客人既主檔全貌：資料、歸因、佢既 Log／Ticket／Task</div>
+  
+<div class="note" style="margin-bottom:14px; background:#eefaf3; border-color:#bfe8d2; color:#14532d;">你而家睇緊既係 <b>Customer 視圖</b>：Orders、Points、Surveys 頁籤喺呢個階段會顯示返。</div>
+<div style="display:grid; grid-template-columns:330px 1fr; gap:16px; align-items:start;">
+  <div>
+    <div class="card" style="padding:18px 20px; margin-bottom:14px;">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <div style="width:46px;height:46px;border-radius:50%;background:#dce7fd;color:#2f72f6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;">MC</div>
+        <div><div style="font-size:16.5px; font-weight:700; color:#14263f;">Marcus Chen</div>
+        <div class="sm mut">+852 •••• ••21 · marcus@example.com</div></div>
+        <span class="pill p-prog" style="margin-left:auto"><i></i>CUSTOMER</span></div>
+      <div class="sm" style="margin-top:9px;"><span class="tbd">階段顯示名對位未定 TBD-2 — 今版照 enum 出</span>
+      <span class="tbd">頁籤清單對位 TBD-3（Surveys vs Loyalty）</span></div>
+      <div style="margin-top:10px;"><span class="tagchip">VIP 潛力</span><span class="tagchip">廣告 QR 入線</span></div>
+      <div class="secttl">CUSTOMER 資料</div>
+        <div class="kv" style="margin-bottom:6px;">客戶編號：<b>CUST-00871</b></div>
+        <div class="kv" style="margin-bottom:6px;">購買記錄：<b>3 張訂單</b></div>
+        <div class="kv" style="margin-bottom:6px;">合約：<b>療程套票（至 2027-06）</b></div>
+        <div class="kv">付款方式：<b>信用卡 ••42</b></div>
+    </div>
+    <div class="card" style="padding:16px 20px;">
+      <div class="secttl">歸因 ATTRIBUTION（可摺起）</div>
+      <div class="sm" style="line-height:1.75; color:#41516e;">
+      <b>First-Touch</b> <span class="pill p-sub">Write-Once</span><br>
+      時間 2026-12-28 21:04 · 渠道 WhatsApp · 來源 advertisement · ref QR-1024<br>
+      <b>Last-Touch</b> <span class="mut">（僅帶新歸因參數時更新）</span><br>
+      時間 2026-12-31 09:12 · 渠道 WhatsApp · 來源 advertisement · ref QR-1024<br>
+      <span class="mut">冇歸因參數嗰陣：source = organic、ref = 空；缺 ref 永遠唔擋訊息入線。歸因第一期 capture、第二期先出報表。</span></div>
+    </div>
+  </div>
+  <div class="card" style="padding:16px 20px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;"><button class="btn pri sm">Service Logs (4)</button><button class="btn sm">Tickets (1)</button><button class="btn sm">Tasks (2)</button><button class="btn sm">Orders (3)</button><button class="btn sm">Points</button><button class="btn sm">Surveys</button></div>
+    <div class="secttl">LATEST 3 — 最近 SERVICE LOGS</div>
+    <div style="display:flex; gap:10px; padding:10px 2px; border-bottom:1px solid #f2f4f8; align-items:center;">
+      <span class="mono">LOG-20261231-0118</span><span class="tagchip">WhatsApp</span><span class="sm mut">今日 09:12</span>
+      <span class="sm">送貨延遲查詢</span><span class="pill p-res" style="margin-left:auto">已完結</span></div><div style="display:flex; gap:10px; padding:10px 2px; border-bottom:1px solid #f2f4f8; align-items:center;">
+      <span class="mono">LOG-20261231-0102</span><span class="tagchip">WhatsApp</span><span class="sm mut">今日 08:31</span>
+      <span class="sm">產品成份查詢</span><span class="pill p-res" style="margin-left:auto">已完結</span></div><div style="display:flex; gap:10px; padding:10px 2px; border-bottom:1px solid #f2f4f8; align-items:center;">
+      <span class="mono">LOG-20261230-0987</span><span class="tagchip">WhatsApp</span><span class="sm mut">昨日 16:05</span>
+      <span class="sm">預約改期</span><span class="pill p-res" style="margin-left:auto">已完結</span></div>
+    <div class="secttl">階段紀錄</div>
+    <div class="sm" style="color:#5b6a84; line-height:1.7;">2026-12-28 21:04 由 Subscriber 轉入而家呢個階段（系統自動 · 首次入線）· 每格階段記 stage_entered_at + 誰改／由邊格去邊格／原因 <span class="tbd">入格條件 TBD-4</span></div>
+  </div>
+</div>
+</main></div></body></html>
