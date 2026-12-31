@@ -97,6 +97,7 @@ window.WFE = (() => {
               <span>模擬發送失敗</span>
             </label>
             <button class="btn btn-sm" id="dryrun-rerun">Re-run</button>
+            <button class="btn btn-sm btn-ghost" id="dryrun-mini" aria-label="Minimize dry-run" title="收細／展開">—</button>
             <button class="btn btn-sm btn-ghost" id="dryrun-close" aria-label="Close dry-run">✕</button>
           </div>
         </div>
@@ -108,7 +109,7 @@ window.WFE = (() => {
         </div>
         <div class="dryrun-list" id="dryrun-list"></div>
         <div id="dryrun-vars"></div>
-        <div style="padding:6px 12px;font-size:11px;color:var(--text-muted);border-top:1px dashed var(--border);">Dry-Run 唔會真發訊息、唔會真呼叫外部 API；Wait 係即時模擬。</div>
+        <div class="dryrun-foot" style="padding:6px 12px;font-size:11px;color:var(--text-muted);border-top:1px dashed var(--border);">Dry-Run 唔會真發訊息、唔會真呼叫外部 API；Wait 係即時模擬。</div>
       </div>
 
       <!-- Bottom-left Floating Controls -->
@@ -2869,6 +2870,32 @@ window.WFE = (() => {
     };
 
     // Dry-run controls
+    (function () {
+      const dock = document.getElementById('dryrun-dock');
+      const head = dock.querySelector('.dryrun-head');
+      head.title = '拖動標題列可移動呢個視窗';
+      document.getElementById('dryrun-mini').onclick = () => dock.classList.toggle('mini');
+      head.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, input, label, select, textarea, a')) return;
+        const parent = dock.offsetParent; if (!parent) return;
+        const dr = dock.getBoundingClientRect(), pr = parent.getBoundingClientRect();
+        dock.style.left = (dr.left - pr.left) + 'px';
+        dock.style.top = (dr.top - pr.top) + 'px';
+        dock.style.bottom = 'auto';
+        dock.style.transform = 'none';
+        const dx = e.clientX - dr.left, dy = e.clientY - dr.top;
+        const move = (ev) => {
+          let x = ev.clientX - pr.left - dx, y = ev.clientY - pr.top - dy;
+          x = Math.max(0, Math.min(x, pr.width - dr.width));
+          y = Math.max(0, Math.min(y, pr.height - 30));
+          dock.style.left = x + 'px'; dock.style.top = y + 'px';
+        };
+        const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', up);
+        e.preventDefault();
+      });
+    })();
     document.getElementById('dryrun-rerun').onclick = startDryRun;
     document.getElementById('dryrun-fail-toggle').onchange = startDryRun;
     document.getElementById('dryrun-close').onclick = closeDryRun;

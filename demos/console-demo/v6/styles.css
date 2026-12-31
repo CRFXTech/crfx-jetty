@@ -3158,6 +3158,10 @@ body.show-fn-refs .fn-ref { display: inline-flex; align-items: center; }
     flex-shrink: 0;
   }
 .wfe-root .dryrun-title { font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.wfe-root .dryrun-head { cursor: grab; user-select: none; }
+.wfe-root .dryrun-head:active { cursor: grabbing; }
+.wfe-root .dryrun-dock.mini { max-height: none; }
+.wfe-root .dryrun-dock.mini .dryrun-meta, .wfe-root .dryrun-dock.mini .dryrun-list, .wfe-root .dryrun-dock.mini #dryrun-vars, .wfe-root .dryrun-dock.mini .dryrun-foot { display: none; }
 .wfe-root .dryrun-meta { font-size: 11px; color: var(--text-muted); padding: 6px 12px; border-bottom: 1px solid #f1f5f9; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .wfe-root .dryrun-list { overflow-y: auto; padding: 6px 12px 10px; display: flex; flex-direction: column; gap: 4px; }
 .wfe-root .dryrun-row {
