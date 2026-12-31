@@ -1615,22 +1615,25 @@
             m.steps.forEach(s => { const k = KIND(s); nodes.push(N(k, s, k === 'assign' ? 'Select team' : '', (k === 'http' || s.includes('Sheets') || s.includes('CAPI') || s.includes('TikTok Event')) ? (s.includes('HTTP') || s.includes('Webhook') ? 'GATED' : 'PLANNED') : 'GA', k === 'assign' ? { team: '', strategy: 'round_robin' } : (k === 'send_message' || k === 'send_template') ? { fb: false } : k === 'wait' ? { hours: 2 } : {})); });
             return nodes; }
           return [N('trigger', 'Inbound Message', '', 'GA', {}), N('send_message', 'Send Message', '', 'GA', { fb: false })]; },
-        validate(w) { const e = w.ed, errs = [], warns = [];
-          (e.nodes || []).forEach(n => { if (n.removed) return;
-            if (n.kind === 'assign' && !n.config.team) errs.push('「' + n.label + '」未綁定 team（Select team）— 必填未填');
-            if (n.tier === 'GATED') errs.push('「' + n.label + '」係 GATED 節點 — 安全合約已定版，但執行未開（Phase 2），擋 Publish');
-            if (n.tier === 'PLANNED') errs.push('「' + n.label + '」係 PLANNED 節點 — integration 未接通，擋 Publish');
-            if (n.kind === 'wait' && !(Number(n.config.hours) > 0)) errs.push('「' + n.label + '」未設定等候時間 — 必填未填');
-            if ((n.kind === 'send_message' || n.kind === 'send_template') && !n.config.fb) warns.push('「' + n.label + '」冇開 failure branch — 失敗嗰陣個 contact 會直接 exit workflow'); });
-          warns.push('Trigger 未排除 source = workflow — 有自觸風險（建議加 filter）');
-          return { errs, warns }; },
-        vHtml(w) { const v = this.validate(w);
-          return v.errs.map(x => '<div class="notice-bar" style="background:#fdeeee;color:#8f2b2b;margin-bottom:6px;">⛔ ' + x + '</div>').join('')
-            + v.warns.map(x => '<div class="notice-bar" style="background:#fdf3e0;color:#7a5410;margin-bottom:6px;">⚠️ ' + x + '</div>').join('')
-            + (!v.errs.length ? '<div class="notice-bar" style="background:#e7f6ee;color:#14663f;">✓ 冇 blocking error — 可以 Publish（warning 照出，唔擋）</div>' : ''); },
-        freshEd(flow) { return { flowId: flow.id, flowName: flow.name, version: flow.version, base: flow.version, server: flow.version, status: flow.status, saveState: 'CLEAN_SAVED', dirty: false, nodes: this.nodesFor(flow), modal: null, pendingTab: null, pendingFn: null, reason: '', audit: [], lastUpd: '—', dry: null, debug: false }; },
+        validate(w) { const items = [];
+          (w.ed.nodes || []).forEach(n => { if (n.removed) return;
+            if (n.kind === 'assign' && !n.config.team) items.push({ id: n.id, level: 'err', msg: '「' + n.label + '」未綁定 team（Select team）— 必填未填' });
+            if (n.tier === 'GATED') items.push({ id: n.id, level: 'err', msg: '「' + n.label + '」係 GATED 節點 — 安全合約已定版，但執行未開（Phase 2），擋 Publish' });
+            if (n.tier === 'PLANNED') items.push({ id: n.id, level: 'err', msg: '「' + n.label + '」係 PLANNED 節點 — integration 未接通，擋 Publish' });
+            if (n.kind === 'wait' && !(Number(n.config.hours) > 0)) items.push({ id: n.id, level: 'err', msg: '「' + n.label + '」未設定等候時間 — 必填未填' });
+            if ((n.kind === 'send_message' || n.kind === 'send_template') && !n.config.fb) items.push({ id: n.id, level: 'warn', msg: '「' + n.label + '」冇開 failure branch — 失敗嗰陣個 contact 會直接 exit workflow' }); });
+          items.push({ id: null, level: 'warn', msg: 'Trigger 未排除 source = workflow — 有自觸風險（建議加 filter）' });
+          return { errs: items.filter(i => i.level === 'err'), warns: items.filter(i => i.level === 'warn'), items }; },
+        nodeErr(w, n) { if (!n || n.removed) return [];
+          const out = [];
+          if (n.kind === 'assign' && !n.config.team) out.push('未綁定 team');
+          if (n.tier === 'GATED') out.push('GATED — 執行未開');
+          if (n.tier === 'PLANNED') out.push('PLANNED — 未接通');
+          if (n.kind === 'wait' && !(Number(n.config.hours) > 0)) out.push('未設定時間');
+          return out; },
+        freshEd(flow) { return { flowId: flow.id, flowName: flow.name, version: flow.version, base: flow.version, server: flow.version, status: flow.status, saveState: 'CLEAN_SAVED', dirty: false, nodes: this.nodesFor(flow), modal: null, pendingTab: null, pendingFn: null, reason: '', audit: [], lastUpd: '—', dry: null, debug: false, zoom: 1, pickerFor: null, valOpen: false }; },
         openFlow(id) { const w = W(); const f = w.flows.find(x => x.id === id); if (!f) return;
-          const go = () => { w.ed = this.freshEd(f); w.selectedNode = w.ed.nodes[0].id; w.view = 'editor'; window.CRFX.renderScreen(); };
+          const go = () => { w.ed = this.freshEd(f); w.selectedNode = ''; w.view = 'editor'; window.CRFX.renderScreen(); };
           if (w.view === 'editor' && w.ed.dirty) { this.requestLeave(go); } else go(); },
         toList() { const w = W(); const go = () => { w.view = 'list'; window.CRFX.renderScreen(); };
           if (w.view === 'editor' && w.ed.dirty) { this.requestLeave(go); } else go(); },
@@ -1643,9 +1646,9 @@
           return list.map(n => { const m = this.meta(n); return '<div style="padding:10px;border:1px solid var(--border);border-radius:10px;cursor:pointer;background:var(--bg-surface);" onclick="window.WFED.openDetail(\'' + n.replace(/'/g, "\\'") + '\')"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;"><strong style="font-size:13px;">' + n + '</strong><span class="pill" style="' + (m.tier === 'GA' ? 'background:#e7f6ee;color:#14663f;' : m.tier === 'GATED' ? 'background:#fdf3e0;color:#7a5410;' : 'background:#fdeeee;color:#8f2b2b;') + '">' + m.tier + '</span></div><div class="muted" style="font-size:11.5px;margin-top:4px;">' + m.cat + ' · Trigger: ' + m.trigger + '</div><div class="muted" style="font-size:11.5px;">' + m.steps.length + ' 步：' + m.steps.join('、') + '</div></div>'; }).join(''); },
         openDetail(name) { const w = W(); w.tplSel = name; w.view = 'detail'; window.CRFX.renderScreen(); },
         useTemplate(name) { const w = W(); const f = { id: 'f' + Date.now(), name, tpl: name, status: 'draft', version: 1, enabled: false, lastPubBy: '—', lastPub: '—', createdBy: 'Samuel Lai', created: 'Dec 31, 2026' };
-          w.flows.unshift(f); w.ed = this.freshEd(f); w.selectedNode = w.ed.nodes[0].id; w.view = 'editor'; window.CRFX.toast('Template added as draft — enabled: false，未綁定項已喺 Validator 列出'); window.CRFX.renderScreen(); },
+          w.flows.unshift(f); w.ed = this.freshEd(f); w.selectedNode = ''; w.view = 'editor'; window.CRFX.toast('Template added as draft — enabled: false，未綁定項已喺 Validator 列出'); window.CRFX.renderScreen(); },
         scratch() { const w = W(); const f = { id: 'f' + Date.now(), name: 'Untitled Workflow', status: 'draft', version: 1, enabled: false, lastPubBy: '—', lastPub: '—', createdBy: 'Samuel Lai', created: 'Dec 31, 2026' };
-          w.flows.unshift(f); w.ed = this.freshEd(f); w.selectedNode = w.ed.nodes[0].id; w.view = 'editor'; w.addMenu = false; window.CRFX.renderScreen(); },
+          w.flows.unshift(f); w.ed = this.freshEd(f); w.selectedNode = ''; w.view = 'editor'; w.addMenu = false; window.CRFX.renderScreen(); },
         duplicate(id) { const w = W(); const f = w.flows.find(x => x.id === id); if (!f) return; const c = Object.assign({}, f, { id: 'f' + Date.now(), name: f.name + ' (Copy)', status: 'draft', version: 1, enabled: false, lastPubBy: '—', lastPub: '—', created: 'Dec 31, 2026' }); w.flows.unshift(c); window.CRFX.toast('Duplicated as draft'); window.CRFX.renderScreen(); },
         archive(id) { const w = W(); w.flows = w.flows.filter(x => x.id !== id); window.CRFX.toast('Archived'); window.CRFX.renderScreen(); },
         toggleFlow(id, on) { const f = W().flows.find(x => x.id === id); if (f) { f.enabled = on; window.CRFX.toast(on ? 'Enabled' : 'Disabled'); } window.CRFX.renderScreen(); },
@@ -1668,7 +1671,7 @@
           e.version++; e.base = e.version; e.server = e.version; e.status = 'published'; e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED';
           const after = hash(snap + e.version);
           e.audit.unshift({ when: new Date().toLocaleTimeString('zh-HK'), actor: 'SML', from: e.version - 1, to: e.version, reason: e.reason, bh: before, ah: after, val: 'PASS（warning ' + v.warns.length + '）' });
-          const f = w.flows.find(x => x.id === e.flowId); if (f) { f.status = 'published'; f.version = e.version; f.lastPubBy = 'Samuel Lai'; f.lastPub = 'Dec 31, 2026'; }
+          const f = w.flows.find(x => x.id === e.flowId); if (f) { f.name = e.flowName; f.status = 'published'; f.version = e.version; f.lastPubBy = 'Samuel Lai'; f.lastPub = 'Dec 31, 2026'; }
           e.reason = ''; e.modal = null; e.lastUpd = '剛 Publish v' + e.version; window.CRFX.toast('Published v' + e.version); window.CRFX.renderScreen(); },
         test() { const e = W().ed; const lines = [];
           e.nodes.forEach(n => { if (n.removed) { lines.push([n.label, '已喺畫布移除，唔入 run', 'SKIP']); return; }
@@ -1685,7 +1688,10 @@
           const c = document.getElementById('wfSaveChip'); if (c) { c.textContent = 'DIRTY_UNSAVED'; c.style.background = '#fdf3e0'; c.style.color = '#7a5410'; }
           const errs = this.validate(w).errs; const pb = document.getElementById('wfPubBtn');
           if (pb) { pb.disabled = errs.length > 0; pb.innerHTML = 'Publish' + (errs.length ? ' <span style="display:inline-block;background:#d64545;color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px;font-size:11px;text-align:center;font-weight:700;">!' + errs.length + '</span>' : ''); }
-          const vl = document.getElementById('wfValidator'); if (vl) vl.innerHTML = this.vHtml(w); },
+          const ne2 = this.nodeErr(w, n); const nd = document.getElementById('wfn-' + id); if (nd) nd.style.border = ne2.length ? '1.5px solid #d64545' : '';
+          const ns = document.getElementById('wfns-' + id); if (ns) ns.textContent = '等候 ' + (v === '' ? '—' : v) + ' 小時';
+          const nel = document.getElementById('wfne-' + id); if (nel) { nel.style.display = ne2.length ? 'block' : 'none'; nel.textContent = ne2.length ? '⚠ ' + ne2.join('、') : ''; }
+          const vb = document.getElementById('wfValBtn'); if (vb) vb.innerHTML = 'Validator ' + (errs.length ? '<span style="display:inline-block;background:#d64545;color:#fff;border-radius:50%;min-width:16px;height:16px;line-height:16px;font-size:11px;text-align:center;font-weight:700;padding:0 3px;">!' + errs.length + '</span>' : '<span style="color:#14663f;font-weight:700;">✓</span>'); },
         setFb(id, chk) { const n = this.node(id); if (n) n.config.fb = chk; this.dirty(true); },
         setTeam(id, v) { const n = this.node(id); if (n) { n.config.team = v; n.sub = v || 'Select team'; } this.dirty(true); },
         setStrat(id, v) { const n = this.node(id); if (n) n.config.strategy = v; this.dirty(true); },
@@ -1693,6 +1699,20 @@
         undoNode(id) { const n = this.node(id); if (n) n.removed = false; this.dirty(true); },
         sim() { const e = W().ed; e.server++; window.CRFX.toast('已模擬另一邊存檔：server 而家 v' + e.server + '，再 Save 會出 409'); },
         debug() { W().ed.debug = !W().ed.debug; window.CRFX.renderScreen(); },
+        makeNode(kind, label, sub, tier, config) { return { id: 'n' + Math.random().toString(36).slice(2, 7), kind, pill: { trigger: 'Trigger', assign: 'Action', send_message: 'Action', send_template: 'Action', wait: 'Logic', branch: 'Logic', ask: 'Action', http: 'Developer', open_conv: 'Action', close_conv: 'Action', comment: 'Action', tag: 'Action', generic: 'Action' }[kind] || 'Action', label, sub: sub || '', tier: tier || 'GA', removed: false, config: config || {} }; },
+        openPicker(i) { W().ed.pickerFor = i; window.CRFX.renderScreen(); },
+        closePicker() { W().ed.pickerFor = null; window.CRFX.renderScreen(); },
+        insertStep(name) { const w = W(), e = w.ed; const MAP = { 'Assign Agent / Team': ['assign', '', 'GA', { team: '', strategy: 'round_robin' }], 'Wait / Delay': ['wait', '', 'GA', { hours: 2 }], 'Send Message': ['send_message', '', 'GA', { fb: false }], 'Send Template': ['send_template', '', 'GA', { fb: false }], 'HTTP Request': ['http', '', 'GATED', {}], 'Incoming Webhook': ['generic', '', 'GATED', {}], 'Scheduled Time': ['generic', '', 'GATED', {}], 'Branch / Condition': ['branch', '', 'GA', {}], 'Add Internal Note': ['comment', '', 'GA', {}], 'Add / Remove Label': ['tag', '', 'GA', {}], 'Close Conversation': ['close_conv', '', 'GA', {}] };
+          const d = MAP[name] || ['generic', '', 'GA', {}];
+          const node = this.makeNode(d[0], name, d[1], d[2], d[3]);
+          const at = (e.pickerFor === null ? e.nodes.length - 1 : e.pickerFor) + 1;
+          e.nodes.splice(at, 0, node); e.pickerFor = null; w.selectedNode = node.id; this.dirty(true); },
+        deleteNode(id) { const w = W(), e = w.ed; e.nodes = e.nodes.filter(n => n.id !== id); w.selectedNode = ''; this.dirty(true); },
+        focusNode(id) { const w = W(); if (id) w.selectedNode = id; w.ed.valOpen = false; window.CRFX.renderScreen(); },
+        toggleVal() { W().ed.valOpen = !W().ed.valOpen; window.CRFX.renderScreen(); },
+        zoomBy(d) { const e = W().ed; e.zoom = Math.min(1.4, Math.max(0.6, Math.round((e.zoom + d) * 10) / 10)); window.CRFX.renderScreen(); },
+        zoomFit() { W().ed.zoom = 1; window.CRFX.renderScreen(); },
+        rename(v) { const w = W(), e = w.ed; e.flowName = v; e.dirty = true; e.saveState = 'DIRTY_UNSAVED'; window.__WF_DIRTY = true; const c = document.getElementById('wfSaveChip'); if (c) { c.textContent = 'DIRTY_UNSAVED'; c.style.background = '#fdf3e0'; c.style.color = '#7a5410'; } },
         reset() { const w = W(); const f = w.flows.find(x => x.id === w.ed.flowId) || w.flows[0]; w.ed = this.freshEd(f); w.ed.debug = true; window.__WF_DIRTY = false; window.CRFX.renderScreen(); }
       };
       const origGo = window.CRFX.go.bind(window.CRFX);
@@ -1836,51 +1856,65 @@
                 <div class="muted" style="font-size:11.5px;margin-top:8px;">Steps: ${tplMeta(wf.tplSel).steps.length} / 100 · 預覽唯讀 — Use Template 之後先可以改</div>
               </div>
             </div>` : ''}
-            ${wf.view === 'editor' ? `
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-              <button class="btn btn-sm" onclick="window.WFED.toList()">← Workflow Listing</button>
-              <strong style="font-size:13px;">${ed.flowName}</strong>
-              <span class="pill">${ed.status} · v${ed.version}</span>
-              <span class="pill" id="wfSaveChip" style="${ed.saveState === 'CLEAN_SAVED' ? 'background:#e7f6ee;color:#14663f;' : ed.saveState === 'SAVE_ERROR' ? 'background:#fdeeee;color:#8f2b2b;' : 'background:#fdf3e0;color:#7a5410;'}">${ed.saveState}</span>
-              <span class="muted" style="font-size:11.5px;">Last updated: ${ed.lastUpd}</span>
-              <span style="flex:1"></span>
-              <button class="btn" onclick="window.WFED.save()">Save</button>
-              <button class="btn" onclick="window.WFED.test()">Test</button>
-              <button class="btn btn-primary" id="wfPubBtn" ${wfErrs.length ? 'disabled' : ''} onclick="window.WFED.openPublish()">Publish${wfErrs.length ? ` <span style="display:inline-block;background:#d64545;color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px;font-size:11px;text-align:center;font-weight:700;">!${wfErrs.length}</span>` : ''}</button>
-            </div>
-            ${ed.saveState === 'SAVE_ERROR' ? `<div class="notice-bar" style="background:#fdeeee;border:1px solid #f2c1c1;color:#8f2b2b;margin-bottom:10px;"><span>⛔ <strong>409 Conflict</strong> — server 已係 v${ed.server}，你手上 base_version = v${ed.base}。唔會靜默覆寫。</span><button class="btn btn-sm" onclick="window.WFED.reload()">載入最新版（放棄本地未存改動）</button></div>` : ''}
-            <div style="display:grid;grid-template-columns:250px 1fr 270px;border:1px solid var(--border);border-radius:12px;overflow:hidden;min-height:460px;background:var(--bg-surface);">
-              <div class="crfx-scroll" style="border-right:1px solid var(--border);padding:12px;overflow:auto;">
-                <div style="font-weight:700;font-size:12px;margin-bottom:8px;">Step Catalog (19 Steps) ${fn(80)}</div>
-                ${window.CRFX_SEED.workflowSteps19.map(st => `<div style="padding:6px 8px;border:1px solid var(--border);border-radius:6px;margin-bottom:5px;font-size:11.5px;cursor:pointer;" onclick="window.CRFX.toast('Added step: ${esc(st.name)}')"><strong>${esc(st.name)}</strong><div class="muted" style="font-size:10px;">${esc(st.cat)} &middot; ${esc(st.desc)}</div></div>`).join('')}
+                        ${wf.view === 'editor' ? `
+            <div style="display:flex;flex-direction:column;height:calc(100vh - 235px);min-height:560px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-surface);position:relative;">
+              <div style="height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--border);background:var(--bg-surface);">
+                <button class="btn btn-sm" onclick="window.WFED.toList()">← Workflow Listing</button>
+                <input value="${ed.flowName}" oninput="window.WFED.rename(this.value)" style="border:none;background:transparent;font-weight:700;font-size:14px;width:230px;outline:none;color:var(--text);">
+                <span class="pill">${ed.status} · v${ed.version}</span>
+                <span class="pill" id="wfSaveChip" style="${ed.saveState === 'CLEAN_SAVED' ? 'background:#e7f6ee;color:#14663f;' : ed.saveState === 'SAVE_ERROR' ? 'background:#fdeeee;color:#8f2b2b;' : 'background:#fdf3e0;color:#7a5410;'}">${ed.saveState}</span>
+                <span style="flex:1"></span>
+                <span class="muted" style="font-size:11.5px;">Last updated: ${ed.lastUpd}</span>
+                <button class="btn btn-sm" id="wfValBtn" onclick="window.WFED.toggleVal()">Validator ${wfErrs.length ? `<span style="display:inline-block;background:#d64545;color:#fff;border-radius:50%;min-width:16px;height:16px;line-height:16px;font-size:11px;text-align:center;font-weight:700;padding:0 3px;">!${wfErrs.length}</span>` : '<span style="color:#14663f;font-weight:700;">✓</span>'}</button>
+                <button class="btn" onclick="window.WFED.save()">Save</button>
+                <button class="btn" onclick="window.WFED.test()">Test</button>
+                <button class="btn btn-primary" id="wfPubBtn" ${wfErrs.length ? 'disabled' : ''} onclick="window.WFED.openPublish()">Publish${wfErrs.length ? ` <span style="display:inline-block;background:#d64545;color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px;font-size:11px;text-align:center;font-weight:700;">!${wfErrs.length}</span>` : ''}</button>
               </div>
-              <div class="canvas-bg">
-                ${ed.nodes.map((n, i) => `${i ? '<div class="wf-connector"></div>' : ''}<div class="wf-node ${wf.selectedNode === n.id ? 'active' : ''}" style="${n.removed ? 'opacity:.45;' : ''}" onclick="window.CRFX.state.workflows.selectedNode='${n.id}';window.CRFX.renderScreen()"><span class="pill">${n.pill} · ${n.tier}</span><div style="font-weight:700;margin-top:4px;">${n.label}${n.removed ? '（已移除）' : ''}</div>${n.kind === 'assign' ? `<div class="muted" style="font-size:11px;">${n.config.team || 'Select team'}</div>` : n.sub ? `<div class="muted" style="font-size:11px;">${n.sub}</div>` : ''}</div>`).join('')}
+              ${ed.saveState === 'SAVE_ERROR' ? `<div class="notice-bar" style="flex:none;background:#fdeeee;border-bottom:1px solid #f2c1c1;color:#8f2b2b;border-radius:0;"><span>⛔ <strong>409 Conflict</strong> — server 已係 v${ed.server}，你手上 base_version = v${ed.base}。唔會靜默覆寫。</span><button class="btn btn-sm" onclick="window.WFED.reload()">載入最新版（放棄本地未存改動）</button></div>` : ''}
+              <div style="flex:1;display:flex;min-height:0;">
+                <div class="canvas-bg" style="flex:1;overflow:auto;position:relative;">
+                  <div style="position:sticky;top:10px;margin-left:10px;z-index:5;display:inline-flex;gap:4px;align-items:center;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:3px;">
+                    <button class="btn btn-sm" onclick="window.WFED.zoomBy(0.1)">+</button>
+                    <button class="btn btn-sm" onclick="window.WFED.zoomBy(-0.1)">−</button>
+                    <button class="btn btn-sm" onclick="window.WFED.zoomFit()">Fit</button>
+                    <span class="muted" style="font-size:11px;padding:0 4px;">${Math.round(ed.zoom * 100)}%</span>
+                  </div>
+                  <div style="width:330px;margin:8px auto 34px;transform:scale(${ed.zoom});transform-origin:top center;">
+                    ${ed.nodes.map((n, i) => `${i ? `<div style="display:flex;flex-direction:column;align-items:center;"><div style="width:2px;height:9px;background:#c4ccd8;"></div><button onclick="window.WFED.openPicker(${i - 1})" title="加 Step" style="width:20px;height:20px;border-radius:50%;border:1px solid var(--border);background:#fff;color:#2f72f6;font-weight:700;line-height:1;cursor:pointer;padding:0;">+</button><div style="width:2px;height:9px;background:#c4ccd8;"></div></div>` : ''}<div id="wfn-${n.id}" class="wf-node ${wf.selectedNode === n.id ? 'active' : ''}" style="${n.removed ? 'opacity:.45;' : ''}${window.WFED.nodeErr(wf, n).length ? 'border:1.5px solid #d64545;' : ''}" onclick="window.CRFX.state.workflows.selectedNode='${n.id}';window.CRFX.renderScreen()"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="pill">${n.pill}</span><span class="pill" style="${n.tier === 'GA' ? 'background:#e7f6ee;color:#14663f;' : n.tier === 'GATED' ? 'background:#fdf3e0;color:#7a5410;' : 'background:#fdeeee;color:#8f2b2b;'}">${n.tier}</span></div><div style="font-weight:700;margin-top:5px;">${n.label}${n.removed ? '（已移除）' : ''}</div><div class="muted" id="wfns-${n.id}" style="font-size:11px;">${n.kind === 'assign' ? (n.config.team ? '→ ' + n.config.team + '（' + (n.config.strategy === 'least_open' ? 'Least Open' : 'Round Robin') + '）' : 'Select team（未綁定）') : n.kind === 'wait' ? '等候 ' + (n.config.hours === '' ? '—' : n.config.hours) + ' 小時' : n.kind === 'http' ? 'GATED — 執行未開' : (n.sub || '')}</div><div id="wfne-${n.id}" style="color:#d64545;font-size:11px;margin-top:3px;${window.WFED.nodeErr(wf, n).length ? '' : 'display:none;'}">${window.WFED.nodeErr(wf, n).length ? '⚠ ' + window.WFED.nodeErr(wf, n).join('、') : ''}</div></div>`).join('')}
+                    <div style="display:flex;flex-direction:column;align-items:center;"><div style="width:2px;height:9px;background:#c4ccd8;"></div><button onclick="window.WFED.openPicker(${ed.nodes.length - 1})" title="加 Step" style="width:20px;height:20px;border-radius:50%;border:1px solid var(--border);background:#fff;color:#2f72f6;font-weight:700;line-height:1;cursor:pointer;padding:0;">+</button></div>
+                  </div>
+                </div>
+                <div style="width:360px;flex:none;border-left:1px solid var(--border);background:var(--bg-surface);overflow:auto;padding:14px;">
+                  ${(() => { const n = ed.nodes.find(x => x.id === wf.selectedNode);
+                    if (!n) return `<h2 class="card-title" style="margin-bottom:8px;">Workflow 概覽</h2>
+                      <div style="font-size:12.5px;display:flex;flex-direction:column;gap:5px;">
+                        <div style="display:flex;justify-content:space-between;"><span class="muted">名稱</span><strong>${ed.flowName}</strong></div>
+                        <div style="display:flex;justify-content:space-between;"><span class="muted">狀態</span><strong>${ed.status} · v${ed.version}</strong></div>
+                        <div style="display:flex;justify-content:space-between;"><span class="muted">節點數</span><strong>${ed.nodes.length} 步（上限 200）</strong></div>
+                        <div style="display:flex;justify-content:space-between;"><span class="muted">Trigger</span><strong>${(ed.nodes[0] || {}).label || '—'}</strong></div>
+                      </div>
+                      <h2 class="card-title" style="margin:14px 0 6px;">Validator 摘要</h2>
+                      ${wfV.items.map(it => `<div class="notice-bar" style="${it.level === 'err' ? 'background:#fdeeee;color:#8f2b2b;' : 'background:#fdf3e0;color:#7a5410;'}margin-bottom:6px;${it.id ? 'cursor:pointer;' : ''}" ${it.id ? `onclick="window.WFED.focusNode('${it.id}')"` : ''}>${it.level === 'err' ? '⛔' : '⚠️'} ${it.msg}</div>`).join('')}
+                      ${ed.audit.length ? `<h2 class="card-title" style="margin:12px 0 6px;">Publish 審計紀錄</h2>` + ed.audit.map(a => `<div style="font-size:12px;border-bottom:1px solid var(--border);padding:5px 0;"><strong>v${a.from} → v${a.to}</strong> · ${a.when} · ${a.actor}<div class="muted" style="font-size:11px;">reason：${a.reason}｜before ${a.bh} → after ${a.ah}｜validation：${a.val}</div></div>`).join('') : ''}
+                      <p class="muted" style="font-size:11.5px;">㩒畫布上任何節點，喺呢度即時改設定；㩒連線上嘅 + 加新節點。</p>`;
+                    let form = '';
+                    if (n.removed) form = `<div style="font-size:12.5px;">呢個節點 <strong>已移除</strong> — 唔入 Publish／Dry-Run。</div>`;
+                    else if (n.kind === 'trigger') form = `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:6px;"><div><strong>${n.label}</strong></div><div class="muted">變數：$message.button_id、$contact.name、$conversation.id（跟 trigger 類型出返對應嗰套）</div></div>`;
+                    else if (n.kind === 'wait') form = `<label style="font-size:12px;color:var(--text-muted);">等候時間（小時，必填）</label><input class="search-input" style="width:120px;margin-left:8px;" type="number" min="0" value="${n.config.hours}" oninput="window.WFED.setWait('${n.id}', this.value)"><div class="muted" style="font-size:11.5px;margin-top:6px;">到時行 state.idle 檢查；期間有新訊息可以取消（跟凍結版 Wait 語意）。清空即刻標紅 + 擋 Publish。</div>`;
+                    else if (n.kind === 'assign') form = `<label style="font-size:12px;color:var(--text-muted);">Team（必填）</label><select class="search-input" style="width:100%;margin-top:4px;" onchange="window.WFED.setTeam('${n.id}', this.value)"><option value="">Select team</option>${['Support Team', 'Sales Team', 'HK Sales Team'].map(t => `<option value="${t}" ${n.config.team === t ? 'selected' : ''}>${t}</option>`).join('')}</select><label style="font-size:12px;color:var(--text-muted);margin-top:8px;display:block;">派法</label><select class="search-input" style="width:100%;margin-top:4px;" onchange="window.WFED.setStrat('${n.id}', this.value)"><option value="round_robin" ${n.config.strategy === 'round_robin' ? 'selected' : ''}>Round Robin</option><option value="least_open" ${n.config.strategy === 'least_open' ? 'selected' : ''}>Least Open Contacts</option></select><label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;"><input type="checkbox"> Only assign to online users</label>`;
+                    else if (n.kind === 'send_template' || n.kind === 'send_message') form = `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;">${n.sub ? `<div class="muted">${n.sub}</div>` : ''}<label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" ${n.config.fb ? 'checked' : ''} onchange="window.WFED.setFb('${n.id}', this.checked)"> Add Message Failure Branch</label></div>`;
+                    else if (n.kind === 'http') form = `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div><span class="pill" style="background:#fdf3e0;color:#7a5410;">GATED</span> 安全合約已定版（白名單／SSRF／timeout 照凍結版 §7），但執行未開 — 留喺畫布就會俾 validator 擋 Publish。</div></div>`;
+                    else form = `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div class="muted">類型：${n.kind}（${n.tier}）</div>${n.tier !== 'GA' ? `<div class="notice-bar" style="background:#fdf3e0;color:#7a5410;">${n.tier} — 執行／integration 未開，validator 會擋 Publish。</div>` : ''}</div>`;
+                    return `<h2 class="card-title" style="margin-bottom:8px;">${n.label}</h2>` + form + `<div style="border-top:1px solid var(--border);margin-top:16px;padding-top:12px;">${n.kind !== 'trigger' ? `<button class="btn" style="color:#b02a2a;border-color:#e5b4b4;" onclick="window.WFED.deleteNode('${n.id}')">刪除節點</button>` : '<span class="muted" style="font-size:11.5px;">Trigger 唔可以刪</span>'}</div>`; })()}
+                </div>
               </div>
-              <div class="crfx-scroll" style="border-left:1px solid var(--border);padding:12px;overflow:auto;">
-                <div style="font-weight:700;font-size:12px;margin-bottom:8px;">Template Library (37) ${fn(81)}</div>
-                ${window.CRFX_SEED.workflowTemplates37.slice(0, 12).map(t => `<div style="padding:6px 8px;border:1px solid var(--border);border-radius:6px;margin-bottom:5px;font-size:11.5px;cursor:pointer;" onclick="window.WFED.openDetail('${t.replace(/'/g, "\\'")}')">${esc(t)}</div>`).join('')}
-                <div class="muted" style="font-size:11px;">+ ${window.CRFX_SEED.workflowTemplates37.length - 12} more templates seeded in registry</div>
-                <button class="btn btn-sm" style="margin-top:8px;" onclick="window.WFED.toTemplates()">Browse Templates →</button>
-              </div>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
-              <div class="card">
-                <h2 class="card-title" style="margin-bottom:8px;">Validator</h2>
-                <div id="wfValidator">${window.WFED.vHtml(wf)}</div>
-                ${ed.audit.length ? `<h2 class="card-title" style="margin:12px 0 6px;">Publish 審計紀錄</h2>` + ed.audit.map(a => `<div style="font-size:12px;border-bottom:1px solid var(--border);padding:5px 0;"><strong>v${a.from} → v${a.to}</strong> · ${a.when} · ${a.actor}<div class="muted" style="font-size:11px;">reason：${a.reason}｜before ${a.bh} → after ${a.ah}｜validation：${a.val}</div></div>`).join('') : ''}
-              </div>
-              <div class="card">
-                <h2 class="card-title" style="margin-bottom:8px;">Inspector — ${(ed.nodes.find(x => x.id === wf.selectedNode) || ed.nodes[0] || {}).label || ''}</h2>
-                ${(() => { const n = ed.nodes.find(x => x.id === wf.selectedNode) || ed.nodes[0]; if (!n) return '<span class="muted">冇節點</span>';
-                  if (n.removed) return `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div>呢個節點 <strong>已移除</strong> — 唔入 Publish／Dry-Run。</div><div><button class="btn btn-sm" onclick="window.WFED.undoNode('${n.id}')">復原節點</button></div></div>`;
-                  if (n.kind === 'trigger') return `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:6px;"><div><strong>${n.label}</strong></div><div class="muted">變數：$message.button_id、$contact.name、$conversation.id（跟 trigger 類型出返對應嗰套）</div></div>`;
-                  if (n.kind === 'wait') return `<label style="font-size:12px;color:var(--text-muted);">等候時間（小時，必填）</label><input class="search-input" style="width:120px;margin-left:8px;" type="number" min="0" value="${n.config.hours}" oninput="window.WFED.setWait('${n.id}', this.value)"><div class="muted" style="font-size:11.5px;margin-top:6px;">到時行 state.idle 檢查；期間有新訊息可以取消（跟凍結版 Wait 語意）。</div>`;
-                  if (n.kind === 'assign') return `<label style="font-size:12px;color:var(--text-muted);">Team（必填）</label><select class="search-input" style="width:100%;margin-top:4px;" onchange="window.WFED.setTeam('${n.id}', this.value)"><option value="">Select team</option>${['Support Team', 'Sales Team', 'HK Sales Team'].map(t => `<option value="${t}" ${n.config.team === t ? 'selected' : ''}>${t}</option>`).join('')}</select><label style="font-size:12px;color:var(--text-muted);margin-top:8px;display:block;">派法</label><select class="search-input" style="width:100%;margin-top:4px;" onchange="window.WFED.setStrat('${n.id}', this.value)"><option value="round_robin" ${n.config.strategy === 'round_robin' ? 'selected' : ''}>Round Robin</option><option value="least_open" ${n.config.strategy === 'least_open' ? 'selected' : ''}>Least Open Contacts</option></select><label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;"><input type="checkbox"> Only assign to online users</label>`;
-                  if (n.kind === 'send_template' || n.kind === 'send_message') return `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;">${n.sub ? `<div class="muted">${n.sub}</div>` : ''}<label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" ${n.config.fb ? 'checked' : ''} onchange="window.WFED.setFb('${n.id}', this.checked)"> Add Message Failure Branch</label></div>`;
-                  if (n.kind === 'http') return `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div><span class="pill" style="background:#fdf3e0;color:#7a5410;">${n.tier}</span> 安全合約已定版（白名單／SSRF／timeout 照凍結版 §7），但執行未開 — 留喺畫布就會俾 validator 擋 Publish。</div><div><button class="btn btn-sm" onclick="window.WFED.removeNode('${n.id}')">移除節點</button></div></div>`;
-                  return `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div class="muted">類型：${n.kind}（${n.tier}）</div><div><button class="btn btn-sm" onclick="window.WFED.removeNode('${n.id}')">移除節點</button></div></div>`; })()}
-              </div>
+              ${ed.valOpen ? `<div style="position:absolute;top:64px;right:14px;width:440px;max-height:62%;overflow:auto;background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-modal);z-index:60;padding:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong>Validator — ${wfErrs.length} 個 blocking error · ${wfWarns.length} 個 warning</strong><button class="btn btn-sm" onclick="window.WFED.toggleVal()">✕</button></div>
+                ${wfV.items.map(it => `<div class="notice-bar" style="${it.level === 'err' ? 'background:#fdeeee;color:#8f2b2b;' : 'background:#fdf3e0;color:#7a5410;'}margin-bottom:6px;${it.id ? 'cursor:pointer;' : ''}" ${it.id ? `onclick="window.WFED.focusNode('${it.id}')"` : ''}>${it.level === 'err' ? '⛔' : '⚠️'} ${it.msg}${it.id ? ' <span style="text-decoration:underline;">去節點 →</span>' : ''}</div>`).join('')}
+              </div>` : ''}
+              ${ed.pickerFor !== null ? `<div class="modal-bg open"><div class="modal-card wide"><div class="modal-hd"><h3>加 Step（插喺呢個位之後）</h3></div><div class="modal-bd">
+                ${['Triggers', 'Actions', 'Logic', 'Developer'].map(cat => `<h4 style="margin:10px 0 6px;font-size:12px;color:var(--text-muted);">${cat}</h4>` + window.CRFX_SEED.workflowSteps19.filter(s => s.cat === cat).map(s => `<button class="btn" style="display:flex;width:100%;justify-content:space-between;align-items:center;margin-bottom:5px;" onclick="window.WFED.insertStep('${s.name}')"><span style="text-align:left;"><strong>${s.name}</strong> <span class="muted" style="font-size:11px;">${s.desc}</span></span>${(s.name === 'HTTP Request' || s.name === 'Incoming Webhook' || s.name === 'Scheduled Time') ? '<span class="pill" style="background:#fdf3e0;color:#7a5410;">GATED</span>' : ''}</button>`).join('')).join('')}
+                </div><div class="modal-ft"><button class="btn" onclick="window.WFED.closePicker()">取消</button></div></div></div>` : ''}
             </div>
             <div style="position:fixed;right:14px;bottom:14px;z-index:85;text-align:right;">
               ${ed.debug ? `<div class="card" style="margin-bottom:8px;text-align:left;box-shadow:var(--shadow-modal);"><div style="font-weight:700;font-size:12px;margin-bottom:6px;">Debug（驗收用，平時收起）</div><button class="btn btn-sm" onclick="window.WFED.sim()">模擬：另一邊已存檔（server +1）</button> <button class="btn btn-sm" onclick="window.WFED.reset()">重設編輯器狀態</button></div>` : ''}
