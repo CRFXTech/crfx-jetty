@@ -1584,6 +1584,64 @@
       ...Array.from({ length: 6 }, (_, i) => ({ kind: 'Message rule', label: `Message rule ${i + 1}` })),
       ...Array.from({ length: 5 }, (_, i) => ({ kind: 'Behavior toggle', label: `Behavior toggle ${i + 1}` }))
     ];
+        if (!window.WFED) {
+      const W = () => window.CRFX.state.workflows;
+      const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(16).slice(0, 8); };
+      window.WFED = {
+        validate(w) { const e = w.ed, errs = [], warns = [];
+          if (!e.removedN4) errs.push('\u300cHTTP Request\u300d\u4fc2 GATED \u7bc0\u9ede \u2014 \u5b89\u5168\u5408\u7d04\u5df2\u5b9a\u7248\uff0c\u4f46\u57f7\u884c\u672a\u958b\uff08Phase 2\uff09\uff0c\u64cb Publish');
+          if (e.waitH === '' || Number(e.waitH) <= 0) errs.push('\u300cWait\u300d\u672a\u8a2d\u5b9a\u7b49\u5019\u6642\u9593 \u2014 \u5fc5\u586b\u672a\u586b');
+          if (!e.fb3) warns.push('\u300cSend Template #t7\u300d\u5187\u958b failure branch \u2014 \u5931\u6557\u560d\u9663\u500b contact \u6703\u76f4\u63a5 exit workflow');
+          warns.push('Trigger\uff08Button Reply\uff09\u672a\u6392\u9664 source = workflow \u2014 \u6709\u81ea\u89f8\u98a8\u96aa\uff08\u5efa\u8b70\u52a0 filter\uff09');
+          return { errs, warns }; },
+        vHtml(w) { const v = this.validate(w);
+          return v.errs.map(x => '<div class="notice-bar" style="background:#fdeeee;color:#8f2b2b;margin-bottom:6px;">\u26d4 ' + x + '</div>').join('')
+            + v.warns.map(x => '<div class="notice-bar" style="background:#fdf3e0;color:#7a5410;margin-bottom:6px;">\u26a0\ufe0f ' + x + '</div>').join('')
+            + (!v.errs.length ? '<div class="notice-bar" style="background:#e7f6ee;color:#14663f;">\u2713 \u5187 blocking error \u2014 \u53ef\u4ee5 Publish\uff08warning \u7167\u51fa\uff0c\u5514\u64cb\uff09</div>' : ''); },
+        dirty(render) { const e = W().ed; e.dirty = true; e.saveState = 'DIRTY_UNSAVED'; window.__WF_DIRTY = true; if (render) window.CRFX.renderScreen(); },
+        save() { const e = W().ed;
+          if (e.base !== e.server) { e.saveState = 'SAVE_ERROR'; window.CRFX.renderScreen(); return; }
+          e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = new Date().toLocaleTimeString('zh-HK'); window.CRFX.toast('Saved'); window.CRFX.renderScreen(); },
+        reload() { const e = W().ed; e.base = e.server; e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = '\u5df2\u540c\u6b65 server v' + e.server; window.CRFX.renderScreen(); },
+        nav(k) { const w = W(); if (k === w.tab) return; if (w.ed.dirty) { w.ed.modal = 'leave'; w.ed.pendingTab = k; window.CRFX.renderScreen(); } else { w.tab = k; window.CRFX.renderScreen(); } },
+        requestLeave(fn) { const w = W(); w.ed.modal = 'leave'; w.ed.pendingFn = fn; window.CRFX.renderScreen(); },
+        proceed() { const w = W(), e = w.ed, pt = e.pendingTab, pf = e.pendingFn; e.modal = null; e.pendingTab = null; e.pendingFn = null; if (pt) { w.tab = pt; window.CRFX.renderScreen(); } else if (pf) { pf(); } },
+        leaveSave() { const e = W().ed; if (e.base !== e.server) { e.modal = null; e.saveState = 'SAVE_ERROR'; window.CRFX.renderScreen(); return; } e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; e.lastUpd = new Date().toLocaleTimeString('zh-HK'); this.proceed(); },
+        leaveDiscard() { const e = W().ed; e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED'; this.proceed(); },
+        close() { W().ed.modal = null; window.CRFX.renderScreen(); },
+        openPublish() { const w = W(); if (this.validate(w).errs.length) return; w.ed.modal = 'publish'; window.CRFX.renderScreen(); },
+        reason(v) { W().ed.reason = v; const b = document.getElementById('wfPubConfirm'); if (b) b.disabled = !v.trim(); },
+        confirmPublish() { const w = W(), e = w.ed, v = this.validate(w);
+          const before = hash(JSON.stringify([e.waitH, e.fb3, e.removedN4]) + e.version);
+          e.version++; e.base = e.version; e.server = e.version; e.status = 'published'; e.dirty = false; window.__WF_DIRTY = false; e.saveState = 'CLEAN_SAVED';
+          const after = hash(JSON.stringify([e.waitH, e.fb3, e.removedN4]) + e.version);
+          e.audit.unshift({ when: new Date().toLocaleTimeString('zh-HK'), actor: 'SML', from: e.version - 1, to: e.version, reason: e.reason, bh: before, ah: after, val: 'PASS\uff08warning ' + v.warns.length + '\uff09' });
+          e.reason = ''; e.modal = null; e.lastUpd = '\u525b Publish v' + e.version; window.CRFX.toast('Published v' + e.version); window.CRFX.renderScreen(); },
+        test() { const e = W().ed; const lines = [];
+          lines.push(['Trigger', 'Button Reply (Quick Reply) \u6536\u5230 \u2014 $message.button_id = "followup_yes"', 'OK']);
+          lines.push(['Wait', '\u7b49\u5019 ' + (e.waitH || '\u2014') + ' \u5c0f\u6642 \u2192 Check Idle\uff08Dry-Run \u5373\u6642\u6a21\u64ec\uff0c\u5514\u771f\u7b49\uff09', 'OK']);
+          lines.push(['Send Template', '\u6703\u5411 $contact.phone\uff08+852 9111 1111\uff09\u767c Template #t7' + (e.fb3 ? '\uff1b\u5931\u6557\u884c failure branch' : '\uff1b\u5187 failure branch\uff0c\u5931\u6557\u5373 exit'), e.fb3 ? 'OK' : 'WARN']);
+          if (!e.removedN4) lines.push(['HTTP Request', 'GATED \u2014 \u57f7\u884c\u672a\u958b\uff0cDry-Run \u8df3\u904e\uff08Publish \u4ea6\u6703\u4ff2 validator \u64cb\uff09', 'BLOCKED']); else lines.push(['HTTP Request', '\u5df2\u558a\u756b\u5e03\u79fb\u9664\uff0c\u5514\u5165 run', 'SKIP']);
+          e.dry = { lines, vars: [['$contact.name', 'Chan Tai Man'], ['$contact.phone', '+852 9111 1111'], ['$message.button_id', 'followup_yes'], ['$conversation.id', 'conv_8841'], ['$workflow.version', 'v' + e.version]] };
+          e.modal = 'dry'; window.CRFX.renderScreen(); },
+        setWait(v) { const w = W(), e = w.ed; e.waitH = v; e.dirty = true; e.saveState = 'DIRTY_UNSAVED'; window.__WF_DIRTY = true;
+          const c = document.getElementById('wfSaveChip'); if (c) { c.textContent = 'DIRTY_UNSAVED'; c.style.background = '#fdf3e0'; c.style.color = '#7a5410'; }
+          const errs = this.validate(w).errs; const pb = document.getElementById('wfPubBtn');
+          if (pb) { pb.disabled = errs.length > 0; pb.innerHTML = 'Publish' + (errs.length ? ' <span style="display:inline-block;background:#d64545;color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px;font-size:11px;text-align:center;font-weight:700;">!' + errs.length + '</span>' : ''); }
+          const vl = document.getElementById('wfValidator'); if (vl) vl.innerHTML = this.vHtml(w); },
+        setFb(chk) { W().ed.fb3 = chk; this.dirty(true); },
+        removeN4() { W().ed.removedN4 = true; this.dirty(true); },
+        undoN4() { W().ed.removedN4 = false; this.dirty(true); },
+        sim() { const e = W().ed; e.server++; window.CRFX.toast('\u5df2\u6a21\u64ec\u53e6\u4e00\u908a\u5b58\u6a94\uff1aserver \u800c\u5bb6 v' + e.server + '\uff0c\u518d Save \u6703\u51fa 409'); },
+        debug() { W().ed.debug = !W().ed.debug; window.CRFX.renderScreen(); },
+        reset() { const w = W(); w.ed = { version: 3, base: 3, server: 3, status: 'draft', saveState: 'CLEAN_SAVED', dirty: false, removedN4: false, fb3: false, waitH: 2, modal: null, pendingTab: null, pendingFn: null, reason: '', audit: [], lastUpd: '\u2014', dry: null, debug: true }; window.__WF_DIRTY = false; window.CRFX.renderScreen(); }
+      };
+      const origGo = window.CRFX.go.bind(window.CRFX);
+      window.CRFX.go = function (...a) { const w = window.CRFX.state.workflows; if (w && w.ed && w.ed.dirty && a[0] !== 'workflows' && location.hash.includes('workflows')) { window.WFED.requestLeave(() => origGo(...a)); return; } return origGo(...a); };
+    }
+    if (!wf.ed) { wf.ed = { version: 3, base: 3, server: 3, status: 'draft', saveState: 'CLEAN_SAVED', dirty: false, removedN4: false, fb3: false, waitH: 2, modal: null, pendingTab: null, pendingFn: null, reason: '', audit: [], lastUpd: '\u2014', dry: null, debug: false }; }
+    const ed = wf.ed;
+    const wfV = window.WFED.validate(wf); const wfErrs = wfV.errs; const wfWarns = wfV.warns;
     root.innerHTML = `
       <div class="page-scroll">
         <div class="page-inner wide">
@@ -1596,7 +1654,7 @@
           </div>
 
           <div class="sub-tabs">
-            ${[['rules', 'Automation Rules'], ['builder', 'Visual Workflow (19 Steps)'], ['chatbot', 'Chatbot Builder'], ['hours', 'Business Hours'], ['log', 'Execution Log']].map(([k, lbl]) => `<button class="sub-tab ${wf.tab === k ? 'active' : ''}" onclick="window.CRFX.state.workflows.tab='${k}';window.CRFX.renderScreen()">${lbl}</button>`).join('')}
+            ${[['rules', 'Automation Rules'], ['builder', 'Visual Workflow (19 Steps)'], ['chatbot', 'Chatbot Builder'], ['hours', 'Business Hours'], ['log', 'Execution Log']].map(([k, lbl]) => `<button class="sub-tab ${wf.tab === k ? 'active' : ''}" onclick="window.WFED.nav('${k}')">${lbl}</button>`).join('')}
           </div>
 
           ${wf.tab === 'rules' ? `
@@ -1638,20 +1696,31 @@
             </div>
           ` : ''}
 
-          ${wf.tab === 'builder' ? `
-            <div style="display:grid;grid-template-columns:250px 1fr 270px;border:1px solid var(--border);border-radius:12px;overflow:hidden;min-height:460px;background:var(--bg-surface);">
+                    ${wf.tab === 'builder' ? `
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <strong style="font-size:13px;">Button Follow-up (Idle 2h)</strong>
+              <span class="pill">${ed.status} · v${ed.version}</span>
+              <span class="pill" id="wfSaveChip" style="${ed.saveState === 'CLEAN_SAVED' ? 'background:#e7f6ee;color:#14663f;' : ed.saveState === 'SAVE_ERROR' ? 'background:#fdeeee;color:#8f2b2b;' : 'background:#fdf3e0;color:#7a5410;'}">${ed.saveState}</span>
+              <span class="muted" style="font-size:11.5px;">Last updated: ${ed.lastUpd}</span>
+              <span style="flex:1"></span>
+              <button class="btn" onclick="window.WFED.save()">Save</button>
+              <button class="btn" onclick="window.WFED.test()">Test</button>
+              <button class="btn btn-primary" id="wfPubBtn" ${wfErrs.length ? 'disabled' : ''} onclick="window.WFED.openPublish()">Publish${wfErrs.length ? ` <span style="display:inline-block;background:#d64545;color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px;font-size:11px;text-align:center;font-weight:700;">!${wfErrs.length}</span>` : ''}</button>
+            </div>
+            ${ed.saveState === 'SAVE_ERROR' ? `<div class="notice-bar" style="background:#fdeeee;border:1px solid #f2c1c1;color:#8f2b2b;margin-bottom:10px;"><span>⛔ <strong>409 Conflict</strong> — server 已係 v${ed.server}，你手上 base_version = v${ed.base}。唔會靜默覆寫。</span><button class="btn btn-sm" onclick="window.WFED.reload()">載入最新版（放棄本地未存改動）</button></div>` : ''}
+<div style="display:grid;grid-template-columns:250px 1fr 270px;border:1px solid var(--border);border-radius:12px;overflow:hidden;min-height:460px;background:var(--bg-surface);">
               <div class="crfx-scroll" style="border-right:1px solid var(--border);padding:12px;overflow:auto;">
                 <div style="font-weight:700;font-size:12px;margin-bottom:8px;">Step Catalog (19 Steps) ${fn(80)}</div>
                 ${window.CRFX_SEED.workflowSteps19.map(st => `<div style="padding:6px 8px;border:1px solid var(--border);border-radius:6px;margin-bottom:5px;font-size:11.5px;cursor:pointer;" onclick="window.CRFX.toast('Added step: ${esc(st.name)}')"><strong>${esc(st.name)}</strong><div class="muted" style="font-size:10px;">${esc(st.cat)} &middot; ${esc(st.desc)}</div></div>`).join('')}
               </div>
               <div class="canvas-bg">
-                <div class="wf-node ${wf.selectedNode === 'n1' ? 'active' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n1';window.CRFX.renderScreen()"><span class="pill">Trigger</span><div style="font-weight:700;margin-top:4px;">Button Reply (Quick Reply)</div></div>
+                <div class="wf-node ${wf.selectedNode === 'n1' ? 'active' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n1';window.CRFX.renderScreen()"><span class="pill">Trigger · GA</span><div style="font-weight:700;margin-top:4px;">Button Reply (Quick Reply)</div></div>
                 <div class="wf-connector"></div>
-                <div class="wf-node ${wf.selectedNode === 'n2' ? 'active' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n2';window.CRFX.renderScreen()"><span class="pill">Logic</span><div style="font-weight:700;margin-top:4px;">Wait 2 Hours &rarr; Check Idle</div></div>
+                <div class="wf-node ${wf.selectedNode === 'n2' ? 'active' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n2';window.CRFX.renderScreen()"><span class="pill">Logic · GA</span><div style="font-weight:700;margin-top:4px;">Wait ${ed.waitH === '' ? '—' : ed.waitH} Hours &rarr; Check Idle</div></div>
                 <div class="wf-connector"></div>
-                <div class="wf-node ${wf.selectedNode === 'n3' ? 'active' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n3';window.CRFX.renderScreen()"><span class="pill">Action</span><div style="font-weight:700;margin-top:4px;">Send Template #t7</div></div>
+                <div class="wf-node ${wf.selectedNode === 'n3' ? 'active' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n3';window.CRFX.renderScreen()"><span class="pill">Action · GA</span><div style="font-weight:700;margin-top:4px;">Send Template #t7</div></div>
                 <div class="wf-connector"></div>
-                <div class="wf-node ${wf.selectedNode === 'n4' ? 'active' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n4';window.CRFX.renderScreen()"><span class="pill">Developer</span><div style="font-weight:700;margin-top:4px;">HTTP Request ${fn(83)}</div></div>
+                <div class="wf-node ${wf.selectedNode === 'n4' ? 'active' : ''}" style="${ed.removedN4 ? 'opacity:.45;' : ''}" onclick="window.CRFX.state.workflows.selectedNode='n4';window.CRFX.renderScreen()"><span class="pill">Developer · GATED</span><div style="font-weight:700;margin-top:4px;">HTTP Request ${fn(83)}${ed.removedN4 ? '（已移除）' : ''}</div></div>
               </div>
               <div class="crfx-scroll" style="border-left:1px solid var(--border);padding:12px;overflow:auto;">
                 <div style="font-weight:700;font-size:12px;margin-bottom:8px;">Template Library (37) ${fn(81)}</div>
@@ -1659,9 +1728,43 @@
                 <div class="muted" style="font-size:11px;">+ ${window.CRFX_SEED.workflowTemplates37.length - 12} more templates seeded in registry</div>
               </div>
             </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+              <div class="card">
+                <h2 class="card-title" style="margin-bottom:8px;">Validator</h2>
+                <div id="wfValidator">${window.WFED.vHtml(wf)}</div>
+                ${ed.audit.length ? `<h2 class="card-title" style="margin:12px 0 6px;">Publish 審計紀錄</h2>` + ed.audit.map(a => `<div style="font-size:12px;border-bottom:1px solid var(--border);padding:5px 0;"><strong>v${a.from} → v${a.to}</strong> · ${a.when} · ${a.actor}<div class="muted" style="font-size:11px;">reason：${a.reason}｜before ${a.bh} → after ${a.ah}｜validation：${a.val}</div></div>`).join('') : ''}
+              </div>
+              <div class="card">
+                <h2 class="card-title" style="margin-bottom:8px;">Inspector — ${wf.selectedNode === 'n1' ? 'Trigger' : wf.selectedNode === 'n2' ? 'Wait' : wf.selectedNode === 'n3' ? 'Send Template' : 'HTTP Request'}</h2>
+                ${wf.selectedNode === 'n1' ? `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:6px;"><div><strong>Button Reply (Quick Reply)</strong></div><div class="muted">canonical：event.inbound_message（button payload）· 變數：$message.button_id、$contact.name、$conversation.id</div></div>` : ''}
+                ${wf.selectedNode === 'n2' ? `<label style="font-size:12px;color:var(--text-muted);">等候時間（小時，必填）</label><input class="search-input" style="width:120px;margin-left:8px;" type="number" min="0" value="${ed.waitH}" oninput="window.WFED.setWait(this.value)"><div class="muted" style="font-size:11.5px;margin-top:6px;">到時行 state.idle 檢查；期間有新訊息可以取消（跟凍結版 Wait 語意）。</div>` : ''}
+                ${wf.selectedNode === 'n3' ? `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div>Template：<strong>#t7</strong>（Approved WhatsApp template）</div><label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" ${ed.fb3 ? 'checked' : ''} onchange="window.WFED.setFb(this.checked)"> Add Message Failure Branch</label></div>` : ''}
+                ${wf.selectedNode === 'n4' ? (ed.removedN4 ? `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div>HTTP Request <strong>已移除</strong> — 唔入 Publish／Dry-Run。</div><div><button class="btn btn-sm" onclick="window.WFED.undoN4()">復原節點</button></div></div>` : `<div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div><span class="pill" style="background:#fdf3e0;color:#7a5410;">GATED</span> 安全合約已定版（白名單／SSRF／timeout 照凍結版 §7），但執行未開 — 留喺畫布就會俾 validator 擋 Publish。</div><div><button class="btn btn-sm" onclick="window.WFED.removeN4()">移除節點</button></div></div>`) : ''}
+              </div>
+            </div>
+            ${ed.modal === 'publish' ? `<div class="modal-bg open"><div class="modal-card"><div class="modal-hd"><h3>Publish Workflow</h3></div><div class="modal-bd">
+              <p class="muted" style="margin:0;">Publish 會即時出新版，舊版唔會俾覆寫。</p>
+              <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>版本</span><strong>v${ed.version} → v${ed.version + 1}</strong></div>
+              <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>Trigger</span><strong>Button Reply (Quick Reply)</strong></div>
+              <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>節點數</span><strong>${4 - (ed.removedN4 ? 1 : 0)} 步（上限 200）</strong></div>
+              <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:5px 0;"><span>Validator</span><strong>PASS（warning ${wfWarns.length} 項，唔擋）</strong></div>
+              <label style="font-size:12px;color:var(--text-muted);">更改原因 reason（必填）</label>
+              <textarea id="wfReason" rows="3" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px;" placeholder="例：首次發佈 Idle follow-up flow" oninput="window.WFED.reason(this.value)">${ed.reason}</textarea>
+              <div class="notice-bar" style="background:#fdf3e0;color:#7a5410;">⚠️ 副作用聲明：Rollback 只可以還原 workflow 定義；已經發出嘅訊息、已改嘅聯絡人資料等外部副作用還原唔到。</div>
+              </div><div class="modal-ft"><button class="btn" onclick="window.WFED.close()">取消</button><button class="btn btn-primary" id="wfPubConfirm" ${ed.reason.trim() ? '' : 'disabled'} onclick="window.WFED.confirmPublish()">確認 Publish</button></div></div></div>` : ''}
+            ${ed.modal === 'leave' ? `<div class="modal-bg open"><div class="modal-card"><div class="modal-hd"><h3>未儲存嘅改動</h3></div><div class="modal-bd"><p style="margin:0;">你有未 Save 嘅改動（DIRTY_UNSAVED）。離開嘅話會冇咗。</p></div><div class="modal-ft"><button class="btn" onclick="window.WFED.close()">留低繼續編輯</button><button class="btn" onclick="window.WFED.leaveDiscard()">唔 Save 直接離開</button><button class="btn btn-primary" onclick="window.WFED.leaveSave()">Save 後離開</button></div></div></div>` : ''}
+            ${ed.modal === 'dry' && ed.dry ? `<div class="modal-bg open"><div class="modal-card wide"><div class="modal-hd"><h3>Dry-Run Test — Button Follow-up (Idle 2h)</h3></div><div class="modal-bd">
+              ${ed.dry.lines.map(l => `<div style="display:flex;gap:8px;font-size:12.5px;border-bottom:1px solid var(--border);padding:5px 0;"><strong style="min-width:110px;">${l[0]}</strong><span style="flex:1">${l[1]}</span><span class="pill" style="${l[2] === 'OK' ? 'background:#e7f6ee;color:#14663f;' : l[2] === 'WARN' ? 'background:#fdf3e0;color:#7a5410;' : 'background:#fdeeee;color:#8f2b2b;'}">${l[2]}</span></div>`).join('')}
+              <h2 class="card-title" style="margin-top:6px;">變數（模擬值）</h2>
+              ${ed.dry.vars.map(v => `<div style="display:flex;justify-content:space-between;font-size:12.5px;border-bottom:1px solid var(--border);padding:4px 0;"><span class="mono">${v[0]}</span><strong>${v[1]}</strong></div>`).join('')}
+              <p class="muted" style="margin:0;font-size:11.5px;">Dry-Run 唔會真發訊息、唔會真呼叫 HTTP；Wait 係即時模擬。</p>
+              </div><div class="modal-ft"><button class="btn btn-primary" onclick="window.WFED.close()">完成</button></div></div></div>` : ''}
+            <div style="position:fixed;right:14px;bottom:14px;z-index:85;text-align:right;">
+              ${ed.debug ? `<div class="card" style="margin-bottom:8px;text-align:left;box-shadow:var(--shadow-modal);"><div style="font-weight:700;font-size:12px;margin-bottom:6px;">Debug（驗收用，平時收起）</div><button class="btn btn-sm" onclick="window.WFED.sim()">模擬：另一邊已存檔（server +1）</button> <button class="btn btn-sm" onclick="window.WFED.reset()">重設編輯器狀態</button></div>` : ''}
+              <button class="btn btn-sm" onclick="window.WFED.debug()">${ed.debug ? '收起 Debug' : 'Debug'}</button>
+            </div>
           ` : ''}
-
-          ${wf.tab === 'chatbot' ? `
+${wf.tab === 'chatbot' ? `
             <div class="grid-2">
               <div class="card">
                 <div class="card-head"><h2 class="card-title">Chatbot Node Tree ${fn(82)}</h2><span class="pill">${stLbl('missing')}</span></div>
