@@ -605,9 +605,6 @@
               ['unassigned', 'Unassigned', cnt.unassigned], ['unreplied', 'Unreplied', cnt.unreplied], ['followup', 'Follow-up', cnt.followup]
             ].map(([k, lbl, n]) => `<button class="sub-nav-item ${ib.filterType === 'queue' && ib.filterValue === k ? 'active' : ''}" onclick="window.CRFX._setIbFilter('queue','${k}')"><span>${lbl}</span><span class="num muted">${n}</span></button>`).join('')}
 
-            <div class="sub-group-title"><span>Incoming Calls</span></div>
-            <div class="muted" style="padding:2px 12px 6px;font-size:11.5px;">No calls yet.</div>
-
             <div class="sub-group-title" style="cursor:pointer;" onclick="window.CRFX.state.inbox.lifecycleExpanded=!window.CRFX.state.inbox.lifecycleExpanded;window.CRFX.renderScreen()">
               <span>${ib.lifecycleExpanded ? '▾' : '▸'} Lifecycle</span>
             </div>
@@ -1114,35 +1111,8 @@
     }
 
     if (ai.view === 'kb') {
-      root.innerHTML = `
-        <div class="page-scroll"><div class="page-inner">
-          <div class="page-head">
-            <div>
-              <p class="page-kicker">KNOWLEDGE BASE ${fn(90)}</p>
-              <h1 class="page-title">Knowledge Sources</h1>
-              <p class="page-sub">File uploads are available (4 MB max). Website crawling, sitemap sync, and resync are live.</p>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn" onclick="window.CRFX.state.ai.view='main';window.CRFX.renderScreen()">Back to Agents</button>
-              <button class="btn btn-primary" onclick="window.CRFX._openAddKbModal()">+ Add KB Source</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Priority</th><th>Type</th><th>Source</th><th>Size</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody>
-                ${ai.kbSources.map(k => `<tr>
-                  <td class="num">${k.priority}</td>
-                  <td>${esc(k.type)}</td>
-                  <td><strong>${esc(k.name)}</strong></td>
-                  <td class="num">${esc(k.size)}</td>
-                  <td>${stLbl(k.status === 'Indexed' ? 'live' : 'missing')}</td>
-                  <td><button class="link-btn" style="font-size:11.5px;" onclick="window.CRFX.toast('${k.type === 'Website' ? 'Website resync is not connected' : 'File re-indexed'}')">Resync</button></td>
-                </tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div></div>`;
+      root.innerHTML = window.KBASE.mount();
+      window.KBASE.afterRender();
       return;
     }
 
