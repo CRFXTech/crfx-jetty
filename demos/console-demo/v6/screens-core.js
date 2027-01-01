@@ -574,7 +574,7 @@
                 ? `<div class="muted recent-orders-empty">No orders match "${esc(recentOrderQuery)}". <button class="link-btn" onclick="window.CRFX.state.inbox.recentOrderSearch='';window.CRFX.renderScreen()">Clear</button></div>`
                 : allRecentOrders.length
                   ? '<div class="muted recent-orders-empty">No orders match this filter.</div>'
-                  : '<div class="muted recent-orders-empty">No orders linked yet · Order sync API pending (#124)</div>' + window.CRFX._orderLinkHtml(activeConv))}
+                  : '<div class="muted recent-orders-empty">No orders linked yet · Order sync API pending</div>' + window.CRFX._orderLinkHtml(activeConv))}
             <div class="recent-orders-actions">
               <button class="link-btn" onclick="window.CRFX.openContactProfile('${esc(activeConv.id)}','orders')">View all in CRM</button>
             </div>

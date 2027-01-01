@@ -1208,9 +1208,17 @@
       const q = (state.inbox.orderLinkQ || '').trim().toLowerCase();
       const pool = (window.CRFX_SEED.crmOrders || []).filter(o => o.contactId !== conv.contactId);
       const hits = q ? pool.filter(o => o.orderId.toLowerCase().includes(q) || (o.customerName || '').toLowerCase().includes(q)).slice(0, 5) : [];
-      return `<div style="margin-top:8px;">
-        <input class="search-input" placeholder="Link an order — search order no. or customer..." value="${escapeHtml(state.inbox.orderLinkQ || '')}" oninput="window.CRFX.state.inbox.orderLinkQ=this.value;window.CRFX.renderScreen()" />
-        ${q ? (hits.length ? hits.map(o => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--border);"><span style="font-size:11.5px;"><strong>${escapeHtml(o.orderId)}</strong> <span class="muted">${escapeHtml(o.customerName || '')} &middot; ${escapeHtml(o.status)}</span></span><span style="display:flex;align-items:center;gap:6px;"><span class="num" style="font-size:11.5px;">${escapeHtml(o.currency)} ${Number(o.total).toLocaleString('en-US')}</span><button class="btn btn-sm btn-primary" onclick="window.CRFX._linkOrder('${o.id}')">Link</button></span></div>`).join('') : '<div class="muted" style="font-size:11.5px;padding:6px 2px;">No matching orders in the order pool.</div>') : '<div class="muted" style="font-size:11px;padding-top:5px;">Search the synced order pool and link it to this contact without leaving the Inbox.</div>'}
+      const badge = st => {
+        const c = (st === 'Shipped' || st === 'Delivered') ? 'background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;' : st === 'Processing' ? 'background:#fffbeb;color:#b45309;border:1px solid #fde68a;' : 'background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;';
+        return `<span style="font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:9999px;${c}">${escapeHtml(st)}</span>`;
+      };
+      return `<div style="margin-top:12px;background:#f8fafc;border:1px solid #eef2f7;border-radius:10px;padding:10px;">
+        <div style="font-size:10px;font-weight:600;letter-spacing:.06em;color:#64748b;margin-bottom:6px;">LINK AN ORDER</div>
+        <div style="position:relative;">
+          <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:12px;">⌕</span>
+          <input placeholder="Search order no. or customer..." value="${escapeHtml(state.inbox.orderLinkQ || '')}" oninput="window.CRFX.state.inbox.orderLinkQ=this.value;window.CRFX.renderScreen()" style="width:100%;padding:7px 10px 7px 28px;font-size:12.5px;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;background:#fff;outline:none;box-sizing:border-box;" />
+        </div>
+        ${q ? (hits.length ? hits.map(o => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid #e2e8f0;"><span style="font-size:12.5px;display:flex;align-items:center;gap:6px;min-width:0;"><strong style="color:#0f172a;">${escapeHtml(o.orderId)}</strong><span style="font-size:12px;color:#64748b;">${escapeHtml(o.customerName || '')}</span>${badge(o.status)}</span><span style="display:flex;align-items:center;gap:8px;flex-shrink:0;"><span style="font-size:12.5px;font-weight:600;color:#0f172a;">${escapeHtml(o.currency)} ${Number(o.total).toLocaleString('en-US')}</span><button class="btn btn-sm btn-primary" onclick="window.CRFX._linkOrder('${o.id}')">Link</button></span></div>`).join('') : '<div style="font-size:12px;color:#64748b;padding:8px 2px;">No matching orders in the order pool.</div>') : '<div style="font-size:11.5px;color:#94a3b8;padding-top:6px;">Search the synced order pool and link it to this contact without leaving the Inbox.</div>'}
       </div>`;
     },
     _linkOrder(orderId) {
