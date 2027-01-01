@@ -471,7 +471,7 @@ function renderManagerView() {
     <div class="mv-head">
       <div>
         <div class="mv-head-left">
-          <h1 class="mv-title">Manager View</h1>
+          <h1 class="mv-title">Live Board</h1>
           <span class="mv-live-chip"><span class="mv-live-dot"></span>Live Monitor</span>
         </div>
         <p class="mv-sub">Monitor every team conversation across WhatsApp, Facebook, Instagram, and LINE in real time.</p>
@@ -805,7 +805,7 @@ function mvConfirmReassign(id, newAgent) {
   c.updatedAt = '2027-01-01 ' + ts;
   c.updTs = Date.now();
   c.messages.push({ role: 'sys', time: ts, text: `Manager reassigned conversation from ${old} to ${newAgent}` });
-  c.dispatchHistory.push({ time: ts + ':00', dot: 'blue', title: `Reassigned: ${old} → ${newAgent}`, detail: `Manual reassignment by ${MGRV.USER} from Manager View.` });
+  c.dispatchHistory.push({ time: ts + ':00', dot: 'blue', title: `Reassigned: ${old} → ${newAgent}`, detail: `Manual reassignment by ${MGRV.USER} from Live Board.` });
   window.CRFX.closeModal();
   window.CRFX.toast(`Reassigned ${c.contactName} to ${newAgent}`, 'green');
   window.CRFX.renderScreen();

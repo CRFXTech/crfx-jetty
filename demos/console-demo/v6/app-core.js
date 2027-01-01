@@ -52,7 +52,7 @@
   const NAV_ITEMS = [
     { key: 'dashboard', label: 'Dashboard', icon: 'grid', page: 'dashboard' },
     { key: 'inbox', label: 'Inbox', icon: 'inbox', page: 'inbox', badgeFn: () => unreadOpenCount() },
-    { key: 'manager', label: 'Manager View', icon: 'monitor', page: 'manager' },
+    { key: 'manager', label: 'Live Board', icon: 'monitor', page: 'manager' },
     { key: 'contacts', label: 'Contacts', icon: 'users', page: 'contacts' },
     { key: 'customers', label: 'Customers (Ordered)', icon: 'user', page: 'contacts', sub: 'customers-ordered', alias: 'contacts' },
     { key: 'tickets', label: 'Cases / Tickets', icon: 'briefcase', page: 'tickets' },
