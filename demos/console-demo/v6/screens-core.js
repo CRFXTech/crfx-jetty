@@ -13,6 +13,132 @@
   const C = window.CRFX;
   const esc = C.escapeHtml;
   const fn = C.fnTag;
+  /* ---------------- Send Template popup (SML 2027-01-01: popup version of Broadcasts template section) ---------------- */
+  window.TPLPOP = {
+    s: null,
+    TPLS: [
+      { id: 'tp1', name: 'out_of_hours_reply', lang: 'zh_HK', cat: 'Utility', cost: 'HK$0.04',
+        body: '你好 {{1}}，多謝你聯絡 {{2}}。我地而家休息緊，團隊會響 {{3}} 重新營業後同覆你。如有急事，請致電 {{4}}。',
+        vars: [ { n: 'Recipient Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' }, { n: 'Reopening Time', ex: '上午 9:00' }, { n: 'Contact Phone', auto: 'companyPhone' } ] },
+      { id: 'tp2', name: 'out_of_hours_reply', lang: 'en_US', cat: 'Utility', cost: 'HK$0.04',
+        body: 'Hi {{1}}, thanks for your message to {{2}}. We are closed right now — our team will reply when we reopen at {{3}}. If it is urgent, please call us on {{4}} anytime.',
+        vars: [ { n: 'Recipient Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' }, { n: 'Reopening Time', ex: '9:00 AM' }, { n: 'Contact Phone', auto: 'companyPhone' } ] },
+      { id: 'tp3', name: 'appointment_confirmation', lang: 'zh_HK', cat: 'Utility', cost: 'HK$0.04',
+        body: '你好 {{1}}，你響 {{2}} 既預約已確認：{{3}} {{4}}。請提早 10 分鐘到達。如需改期，直接回覆呢個訊息就得。',
+        vars: [ { n: 'Customer Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' }, { n: 'Date', ex: 'e.g. 1月5日（星期一）' }, { n: 'Time', ex: 'e.g. 下午 3:00' } ] },
+      { id: 'tp4', name: 'appointment_confirmation', lang: 'en_US', cat: 'Utility', cost: 'HK$0.04',
+        body: 'Hi {{1}}, your appointment at {{2}} is confirmed for {{3}} at {{4}}. Please arrive 10 minutes early. Reply here if you need to reschedule.',
+        vars: [ { n: 'Customer Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' }, { n: 'Date', ex: 'e.g. Mon 5 Jan' }, { n: 'Time', ex: 'e.g. 3:00 PM' } ] },
+      { id: 'tp5', name: 'welcome_greeting', lang: 'zh_HK', cat: 'Marketing', cost: 'HK$0.06',
+        body: '你好 {{1}}，歡迎嚟到 {{2}}！👋 我地會喺度幫你跟進查詢、預約同訂單更新。你隨時回覆就可以搵到我地既團隊。',
+        vars: [ { n: 'Recipient Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' } ] },
+      { id: 'tp6', name: 'welcome_greeting', lang: 'en_US', cat: 'Marketing', cost: 'HK$0.06',
+        body: 'Hi {{1}}, welcome to {{2}}! 👋 Thanks for getting in touch. You can reach our team here for enquiries, bookings and order updates. Reply STOP anytime to opt out.',
+        vars: [ { n: 'Recipient Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' } ] },
+      { id: 'tp7', name: 'delivery_update', lang: 'zh_HK', cat: 'Utility', cost: 'HK$0.04',
+        body: '你好 {{1}}，你既訂單 {{2}} 既送貨狀態已更新：{{3}}。如有問題，直接回覆呢個訊息就得。',
+        vars: [ { n: 'Recipient Name', auto: 'contact' }, { n: 'Order Number', ex: 'e.g. #2612' }, { n: 'Delivery Status', ex: 'e.g. 已出貨，預計明日送達' } ] },
+      { id: 'tp8', name: 'appointment_reminder', lang: 'en_US', cat: 'Utility', cost: 'HK$0.04',
+        body: 'Hi {{1}}, a friendly reminder of your appointment at {{2}} on {{3}} at {{4}}. Reply here if you need to reschedule.',
+        vars: [ { n: 'Customer Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' }, { n: 'Date', ex: 'e.g. Mon 5 Jan' }, { n: 'Time', ex: 'e.g. 3:00 PM' } ] }
+    ],
+    conv() { const ib = window.CRFX.state.inbox; return ib.conversations.find(c => c.id === ib.selectedId) || ib.conversations[0]; },
+    autoVal(key, conv) {
+      if (key === 'contact') return conv && /[A-Za-z\u4e00-\u9fff]/.test(conv.name || '') && !/^\+?\d/.test(conv.name) ? conv.name : '';
+      if (key === 'biz') return 'Crufex Limited';
+      if (key === 'companyPhone') return '+852 5615 9914';
+      return '';
+    },
+    open() {
+      const conv = this.conv();
+      this.s = { sel: 'tp1', filter: 'All', q: '', values: {} };
+      this.TPLS.forEach(t => { this.s.values[t.id] = t.vars.map(v => v.auto ? this.autoVal(v.auto, conv) : ''); });
+      window.CRFX.renderScreen();
+    },
+    close() { this.s = null; window.CRFX.renderScreen(); },
+    tpl() { return this.TPLS.find(t => t.id === this.s.sel); },
+    filled() { const t = this.tpl(); return this.s.values[t.id].filter(v => (v || '').trim()).length; },
+    setQ(v) { this.s.q = v; const el = document.getElementById('tplpop-list'); if (el) el.innerHTML = this.listHtml(); },
+    setFilter(f) { this.s.filter = f; window.CRFX.renderScreen(); },
+    select(id) { this.s.sel = id; window.CRFX.renderScreen(); },
+    setVar(i, v) {
+      const t = this.tpl(); this.s.values[t.id][i] = v;
+      const pv = document.getElementById('tplpop-preview'); if (pv) pv.textContent = this.previewText();
+      const ct = document.getElementById('tplpop-count'); if (ct) ct.innerHTML = this.countHtml();
+      const sb = document.getElementById('tplpop-send'); if (sb) { const ok = this.filled() === t.vars.length; sb.disabled = !ok; sb.style.opacity = ok ? '1' : '.55'; }
+    },
+    previewText() {
+      const t = this.tpl(); let out = t.body;
+      t.vars.forEach((v, i) => { const val = (this.s.values[t.id][i] || '').trim(); out = out.split('{{' + (i + 1) + '}}').join(val || '{{' + (i + 1) + '}}'); });
+      return out;
+    },
+    countHtml() {
+      const t = this.tpl(); const n = this.filled(), m = t.vars.length;
+      return n === m
+        ? '<span style="color:var(--success-text,#15803d);font-weight:600;">✓ ' + n + '/' + m + ' variables configured</span> <span class="muted">(Matches Meta template definition)</span>'
+        : '<span style="color:var(--danger-text);font-weight:600;">⚠ ' + n + '/' + m + ' variables configured</span> <span class="muted">— Send is disabled until every variable is filled (an incomplete send is rejected by Meta, error 132000)</span>';
+    },
+    listHtml() {
+      const q = (this.s.q || '').toLowerCase(), f = this.s.filter;
+      return this.TPLS.filter(t => (f === 'All' || t.lang === f || t.cat === f) && (!q || t.name.includes(q) || t.body.toLowerCase().includes(q))).map(t => `
+        <div onclick="window.TPLPOP.select('${t.id}')" style="border:1px solid ${t.id === this.s.sel ? 'var(--primary)' : 'var(--border)'};${t.id === this.s.sel ? 'box-shadow:0 0 0 2px rgba(47,114,246,.15);' : ''}border-radius:8px;padding:10px 12px;cursor:pointer;background:#fff;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="font-size:12.5px;">${t.name}</strong><span class="pill" style="font-size:10px;">${t.lang}</span></div>
+          <div class="muted" style="font-size:11px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.body}</div>
+          <div class="muted" style="font-size:10px;margin-top:4px;">${t.cat}</div>
+        </div>`).join('') || '<div class="muted" style="font-size:12px;padding:10px;">No templates match.</div>';
+    },
+    send() {
+      const t = this.tpl(); if (this.filled() !== t.vars.length) return;
+      const conv = this.conv(); const now = new Date(); const hh = String(now.getHours()).padStart(2, '0'), mm = String(now.getMinutes()).padStart(2, '0');
+      conv.messages.push({ type: 'out', text: this.previewText(), time: hh + ':' + mm, status: 'Sent' });
+      conv.windowClosed = false; conv.lastTime = hh + ':' + mm;
+      this.s = null; window.CRFX.renderScreen(); window.CRFX.toast('Template sent — the 24-hour window is open again');
+    },
+    html() {
+      if (!this.s) return '';
+      const t = this.tpl(); const conv = this.conv(); const vals = this.s.values[t.id];
+      const chips = ['All', 'zh_HK', 'en_US', 'Utility', 'Marketing'].map(f => `<button class="pill" style="cursor:pointer;${this.s.filter === f ? 'background:#2f72f6;color:#fff;border-color:#2f72f6;' : ''}" onclick="window.TPLPOP.setFilter('${f}')">${f}</button>`).join('');
+      return `
+      <div class="modal-bg open" onclick="if(event.target===this)window.TPLPOP.close()">
+        <div class="modal-card" style="max-width:1060px;width:94vw;max-height:92vh;display:flex;flex-direction:column;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+            <div>
+              <div class="muted" style="font-size:10px;letter-spacing:.08em;font-weight:700;">SEND MESSAGE / WHATSAPP TEMPLATE</div>
+              <h3 style="margin:4px 0 2px;font-size:17px;">Send WhatsApp Template</h3>
+              <div class="muted" style="font-size:11.5px;">Required to initiate conversation outside 24h window · Recipient: ${conv ? conv.name : ''} (${conv ? conv.phone : ''})</div>
+            </div>
+            <button class="icon-btn" onclick="window.TPLPOP.close()" aria-label="Close">✕</button>
+          </div>
+          <div style="display:grid;grid-template-columns:340px 1fr;gap:16px;margin-top:14px;min-height:0;flex:1;">
+            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+              <div style="display:flex;gap:6px;"><input type="text" placeholder="Search templates..." value="${this.s.q}" oninput="window.TPLPOP.setQ(this.value)" style="flex:1;min-width:0;"><button class="btn btn-sm" onclick="window.CRFX.toast('Filter by language / category with the chips below')">⧩</button></div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">${chips}</div>
+              <div id="tplpop-list" style="display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding-right:2px;">${this.listHtml()}</div>
+            </div>
+            <div style="overflow-y:auto;padding-right:2px;">
+              <input type="text" readonly value="${conv ? conv.phone : ''} (${conv ? conv.name : ''})" style="width:100%;background:var(--bg-subtle);">
+              <h4 style="margin:14px 0 8px;font-size:13px;">Template Variables</h4>
+              ${t.vars.map((v, i) => `
+                <div style="margin-bottom:12px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;"><label style="font-size:12px;font-weight:600;">Variable ${i + 1} (${v.n})</label>${v.auto ? '<span class="pill" style="font-size:9.5px;background:#e8f7ee;color:#15803d;">Auto-filled from CRM</span>' : ''}</div>
+                  <input type="text" value="${(vals[i] || '').replace(/"/g, '&quot;')}" placeholder="${v.ex || ''}" oninput="window.TPLPOP.setVar(${i},this.value)" style="width:100%;margin-top:4px;">
+                  <div class="muted" style="font-size:10.5px;margin-top:3px;">In text: ${t.body.split('{{' + (i + 1) + '}}')[0].slice(-26)}<strong>{{${i + 1}}}</strong>…</div>
+                </div>`).join('')}
+              <div id="tplpop-count" class="notice-bar" style="font-size:11.5px;">${this.countHtml()}</div>
+              <h4 style="margin:14px 0 8px;font-size:13px;">Live Preview</h4>
+              <div style="background:#e7f3e4;border-radius:10px;padding:12px;">
+                <div style="background:#fff;border-radius:8px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:12.5px;line-height:1.55;"><span id="tplpop-preview">${this.previewText()}</span><div class="muted" style="text-align:right;font-size:10px;margin-top:4px;">10:31 ✓✓</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;">
+            <span class="muted" style="font-size:11px;">Template: ${t.name} (${t.lang}) · Estimated cost: ~${t.cost}</span>
+            <span style="display:flex;gap:8px;"><button class="btn" onclick="window.TPLPOP.close()">Cancel</button><button id="tplpop-send" class="btn btn-primary" ${this.filled() === t.vars.length ? '' : 'disabled style="opacity:.55;"'} onclick="window.TPLPOP.send()">Send Template</button></span>
+          </div>
+        </div>
+      </div>`;
+    }
+  };
   const dot = C.dotHtml;
   const stLbl = C.statusLabel;
 
@@ -514,7 +640,7 @@
               ${activeConv.windowClosed ? `
                 <div class="notice-bar" style="margin-bottom:8px;font-size:11.5px;">
                   <span style="display:flex;align-items:center;gap:6px;">${dot('amber')} The 24-hour customer service window for this contact is closed. Free-form replies are locked — use a template message to reopen.</span>
-                  <button class="link-btn" style="font-size:11.5px;white-space:nowrap;" onclick="window.CRFX.go('broadcasts','templates')">Pick Template</button>
+                  <button class="link-btn" style="font-size:11.5px;white-space:nowrap;" onclick="window.TPLPOP.open()">use a template</button>
                 </div>` : ''}
               <div class="composer-box ${ib.noteMode ? 'note-mode' : ''}">
                 <div style="padding:6px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg-subtle);">
@@ -551,6 +677,7 @@
           <button class="icon-btn ${ib.drawerOpen && ib.drawerTab === 'calls' ? 'active' : ''}" data-tooltip="Calls" aria-label="Calls" onclick="window.CRFX._toggleIbDrawer('calls')">${C.ICONS.phone}</button>
           <button class="icon-btn ${ib.drawerOpen && ib.drawerTab === 'history' ? 'active' : ''}" data-tooltip="History" aria-label="History" onclick="window.CRFX._toggleIbDrawer('history')">${C.ICONS.clock}</button>
         </div>
+      ${window.TPLPOP.html()}
       </div>`;
   };
 
@@ -1104,7 +1231,8 @@
             + '<span style="display:flex;gap:2px;"><button class="btn btn-sm btn-ghost" onclick="window.BIZH.holForm(' + i + ')">✎</button><button class="btn btn-sm btn-ghost" onclick="window.BIZH.holDel(' + i + ')">🗑</button></span></div>').join('');
         }
       };
-      window.WFED = {
+    
+  window.WFED = {
         meta(name) { const M = window.__TPLMETA || {}; const d = M[name] || {};
           const CATS = { 'Round-Robin HK Sales': 'Assignment & Routing', 'VIP Fast-track Routing': 'Assignment & Routing', 'Missed Call Follow-up': 'Assignment & Routing', 'Multi-language Route': 'Assignment & Routing', 'SLA Escalation 15m': 'Assignment & Routing', 'Weekly Internal Escalation': 'Assignment & Routing', 'Welcome New Lead': 'Welcome & Follow-up', 'Button Follow-up (Idle 2h)': 'Welcome & Follow-up', 'Out-of-Hours Auto Reply': 'Welcome & Follow-up', 'Reopen Dormant Lead': 'Welcome & Follow-up', 'Post-Delivery Check-in': 'Welcome & Follow-up', 'No-show Re-engagement': 'Welcome & Follow-up', 'Birthday Greeting': 'Welcome & Follow-up', 'STOP Unsubscribe Guard': 'Support & Service', 'Warranty Registration': 'Support & Service', 'Return & Exchange Intake': 'Support & Service', 'Branch Locator Flow': 'Support & Service', 'Negative Sentiment Alert': 'Support & Service', 'FPS Payment Check': 'E-commerce & Orders', 'Delivery ETA Inquiry': 'E-commerce & Orders', 'Order Status Webhook': 'E-commerce & Orders', 'Catalog Inquiry Handoff': 'E-commerce & Orders', 'Wholesale Quote Intake': 'E-commerce & Orders', 'Invoice Reminder 3d': 'E-commerce & Orders', 'Store Pickup Ready': 'E-commerce & Orders', 'Stock Back-in Alert': 'E-commerce & Orders', 'Cart Event (Pending Source)': 'E-commerce & Orders', 'Browse Abandonment (Pending)': 'E-commerce & Orders', 'Promo Code Redemption': 'E-commerce & Orders', 'Booking Reminder 24h': 'Bookings & Events', 'Booking Confirmation': 'Bookings & Events', 'Event Registration': 'Bookings & Events', 'Seminar Countdown': 'Bookings & Events', 'Lead Qualification 3-Q': 'Marketing & Retention', 'Referral Reward Intake': 'Marketing & Retention', 'Survey Follow-up': 'Marketing & Retention', 'AI Receptionist Handoff': 'AI & Automation' };
           return { cat: d.cat || CATS[name] || 'Welcome & Follow-up', tier: d.tier || 'GA', trigger: d.trigger || 'Conversation Opened',

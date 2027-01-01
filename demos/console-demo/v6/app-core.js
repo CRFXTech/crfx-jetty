@@ -134,7 +134,7 @@
         },
         {
           id: 'c2', contactId: '612259810', name: 'SML-MUI', initials: 'SM', tone: 'green',
-          phone: '+852 9531 8452', email: 'sml@crufex.com', country: 'Hong Kong', language: 'Cantonese',
+          phone: '+852 9111 1111', email: 'sml@crufex.com', country: 'Hong Kong', language: 'Cantonese',
           channel: 'WhatsApp', stage: 'Hot Lead', assignee: 'Samuel Lai', status: 'open',
           windowClosed: false, collaborators: ['John Lai'], tags: ['vip', 'hk-retail'], unread: 0, replied: true,
           lastTime: '10:01', lastTs: 7, openSinceHrs: 4, workflow: { name: 'Lead Routing WF', status: 'Running' },
