@@ -35,12 +35,15 @@
     setQty(d) { this.s.qty = Math.max(1, Math.min(99, this.s.qty + d)); const el = document.getElementById('catpop-qty'); if (el) el.textContent = this.s.qty; const t = document.getElementById('catpop-total'); if (t) t.textContent = 'HK$' + (this.prod().price * this.s.qty).toLocaleString('en-US'); },
     gridHtml() {
       const q = (this.s.q || '').toLowerCase();
+      const pill = st => st === 'Out of stock'
+        ? 'background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;'
+        : st === 'Low stock' ? 'background:#fffbeb;color:#b45309;border:1px solid #fde68a;' : 'background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;';
       return this.PRODUCTS.filter(x => !q || x.name.toLowerCase().includes(q) || x.sku.toLowerCase().includes(q)).map(x => `
-        <div onclick="window.CATPOP.select('${x.sku}')" style="border:1px solid ${x.sku === this.s.sel ? '#2f72f6' : 'var(--border)'};${x.sku === this.s.sel ? 'box-shadow:0 0 0 2px rgba(47,114,246,.15);' : ''}border-radius:10px;padding:10px;cursor:pointer;background:#fff;">
-          <div style="height:64px;border-radius:6px;background:var(--bg-subtle);display:grid;place-items:center;color:var(--text-muted);font-size:10px;margin-bottom:8px;">${x.sku}</div>
-          <div style="font-size:12px;font-weight:600;line-height:1.35;">${x.name}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;"><span style="font-size:12px;font-weight:700;">HK$${x.price.toLocaleString('en-US')}</span><span class="pill" style="font-size:9.5px;${x.stock === 'Out of stock' ? 'background:#fdecec;color:#b91c1c;' : x.stock === 'Low stock' ? 'background:#fdf3e0;color:#7a5410;' : 'background:#e8f7ee;color:#15803d;'}">${x.stock}</span></div>
-        </div>`).join('') || '<div class="muted" style="font-size:12px;">No products match.</div>';
+        <div onclick="window.CATPOP.select('${x.sku}')" style="border:1px solid ${x.sku === this.s.sel ? '#2f72f6' : '#e2e8f0'};${x.sku === this.s.sel ? 'box-shadow:0 0 0 1px rgba(47,114,246,.35);background:rgba(47,114,246,.04);' : 'background:#fff;'}border-radius:10px;padding:12px;cursor:pointer;transition:all .12s;">
+          <div style="height:64px;border-radius:8px;background:#f1f5f9;display:grid;place-items:center;color:#94a3b8;font-size:11px;margin-bottom:10px;">${x.sku}</div>
+          <div style="font-size:13px;font-weight:600;color:#1e293b;line-height:1.35;">${x.name}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;"><span style="font-size:13px;font-weight:700;color:#0f172a;">HK$${x.price.toLocaleString('en-US')}</span><span style="font-size:10.5px;font-weight:500;padding:2px 8px;border-radius:9999px;${pill(x.stock)}">${x.stock}</span></div>
+        </div>`).join('') || '<div style="font-size:12.5px;color:#94a3b8;padding:10px;">No products match.</div>';
     },
     send() {
       const x = this.prod(); if (!x || x.stock === 'Out of stock') return;
@@ -52,46 +55,53 @@
     html() {
       if (!this.s) return '';
       const x = this.prod();
+      const oos = x.stock === 'Out of stock';
       return `
-      <div class="modal-bg open" onclick="if(event.target===this)window.CATPOP.close()">
-        <div class="modal-card" style="max-width:880px;width:94vw;max-height:92vh;display:flex;flex-direction:column;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+      <div class="modal-bg open" style="background:rgba(15,23,42,.35);backdrop-filter:blur(2px);" onclick="if(event.target===this)window.CATPOP.close()">
+        <div class="modal-card" style="max-width:1060px;width:94vw;max-height:92vh;display:flex;flex-direction:column;padding:0;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);overflow:hidden;background:#fff;">
+          <div style="padding:20px 24px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:flex-start;justify-content:space-between;flex-shrink:0;">
             <div>
-              <div class="muted" style="font-size:10px;letter-spacing:.08em;font-weight:700;">CATALOG / SEND PRODUCT</div>
-              <h3 style="margin:4px 0 2px;font-size:17px;">Send a Product</h3>
-              <div class="muted" style="font-size:11.5px;">Pick a product and send its card straight into this conversation — no page change.</div>
+              <p style="font-size:11px;font-weight:600;letter-spacing:.05em;color:#64748b;text-transform:uppercase;margin:0 0 4px;">Catalog / Send Product</p>
+              <h2 style="font-size:20px;font-weight:700;color:#0f172a;line-height:1.25;margin:0;">Send a Product</h2>
+              <p style="font-size:13px;color:#64748b;margin:4px 0 0;">Pick a product and send its card straight into this conversation — no page change.</p>
             </div>
-            <button class="icon-btn" onclick="window.CATPOP.close()" aria-label="Close">✕</button>
+            <button onclick="window.CATPOP.close()" aria-label="Close" style="color:#94a3b8;background:none;border:0;padding:6px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1;">✕</button>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 300px;gap:16px;margin-top:14px;min-height:0;flex:1;">
-            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
-              <input type="text" placeholder="Search products or SKU..." value="${this.s.q}" oninput="window.CATPOP.setQ(this.value)">
-              <div id="catpop-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow-y:auto;padding-right:2px;">${this.gridHtml()}</div>
+          <div style="display:flex;flex:1;min-height:0;">
+            <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:16px;min-height:0;min-width:0;">
+              <div style="position:relative;flex-shrink:0;">
+                <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:13px;">⌕</span>
+                <input type="text" placeholder="Search products or SKU..." value="${this.s.q}" oninput="window.CATPOP.setQ(this.value)" style="width:100%;padding:8px 12px 8px 32px;font-size:13px;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;background:#fff;outline:none;box-sizing:border-box;">
+              </div>
+              <div id="catpop-grid" class="tplpop-scroll" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow-y:auto;padding-right:2px;align-content:start;">${this.gridHtml()}</div>
             </div>
-            <div>
-              <div class="muted" style="font-size:10px;letter-spacing:.08em;font-weight:700;margin-bottom:6px;">PREVIEW — WHATSAPP PRODUCT CARD</div>
-              <div style="background:#e7f3e4;border-radius:10px;padding:12px;">
-                <div style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08);">
-                  <div style="height:110px;background:var(--bg-subtle);display:grid;place-items:center;color:var(--text-muted);font-size:11px;">${x.sku} · product image</div>
-                  <div style="padding:10px 12px;">
-                    <div style="font-size:13px;font-weight:700;">${x.name}</div>
-                    <div class="muted" style="font-size:11.5px;margin-top:2px;">${x.desc}</div>
-                    <div style="font-size:13px;font-weight:700;margin-top:6px;">HK$${x.price.toLocaleString('en-US')}</div>
-                    <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px;text-align:center;color:#2f72f6;font-size:12px;font-weight:600;">View product</div>
+            <div style="width:320px;border-left:1px solid #e2e8f0;padding:16px;flex-shrink:0;">
+              <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:#64748b;text-transform:uppercase;margin-bottom:8px;">Preview — WhatsApp Product Card</div>
+              <div style="background:#e9f5e3;border-radius:12px;padding:12px;">
+                <div style="background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06);">
+                  <div style="height:110px;background:#f1f5f9;display:grid;place-items:center;color:#94a3b8;font-size:11px;">${x.sku} · product image</div>
+                  <div style="padding:12px 14px;">
+                    <div style="font-size:13.5px;font-weight:700;color:#0f172a;">${x.name}</div>
+                    <div style="font-size:12px;color:#64748b;margin-top:3px;line-height:1.5;">${x.desc}</div>
+                    <div style="font-size:13.5px;font-weight:700;color:#0f172a;margin-top:8px;">HK$${x.price.toLocaleString('en-US')}</div>
+                    <div style="border-top:1px solid #f1f5f9;margin-top:10px;padding-top:9px;text-align:center;color:#2f72f6;font-size:12.5px;font-weight:600;">View product</div>
                   </div>
                 </div>
               </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;">
-                <span style="font-size:12px;font-weight:600;">Quantity</span>
-                <span style="display:flex;align-items:center;gap:8px;"><button class="btn btn-sm" onclick="window.CATPOP.setQty(-1)">−</button><strong id="catpop-qty">${this.s.qty}</strong><button class="btn btn-sm" onclick="window.CATPOP.setQty(1)">+</button></span>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;">
+                <span style="font-size:13px;color:#334155;">Quantity</span>
+                <span style="display:flex;align-items:center;gap:10px;"><button style="width:30px;height:30px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#475569;cursor:pointer;font-size:14px;" onclick="window.CATPOP.setQty(-1)">−</button><strong id="catpop-qty" style="font-size:13.5px;color:#0f172a;min-width:14px;text-align:center;">${this.s.qty}</strong><button style="width:30px;height:30px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#475569;cursor:pointer;font-size:14px;" onclick="window.CATPOP.setQty(1)">+</button></span>
               </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;"><span class="muted" style="font-size:12px;">Total</span><strong id="catpop-total">HK$${(x.price * this.s.qty).toLocaleString('en-US')}</strong></div>
-              ${x.stock === 'Out of stock' ? '<div class="notice-bar" style="font-size:11px;margin-top:10px;">Out of stock — this product cannot be sent.</div>' : ''}
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;"><span style="font-size:13px;color:#64748b;">Total</span><strong id="catpop-total" style="font-size:13.5px;color:#0f172a;">HK$${(x.price * this.s.qty).toLocaleString('en-US')}</strong></div>
+              ${oos ? '<div style="display:flex;align-items:center;gap:6px;margin-top:14px;font-size:12px;font-weight:500;color:#b91c1c;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>Out of stock — this product cannot be sent.</span></div>' : ''}
             </div>
           </div>
-          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
-            <button class="btn" onclick="window.CATPOP.close()">Cancel</button>
-            <button class="btn btn-primary" ${x.stock === 'Out of stock' ? 'disabled style="opacity:.55;"' : ''} onclick="window.CATPOP.send()">Send to Conversation</button>
+          <div style="padding:14px 24px;background:rgba(248,250,252,.7);border-top:1px solid #e2e8f0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;">
+            <div style="font-size:12.5px;color:#475569;">Product: <span style="font-weight:600;color:#1e293b;">${x.name} (${x.sku})</span></div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button class="btn" style="padding:8px 16px;font-size:13px;font-weight:500;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" onclick="window.CATPOP.close()">Cancel</button>
+              <button style="padding:8px 16px;font-size:13px;font-weight:500;color:#fff;background:#2f72f6;border:0;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:pointer;${oos ? 'opacity:.55;cursor:not-allowed;' : ''}" ${oos ? 'disabled' : ''} onclick="window.CATPOP.send()">Send to Conversation</button>
+            </div>
           </div>
         </div>
       </div>`;
