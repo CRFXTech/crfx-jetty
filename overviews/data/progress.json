@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 14:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 15:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-01 14:52 HKT｜Live <b>v-251</b>（本輪新 deploy：v-248 Ticket 包 1 Service Logs 讀路／v-249 Ticket 包 3 未關聯工單接線／v-250 Ticket 包 2 Service Logs 頁本體／v-251 包 3 Blocker 修包）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2027-01-01 15:52 HKT｜Live <b>v-252</b>（本輪新 deploy：v-252 仲裁第 1 步止血包，run 53106912397 success、branch pr-feat-arbitration-s1 tip 5a12afb）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -38,7 +38,7 @@
    "items": "2 項：#76／#77",
    "pillCls": "part",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（Automation 頁出「No agent online」設定卡）｜功能半：片一 Pass（可判面）、真發送面 Not run<br>支撐格 #240 Rules engine 行開關第二輪 Retest Pass 全格 25/25（QA-D-20270101-21，前線 Verified）<br>片一已判：包 5 片一（v-220）Pass（可判面）；真發送面仍 Not run、等 conduct 窗；包本體未完成"
+   "noteHtml": "樣半：片一 Pass（Automation 頁出「No agent online」設定卡）｜功能半：片一 Pass（可判面）、真發送面 Not run<br>支撐格 #240 Rules engine 行開關第二輪 Retest Pass 全格 25/25（QA-D-20270101-21，前線 Verified）<br>片一已判：包 5 片一（v-220）Pass（可判面）；真發送面仍 Not run、等 conduct 窗；包本體未完成<br>仲裁第 1 步（出聲租約＋決策帳）已落地 v-252、QA-D-20270101-30 Pass；SML 已拍板開旗，開旗執行等 SML 今晚 Notebook 用 finance@crufex.com 登入先㩒得（旗而家仍 OFF、未掂任何設定）"
   },
   {
    "name": "包 6 — 結果",
@@ -242,7 +242,9 @@
    "barLabel": "[Blocker] 等 SML",
    "barCls": "red",
    "rows": [
-    "仲裁頁未拍 — 對位已完成（28 格、三步合共 ≈107 粒 timebox）：照三步行（第 1 步做完先開旗）＋優先序收口＋改營業時間後追擊重算修法二揀一，等 SML 拍；旗未開企呢格（圖待補：正本 ARBITRATION-ALIGNMENT.md）",
+    "開旗等 SML 今晚登入 — SML 已拍板開旗（automation_v0_enabled ON、主 ws 行先），但開關要 Platform Admin session：等 SML 今晚返到喺 Samsung Notebook 用 finance@crufex.com 登入 Console，團隊即刻㩒開旗＋讀回＋真流程驗證；20:00 提醒已 set；旗而家仍 OFF、冇掂任何設定（圖待補：browser 任務停喺登入頁、冇登入帳戶在場）",
+    "仲裁數值未拍定版 — 出聲租約 120 秒／冷卻 300 秒／一輪 = 一句入站訊息，QA-D-20270101-30 照名判「照呢套未拍預設行得通」、唔當定版，等 SML 拍先算定版（圖待補：判錄喺 QA 線）",
+    "Payment／eShop／Catalog 等決定泊至今晚 — SML 話今晚返到一併處理（連開旗登入），團隊已備一頁紙逐格拍（圖待補：一頁紙喺 Product 總部）",
     "乙組未起 4 頁排優先 — #232 Service Logs（已由 Ticket 包 1／2 落地，待總部對位）／#233 Deals／#234 Sales Pipeline／#235 Case Studies：Case Studies 要 SML 一句定義先起得（圖待補：估算正本 scope-groupb-pages/SCOPE-ESTIMATE.md）",
     "Payment／eShop／Catalog 未裁 — Payment 四格、eShop 定位、Catalog 正本企邊、兩者共唔共用一套商品底，等 SML 裁（owner：SML 裁決）",
     "Catalog 訂單轉介告示未裁 — 改指去 Contact 360 定收起，等 SML 一句（owner：SML 裁決）",
@@ -268,13 +270,15 @@
     "Bootstrap（v-214）／#73（v-215）— QA-D-20270101-01 已派、判錄未返（owner：QA）",
     "外部閘 — Login-as Leg D 等連線 API 實物；Meta case 30106467712370246 維持 Open、冇新回覆（owner：公司 Channel 連線）",
     "#193 send-block 深半 — 目標 tenant 從未綁 WABA、冇 fixture 存在，唔喺團隊手（owner：QA／外部）",
-    "Customers 片二未排期 — 等 Q1／Q4 裁決（詳情去向＋跨面讀正本）（owner：Product）"
+    "Customers 片二未排期 — 等 Q1／Q4 裁決（詳情去向＋跨面讀正本）（owner：Product）",
+    "Ticket 包 3 套件形失守入冊待 QA 總部 — PMO 14:52 追 QA 總部即日補 LessonLearn（真枱 GSI key 唔收 None／sparse 嗰科）或指明現行 LL 覆蓋，狀態 Pending ACK（owner：QA 總部）"
    ]
   },
   {
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
+    "開旗後驗證待命 — 開旗令已派、寫路已核實（PUT /automation/engine/flag、寫後自動讀回＋audit log），等 SML 今晚登入後即行真鏈驗證＋第一個鐘睇雙發／誤擋（圖待補：等登入）",
     "QA-D-10 片二四包判緊 — Usage／Broadcast／KB／Contacts 片二逐包判緊（圖待補：判錄未返）",
     "Workflows 片五判緊 — v-238 Rules／Hours／Log 三 tab，QA-D-20270101-16 已派（圖待補：判錄未返）",
     "Internal Communications 對位中 — BA 對位表已交、海獺師傅 thread 100 已開，等 SML layout 到手再對位開包（圖待補：layout 未到）",
@@ -287,6 +291,9 @@
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "仲裁第 1 步 Pass — v-252、QA-D-20270101-30：套件 56/56＋Executor 片一回歸 35/35 重跑 Pass；跨演員雙向擋成立、租約過期自動放行、決策帳三欄真寫入、旗 OFF 零行為改變（圖待補：判錄喺 QA 線）",
+    "SML 拍板開旗 — 「而家開旗，Workflow 正式行」（Product 總部 15:32 派開旗令）；開旗執行因要 SML 本人 admin 登入，泊至今晚佢返到做（見 Blocker 等 SML）（圖待補：開旗未執行）",
+    "Ticket 堆二全數收尾 — 7 格全數有裁示、冇欠：轉手／升級兩格照海獺師傅講法（原跟進人唯讀＋轉手預設靜音，SML 15:47 拍）＋等候警告（客人最後一句起計、過設定時間出警告）＋紀錄編號（CASE-日期-編號形、全站一致，SML 15:50 go ahead），BA 已入正本（圖待補：正本 ba-desk/ticket-service-log-requirement-study-20270101.md）",
     "Executor 片四 Pass — v-247、QA-D-20270101-25：片四套件 40/40＋Gallery 37 真執行 smoke（completed 15／waiting 17／blocked 5 全屬設計閘）＋全回歸綠；Executor 四片全判完（圖待補：判錄喺 QA 線）",
     "Ticket 包 3 Retest Pass — v-251、QA-D-20270101-29：QA-D-27 Fail（真開單 500）修包後全套 Pass、真開 CASE-20270101-4B61BF、篩選恰好篩走 2 行、fix 套件 24/24＋改名回歸 16/16，前線判可 close case 待總部核准（圖：~/workspace/qa-cdp-158/g251-detail.png）",
     "Ticket 包 2 Pass — v-250、QA-D-20270101-28：Service Logs 頁 KPI 對真值（Sessions 2／Idle Auto-Close 1／平均 FRT 出「—」冇假數）、Status 出後端原值（圖：~/workspace/qa-cdp-158/g250-servicelogs.png）",
@@ -329,7 +336,7 @@
   "<b>合計</b>",
   "6 包：完成 2 包（包 1、包 4）／部分 4 包（包 2／3／5／6 — 片一已 Pass、包本體未判齊）",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
-  "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（Ticket／Workflow 新判語唔改 STAGE2 全範圍數）",
-  "同上輪（2027-01-01 13:52、v-247）對比：Live 升 v-251（v-248 至 v-251 四版）；Executor 片四 Pass（QA-D-25、四片全判完）；Ticket 包 1 Pass（QA-D-26）／包 2 Pass（QA-D-28）／包 3 Fail（QA-D-27）修包 v-251 後 Retest Pass（QA-D-29、待總部核准 close case）；Ticket 堆一全裁併入計劃（Promise Guard 補裁改做 Follow-up Task）；仲裁對位完成等 SML 拍；Internal Communications 新需求入冊對位中；片二四包 QA-D-10＋Workflows 片五 QA-D-16 判錄仍未返；#13 Coexistence 冇新回覆；包完成數不變（完成 2／部分 4）"
+  "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（Ticket／Workflow／仲裁新判語唔改 STAGE2 全範圍數）",
+  "同上輪（2027-01-01 14:52、v-251）對比：Live 升 v-252（仲裁第 1 步止血包）；仲裁第 1 步 QA-D-20270101-30 Pass（56/56＋35/35）；SML 拍板開旗、開旗執行等 SML 今晚 Notebook 登入（旗仍 OFF）；Ticket 堆二 7 格全裁收尾入正本；片二四包 QA-D-10＋Workflows 片五 QA-D-16 判錄仍未返；#13 Coexistence 冇新回覆；包完成數不變（完成 2／部分 4）"
  ]
 }
