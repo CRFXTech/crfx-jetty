@@ -401,7 +401,29 @@
                 <button class="btn btn-primary btn-sm" onclick="window.CRFX.toast('Impersonation audit entry logged (demo)')">Simulate Login as Owner</button>
               </div>` : ''}
 
-            ${['teams','notifications','profile','developer','widgets','export','files'].includes(tab) ? `
+            ${tab === 'profile' ? `
+              <div class="page-head"><div><p class="page-kicker">PROFILE</p><h1 class="page-title">My Profile</h1></div></div>
+              <div class="card"><div class="form-grid-2">
+                <div class="field"><label>Display Name</label><input value="Samuel Lai" /></div>
+                <div class="field"><label>Email</label><input value="samuel.lai@crufex.com" /></div>
+                <div class="field"><label>Role</label><input value="Owner" disabled /></div>
+                <div class="field"><label>Timezone</label><input value="Asia/Hong_Kong (UTC+8)" /></div>
+              </div></div>
+              <div class="card">
+                <div class="card-head"><strong>Language</strong>${stLbl('live')}</div>
+                <p class="sec" style="font-size:12px;margin:0 0 10px;">Display Language controls the Console interface language for your own account. Customer-facing text — message templates and auto-replies — is managed separately and is not affected by this setting.</p>
+                <div class="form-grid-2">
+                  <div class="field"><label>Display Language</label>
+                    <select onchange="window.CRFX.setUiLang(this.value)">
+                      <option value="en" ${C.state.settings.uiLang !== 'zh' ? 'selected' : ''}>English</option>
+                      <option value="zh" ${C.state.settings.uiLang === 'zh' ? 'selected' : ''}>繁體中文 (Traditional Chinese)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="muted" style="font-size:11.5px;margin-top:8px;">Applies immediately. Cases / Tickets and Service Logs already follow this setting; other areas are being connected page by page. Workspace admins can set a default language for new members under Organization Settings.</div>
+              </div>` : ''}
+
+            ${['teams','notifications','developer','widgets','export','files'].includes(tab) ? `
               <div class="page-head"><div><p class="page-kicker">SETTINGS</p><h1 class="page-title">${esc(menu.find(x => x[0] === tab)?.[1] || tab)}</h1></div></div>
               <div class="card"><div class="muted" style="font-size:12.5px;">This settings area is listed in the function registry. Open the registry for implementation status details.</div></div>` : ''}
           </div>

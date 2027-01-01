@@ -450,7 +450,10 @@
 
     // Settings
     settings: {
-      tab: 'org' // org | billing | users | roles | teams | notifications | profile | developer | webhooks | integrations | widgets | export | files | security | admin
+      tab: 'org', // org | billing | users | roles | teams | notifications | profile | developer | webhooks | integrations | widgets | export | files | security | admin
+      uiLang: (() => {
+        try { return localStorage.getItem('crfx.uiLang') === 'zh' ? 'zh' : 'en'; } catch (_) { return 'en'; }
+      })() // personal display language: 'en' | 'zh'
     },
 
     // Other tabs
@@ -734,6 +737,12 @@
     const fn = screens[state.page] || screens.dashboard;
     if (typeof fn === 'function') fn(root);
     else root.innerHTML = `<div class="page-scroll"><div class="card">Screen "${escapeHtml(state.page)}" not loaded.</div></div>`;
+  }
+
+  function setUiLang(lang) {
+    state.settings.uiLang = lang === 'zh' ? 'zh' : 'en';
+    try { localStorage.setItem('crfx.uiLang', state.settings.uiLang); } catch (_) {}
+    renderScreen();
   }
 
   function toggleLeftRail() {
@@ -1185,6 +1194,7 @@
     navClick,
     go,
     renderScreen,
+    setUiLang,
     toggleLeftRail,
     renderFlowBar,
     jumpFlow,

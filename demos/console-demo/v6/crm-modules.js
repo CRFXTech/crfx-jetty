@@ -4708,6 +4708,341 @@ function cxRender() {
   }
   if (root) root.classList.toggle('crmx-flush', CRMXS.route === 'pipeline' || CRMXS.route === 'ticket-detail' || CRMXS.route === 'log-detail');
   viewEl.innerHTML = html;
+  cxLangSync();
+}
+
+// ---------- UI language (multi-language proof: Cases/Tickets + Service Logs) ----------
+// Dictionary pairs were extracted from the zh original (commit 78f8716) against
+// the English sweep (5204abb), aligned with the Haeta thread-102 short forms.
+// PHRASE entries replace as substrings inside a text node (long, distinctive
+// strings only); EXACT entries replace only when the whole trimmed text node
+// equals the key — so seed content (transcripts, ticket bodies, history prose)
+// that merely contains a word is never rewritten. Switching back to English
+// needs no reverse pass: the render itself is English, translation is a
+// post-render layer that only runs while uiLang === 'zh'.
+var CX_I18N_PHRASE = [
+  ['Post-sales and support ticket management (SLA / FRT / CSAT), tracked separately from Sales deals.', '售後與支援工單管理（SLA / FRT / CSAT），與 Sales 商機嚴格分表計數。'],
+  ['No matching contacts. Widen the Name / Phone / Email criteria, or create as unlinked.', '找不到相符聯絡人，可放寬 Name / Phone / Email 條件，或直接建立未關聯工單。'],
+  ['already has an open ticket. Open the existing ticket instead to avoid duplicate assignment and double SLA counting.', '已有進行中之工單。建議直接開啟現有工單合併跟進，避免重複派工及雙重計算 SLA。'],
+  ['No contact selected — use the button to search by Name / Phone / Email.', '尚未選擇聯絡人，請點擊右側按鈕搜尋 Name / Phone / Email。'],
+  ['This ticket is pausing promotional broadcasts for this contact. It lifts automatically once Resolved / Closed.', '此工單正在觸發聯絡人促銷廣播暫停護欄。結案（Resolved / Closed）後將自動解除。'],
+  ['When on, triggers the Open Complaint Pause guard and pauses promotional broadcasts.', '啟用後將觸發 Open Complaint Pause 護欄，暫停促銷廣播。'],
+  ['To reach out, use an approved WhatsApp Template message or email instead.', '如需主動聯絡客戶，請改用已審批 WhatsApp Template 訊息或電郵回覆。'],
+  ['No attachments yet — use the button above to upload images, PDF or log files.', '暫無附件，可點擊上方按鈕上傳圖片、PDF 或 Log 檔。'],
+  ['Timer running. Internal notes do not reset FRT/Idle.', '計時進行中，內部備註不會重置 FRT/Idle。'],
+  ['Timer paused (usually while awaiting customer reply).', '已暫停計時（通常因等待客戶回覆）。'],
+  ['New ticket — pending triage and further records.', '新建工單，待進一步排查與補充紀錄。'],
+  ['No matching contacts — created as unlinked', '找不到相符聯絡人，已建立未關聯工單'],
+  ['This ticket has a Complaint Flag. Promotional broadcasts to', '此工單設有 Complaint Flag，系統已暫停向'],
+  ['are paused until the ticket is Resolved / Closed.', '發送促銷廣播，直至工單標記 Resolved / Closed。'],
+  ['No Service Logs match — try widening the filters.', '找不到符合條件的 Service Logs，請放寬篩選條件。'],
+  ['No records match the current filters or keyword.', '找不到符合目前篩選或關鍵字的紀錄。'],
+  ['No linked Service Logs for this ticket yet.', '此工單暫未關聯 Service Log 對話紀錄。'],
+  ['FOLLOW_UP_PROMISE selected but no open Task — closing blocked.', '選用 FOLLOW_UP_PROMISE 但無未完成 Task，已阻擋結案。'],
+  ['PROMISE_GUARD_TASK_REQUIRED (422) — Create a Follow-up Task first', 'PROMISE_GUARD_TASK_REQUIRED (422) — 請先建立 Follow-up Task'],
+  ['AI category corrected and marked HUMAN_VERIFIED', 'AI 分類已修正並標記為 HUMAN_VERIFIED'],
+  ['Follow-up Task created — Promise Guard unblocked', '已建立 Follow-up Task — Promise Guard 阻擋已解除！'],
+  ['Core & Custom Fields saved and logged to History', '已儲存 Core & Custom Fields 並寫入 History'],
+  ['Internal Note posted — idle timer unchanged', '已寫入 Internal Note — Idle 計時器維持不變'],
+  ['No tickets match the current filters.', '目前篩選條件下沒有符合的工單。'],
+  ['No messages match this keyword.', '找不到包含此關鍵字的對話訊息。'],
+  ['No linked Sales deal (Support counted separately)', '無關聯 Sales 商機（Support 獨立計數）'],
+  ['Description saved and logged to History', '已儲存 Description 並寫入 History'],
+  ['Updated ticket Description (Rich Editor)', '更新工單描述 Description（Rich Editor）'],
+  ['Comment sent and logged to History', '已發送 Comment 並寫入 History'],
+  ['No linked ticket (simple inquiry)', '無關聯工單（簡單查詢免開票）'],
+  ['Open tickets linked to this conversation:', '偵測到此對話連住未結案工單：'],
+  ['Anti-confusion note: auto-filled {{open_ticket_ids}}', '防誤導提示：自動帶入 {{open_ticket_ids}}'],
+  ['Follow-up Task created (Open Tasks:', '已建立 Follow-up Task（Open Tasks:'],
+  ['closing message sent; marked CLOSED_MANUAL', '已發送結案訊息並標記 CLOSED_MANUAL'],
+  ['] Closing message sent; session ended.', '] 已發送結案訊息並結束本次 Session。'],
+  ['attachment(s) uploaded and logged to History', '個附件並寫入 History'],
+  ['Inline Edit: fields updated (Order:', 'Inline Edit 更新欄位（Order:'],
+  ['Internal Note added (team only)', '已新增 Internal Remark（僅團隊可見）'],
+  ['Enter a comment or internal note first', '請先輸入留言或內部備註內容'],
+  ['open follow-up Task(s) linked — safe to close.', '個未完成 Task，可安全發送結案。'],
+  ['Add Internal Note (does not reset the Service Log idle timer)...', '新增 Internal Note（內部備註不會重置 Service Log Idle 計時）...'],
+  ['Describe the issue, repro steps, affected orders and first assessment...', '描述客戶問題、重現步驟、受影響訂單與初步判斷...'],
+  ['Search messages, call summaries or attachments...', '搜尋對話、通話摘要或附件...'],
+  ['Enter ticket details, repro steps or screenshot notes...', '輸入工單詳細描述、重現步驟或截圖說明...'],
+  ['Add an internal note (no idle reset, @ to mention)...', '輸入內部備註（不重置 Idle 計時，輸入 @ 可 mention 隊友）...'],
+  ['Add a follow-up comment (@ to mention)...', '輸入 Follow-up Comment（輸入 @ 可 mention 隊友）...'],
+  ['Write an internal note (@ to mention a teammate)...', '輸入內部排查備註（輸入 @ 可 mention 隊友）...'],
+  ['Write a customer-visible comment (@ to mention a teammate)...', '輸入對外回覆紀錄 Comment（輸入 @ 可 mention 隊友）...'],
+  ['Add an internal note (no idle reset)...', '輸入內部備註（驗證不重置 Idle 計時）...'],
+  ['Call summary (goes into the Service Record)...', '通話摘要（將寫入 Service Record）...'],
+  ['in progress. This message will not close them.]', '正在跟進中，此訊息不會關閉上述工單。]'],
+  ['[Note: You still have active ticket(s)', '[注意：您仍有進行中工單'],
+  ['Added customer-visible comment', '新增對外回覆 Comment'],
+  ['AI suggestion marked verified', 'AI 建議已標記 HUMAN_VERIFIED'],
+  ['Unlinked tickets require a reason', '未關聯工單必須填寫原因'],
+  ['Source channel and reason are required.', '必須填寫來源渠道及原因。'],
+  ['No matching contacts', '找不到相符聯絡人'],
+  ['AI category corrected to', 'AI 分類修正為'],
+  ['Follow-up Comment added', '已新增 Follow-up Comment'],
+  ['Internal Note added (no idle reset)', '已新增 Internal Note（不重置 Idle 計時）'],
+  ['Comments (', 'Comments 對外回覆 ('],
+  ['Internal Notes (', 'Internal Notes 內部備註 ('],
+  ['Linked conversation preview (', '關聯對話預覽 ('],
+  ['Conversation & calls preview (', '對話與通話預覽 ('],
+  ['Unlinked contact ·', 'Unlinked 未綁定聯絡人 ·'],
+  ['· 🔒 No idle reset', '· 🔒 不重置 Idle 計時'],
+  ['🔒 No idle reset ·', '🔒 不重置 Idle 計時 ·'],
+  ['(internal reassign, No idle reset)', '（內部轉派不重置 Idle 計時）'],
+  ['(No idle reset)', '（不重置 Idle 計時）'],
+  ['(idle timer unchanged)', '（Idle 計時不變）'],
+  ['Status updated:', '更新 Status:'],
+  ['Sub-status updated:', '更新 Sub-status:'],
+  ['status updated to', '狀態已更新為'],
+  ['Watcher added:', '加入 Watcher:'],
+  ['Removed watcher:', '移除 Watcher:'],
+  ['Attachment added:', '新增附件'],
+  ['SLA timer →', 'SLA 計時狀態 →'],
+  ['Downloaded call recording', '已下載通話錄音'],
+  ['Downloaded file', '已下載檔案'],
+  ['Removed attachment', '已移除附件'],
+  ['Created ticket ', '建立工單 '],
+  ['incl. recordings & summaries', '含通話錄音與摘要'],
+  ['· Last interaction', '· 最近互動'],
+  ['24h Messaging Window closed', '24h Messaging Window 已關閉'],
+  ['When expanded: paged by', '展開後支援按'],
+  ['keyword search, and', '分頁、關鍵字搜尋及檢視'],
+  ['Latest:', '最新訊息：'],
+  [' · Session', ' · 工作階段'],
+  ['Outbound Call · Callback', 'Outbound Call · 約定回電'],
+  [' attachments · ', ' 附件 · '],
+  [' comments', ' 留言'],
+  [' calls · ', ' 通話 · '],
+  [' events', ' 事件'],
+  ['(demo)', '（示範）']
+];
+var CX_I18N_REGEX = [
+  [/^Showing (\d+) \/ (\d+) contacts$/, '顯示 $1 / $2 位聯絡人'],
+  [/^Showing (\d+) \/ (\d+)$/, '顯示 $1 / $2 宗'],
+  [/^(\d+) messages$/, '$1 則訊息']
+];
+var CX_I18N_EXACT = {
+  'Hide unlinked': '隱藏未關聯工單',
+  'Create as unlinked': '建立未關聯工單',
+  'Simulate 409 Conflict': '模擬 409 Conflict 防重複',
+  'Test 409 Conflict': '測試 409 Conflict',
+  'New, awaiting triage': '新開立待處理工單',
+  'In progress internally': '內部跟進處理中',
+  'Awaiting customer info': '等待客戶補充資料',
+  'Overdue — escalate now': '已超時需即時升級處理',
+  'Expand': '展開',
+  'Full screen': '全螢幕展開',
+  'Send & Close': '發送 Closing Msg 並結案',
+  '+ Add Task to Unlock': '+ 建立跟進 Task 解鎖',
+  'Mark Verified': '標記 HUMAN_VERIFIED',
+  'Confirm HUMAN_VERIFIED': '確認 HUMAN_VERIFIED',
+  'Unlinked': 'Unlinked 未關聯工單',
+  'Unlinked (no linked contact)': 'Unlinked 未關聯工單（未綁定聯絡人）',
+  'Unlinked Reason': '未關聯原因',
+  'Reason:': '原因：',
+  'Answered': '已接通',
+  'Missed': '未接',
+  'Callback': '約定回電',
+  'Callback Scheduled': '約定回電',
+  'Total Sessions': '總接觸數 (Sessions)',
+  'Across WA / IG / FB / Web / Email': '跨 WA / IG / FB / Web / Email',
+  'Avg FRT (First Response)': '平均 FRT（首次回應）',
+  '10m under SLA target': '低於目標 SLA 10 分鐘',
+  'Voice Calls': 'Voice Calls 通話數',
+  'AI Sentiment Alerts': 'AI Sentiment 情緒預警',
+  'AI-classified, no ticket': '未開票已 AI 分類',
+  'cases': '宗',
+  'Channel:': '渠道:',
+  'Status:': '狀態:',
+  'Linked Ticket:': '關聯 Ticket:',
+  'AI Confidence:': 'AI 信心:',
+  'Detail filter:': '明細篩選:',
+  'Channel: All': '渠道: All',
+  'Status: All': '狀態: All',
+  'Linked Ticket: All': '關聯 Ticket: All',
+  'AI Confidence: All': 'AI 信心: All',
+  'Detail filter: All': '明細篩選: All',
+  'Session start': 'Session 開始',
+  'With linked Ticket': '有關聯 Ticket',
+  'No linked Ticket': '無關聯 Ticket',
+  'Showing': '顯示',
+  'contacts': '位聯絡人',
+  'comments': '留言',
+  'attachments ·': '附件 ·',
+  'calls ·': '通話 ·',
+  'events': '事件',
+  '⤢ Open Full-Screen Workbench': '⤢ 開啟 Full-Screen 工作台',
+  '⤢ Full-Screen Workbench': '⤢ Full-Screen 工作台',
+  'Status flow (Open → In Progress → Resolved → Closed)': '狀態流轉 (Open → In Progress → Resolved → Closed)',
+  'Sub-status': 'Sub-status 細項狀態',
+  'Ticket summary & people': '工單摘要與人員',
+  'Expand full Transcript →': '展開完整 Transcript →',
+  'Expand Full-Screen Workbench →': '展開完整工作台 →',
+  'Open Full-Screen comments / edit fields': '開啟 Full-Screen 留言／編輯欄位',
+  'No linked logs': '暫無關聯 Service Log',
+  'Internal actions (Internal Note / reassign)': '內部動作（Internal Note / 轉派負責人）',
+  'do not reset the idle timer': '不會重置 Idle 計時器',
+  'Quick-fix AI Category': 'AI Category 一鍵修正',
+  'Closing message template': '選擇結案訊息模板',
+  'Closing template': '結案模板',
+  'Promise Guard passed': 'Promise Guard 已通過',
+  'No follow-up Task yet.': '尚未建立跟進 Task。',
+  'No internal notes yet.': '尚未有內部備註。',
+  'No customer replies yet.': '尚未有對外回覆紀錄。',
+  'No follow-up comments yet.': '尚未有 Follow-up Comment。',
+  'No assignment history yet.': '暫無指派紀錄。',
+  'No activity yet.': '暫無操作紀錄。',
+  'No description yet': '暫無描述',
+  '(Nothing entered yet)': '（尚未輸入內容）',
+  'Anti-confusion note': '防誤導提示',
+  'Idle / Closed:': 'Idle / 結案:',
+  'Note:': '提醒:',
+  '🔒 No idle reset': '🔒 不重置 Idle 計時',
+  'Current Assignee': 'Current Assignee 負責人',
+  'Reassigning does not reset the idle timer.': '轉派負責人不會重置 Idle 計時器。',
+  'Reassigned:': '轉派負責人：',
+  'Timer running': '計時進行中',
+  'SLA timer paused': 'SLA 已暫停計時',
+  'SLA timer resumed': 'SLA 已恢復計時',
+  'Enter a link URL': '請輸入連結網址',
+  'Link inserted': '已插入超連結',
+  'Enter something first': '請先輸入內容',
+  'Ticket link copied': '已複製工單連結',
+  'Search contacts': '搜尋聯絡人',
+  'Search Contact': '搜尋聯絡人（Search Contact）',
+  'Search / select Contact': '搜尋聯絡人 / 選擇 Contact',
+  'Search messages...': '搜尋對話關鍵字...',
+  'Change': '更換',
+  'Cancel': '取消',
+  'Clear': '清除條件',
+  'Clear / Reset': '清除／重設',
+  'Selected contact:': '已選擇聯絡人：',
+  '✓ Selected': '✓ 目前已選',
+  'Click to select': '點擊選定',
+  'Key point': '重點',
+  'Last activity': '最近互動',
+  'Last interaction': '最近互動',
+  'Last interaction:': '最近互動：',
+  'Name / Company': 'Name 姓名 / 公司',
+  'Mobile / Phone': 'Mobile / Phone 電話',
+  'Attachments (drag & drop or pick files · images / PDF / Log)': 'Attachments 附件（拖拉或揀檔 · 支援圖片 / PDF / Log）',
+  'Drop files here or': '拖放檔案至此或',
+  'click to choose': '點擊選擇檔案',
+  'Custom Fields (tenant fields)': 'Custom Fields（Tenant 擴充欄位）',
+  'Creator / Reporter (defaults to you)': 'Creator / Reporter（預設當前用戶）',
+  'Assignee (searchable)': 'Assignee 負責人（可搜尋）',
+  'Followers / Watchers (multi-select)': 'Followers / Watchers（可多選）',
+  'Complaint Flag': 'Complaint Flag（投訴標記）',
+  'Unlinked mode (no Contact bound)': '未關聯工單模式（未綁定 Contact）',
+  '+ Insert triage template': '+ 插入排查模板',
+  'Enter a ticket Subject': '請填寫工單主題 Subject',
+  'Duplicate-ticket guard triggered': '防重複開票護欄觸發',
+  'Open existing ticket': '開啟現有工單',
+  'Force new ticket': '強制開新議題',
+  'SLA status': 'SLA 狀態',
+  'Expand Transcript ▾': '展開 Transcript ▾',
+  'Collapse Transcript ▴': '收起 Transcript ▴',
+  'Add Internal Note': '新增 Internal Note',
+  'Add Comment': '新增 Comment',
+  'Send Comment': '發送 Comment',
+  'Conversation, calls & events transcript': '連串對話、通話與事件 Transcript',
+  'Hide system auto-records': '隱藏系統自動紀錄',
+  'Download': '下載',
+  'Save draft': '儲存草稿',
+  'Draft saved locally': '草稿已暫存於本地狀態',
+  'Insert canned reply': '插入罐頭回覆',
+  'Insert link': '插入連結',
+  'Preview mode': '預覽模式',
+  'Preview': '預覽',
+  'Remove': '移除',
+  'STANDARD_RESOLVED (Resolved)': 'STANDARD_RESOLVED（標準已解決結案）',
+  'FOLLOW_UP_PROMISE (Follow-up + Task)': 'FOLLOW_UP_PROMISE（承諾跟進 — 需綁定 Task）',
+  'CALLBACK_SCHEDULED (Callback)': 'CALLBACK_SCHEDULED（預約回電）',
+  'QUICK_THANKS (Quick Thanks)': 'QUICK_THANKS（簡單查詢致謝）',
+  'Escalated to Finance': '已升級財務核對',
+  'Submitted to Meta': '已提交 Meta 跟進',
+  'Request Verification': '索取身份驗證資料',
+  'Confirm Resolution': '確認問題已解決',
+  '‹ Prev': '‹ 上一筆',
+  'Next ›': '下一筆 ›',
+  'Full-screen ticket workspace': '全螢幕展開 Jira 工單工作台',
+  'Full-screen workspace': '全螢幕 Jira 工作台',
+  'Open full-screen ticket workspace': '開啟全螢幕工單工作台',
+  'Open full-screen session workspace': '開啟全螢幕 Session 工作台',
+  'Filter teammates...': '篩選隊友...',
+  'Display text (optional)': '顯示文字（選填）',
+  'https://example.com or mailto:...': 'https://example.com 或 mailto:...',
+  'e.g. SML-MUI / Samuel': '例如：SML-MUI / Samuel',
+  'e.g. +852 9531': '例如：+852 9531',
+  'e.g. @crufex.com': '例如：@crufex.com',
+  'e.g. vip / 612259810': '例如：vip / 612259810',
+  'e.g. Stripe refund receipt mismatch': '例如：Stripe refund receipt mismatch',
+  'e.g. anonymous visitor, identity not verified': '例如：匿名訪客未驗證身份'
+};
+CX_I18N_PHRASE.sort(function (a, b) { return b[0].length - a[0].length; });
+
+function cxUiLang() {
+  try { return (window.CRFX && window.CRFX.state && window.CRFX.state.settings && window.CRFX.state.settings.uiLang) || 'en'; }
+  catch (_) { return 'en'; }
+}
+function cxTrPhraseStr(s) {
+  var out = s;
+  for (var i = 0; i < CX_I18N_PHRASE.length; i++) {
+    if (out.indexOf(CX_I18N_PHRASE[i][0]) >= 0) out = out.split(CX_I18N_PHRASE[i][0]).join(CX_I18N_PHRASE[i][1]);
+  }
+  return out;
+}
+function cxTrAttrStr(val) {
+  var t = val.trim();
+  if (Object.prototype.hasOwnProperty.call(CX_I18N_EXACT, t)) return val.replace(t, CX_I18N_EXACT[t]);
+  return cxTrPhraseStr(val);
+}
+function cxTranslateTree(rootEl) {
+  if (!rootEl) return;
+  var walker = document.createTreeWalker(rootEl, 4 /* NodeFilter.SHOW_TEXT */, {
+    acceptNode: function (node) {
+      var p = node.parentElement;
+      if (p && p.closest && p.closest('[contenteditable="true"]')) return 2 /* NodeFilter.FILTER_REJECT */;
+      return 1 /* NodeFilter.FILTER_ACCEPT */;
+    }
+  });
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function (n) {
+    var v = n.nodeValue, trimmed = v.trim();
+    if (!trimmed) return;
+    var nv = null;
+    for (var i = 0; i < CX_I18N_REGEX.length; i++) {
+      if (CX_I18N_REGEX[i][0].test(trimmed)) { nv = v.replace(trimmed, trimmed.replace(CX_I18N_REGEX[i][0], CX_I18N_REGEX[i][1])); break; }
+    }
+    if (nv === null) {
+      if (Object.prototype.hasOwnProperty.call(CX_I18N_EXACT, trimmed)) nv = v.replace(trimmed, CX_I18N_EXACT[trimmed]);
+      else nv = cxTrPhraseStr(v);
+    }
+    if (nv !== v) n.nodeValue = nv;
+  });
+  rootEl.querySelectorAll('[placeholder], [title]').forEach(function (el) {
+    ['placeholder', 'title'].forEach(function (attr) {
+      var val = el.getAttribute(attr);
+      if (!val) return;
+      var nv = cxTrAttrStr(val);
+      if (nv !== val) el.setAttribute(attr, nv);
+    });
+  });
+}
+var cxLangObserver = null;
+function cxLangSync() {
+  if (cxLangObserver) { cxLangObserver.disconnect(); cxLangObserver = null; }
+  var root = document.querySelector('.crmx-root');
+  var inScope = ['cases', 'logs', 'ticket-detail', 'log-detail'].indexOf(CRMXS.route) >= 0;
+  if (!root || !inScope || cxUiLang() !== 'zh') return;
+  cxTranslateTree(root);
+  cxLangObserver = new MutationObserver(function () {
+    if (cxLangObserver) cxLangObserver.disconnect();
+    cxTranslateTree(root);
+    if (cxLangObserver) cxLangObserver.observe(root, { childList: true, subtree: true, characterData: true });
+  });
+  cxLangObserver.observe(root, { childList: true, subtree: true, characterData: true });
 }
 
 // ---------- CRMX public mount API ----------
