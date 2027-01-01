@@ -101,28 +101,36 @@
   window.TPLPOP = {
     s: null,
     TPLS: [
-      { id: 'tp1', name: 'out_of_hours_reply', lang: 'zh_HK', cat: 'Utility', cost: 'HK$0.04',
+      { id: 'tp1', name: 'out_of_hours_reply', lang: 'zh_HK', cat: 'Utility', sub: '', cost: '~HK$0.04',
+        pv: '你好 {{1}}，多謝你聯絡 {{2}}。我地而家休息緊...',
         body: '你好 {{1}}，多謝你聯絡 {{2}}。我地而家休息緊，團隊會響 {{3}} 重新營業後同覆你。如有急事，請致電 {{4}}。',
         vars: [ { n: 'Recipient Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' }, { n: 'Reopening Time', ex: '上午 9:00' }, { n: 'Contact Phone', auto: 'companyPhone' } ] },
-      { id: 'tp2', name: 'out_of_hours_reply', lang: 'en_US', cat: 'Utility', cost: 'HK$0.04',
+      { id: 'tp2', name: 'out_of_hours_reply', lang: 'en_US', cat: 'Utility', sub: '', cost: '~HK$0.04',
+        pv: 'Hi {{1}}, thanks for your message to {{2}}. We are closed right now...',
         body: 'Hi {{1}}, thanks for your message to {{2}}. We are closed right now — our team will reply when we reopen at {{3}}. If it is urgent, please call us on {{4}} anytime.',
         vars: [ { n: 'Recipient Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' }, { n: 'Reopening Time', ex: '9:00 AM' }, { n: 'Contact Phone', auto: 'companyPhone' } ] },
-      { id: 'tp3', name: 'appointment_confirmation', lang: 'zh_HK', cat: 'Utility', cost: 'HK$0.04',
+      { id: 'tp3', name: 'appointment_confirmation', lang: 'zh_HK', cat: 'Utility', sub: 'Contact', cost: '~HK$0.04',
+        pv: '你好 {{1}}，你響 {{2}} 既預約已確認：{{3}} {{4}}。請提早 10 分鐘到達...',
         body: '你好 {{1}}，你響 {{2}} 既預約已確認：{{3}} {{4}}。請提早 10 分鐘到達。如需改期，直接回覆呢個訊息就得。',
         vars: [ { n: 'Customer Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' }, { n: 'Date', ex: 'e.g. 1月5日（星期一）' }, { n: 'Time', ex: 'e.g. 下午 3:00' } ] },
-      { id: 'tp4', name: 'appointment_confirmation', lang: 'en_US', cat: 'Utility', cost: 'HK$0.04',
+      { id: 'tp4', name: 'appointment_confirmation', lang: 'en_US', cat: 'Utility', sub: 'Contact', cost: '~HK$0.04',
+        pv: 'Hi {{1}}, your appointment at {{2}} is confirmed for {{3}} {{4}}. Please arrive 10 minutes early...',
         body: 'Hi {{1}}, your appointment at {{2}} is confirmed for {{3}} at {{4}}. Please arrive 10 minutes early. Reply here if you need to reschedule.',
         vars: [ { n: 'Customer Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' }, { n: 'Date', ex: 'e.g. Mon 5 Jan' }, { n: 'Time', ex: 'e.g. 3:00 PM' } ] },
-      { id: 'tp5', name: 'welcome_greeting', lang: 'zh_HK', cat: 'Marketing', cost: 'HK$0.06',
+      { id: 'tp5', name: 'welcome_greeting', lang: 'zh_HK', cat: 'Marketing', sub: 'Marketing', cost: '~HK$0.08',
+        pv: '你好 {{1}}，歡迎你！✨ 多謝你聯絡我哋，我哋嘅團隊會盡快回覆。如需取消請回覆 STOP 取消訂閱。',
         body: '你好 {{1}}，歡迎嚟到 {{2}}！👋 我地會喺度幫你跟進查詢、預約同訂單更新。你隨時回覆就可以搵到我地既團隊。',
         vars: [ { n: 'Recipient Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' } ] },
-      { id: 'tp6', name: 'welcome_greeting', lang: 'en_US', cat: 'Marketing', cost: 'HK$0.06',
+      { id: 'tp6', name: 'welcome_greeting', lang: 'en_US', cat: 'Marketing', sub: 'Contact', cost: '~HK$0.08',
+        pv: 'Hi {{1}}, welcome to you! ✨ Thanks for getting in touch. You reach our team here for enquiries. Reply anytime to us.',
         body: 'Hi {{1}}, welcome to {{2}}! 👋 Thanks for getting in touch. You can reach our team here for enquiries, bookings and order updates. Reply STOP anytime to opt out.',
         vars: [ { n: 'Recipient Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' } ] },
-      { id: 'tp7', name: 'delivery_update', lang: 'zh_HK', cat: 'Utility', cost: 'HK$0.04',
+      { id: 'tp7', name: 'delivery_update', lang: 'zh_HK', cat: 'Utility', sub: 'Delivery', cost: '~HK$0.04',
+        pv: '你好 {{1}}，多謝你聯絡 {{2}} 查詢，請稍後留意短訊通知...',
         body: '你好 {{1}}，你既訂單 {{2}} 既送貨狀態已更新：{{3}}。如有問題，直接回覆呢個訊息就得。',
         vars: [ { n: 'Recipient Name', auto: 'contact' }, { n: 'Order Number', ex: 'e.g. #2612' }, { n: 'Delivery Status', ex: 'e.g. 已出貨，預計明日送達' } ] },
-      { id: 'tp8', name: 'appointment_reminder', lang: 'en_US', cat: 'Utility', cost: 'HK$0.04',
+      { id: 'tp8', name: 'appointment_reminder', lang: 'en_US', cat: 'Utility', sub: 'Utility', cost: '~HK$0.04',
+        pv: 'Hi {{1}}, this is a reminder for your appointment at {{2}} on {{3}} at {{4}}...',
         body: 'Hi {{1}}, a friendly reminder of your appointment at {{2}} on {{3}} at {{4}}. Reply here if you need to reschedule.',
         vars: [ { n: 'Customer Name', auto: 'contact' }, { n: 'Business Name', auto: 'biz' }, { n: 'Date', ex: 'e.g. Mon 5 Jan' }, { n: 'Time', ex: 'e.g. 3:00 PM' } ] }
     ],
@@ -145,31 +153,43 @@
     setQ(v) { this.s.q = v; const el = document.getElementById('tplpop-list'); if (el) el.innerHTML = this.listHtml(); },
     setFilter(f) { this.s.filter = f; window.CRFX.renderScreen(); },
     select(id) { this.s.sel = id; window.CRFX.renderScreen(); },
-    setVar(i, v) {
-      const t = this.tpl(); this.s.values[t.id][i] = v;
-      const pv = document.getElementById('tplpop-preview'); if (pv) pv.textContent = this.previewText();
+    refresh() {
+      const t = this.tpl();
+      const pv = document.getElementById('tplpop-preview'); if (pv) pv.innerHTML = this.previewHtml();
       const ct = document.getElementById('tplpop-count'); if (ct) ct.innerHTML = this.countHtml();
-      const sb = document.getElementById('tplpop-send'); if (sb) { const ok = this.filled() === t.vars.length; sb.disabled = !ok; sb.style.opacity = ok ? '1' : '.55'; }
+      const sb = document.getElementById('tplpop-send'); if (sb) { const ok = this.filled() === t.vars.length; sb.disabled = !ok; sb.style.opacity = ok ? '1' : '.55'; sb.style.cursor = ok ? 'pointer' : 'not-allowed'; }
     },
+    setVar(i, v) { const t = this.tpl(); this.s.values[t.id][i] = v; const alt = document.getElementById('tplpop-alt-' + i); if (alt && alt.value !== v) alt.value = v; this.refresh(); },
+    setAlt(i, v) { const t = this.tpl(); this.s.values[t.id][i] = v; const main = document.getElementById('tplpop-var-' + i); if (main) main.value = v; this.refresh(); },
     previewText() {
       const t = this.tpl(); let out = t.body;
       t.vars.forEach((v, i) => { const val = (this.s.values[t.id][i] || '').trim(); out = out.split('{{' + (i + 1) + '}}').join(val || '{{' + (i + 1) + '}}'); });
       return out;
     },
+    previewHtml() {
+      const t = this.tpl(); let out = esc(t.body);
+      t.vars.forEach((v, i) => { const val = (this.s.values[t.id][i] || '').trim(); out = out.split('{{' + (i + 1) + '}}').join(val ? '<span style="font-weight:600;color:#0f172a;">' + esc(val) + '</span>' : '{{' + (i + 1) + '}}'); });
+      return out;
+    },
     countHtml() {
       const t = this.tpl(); const n = this.filled(), m = t.vars.length;
       return n === m
-        ? '<span style="color:var(--success-text,#15803d);font-weight:600;">✓ ' + n + '/' + m + ' variables configured</span> <span class="muted">(Matches Meta template definition)</span>'
-        : '<span style="color:var(--danger-text);font-weight:600;">⚠ ' + n + '/' + m + ' variables configured</span> <span class="muted">— Send is disabled until every variable is filled (an incomplete send is rejected by Meta, error 132000)</span>';
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>' + n + '/' + m + ' variables configured (Matches Meta template definition)</span>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span>' + n + '/' + m + ' variables configured — all variables are required to send (Meta error 132000)</span>';
     },
     listHtml() {
       const q = (this.s.q || '').toLowerCase(), f = this.s.filter;
       return this.TPLS.filter(t => (f === 'All' || t.lang === f || t.cat === f) && (!q || t.name.includes(q) || t.body.toLowerCase().includes(q))).map(t => `
-        <div onclick="window.TPLPOP.select('${t.id}')" style="border:1px solid ${t.id === this.s.sel ? 'var(--primary)' : 'var(--border)'};${t.id === this.s.sel ? 'box-shadow:0 0 0 2px rgba(47,114,246,.15);' : ''}border-radius:8px;padding:10px 12px;cursor:pointer;background:#fff;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="font-size:12.5px;">${t.name}</strong><span class="pill" style="font-size:10px;">${t.lang}</span></div>
-          <div class="muted" style="font-size:11px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.body}</div>
-          <div class="muted" style="font-size:10px;margin-top:4px;">${t.cat}</div>
-        </div>`).join('') || '<div class="muted" style="font-size:12px;padding:10px;">No templates match.</div>';
+        <div onclick="window.TPLPOP.select('${t.id}')" style="cursor:pointer;border-radius:8px;padding:12px;transition:all .12s;border:1px solid ${t.id === this.s.sel ? '#2f72f6' : '#e2e8f0'};background:${t.id === this.s.sel ? 'rgba(47,114,246,.05)' : '#fff'};${t.id === this.s.sel ? 'box-shadow:0 0 0 1px rgba(47,114,246,.35);' : ''}">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+            <div style="font-size:13px;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.name}</div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0;">
+              <span style="font-size:10.5px;font-weight:500;padding:2px 6px;border-radius:4px;background:#f1f5f9;color:#475569;">${t.lang}</span>
+              ${t.sub ? `<span style="font-size:10.5px;color:#94a3b8;">${t.sub}</span>` : ''}
+            </div>
+          </div>
+          <p style="font-size:11.5px;color:#64748b;margin:4px 0 0;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${t.pv || t.body}</p>
+        </div>`).join('') || '<div style="font-size:12.5px;color:#94a3b8;padding:10px;">No templates match.</div>';
     },
     send() {
       const t = this.tpl(); if (this.filled() !== t.vars.length) return;
@@ -181,43 +201,69 @@
     html() {
       if (!this.s) return '';
       const t = this.tpl(); const conv = this.conv(); const vals = this.s.values[t.id];
-      const chips = ['All', 'zh_HK', 'en_US', 'Utility', 'Marketing'].map(f => `<button class="pill" style="cursor:pointer;${this.s.filter === f ? 'background:#2f72f6;color:#fff;border-color:#2f72f6;' : ''}" onclick="window.TPLPOP.setFilter('${f}')">${f}</button>`).join('');
+      const INP = 'width:100%;padding:8px 12px;font-size:13px;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;background:#fff;outline:none;box-sizing:border-box;';
+      const chips = ['All', 'zh_HK', 'en_US', 'Utility', 'Marketing'].map(f => `<button onclick="window.TPLPOP.setFilter('${f}')" style="padding:4px 10px;font-size:11px;font-weight:500;border-radius:9999px;cursor:pointer;transition:all .12s;border:1px solid ${this.s.filter === f ? '#bfd7fb' : 'transparent'};background:${this.s.filter === f ? '#eef4fe' : '#f1f5f9'};color:${this.s.filter === f ? '#2f72f6' : '#475569'};">${f}</button>`).join('');
       return `
-      <div class="modal-bg open" onclick="if(event.target===this)window.TPLPOP.close()">
-        <div class="modal-card" style="max-width:1060px;width:94vw;max-height:92vh;display:flex;flex-direction:column;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+      <div class="modal-bg open" style="background:rgba(15,23,42,.35);backdrop-filter:blur(2px);" onclick="if(event.target===this)window.TPLPOP.close()">
+        <div class="modal-card" style="max-width:1060px;width:94vw;max-height:92vh;display:flex;flex-direction:column;padding:0;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);overflow:hidden;background:#fff;">
+          <div style="padding:20px 24px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:flex-start;justify-content:space-between;flex-shrink:0;">
             <div>
-              <div class="muted" style="font-size:10px;letter-spacing:.08em;font-weight:700;">SEND MESSAGE / WHATSAPP TEMPLATE</div>
-              <h3 style="margin:4px 0 2px;font-size:17px;">Send WhatsApp Template</h3>
-              <div class="muted" style="font-size:11.5px;">Required to initiate conversation outside 24h window · Recipient: ${conv ? conv.name : ''} (${conv ? conv.phone : ''})</div>
+              <p style="font-size:11px;font-weight:600;letter-spacing:.05em;color:#64748b;text-transform:uppercase;margin:0 0 4px;">Send Message / WhatsApp Template</p>
+              <h2 style="font-size:20px;font-weight:700;color:#0f172a;line-height:1.25;margin:0;">Send WhatsApp Template</h2>
+              <p style="font-size:13px;color:#64748b;margin:4px 0 0;">Required to initiate conversation outside 24h window <span style="margin:0 6px;color:#cbd5e1;">•</span> Recipient: <span style="font-weight:500;color:#334155;">${conv ? esc(conv.name) : ''} (${conv ? esc(conv.phone) : ''})</span></p>
             </div>
-            <button class="icon-btn" onclick="window.TPLPOP.close()" aria-label="Close">✕</button>
+            <button onclick="window.TPLPOP.close()" aria-label="Close" style="color:#94a3b8;background:none;border:0;padding:6px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1;">✕</button>
           </div>
-          <div style="display:grid;grid-template-columns:340px 1fr;gap:16px;margin-top:14px;min-height:0;flex:1;">
-            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
-              <div style="display:flex;gap:6px;"><input type="text" placeholder="Search templates..." value="${this.s.q}" oninput="window.TPLPOP.setQ(this.value)" style="flex:1;min-width:0;"><button class="btn btn-sm" onclick="window.CRFX.toast('Filter by language / category with the chips below')">⧩</button></div>
-              <div style="display:flex;gap:5px;flex-wrap:wrap;">${chips}</div>
-              <div id="tplpop-list" style="display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding-right:2px;">${this.listHtml()}</div>
+          <div style="display:flex;flex:1;min-height:0;">
+            <div style="width:370px;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;min-height:0;flex-shrink:0;">
+              <div style="padding:16px 16px 12px;border-bottom:1px solid #f1f5f9;flex-shrink:0;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="position:relative;flex:1;">
+                    <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:13px;">⌕</span>
+                    <input type="text" placeholder="Search templates..." value="${this.s.q}" oninput="window.TPLPOP.setQ(this.value)" style="${INP}padding-left:32px;">
+                  </div>
+                  <button style="padding:8px;border:1px solid #e2e8f0;border-radius:8px;color:#64748b;background:#fff;cursor:pointer;" onclick="window.CRFX.toast('Use the chips below to filter by language or category')" aria-label="Filter">⧩</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">${chips}</div>
+              </div>
+              <div id="tplpop-list" class="tplpop-scroll" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;">${this.listHtml()}</div>
             </div>
-            <div style="overflow-y:auto;padding-right:2px;">
-              <input type="text" readonly value="${conv ? conv.phone : ''} (${conv ? conv.name : ''})" style="width:100%;background:var(--bg-subtle);">
-              <h4 style="margin:14px 0 8px;font-size:13px;">Template Variables</h4>
-              ${t.vars.map((v, i) => `
-                <div style="margin-bottom:12px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;"><label style="font-size:12px;font-weight:600;">Variable ${i + 1} (${v.n})</label>${v.auto ? '<span class="pill" style="font-size:9.5px;background:#e8f7ee;color:#15803d;">Auto-filled from CRM</span>' : ''}</div>
-                  <input type="text" value="${(vals[i] || '').replace(/"/g, '&quot;')}" placeholder="${v.ex || ''}" oninput="window.TPLPOP.setVar(${i},this.value)" style="width:100%;margin-top:4px;">
-                  <div class="muted" style="font-size:10.5px;margin-top:3px;">In text: ${t.body.split('{{' + (i + 1) + '}}')[0].slice(-26)}<strong>{{${i + 1}}}</strong>…</div>
-                </div>`).join('')}
-              <div id="tplpop-count" class="notice-bar" style="font-size:11.5px;">${this.countHtml()}</div>
-              <h4 style="margin:14px 0 8px;font-size:13px;">Live Preview</h4>
-              <div style="background:#e7f3e4;border-radius:10px;padding:12px;">
-                <div style="background:#fff;border-radius:8px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:12.5px;line-height:1.55;"><span id="tplpop-preview">${this.previewText()}</span><div class="muted" style="text-align:right;font-size:10px;margin-top:4px;">10:31 ✓✓</div></div>
+            <div class="tplpop-scroll" style="flex:1;overflow-y:auto;padding:24px;min-width:0;">
+              <div style="margin-bottom:20px;"><input type="text" readonly value="${conv ? esc(conv.phone) : ''} (${conv ? esc(conv.name) : ''})" style="${INP}font-size:13.5px;font-weight:500;color:#1e293b;"></div>
+              <div style="margin-bottom:20px;">
+                <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 12px;">Template Variables</h3>
+                <div style="display:flex;flex-direction:column;gap:16px;">
+                ${t.vars.map((v, i) => `
+                  <div style="display:grid;grid-template-columns:185px 1fr;gap:12px;align-items:start;">
+                    <label style="font-size:12.5px;font-weight:500;color:#334155;padding-top:${i === 0 && v.auto ? '26px' : '9px'};">Variable ${i + 1} (${v.n})</label>
+                    <div>
+                      ${i === 0 ? (v.auto ? '<div style="margin-bottom:6px;"><span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">Auto-filled from CRM</span></div><input id="tplpop-var-0" type="text" value="' + (vals[0] || '').replace(/"/g, '&quot;') + '" oninput="window.TPLPOP.setVar(0,this.value)" style="' + INP + '">' : '<input id="tplpop-var-0" type="text" value="' + (vals[0] || '').replace(/"/g, '&quot;') + '" placeholder="' + (v.ex || '') + '" oninput="window.TPLPOP.setVar(0,this.value)" style="' + INP + '">') : `
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <input id="tplpop-var-${i}" type="text" value="${(vals[i] || '').replace(/"/g, '&quot;')}" oninput="window.TPLPOP.setVar(${i},this.value)" style="${INP}flex:1;min-width:0;">
+                        <span style="font-size:12px;color:#94a3b8;flex-shrink:0;">or</span>
+                        <input id="tplpop-alt-${i}" type="text" value="${(vals[i] || '').replace(/"/g, '&quot;')}" placeholder="${v.ex || ''}" oninput="window.TPLPOP.setAlt(${i},this.value)" style="${INP}flex:1;min-width:0;background:#fcfdfe;">
+                      </div>`}
+                      <p style="font-size:11px;color:#94a3b8;margin:4px 0 0;">In text: ${esc(t.body.split('{{' + (i + 1) + '}}')[0].slice(-24))}<span style="color:#64748b;">{{${i + 1}}}</span>${esc((t.body.split('{{' + (i + 1) + '}}')[1] || '').slice(0, 14))}</p>
+                    </div>
+                  </div>`).join('')}
+                </div>
+                <div id="tplpop-count" style="display:flex;align-items:center;gap:6px;margin-top:16px;font-size:12px;font-weight:500;color:#475569;">${this.countHtml()}</div>
+              </div>
+              <div>
+                <h3 style="font-size:14px;font-weight:600;color:#0f172a;margin:0 0 10px;">Live Preview</h3>
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.04);">
+                  <p style="font-size:13.5px;line-height:1.65;color:#334155;margin:0;padding-right:48px;"><span id="tplpop-preview">${this.previewHtml()}</span></p>
+                  <div style="position:absolute;right:14px;bottom:10px;display:flex;align-items:center;gap:4px;font-size:10.5px;color:#94a3b8;"><span>10:31</span><span style="color:#10b981;font-size:11px;">✓✓</span></div>
+                </div>
               </div>
             </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;">
-            <span class="muted" style="font-size:11px;">Template: ${t.name} (${t.lang}) · Estimated cost: ~${t.cost}</span>
-            <span style="display:flex;gap:8px;"><button class="btn" onclick="window.TPLPOP.close()">Cancel</button><button id="tplpop-send" class="btn btn-primary" ${this.filled() === t.vars.length ? '' : 'disabled style="opacity:.55;"'} onclick="window.TPLPOP.send()">Send Template</button></span>
+          <div style="padding:14px 24px;background:rgba(248,250,252,.7);border-top:1px solid #e2e8f0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;">
+            <div style="font-size:12.5px;color:#475569;">Template: <span style="font-weight:600;color:#1e293b;">${t.name} (${t.lang})</span> <span style="margin:0 8px;color:#cbd5e1;">•</span> Estimated cost: <span style="font-weight:600;color:#1e293b;">${t.cost}</span></div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button class="btn" style="padding:8px 16px;font-size:13px;font-weight:500;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:8px;" onclick="window.TPLPOP.close()">Cancel</button>
+              <button id="tplpop-send" style="padding:8px 16px;font-size:13px;font-weight:500;color:#fff;background:#2f72f6;border:0;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:pointer;${this.filled() === t.vars.length ? '' : 'opacity:.55;cursor:not-allowed;'}" ${this.filled() === t.vars.length ? '' : 'disabled'} onclick="window.TPLPOP.send()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:2px;"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.15-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.56.34.07.12.07.7-.17 1.38z"/></svg>Send Template</button>
+            </div>
           </div>
         </div>
       </div>`;

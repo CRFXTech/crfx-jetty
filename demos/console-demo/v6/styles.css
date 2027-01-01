@@ -3855,3 +3855,7 @@ body.show-fn-refs .fn-ref { display: inline-flex; align-items: center; }
 .crmx-root .crmx-view { padding: 18px 22px 28px; }
 .crmx-root.crmx-flush { display: flex; flex-direction: column; flex: 1; min-height: 0; height: 100%; }
 .crmx-root.crmx-flush .crmx-view { padding: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.tplpop-scroll::-webkit-scrollbar { width: 6px; }
+.tplpop-scroll::-webkit-scrollbar-track { background: transparent; }
+.tplpop-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+.tplpop-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
