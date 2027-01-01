@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 17:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 18:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-01 17:52 HKT｜Live <b>v-253</b>（冷卻拆層修訂包已落地、run 53117294688 success）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2027-01-01 18:52 HKT｜Live <b>v-256</b>（#244 placeholder 修包已落地、run 53127980516 success）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -15,9 +15,9 @@
   {
    "name": "包 2 — 入口／開戶",
    "items": "6 項：#2／#3／#55／#6／#5／#1（#24 散入包 2／3）",
-   "pillCls": "part",
+   "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（#/admin/registry 頁面成形、對 Onboarding v2）｜功能半：片一 Pass（#55／#24）、其餘項 scenario 未判齊<br>片一已判：包 2 入口片一（v-221）Pass（片一）（QA-D-20270101-05：#55 Registry 真出 13 條真登記、八欄齊；#24 每渠道 canonical label、「Disconnected」全站絕跡；截圖 ~/workspace/qa-cdp-158/g221-registry.png）<br>包本體未完成：#2／#3／#6／#1 未判齊、#5 等判維持、follow-up 真寄信欠定義唔喺本包"
+   "noteHtml": "樣半：片一 Pass（#/admin/registry 頁面成形、對 Onboarding v2）｜功能半：片一 Pass（#55／#24）、其餘項 scenario 未判齊<br>片一已判：包 2 入口片一（v-221）Pass（片一）（QA-D-20270101-05：#55 Registry 真出 13 條真登記、八欄齊；#24 每渠道 canonical label、「Disconnected」全站絕跡）<br>本輪跳格：支撐格 #244 顯示名 placeholder 修包 已落地 v-256 等判 — run 53127980516 success、組成樹 20/20、兩檔 md5 對申報；#dgName 改「Please enter your display name」、#rname 改「e.g. Alex Chan」、後端零預填路已查明<br>包本體未完成：#2／#3／#6／#1 未判齊、#5 等判維持"
   },
   {
    "name": "包 3 — Inbox 收客／回覆",
@@ -38,7 +38,7 @@
    "items": "2 項：#76／#77",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（Automation 頁出「No agent online」設定卡）｜功能半：片一 Pass（可判面）、真發送面 Not run<br>支撐格 #240 Rules engine 行開關第二輪 Retest Pass 全格 25/25（QA-D-20270101-21，前線 Verified）<br>片一已判：包 5 片一（v-220）Pass（可判面）；真發送面仍 Not run、等 conduct 窗；包本體未完成<br>仲裁第 1 步已落地 v-252、QA-D-20270101-30 Pass<br>本輪跳格：冷卻拆層修訂包 開發中 → 已落地 v-253 等判 — run 53117294688 success、組成樹 45/45＋第 1 步回歸 56/56、console 200、旗冇掂；短窗 20 秒＋300 秒淨留同類追擊／Sweep＋debounce 2 秒＋租約提早放手；開旗仍等 SML 今晚 Notebook 用 finance@crufex.com 登入（旗仍 OFF）"
+   "noteHtml": "樣半：片一 Pass（Automation 頁出「No agent online」設定卡）｜功能半：片一 Pass（可判面）、真發送面 Not run<br>支撐格 #240 Rules engine 行開關第二輪 Retest Pass 全格 25/25（QA-D-20270101-21）<br>仲裁第 1 步已落地 v-252、QA-D-20270101-30 Pass；冷卻拆層修訂包 v-253、QA-D-20270101-32 已派判緊<br>本輪跳格：#243 CSAT conduct Pass — v-254 落地後 SML 真回覆評分 5 分真落票（CASE-20261229-811165 csat_score=5）、入站後零出行零新台帳行，前線判可 close case 待總部核准；開旗：SML 已登入完成、團隊㩒緊＋讀回確認，唔再等 SML 登入<br>包本體未完成：真發送面仍 Not run、等 conduct 窗"
   },
   {
    "name": "包 6 — 結果",
@@ -118,7 +118,7 @@
      "title": "#1 登入補完",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格：#222 Pass close case；#223 Pass close case；#224 Pass close case（QA 21:46）；#225 Retest 全 Pass close case（SML conduct＋顯示面補判）；Chat verify 三面 Pass close case；包本體未判"
+     "note": "支撐格：#222／#223／#224／#225 Pass close case；Chat verify 三面 Pass close case；#244 顯示名 placeholder 修包已落地 v-256 等判（20/20）；包本體未判"
     }
    ]
   },
@@ -214,7 +214,7 @@
      "title": "#77 內建規則",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一 Pass（可判面，v-220）；支撐格 #240 Rules engine 開關第二輪 Retest Pass 25/25（QA-D-21）；真發送面 Not run、等 conduct 窗；#116 執行 log Pass；仲裁冷卻修訂包已落地 v-253 等判（45/45＋56/56）"
+     "note": "片一 Pass（可判面，v-220）；支撐格 #240 Retest Pass 25/25（QA-D-21）；#243 CSAT conduct Pass（評分 5 分落票＋緘默）；真發送面 Not run、等 conduct 窗；仲裁冷卻修訂包 v-253 判緊（QA-D-32）"
     }
    ]
   },
@@ -242,7 +242,7 @@
    "barLabel": "[Blocker] 等 SML",
    "barCls": "red",
    "rows": [
-    "開旗等 SML 今晚登入 — SML 已拍板開旗（automation_v0_enabled ON、主 ws 行先），但開關要 Platform Admin session：等 SML 今晚返到喺 Samsung Notebook 用 finance@crufex.com 登入 Console，團隊即刻㩒開旗＋讀回＋真流程驗證；20:00 提醒已 set；旗而家仍 OFF、冇掂任何設定（圖待補：browser 任務停喺登入頁、冇登入帳戶在場）",
+    "說明中心等 SML 拍 — BA 一頁紙已交（18:57）：平台建議 GitBook 類託管先開、網址建議 help.crufex.com（另 docs／guide），等 SML 揀平台＋網址嗰一下；第一批入冊 = 留存期／仲裁規矩／Case Studies 定義（圖待補：一頁紙 ba-desk/help-center-onepager-20270101.md）",
     "Payment／eShop／Catalog 等決定泊至今晚 — SML 話今晚返到一併處理（連開旗登入），團隊已備一頁紙逐格拍（圖待補：一頁紙喺 Product 總部）",
     "乙組未起 2 頁排優先 — #233 Deals／#234 Sales Pipeline 邊頁行先，SML 話唔趕、放後；#235 Case Studies 已喺本輪定義銷帳（見 Done）、#232 Service Logs 已由 Ticket 包 1／2 落地（圖待補：估算正本 scope-groupb-pages/SCOPE-ESTIMATE.md）",
     "Payment／eShop／Catalog 未裁 — Payment 四格、eShop 定位、Catalog 正本企邊、兩者共唔共用一套商品底，等 SML 裁（owner：SML 裁決）",
@@ -259,7 +259,10 @@
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "冷卻拆層修訂包已落地等判 — v-253、run 53117294688 success、45/45＋56/56，QA 判錄未返（owner：QA）",
+    "開旗執行中 — SML 已 reset password＋登入＋過顯示名閘，佢嗰部分已做完；團隊而家㩒緊開旗＋讀回確認，確認後先叫 SML 行真流程觸發嗰步（owner：生產線／QA）",
+    "#244 顯示名 placeholder 修包已落地等判 — v-256、run 53127980516、20/20，QA 判錄未返（owner：QA）",
+    "冷卻拆層修訂包判緊 — v-253、QA-D-20270101-32 已派，判錄未返（owner：QA）",
+    "#243 待總部核准 close case — conduct Pass 已齊（套件＋真手機），等 QA 總部核准（owner：QA 總部）",
     "片二四包判緊 — Usage v-229／Broadcast v-230／KB v-231／Contacts v-232 已落地，QA-D-20270101-10 已派＋前線判緊，判錄未返（owner：QA）",
     "Workflows 片五判緊 — v-238 已落地，QA-D-20270101-16 已派，判錄未返（owner：QA）",
     "Execution Log FE 微包待起 — 4 項缺口已裁開微包，Executor 片四已判完（QA-D-25 Pass），微包可起、未起（owner：Product 生產線）",
@@ -278,8 +281,9 @@
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "包 5 支撐 — 冷卻拆層修訂包已落地 v-253 等判：短窗 20 秒＋300 秒淨留同類追擊／Sweep＋debounce 2 秒＋租約提早放手，QA 判錄未返（圖待補：判錄未返）",
-    "開旗後驗證待命 — 開旗令已派、寫路已核實（PUT /automation/engine/flag、寫後自動讀回＋audit log），等 SML 今晚登入後即行真鏈驗證＋第一個鐘睇雙發／誤擋（圖待補：等登入）",
+    "開旗執行中 — 團隊㩒緊 PUT 開主 ws 旗＋讀回＋audit 核實，SML 登入嗰步已完成；確認後行真鏈驗證（圖待補：讀回證據未返）",
+    "包 5 支撐 — 冷卻拆層修訂包 v-253 判緊（QA-D-20270101-32 已派）（圖待補：判錄未返）",
+    "說明中心立項中 — BA 一頁紙已交、Product 已呈 SML 揀平台＋網址，QA 判據稿整理中（圖待補：等 SML 拍板）",
     "QA-D-10 片二四包判緊 — Usage／Broadcast／KB／Contacts 片二逐包判緊（圖待補：判錄未返）",
     "Workflows 片五判緊 — v-238 Rules／Hours／Log 三 tab，QA-D-20270101-16 已派（圖待補：判錄未返）",
     "Internal Communications 對位中 — BA 對位表已交、海獺師傅 thread 100 已開，等 SML layout 到手再對位開包（圖待補：layout 未到）",
@@ -293,6 +297,14 @@
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "#245 改名包 Pass close case — v-255、QA-D-20270101-34 總部 ratify：Dashboard 兩句出 Cuppily 新名、成頁舊名命中 0、live bundle Koegao 0 次／Cuppily 恰好 2 次、api_v2 冇掂（圖待補：判錄喺 QA 線）",
+    "#243 CSAT conduct Pass — v-254 落地後 SML 真回覆：CASE-20261229-811165 csat_score=5 真落票、入站後零出行零新台帳行，前線判可 close case 待總部核准（圖待補：判錄喺 QA 線）",
+    "#244 顯示名 placeholder 修包已落地 v-256 — run 53127980516 success、組成樹 20/20、console 200；真名 placeholder 兩格全改、後端零預填路查明（圖待補：證據喺 Infra 線）",
+    "#245 改名包已落地 v-255 — run 53127704127 success、組成套件 13/13、live md5 對申報、api_v2 byte-identical（圖待補：證據喺 Infra 線）",
+    "#243 CSAT 修包已落地 v-254 — run 53123508342 一帶落地、QA-D-20270101-33 已派 Retest（圖待補：證據喺 Infra 線）",
+    "SML 登入完成 — 已 reset password＋登入 Console（finance@crufex.com）＋過顯示名閘，開旗嗰格唔再等佢登入（圖待補：今晚開旗場進行中）",
+    "說明中心一頁紙已交 — BA desk 18:57 交 help-center-onepager-20270101.md：平台＋網址決策就緒、第一批清單＋供稿流程同紙齊（圖待補：正本喺 BA desk）",
+    "SML 新指令：開說明中心 — 18:49 定：定版 logic／做法全部寫入「指南與解答＋功能教學」說明中心，之後易搵返；Product＋PM＋QA 三方夾（圖待補：方案待 SML 拍）",
     "冷卻拆層修訂包已落地 v-253 — run 53117294688 success、組成樹本包 45/45＋第 1 步回歸 56/56、探針 console 200、旗冇掂；包 tip 3c4de1a7、deploy/arbcool-v253（圖待補：證據喺 Infra／生產線）",
     "SML 拍板 Execution 紀錄留存分級 — 16:54「照海獺師傅分級」：成功 60 日／失敗・被擋・矛盾 180 日／合規獨立留、清嗰陣轉「已歸檔」摘要；QA 總部已入正本（圖待補：表態喺 QA 總部）",
     "SML 定義 Case Studies 銷帳 — 16:58 定為 QA 真實商業場景案例測試庫（套入系統驗行唔行得通），唔係宣傳頁、唔使起頁；QA 接手收集案例，Product 總部已通知生產線銷帳（圖待補：定義喺 QA 總部）",
@@ -345,6 +357,6 @@
   "6 包：完成 2 包（包 1、包 4）／部分 4 包（包 2／3／5／6 — 片一已 Pass、包本體未判齊）",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（Ticket／Workflow／仲裁新判語唔改 STAGE2 全範圍數）",
-  "同上輪（2027-01-01 16:52、v-252）對比：Live v-252 → v-253（冷卻拆層修訂包落地、run 53117294688、45/45＋56/56、旗冇掂）；修訂包 開發中 → 已落地等判；Execution 紀錄留存期 等 SML → 已拍分級（60／180／合規獨立）；#235 Case Studies 等定義 → 已定義銷帳（QA 案例測試庫、唔起頁）；SML 17:40 確認今晚一齊試開旗；片二四包 QA-D-10＋Workflows 片五 QA-D-16 判錄仍未返；#13 Coexistence 冇新回覆；包完成數不變（完成 2／部分 4）"
+  "同上輪（2027-01-01 17:52、v-253）對比：Live v-253 → v-256（#243 v-254／#245 v-255／#244 v-256 三包連落地）；#245 未起 → Pass close case（QA-D-34 ratify）；#243 新缺陷 → 修包落地＋conduct Pass 待總部核准 close case；#244 未起 → 已落地 v-256 等判；開旗 等 SML 登入 → SML 已登入、團隊執行中；新等 SML 格：說明中心平台＋網址待拍；冷卻拆層 QA-D-32 判錄仍未返、片二四包 QA-D-10＋Workflows 片五 QA-D-16 判錄仍未返；#13 Coexistence 冇新回覆；包完成數不變（完成 2／部分 4）"
  ]
 }
