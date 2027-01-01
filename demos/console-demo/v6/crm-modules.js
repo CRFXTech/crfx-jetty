@@ -63,19 +63,19 @@ const CXSTAGES = ['Qualified', 'Quoted', 'Negotiation', 'Closed-Won', 'Closed-Lo
 const CXLOST_REASONS = ['Price Too High', 'Competitor Chosen', 'No Response (Stalled)', 'Budget / Timing Hold', 'Duplicate / Invalid Lead', 'Technical Fit Mismatch'];
 const CXCLOSING_TEMPLATES = {
   STANDARD_RESOLVED: {
-    label: 'STANDARD_RESOLVED（標準已解決結案）',
+    label: 'STANDARD_RESOLVED (Resolved)',
     body: '多謝你聯絡 CRFX！今次查詢已經處理妥當。如有其他需要歡迎隨時再搵我哋。'
   },
   FOLLOW_UP_PROMISE: {
-    label: 'FOLLOW_UP_PROMISE（承諾跟進 — 需綁定 Task）',
+    label: 'FOLLOW_UP_PROMISE (Follow-up + Task)',
     body: '收到你嘅要求！我哋嘅同事 {{owner}} 已經安排跟進，會於承諾時間內再向你匯報最新進度。'
   },
   CALLBACK_SCHEDULED: {
-    label: 'CALLBACK_SCHEDULED（預約回電）',
+    label: 'CALLBACK_SCHEDULED (Callback)',
     body: '已確認為你安排電話跟進，同事會透過 {{phone}} 與你聯絡，謝謝支持。'
   },
   QUICK_THANKS: {
-    label: 'QUICK_THANKS（簡單查詢致謝）',
+    label: 'QUICK_THANKS (Quick Thanks)',
     body: '希望以上資料幫到你！如仍需協助，直接回覆呢個對話就可以。'
   }
 };
@@ -84,10 +84,10 @@ const CXCURRENT_USER = 'Samuel Lai';
 const CXTEAM = ['Samuel Lai', 'John Lai', 'Mia Chan', 'Karen Wong'];
 const CXSLA_POLICIES = ['P1 Critical (2h Resolution)', 'P2 High (4h Resolution)', 'P3 Standard (1d Resolution)', 'P4 Low (3d Resolution)', 'VIP Dedicated (1h FRT)'];
 const CXCANNED_REPLIES = [
-  { label: '已升級財務核對', text: '多謝你通知！我哋已經將有關交易紀錄交畀財務同事即時核對，預計 2 小時內會有結果覆返你。' },
-  { label: '已提交 Meta 跟進', text: '我哋已連同 webhook log 及截圖開立 Meta Partner Support case，收到工程師更新後會第一時間通知你。' },
-  { label: '索取身份驗證資料', text: '為保障帳戶安全，麻煩提供落單時使用嘅電話號碼或電郵地址，方便我哋即時幫你查閱訂單進度。' },
-  { label: '確認問題已解決', text: '剛剛已確認系統回復正常，如未來仍有任何異常歡迎隨時再聯絡我哋！' }
+  { label: 'Escalated to Finance', text: '多謝你通知！我哋已經將有關交易紀錄交畀財務同事即時核對，預計 2 小時內會有結果覆返你。' },
+  { label: 'Submitted to Meta', text: '我哋已連同 webhook log 及截圖開立 Meta Partner Support case，收到工程師更新後會第一時間通知你。' },
+  { label: 'Request Verification', text: '為保障帳戶安全，麻煩提供落單時使用嘅電話號碼或電郵地址，方便我哋即時幫你查閱訂單進度。' },
+  { label: 'Confirm Resolution', text: '剛剛已確認系統回復正常，如未來仍有任何異常歡迎隨時再聯絡我哋！' }
 ];
 
 const CRMXS = {
@@ -375,7 +375,7 @@ const CRMXS = {
       ],
       history: [
         { actor: 'Mia Chan', time: 'Today 08:41', text: '新增附件 webchat_session_8842.png (126 KB)' },
-        { actor: 'Mia Chan', time: 'Today 08:40', text: '找不到相符聯絡人，已建立未關聯工單 CASE-20261230-0106 (is_orphan=true · Web Chat)' }
+        { actor: 'Mia Chan', time: 'Today 08:40', text: 'No matching contacts，已Create as unlinked CASE-20261230-0106 (is_orphan=true · Web Chat)' }
       ]
     },
     {
@@ -661,7 +661,7 @@ const CRMXS = {
         { id: 'CALL-3601', direction: 'Outbound', status: 'Missed', at: '08:43', duration: '00m 00s', agent: 'Mia Chan', summary: '嘗試致電聲稱電話 +852 9111 1111 核對身份，無人接聽。', recordingName: '' }
       ],
       internalNotes: [
-        { id: 'ln-8', author: 'Mia Chan', time: 'Today 08:40', text: '找不到相符聯絡人，已建立未關聯工單 CASE-20261230-0106（不重置 Idle 計時）' }
+        { id: 'ln-8', author: 'Mia Chan', time: 'Today 08:40', text: 'No matching contacts，已Create as unlinked CASE-20261230-0106（不重置 Idle 計時）' }
       ],
       comments: [
         { id: 'lc-7', author: 'Mia Chan', time: 'Today 08:49', text: '暫緩披露任何地址與收件資料，待訪客提供完整訂單編號或電郵。' }
@@ -669,7 +669,7 @@ const CRMXS = {
       messages: [
         { role: 'in', sender: 'Anonymous Visitor', time: '08:38', text: '請問尾號 8842 張單幾時送到？' },
         { role: 'in', sender: 'Anonymous Visitor', time: '08:39', text: '我電話係 +852 9111 1111，昨日落咗單。' },
-        { role: 'internal', sender: 'Mia Chan', time: '08:40', text: '找不到相符聯絡人，已建立未關聯工單 CASE-20261230-0106（不重置 Idle 計時）' },
+        { role: 'internal', sender: 'Mia Chan', time: '08:40', text: 'No matching contacts，已Create as unlinked CASE-20261230-0106（不重置 Idle 計時）' },
         { role: 'call', callId: 'CALL-3601', time: '08:43' },
         { role: 'out', sender: 'Mia Chan', time: '08:44', read: true, text: '您好！為保障資料安全，麻煩提供落單時使用嘅電郵地址或完整訂單編號，核實後我們立即查詢送貨時間。' },
         { role: 'in', sender: 'Anonymous Visitor', time: '08:46', text: '我同事落嘅單，我要問返佢拎電郵，陣間覆你。' },
@@ -755,7 +755,7 @@ const CRMXS = {
       quoteUrl: 'https://pay.crufex.com/q/DEAL-0301',
       aiCat: 'VIP Pricing', aiConf: 0.89, aiState: 'AI_AUTO',
       linkedLogs: ['LOG-9042', 'LOG-9040'],
-      calls: [{ time: '30 Dec 15:20', outcome: '約定回電', note: '客戶要求比較年付折扣，約定今日 16:00 再確認。', by: 'Samuel Lai' }],
+      calls: [{ time: '30 Dec 15:20', outcome: 'Callback', note: '客戶要求比較年付折扣，約定今日 16:00 再確認。', by: 'Samuel Lai' }],
       tasks: []
     },
     {
@@ -788,7 +788,7 @@ const CRMXS = {
       quoteUrl: 'https://pay.crufex.com/q/DEAL-0304',
       aiCat: 'Payment / FPS', aiConf: 0.94, aiState: 'HUMAN_VERIFIED',
       linkedLogs: ['LOG-9039'],
-      calls: [{ time: '29 Dec 11:05', outcome: '已接通', note: '財務部確認 FPS 額度，等待正式 PO。', by: 'John Lai' }],
+      calls: [{ time: '29 Dec 11:05', outcome: 'Answered', note: '財務部確認 FPS 額度，等待正式 PO。', by: 'John Lai' }],
       tasks: [{ id: 'tk-2', text: 'Confirm FPS reference with finance', due: 'Today 17:30', done: false }]
     },
     {
@@ -799,7 +799,7 @@ const CRMXS = {
       quoteUrl: 'https://pay.crufex.com/q/DEAL-0305',
       aiCat: 'Product Inquiry', aiConf: 0.66, aiState: 'AI_LOW_CONF',
       linkedLogs: ['LOG-9037'],
-      calls: [{ time: '28 Dec 14:40', outcome: '未接', note: '已留 WhatsApp 語音跟進。', by: 'Mia Chan' }],
+      calls: [{ time: '28 Dec 14:40', outcome: 'Missed', note: '已留 WhatsApp 語音跟進。', by: 'Mia Chan' }],
       tasks: []
     },
     {
@@ -810,7 +810,7 @@ const CRMXS = {
       quoteUrl: 'https://pay.crufex.com/q/DEAL-0306',
       aiCat: 'API Webhook', aiConf: 0.93, aiState: 'HUMAN_VERIFIED',
       linkedLogs: ['LOG-9035'],
-      calls: [{ time: '30 Dec 10:15', outcome: '已接通', note: '法務正在審閱 SLA 附錄條款。', by: 'Mia Chan' }],
+      calls: [{ time: '30 Dec 10:15', outcome: 'Answered', note: '法務正在審閱 SLA 附錄條款。', by: 'Mia Chan' }],
       tasks: [{ id: 'tk-3', text: 'Send revised MSA PDF', due: 'Tomorrow 09:30', done: false }]
     },
     {
@@ -866,7 +866,7 @@ const CRMXS = {
     { id: 'tl-sml-4', contactId: 'c-sml', type: 'Tickets', channel: 'WhatsApp', title: 'Support Ticket CASE-20261231-0105 · Escalated', time: 'Today 10:02', body: 'VIP refund escalation — duplicate charge complaint (P1 · Overdue SLA)', meta: { ticketId: 'CASE-20261231-0105', mode: 'Support SLA' }, isSystem: false },
     { id: 'tl-sml-5', contactId: 'c-sml', type: 'Service Logs', channel: 'Instagram', title: 'Service Log LOG-9040 · CLOSED_IDLE', time: 'Today 09:12', body: 'IG 查詢 Winter Catalog 優惠截止日期，已補發報價 PDF。', meta: { logId: 'LOG-9040', frt: '01m 52s', closure: 'CLOSED_IDLE', aiCat: 'Product Inquiry (0.62 · AI_LOW_CONF)', dealId: 'DEAL-20261229-0301' }, isSystem: false },
     { id: 'tl-sml-6', contactId: 'c-sml', type: 'Deals', channel: 'WhatsApp', title: 'Deal DEAL-20261229-0301 · Qualified ($52,000)', time: '29 Dec 16:40', body: 'HK Retail 30-Store WA Bundle — Attribution: WhatsApp Ads (WA_CTWA_2612_HK)', meta: { dealId: 'DEAL-20261229-0301' }, isSystem: false },
-    { id: 'tl-sml-7', contactId: 'c-sml', type: 'Calls', channel: 'Phone', title: 'Outbound Call · 約定回電', time: '30 Dec 15:20', body: 'Samuel Lai 致電 SML-MUI：客戶要求比較年付折扣，約定今日 16:00 再確認。', meta: {}, isSystem: false },
+    { id: 'tl-sml-7', contactId: 'c-sml', type: 'Calls', channel: 'Phone', title: 'Outbound Call · Callback', time: '30 Dec 15:20', body: 'Samuel Lai 致電 SML-MUI：客戶要求比較年付折扣，約定今日 16:00 再確認。', meta: {}, isSystem: false },
     { id: 'tl-sml-8', contactId: 'c-sml', type: 'Lifecycle', channel: 'System', title: 'Lifecycle Stage → Hot Lead (Locked)', time: '28 Dec 14:20', body: 'Manual Override Lock enabled by Samuel Lai — 自動化腳本將不會覆寫階段。', meta: {}, isSystem: true },
     { id: 'tl-sml-9', contactId: 'c-sml', type: 'Orders', channel: 'Web', title: 'Order #ORD-2026-8841 Completed · $8,100', time: '24 Dec 19:15', body: 'HK Retail Annual Add-on Pack · +420 Loyalty Points credited', meta: {}, isSystem: false },
     { id: 'tl-sml-10', contactId: 'c-sml', type: 'Notes', channel: 'Internal', title: 'Internal Note · Samuel Lai', time: '24 Dec 19:30', body: 'VIP 客戶，預計 Q1 會擴展至 30 間分店，處理投訴優先級最高。', meta: {}, isSystem: false },
@@ -943,10 +943,10 @@ function cxRenderCasesView() {
       <div>
         <div class="page-kicker">Support Cases · mode = support</div>
         <h1 class="page-title">Support Tickets</h1>
-        <p class="page-sub">售後與支援工單管理（SLA / FRT / CSAT），與 Sales 商機嚴格分表計數。</p>
+        <p class="page-sub">Post-sales and support ticket management (SLA / FRT / CSAT), tracked separately from Sales deals.</p>
       </div>
       <div class="head-actions">
-        <button class="btn btn-amber" onclick="cxOpenConflictModal('CASE-20261231-0105','c-sml')">模擬 409 Conflict 防重複</button>
+        <button class="btn btn-amber" onclick="cxOpenConflictModal('CASE-20261231-0105','c-sml')">Simulate 409 Conflict</button>
         <button class="btn btn-primary" onclick="cxOpenCreateTicketModal()">+ Create Ticket</button>
       </div>
     </div>
@@ -955,22 +955,22 @@ function cxRenderCasesView() {
       <div class="kpi-card">
         <div class="kpi-label"><span>Open Tickets</span><span class="badge b-blue">Support SLA</span></div>
         <div class="kpi-val">${openCnt}</div>
-        <div class="kpi-foot">新開立待處理工單</div>
+        <div class="kpi-foot">New, awaiting triage</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label"><span>In Progress</span></div>
         <div class="kpi-val amber">${progCnt}</div>
-        <div class="kpi-foot">內部跟進處理中</div>
+        <div class="kpi-foot">In progress internally</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label"><span>Waiting Customer</span></div>
         <div class="kpi-val">${waitCnt}</div>
-        <div class="kpi-foot">等待客戶補充資料</div>
+        <div class="kpi-foot">Awaiting customer info</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label"><span>Overdue SLA</span><span class="badge b-red">Alert</span></div>
         <div class="kpi-val red">${overdueCnt}</div>
-        <div class="kpi-foot">已超時需即時升級處理</div>
+        <div class="kpi-foot">Overdue — escalate now</div>
       </div>
     </div>
 
@@ -996,7 +996,7 @@ function cxRenderCasesView() {
         <label class="switch-wrap">
           <input type="checkbox" ${CRMXS.tktExcludeOrphan?'checked':''} onchange="CRMXS.tktExcludeOrphan=this.checked;cxRender()" />
           <span class="switch"></span>
-          <span>隱藏未關聯工單</span>
+          <span>Hide unlinked</span>
         </label>
       </div>
     </div>
@@ -1025,14 +1025,14 @@ function cxRenderCasesView() {
             return `
               <tr class="clickable" onclick="cxOpenDrawer('ticket','${t.id}')">
                 <td>
-                  <button class="mono-id btn-ghost" style="padding:0" onclick="event.stopPropagation();cxOpenTicketFull('${t.id}')" title="開啟全螢幕工單工作台">${cxEsc(t.id)}</button>
-                  ${t.isOrphan ? '<div><span class="badge b-amber" style="margin-top:3px">Unlinked 未關聯工單</span></div>' : ''}
+                  <button class="mono-id btn-ghost" style="padding:0" onclick="event.stopPropagation();cxOpenTicketFull('${t.id}')" title="Open full-screen ticket workspace">${cxEsc(t.id)}</button>
+                  ${t.isOrphan ? '<div><span class="badge b-amber" style="margin-top:3px">Unlinked</span></div>' : ''}
                 </td>
                 <td>
                   <div class="cell-title">${cxEsc(t.subject)}</div>
                   <div class="cell-sub">
                     ${cxEsc(t.category)}${t.isComplaint ? ' · <span style="color:var(--red);font-weight:600">Complaint</span>' : ''}
-                    · ${attCnt} 附件 · ${commCnt} 留言
+                    · ${attCnt} attachments · ${commCnt} comments
                   </div>
                 </td>
                 <td>${c ? `<span style="font-weight:500;color:var(--text)">${cxEsc(c.name)}</span><div class="cell-sub">${cxEsc(c.phone)}</div>` : `<span style="color:var(--amber);font-weight:600">${cxEsc(t.orphanLabel || 'Unlinked')}</span><div class="cell-sub">${cxEsc(t.sourceChannel)}</div>`}</td>
@@ -1046,11 +1046,11 @@ function cxRenderCasesView() {
                 <td><span class="num" style="font-weight:600;color:${t.slaPaused ? 'var(--amber)' : t.slaOverdue && t.status!=='Resolved' && t.status!=='Closed' ? 'var(--red)' : 'var(--text-2)'}">${t.slaPaused ? 'Paused · ' : ''}${cxEsc(t.slaLabel)}</span></td>
                 <td class="r"><span class="badge b-gray num">${t.linkedLogs.length}</span></td>
                 <td class="r" style="white-space:nowrap">
-                  <button class="btn btn-xs btn-secondary" onclick="event.stopPropagation();cxOpenTicketFull('${t.id}')" title="全螢幕 Jira 工作台">${CXIC.expandFull} 展開</button>
+                  <button class="btn btn-xs btn-secondary" onclick="event.stopPropagation();cxOpenTicketFull('${t.id}')" title="Full-screen workspace">${CXIC.expandFull} Expand</button>
                 </td>
               </tr>
             `;
-          }).join('') : `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted)">目前篩選條件下沒有符合的工單。</td></tr>`}
+          }).join('') : `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted)">No tickets match the current filters.</td></tr>`}
         </tbody>
       </table>
     </div>
@@ -1246,58 +1246,58 @@ function cxRenderLogsView() {
       <div>
         <div class="page-kicker">Omnichannel Session Workbench</div>
         <h1 class="page-title">Service Logs</h1>
-        <p class="page-sub">完整追蹤單次接觸時間軸、24h Window、Voice Call 通話錄音、Pickup 負責人、Internal Notes / Comments 及 AI Sentiment；點擊 ⤢ 可開啟全螢幕工作台。</p>
+        <p class="page-sub">Full timeline of a single contact session — 24h Window, Voice Call recordings, Pickup owner, Internal Notes / Comments and AI Sentiment. Click ⤢ to open the full-screen workbench.</p>
       </div>
       <div class="head-actions">
-        <button type="button" class="btn btn-primary" onclick="cxOpenLogFull('${cxEsc((filtered[0] || CRMXS.serviceLogs[0]).id)}')">⤢ 開啟 Full-Screen 工作台</button>
+        <button type="button" class="btn btn-primary" onclick="cxOpenLogFull('${cxEsc((filtered[0] || CRMXS.serviceLogs[0]).id)}')">⤢ Open Full-Screen Workbench</button>
       </div>
     </div>
 
     <div class="kpi-grid kpi-grid-5">
       <div class="kpi-card">
-        <div class="kpi-label">總接觸數 (Sessions)</div>
+        <div class="kpi-label">Total Sessions</div>
         <div class="kpi-val">${total}</div>
-        <div class="kpi-foot">跨 WA / IG / FB / Web / Email</div>
+        <div class="kpi-foot">Across WA / IG / FB / Web / Email</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">平均 FRT（首次回應）</div>
+        <div class="kpi-label">Avg FRT (First Response)</div>
         <div class="kpi-val blue">04m 38s</div>
-        <div class="kpi-foot">低於目標 SLA 10 分鐘</div>
+        <div class="kpi-foot">10m under SLA target</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Voice Calls 通話數</div>
+        <div class="kpi-label">Voice Calls</div>
         <div class="kpi-val">${totalCalls}</div>
-        <div class="kpi-foot">${missedCalls ? `<span style="color:var(--red);font-weight:600">${missedCalls} Missed</span> · ` : ''}含通話錄音與摘要</div>
+        <div class="kpi-foot">${missedCalls ? `<span style="color:var(--red);font-weight:600">${missedCalls} Missed</span> · ` : ''}incl. recordings & summaries</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Frustrated / Risk</div>
         <div class="kpi-val red">${riskCnt}</div>
-        <div class="kpi-foot">AI Sentiment 情緒預警</div>
+        <div class="kpi-foot">AI Sentiment Alerts</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">未開票已 AI 分類</div>
+        <div class="kpi-label">AI-classified, no ticket</div>
         <div class="kpi-val green">${noTicketAiPct}%</div>
-        <div class="kpi-foot">Idle Auto-Close: ${idleClosed} 宗</div>
+        <div class="kpi-foot">Idle Auto-Close: ${idleClosed} cases</div>
       </div>
     </div>
 
     <div class="filter-bar">
       <div class="filter-left">
         <select class="select" onchange="CRMXS.logChannel=this.value;cxRender()">
-          <option value="All">渠道: All</option>
+          <option value="All">Channel: All</option>
           ${['WhatsApp','Instagram','Facebook','Web Chat','Email'].map(ch => `<option ${CRMXS.logChannel===ch?'selected':''} value="${ch}">${ch}</option>`).join('')}
         </select>
         <select class="select" onchange="CRMXS.logStatus=this.value;cxRender()">
-          <option value="All">狀態: All</option>
+          <option value="All">Status: All</option>
           ${['ACTIVE','IDLE_WARNING','CLOSED_IDLE','CLOSED_MANUAL'].map(st => `<option ${CRMXS.logStatus===st?'selected':''} value="${st}">${st}</option>`).join('')}
         </select>
         <select class="select" onchange="CRMXS.logLinked=this.value;cxRender()">
-          <option value="All">關聯 Ticket: All</option>
-          <option value="with" ${CRMXS.logLinked==='with'?'selected':''}>有關聯 Ticket</option>
-          <option value="without" ${CRMXS.logLinked==='without'?'selected':''}>無關聯 Ticket</option>
+          <option value="All">Linked Ticket: All</option>
+          <option value="with" ${CRMXS.logLinked==='with'?'selected':''}>With linked Ticket</option>
+          <option value="without" ${CRMXS.logLinked==='without'?'selected':''}>No linked Ticket</option>
         </select>
         <select class="select" onchange="CRMXS.logConf=this.value;cxRender()">
-          <option value="All">AI 信心: All</option>
+          <option value="All">AI Confidence: All</option>
           <option value="AI_AUTO" ${CRMXS.logConf==='AI_AUTO'?'selected':''}>AI_AUTO (>=0.80)</option>
           <option value="AI_LOW_CONF" ${CRMXS.logConf==='AI_LOW_CONF'?'selected':''}>AI_LOW_CONF (<0.80)</option>
           <option value="HUMAN_VERIFIED" ${CRMXS.logConf==='HUMAN_VERIFIED'?'selected':''}>HUMAN_VERIFIED</option>
@@ -1307,13 +1307,13 @@ function cxRenderLogsView() {
           ${['Positive','Neutral','Frustrated','Escalation Risk'].map(s => `<option ${CRMXS.logSentiment===s?'selected':''} value="${s}">${s}</option>`).join('')}
         </select>
         <select class="select" onchange="CRMXS.logHasExtra=this.value;cxRender()">
-          <option value="All">明細篩選: All</option>
+          <option value="All">Detail filter: All</option>
           <option value="calls" ${CRMXS.logHasExtra==='calls'?'selected':''}>Has Voice Calls</option>
           <option value="notes" ${CRMXS.logHasExtra==='notes'?'selected':''}>Has Notes / Comments</option>
           <option value="attachments" ${CRMXS.logHasExtra==='attachments'?'selected':''}>Has Audio / Files</option>
         </select>
       </div>
-      <div class="filter-right cell-sub">顯示 ${filtered.length} / ${total} 宗</div>
+      <div class="filter-right cell-sub">Showing ${filtered.length} / ${total}</div>
     </div>
 
     <div class="table-wrap">
@@ -1344,7 +1344,7 @@ function cxRenderLogsView() {
             const w = l.window24h || { open: false, label: 'Closed' };
             return `
               <tr class="clickable" onclick="cxOpenDrawer('log','${l.id}')">
-                <td><button type="button" class="mono-id btn-ghost" style="padding:0" onclick="event.stopPropagation();cxOpenLogFull('${l.id}')" title="開啟全螢幕 Session 工作台">${cxEsc(l.id)}</button></td>
+                <td><button type="button" class="mono-id btn-ghost" style="padding:0" onclick="event.stopPropagation();cxOpenLogFull('${l.id}')" title="Open full-screen session workspace">${cxEsc(l.id)}</button></td>
                 <td>${c ? `<span style="font-weight:600;color:var(--text)">${cxEsc(c.name)}</span><div class="cell-sub">${cxEsc(c.phone)}</div>` : `<span style="color:var(--amber);font-weight:600">${cxEsc(l.orphanLabel || 'Unlinked')}</span><div class="cell-sub">Unlinked</div>`}</td>
                 <td>
                   <span class="badge b-gray">${cxEsc(l.channel)}</span>
@@ -1381,10 +1381,10 @@ function cxRenderLogsView() {
                   ${!l.linkedTickets.length && !l.linkedDeals.length ? '<span style="color:var(--subtle);font-size:11.5px">No Ticket</span>' : ''}
                 </td>
                 <td><span class="badge ${cxStatusBadgeClass(l.status)}">${cxEsc(l.status)}</span></td>
-                <td class="r"><button type="button" class="btn btn-xs btn-secondary" onclick="event.stopPropagation();cxOpenLogFull('${l.id}')" title="全螢幕展開">⤢</button></td>
+                <td class="r"><button type="button" class="btn btn-xs btn-secondary" onclick="event.stopPropagation();cxOpenLogFull('${l.id}')" title="Full screen">⤢</button></td>
               </tr>
             `;
-          }).join('') : `<tr><td colspan="13" style="text-align:center;color:var(--muted);padding:26px">找不到符合條件的 Service Logs，請放寬篩選條件。</td></tr>`}
+          }).join('') : `<tr><td colspan="13" style="text-align:center;color:var(--muted);padding:26px">No Service Logs match — try widening the filters.</td></tr>`}
         </tbody>
       </table>
     </div>
@@ -1496,12 +1496,12 @@ function cxRenderContactProfileView() {
         <label class="switch-wrap">
           <input type="checkbox" ${CRMXS.tlHideSystem?'checked':''} onchange="CRMXS.tlHideSystem=this.checked;cxRender()" />
           <span class="switch"></span>
-          <span>隱藏系統自動紀錄</span>
+          <span>Hide system auto-records</span>
         </label>
       </div>
 
       <div style="display:flex;gap:8px;margin-bottom:12px;align-items:flex-end">
-        <textarea id="inline-note-input" class="textarea" rows="2" style="flex:1" placeholder="新增 Internal Note（內部備註不會重置 Service Log Idle 計時）..."></textarea>
+        <textarea id="inline-note-input" class="textarea" rows="2" style="flex:1" placeholder="Add Internal Note (does not reset the Service Log idle timer)..."></textarea>
         <button class="btn btn-primary" onclick="cxAddInlineNote('${c.id}')">Add Note</button>
       </div>
 
@@ -1523,9 +1523,9 @@ function cxRenderContactProfileView() {
               <div class="tl-expand">
                 <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--text-2)">
                   ${item.meta.frt ? `<span><b>FRT:</b> <span class="num">${cxEsc(item.meta.frt)}</span></span>` : ''}
-                  ${item.meta.closure ? `<span><b>Idle / 結案:</b> ${cxEsc(item.meta.closure)}</span>` : ''}
+                  ${item.meta.closure ? `<span><b>Idle / Closed:</b> ${cxEsc(item.meta.closure)}</span>` : ''}
                   ${item.meta.aiCat ? `<span><b>AI Category:</b> ${cxEsc(item.meta.aiCat)}</span>` : ''}
-                  ${item.meta.note ? `<span style="color:var(--amber)"><b>提醒:</b> ${cxEsc(item.meta.note)}</span>` : ''}
+                  ${item.meta.note ? `<span style="color:var(--amber)"><b>Note:</b> ${cxEsc(item.meta.note)}</span>` : ''}
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                   ${item.meta.logId ? `<button class="btn btn-xs btn-secondary" onclick="event.stopPropagation();cxOpenDrawer('log','${item.meta.logId}')">檢視 ${cxEsc(item.meta.logId)}</button>` : ''}
@@ -1572,7 +1572,7 @@ function cxRenderContactProfileView() {
       <div class="divider" style="margin:16px 0"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
         <h3 style="font-size:13.5px;font-weight:700">Saved Addresses</h3>
-        <button class="btn btn-secondary btn-xs" onclick="cxToast('已開啟新增地址表單（示範）')">+ Add Address</button>
+        <button class="btn btn-secondary btn-xs" onclick="cxToast('已開啟新增地址表單 (demo)')">+ Add Address</button>
       </div>
       <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:7px;font-size:12px;color:var(--muted)">
         Unit 1208, Harbour Centre, Tsim Sha Tsui, Kowloon, Hong Kong (Default Shipping)
@@ -1866,7 +1866,7 @@ function cxRenderDealsView() {
       </div>
       <div class="head-actions">
         <div class="seg">
-          <button class="active" onclick="cxNavigate('deals')">列表檢視</button>
+          <button class="active" onclick="cxNavigate('deals')">List view</button>
           <button onclick="cxNavigate('pipeline')">看板檢視 (Sales Pipeline)</button>
         </div>
         <button class="btn btn-primary" onclick="cxOpenCreateDealModal()">+ Create Deal</button>
@@ -2000,7 +2000,7 @@ function cxRenderPipelineView() {
         </div>
         <div class="head-actions">
           <div class="seg">
-            <button onclick="cxNavigate('deals')">列表檢視</button>
+            <button onclick="cxNavigate('deals')">List view</button>
             <button class="active" onclick="cxNavigate('pipeline')">看板檢視</button>
           </div>
           <button class="btn btn-primary btn-sm" onclick="cxOpenCreateDealModal()">+ Create Deal</button>
@@ -2111,14 +2111,14 @@ function cxRenderPipelineView() {
                   </div>
                   <div style="color:var(--text-2);font-size:11.5px">${cxEsc(selLog.messages[0]?.text || '')}</div>
                 </div>
-              ` : '<div class="cell-sub" style="margin-bottom:8px">暫無關聯 Service Log</div>'}
+              ` : '<div class="cell-sub" style="margin-bottom:8px">No linked logs</div>'}
               <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap">
                 <select id="call-outcome" class="select" style="height:27px">
-                  <option value="已接通">已接通</option>
-                  <option value="未接">未接</option>
-                  <option value="約定回電">約定回電</option>
+                  <option value="Answered">Answered</option>
+                  <option value="Missed">Missed</option>
+                  <option value="Callback">Callback</option>
                 </select>
-                <input id="call-note" class="input" style="flex:1;height:27px;min-width:120px" placeholder="通話摘要（將寫入 Service Record）..." />
+                <input id="call-note" class="input" style="flex:1;height:27px;min-width:120px" placeholder="Call summary (goes into the Service Record)..." />
                 <button class="btn btn-primary btn-xs" style="height:27px;padding:0 10px" onclick="cxLogDealCall('${selDeal.id}')">Log Call</button>
               </div>
               ${selDeal.calls.slice(0,2).map(cl => `<div class="cell-sub">📞 ${cxEsc(cl.time)} · <b>${cxEsc(cl.outcome)}</b> — ${cxEsc(cl.note)}</div>`).join('')}
@@ -2138,7 +2138,7 @@ function cxRenderPipelineView() {
                 <select id="kb-ai-cat" class="select" style="flex:1;height:27px">
                   ${CXCATEGORIES.map(cat => `<option ${selDeal.aiCat===cat?'selected':''} value="${cxEsc(cat)}">${cxEsc(cat)}</option>`).join('')}
                 </select>
-                <button class="btn btn-secondary btn-xs" style="height:27px;padding:0 10px" onclick="cxVerifyDealAi('${selDeal.id}')">確認 HUMAN_VERIFIED</button>
+                <button class="btn btn-secondary btn-xs" style="height:27px;padding:0 10px" onclick="cxVerifyDealAi('${selDeal.id}')">Confirm HUMAN_VERIFIED</button>
               </div>
             </div>
 
@@ -2162,7 +2162,7 @@ function cxRenderPipelineView() {
                 </div>
               `}
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button class="btn btn-secondary btn-xs" style="height:27px" onclick="cxQuickAddDealTask('${selDeal.id}')">+ 建立跟進 Task</button>
+                <button class="btn btn-secondary btn-xs" style="height:27px" onclick="cxQuickAddDealTask('${selDeal.id}')">+ Create follow-up Task</button>
                 <button class="btn btn-primary btn-xs" style="height:27px" ${promiseBlocked?'disabled':''} onclick="cxToast('已發送結案訊息並更新商機狀態','green')">發送 Closing Msg</button>
               </div>
             </div>
@@ -2206,26 +2206,26 @@ function cxRenderDrawer() {
             <span class="mono-id">${cxEsc(t.id)}</span>
             <span class="badge ${t.mode==='sales_lead'?'b-purple':'b-blue'}">${t.mode==='sales_lead'?'Sales Lead':'Support SLA'}</span>
             <span class="badge ${cxPriBadgeClass(t.priority)}">${cxEsc(t.priority)}</span>
-            ${t.isOrphan ? '<span class="badge b-amber">Unlinked 未關聯工單</span>' : ''}
+            ${t.isOrphan ? '<span class="badge b-amber">Unlinked</span>' : ''}
           </div>
           <h2 style="font-size:16px;font-weight:700">${cxEsc(t.subject)}</h2>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-          <button class="btn btn-primary btn-xs" style="height:30px" onclick="cxOpenTicketFull('${t.id}')" title="全螢幕展開 Jira 工單工作台">${CXIC.expandFull} 全螢幕展開</button>
+          <button class="btn btn-primary btn-xs" style="height:30px" onclick="cxOpenTicketFull('${t.id}')" title="Full-screen ticket workspace">${CXIC.expandFull} Full screen</button>
           <button class="icon-btn" onclick="cxCloseDrawer()" aria-label="Close">${CXIC.close}</button>
         </div>
       </div>
       <div class="drawer-body">
         ${t.isComplaint && t.status !== 'Resolved' && t.status !== 'Closed' ? `
-          <div class="alert alert-red"><b>Open Complaint Pause Active</b><span>此工單正在觸發聯絡人促銷廣播暫停護欄。結案（Resolved / Closed）後將自動解除。</span></div>
+          <div class="alert alert-red"><b>Open Complaint Pause Active</b><span>This ticket is pausing promotional broadcasts for this contact. It lifts automatically once Resolved / Closed.</span></div>
         ` : ''}
         <div class="section-box">
-          <div class="section-box-title">狀態流轉 (Open → In Progress → Resolved → Closed)</div>
+          <div class="section-box-title">Status flow (Open → In Progress → Resolved → Closed)</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
             ${transitions.map(st => `<button class="btn btn-sm ${t.status===st?'btn-primary':'btn-secondary'}" onclick="cxSetTicketStatus('${t.id}','${st}')">${st}</button>`).join('')}
           </div>
           <div class="field">
-            <label>Sub-status 細項狀態</label>
+            <label>Sub-status</label>
             <select class="select" onchange="cxSetTicketSubStatus('${t.id}',this.value)">
               ${subStatuses.map(ss => `<option ${t.subStatus===ss?'selected':''} value="${cxEsc(ss)}">${ss || '— (None)'}</option>`).join('')}
             </select>
@@ -2233,18 +2233,18 @@ function cxRenderDrawer() {
         </div>
 
         <div class="section-box">
-          <div class="section-box-title"><span>工單摘要與人員</span><span class="num" style="color:${t.slaPaused?'var(--amber)':t.slaOverdue?'var(--red)':'var(--text-2)'};font-size:12px">${t.slaPaused?'Paused · ':''}${cxEsc(t.slaLabel)}</span></div>
+          <div class="section-box-title"><span>Ticket summary & people</span><span class="num" style="color:${t.slaPaused?'var(--amber)':t.slaOverdue?'var(--red)':'var(--text-2)'};font-size:12px">${t.slaPaused?'Paused · ':''}${cxEsc(t.slaLabel)}</span></div>
           <p style="color:var(--text-2);margin-bottom:8px;white-space:pre-wrap">${cxEsc(t.description)}</p>
           <div class="kv"><span class="kv-k">Contact</span><span class="kv-v">${c ? `<button class="btn-ghost" onclick="cxCloseDrawer();cxNavigate('contact-profile',{contactId:'${c.id}'})">${cxEsc(c.name)} (${cxEsc(c.phone)})</button>` : cxEsc(t.orphanLabel)}</span></div>
           <div class="kv"><span class="kv-k">Creator / Reporter</span><span class="kv-v">${cxEsc(t.creator || CXCURRENT_USER)} · ${cxEsc(t.createdAt || '')}</span></div>
           <div class="kv"><span class="kv-k">Assignee</span><span class="kv-v">${cxEsc(t.owner)}</span></div>
           <div class="kv"><span class="kv-k">Watchers</span><span class="kv-v">${cxEsc((t.watchers || []).join(', ') || '—')}</span></div>
           <div class="kv"><span class="kv-k">Order / Store</span><span class="kv-v mono-id">${cxEsc(t.customFields?.orderId || '—')} · ${cxEsc(t.customFields?.storeCode || '—')}</span></div>
-          ${t.isOrphan ? `<div class="kv"><span class="kv-k">未關聯原因 (Unlinked Reason)</span><span class="kv-v" style="color:var(--amber)">${cxEsc(t.orphanReason)}</span></div>` : ''}
+          ${t.isOrphan ? `<div class="kv"><span class="kv-k">Unlinked Reason</span><span class="kv-v" style="color:var(--amber)">${cxEsc(t.orphanReason)}</span></div>` : ''}
         </div>
 
         <div class="section-box">
-          <div class="section-box-title"><span>關聯對話預覽 (${firstLog ? firstLog.messages.length + ' 句' : '0'})</span><button class="btn-ghost" style="font-size:11.5px" onclick="cxOpenTicketFull('${t.id}')">展開完整 Transcript →</button></div>
+          <div class="section-box-title"><span>Linked conversation preview (${firstLog ? firstLog.messages.length + ' messages' : '0'})</span><button class="btn-ghost" style="font-size:11.5px" onclick="cxOpenTicketFull('${t.id}')">Expand full Transcript →</button></div>
           ${firstLog ? `
             <div class="transcript-scroll" style="max-height:190px">
               ${firstLog.messages.slice(-4).map(m => `
@@ -2254,14 +2254,14 @@ function cxRenderDrawer() {
                 </div>
               `).join('')}
             </div>
-          ` : '<div class="cell-sub">暫無關聯 Service Log</div>'}
+          ` : '<div class="cell-sub">No linked logs</div>'}
         </div>
 
         <div class="section-box" style="background:#fafbfc">
           <div class="section-box-title"><span>Attachments (${(t.attachments||[]).length}) & Activity (${(t.comments||[]).length + (t.remarks||[]).length})</span></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-primary btn-sm" onclick="cxOpenTicketFull('${t.id}')">${CXIC.expandFull} 開啟 Full-Screen 留言／編輯欄位</button>
-            <button class="btn btn-amber btn-sm" onclick="cxOpenConflictModal('${t.id}','${t.contactId || 'c-sml'}')">測試 409 Conflict</button>
+            <button class="btn btn-primary btn-sm" onclick="cxOpenTicketFull('${t.id}')">${CXIC.expandFull} Open Full-Screen comments / edit fields</button>
+            <button class="btn btn-amber btn-sm" onclick="cxOpenConflictModal('${t.id}','${t.contactId || 'c-sml'}')">Test 409 Conflict</button>
           </div>
         </div>
       </div>
@@ -2284,7 +2284,7 @@ function cxRenderDrawer() {
     const previewMsg = tpl.body
       .replace('{{owner}}', c ? c.owner : (l.assignee || 'Samuel Lai'))
       .replace('{{phone}}', c ? c.phone : (l.orphanLabel || '+852 9111 1111'))
-      + (openTkts.length ? `\n\n[注意：您仍有進行中工單 ${openTkts.map(x=>x.id).join(', ')} 正在跟進中，此訊息不會關閉上述工單。]` : '');
+      + (openTkts.length ? `\n\n[Note: You still have active ticket(s) ${openTkts.map(x=>x.id).join(', ')} in progress. This message will not close them.]` : '');
     const promiseBlocked = CRMXS.drawerClosingTpl === 'FOLLOW_UP_PROMISE' && l.openTasks === 0;
 
     el.innerHTML = `
@@ -2306,7 +2306,7 @@ function cxRenderDrawer() {
       <div class="drawer-body">
         <div class="alert alert-blue">
           <b>FRT: ${cxEsc(l.frt)} · Duration: ${cxEsc(l.totalDuration || '—')} · ${cxEsc(l.idleLabel)}</b>
-          <span>內部動作（Internal Note / 轉派負責人）<b>不會重置 Idle 計時器</b>；24h Window：${cxEsc(w.remaining)}</span>
+          <span>Internal actions (Internal Note / reassign) <b>do not reset the idle timer</b>；24h Window：${cxEsc(w.remaining)}</span>
         </div>
 
         <div class="section-box">
@@ -2319,7 +2319,7 @@ function cxRenderDrawer() {
         </div>
 
         <div class="section-box">
-          <div class="section-box-title"><span>對話與通話預覽 (${l.messages.length})</span><button type="button" class="btn-ghost" style="font-size:11px" onclick="cxOpenLogFull('${l.id}')">展開完整工作台 →</button></div>
+          <div class="section-box-title"><span>Conversation & calls preview (${l.messages.length})</span><button type="button" class="btn-ghost" style="font-size:11px" onclick="cxOpenLogFull('${l.id}')">Expand Full-Screen Workbench →</button></div>
           <div class="msg-list">
             ${l.messages.map(m => {
               if (m.role === 'call') {
@@ -2331,7 +2331,7 @@ function cxRenderDrawer() {
             }).join('')}
           </div>
           <div style="display:flex;gap:6px;margin-top:10px">
-            <input id="crmx-log-internal-note" class="input" style="flex:1" placeholder="輸入內部備註（驗證不重置 Idle 計時）..." />
+            <input id="crmx-log-internal-note" class="input" style="flex:1" placeholder="Add an internal note (no idle reset)..." />
             <button type="button" class="btn btn-secondary btn-sm" onclick="cxAddLogInternalNote('${l.id}')">Add Note</button>
           </div>
         </div>
@@ -2340,49 +2340,49 @@ function cxRenderDrawer() {
           <div class="section-box-title"><span>AI Intelligence</span>${cxSentimentBadgeHtml(l.aiSentiment)}</div>
           <div class="sl-sent-box ${cxSentimentBoxClass(l.aiSentiment)}" style="margin-top:0;margin-bottom:8px">${cxEsc(l.sentimentNote || '')}</div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
-            <span style="font-size:11.5px;font-weight:600;color:var(--muted)">AI Category 一鍵修正</span>
+            <span style="font-size:11.5px;font-weight:600;color:var(--muted)">Quick-fix AI Category</span>
             ${cxConfBadgeHtml(l.confState, l.aiConf)}
           </div>
           <div style="display:flex;gap:8px;align-items:center">
             <select id="crmx-log-ai-cat" class="select" style="flex:1">
               ${CXCATEGORIES.map(cat => `<option ${l.aiCategory===cat?'selected':''} value="${cxEsc(cat)}">${cxEsc(cat)}</option>`).join('')}
             </select>
-            <button type="button" class="btn btn-primary btn-sm" onclick="cxVerifyLogAi('${l.id}','drawer')">標記 HUMAN_VERIFIED</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="cxVerifyLogAi('${l.id}','drawer')">Mark Verified</button>
           </div>
         </div>
 
         <div class="section-box">
           <div class="section-box-title"><span>Closing Msg & Promise Guard</span><span class="badge ${l.openTasks>0?'b-green':'b-gray'}">Open Tasks: ${l.openTasks}</span></div>
           <div class="field" style="margin-bottom:8px">
-            <label>選擇結案訊息模板</label>
+            <label>Closing message template</label>
             <select class="select" onchange="CRMXS.drawerClosingTpl=this.value;cxRenderDrawer()">
               ${Object.entries(CXCLOSING_TEMPLATES).map(([k,v]) => `<option ${CRMXS.drawerClosingTpl===k?'selected':''} value="${k}">${cxEsc(v.label)}</option>`).join('')}
             </select>
           </div>
           ${openTkts.length ? `
             <div class="alert alert-blue" style="margin-bottom:8px">
-              <b>防誤導提示：自動帶入 {{open_ticket_ids}}</b>
-              <span>偵測到此對話連住未結案工單：${openTkts.map(x=>cxEsc(x.id)).join(', ')}</span>
+              <b>Anti-confusion note: auto-filled {{open_ticket_ids}}</b>
+              <span>Open tickets linked to this conversation: ${openTkts.map(x=>cxEsc(x.id)).join(', ')}</span>
             </div>
           ` : ''}
           ${promiseBlocked ? `
             <div class="alert alert-amber" style="margin-bottom:8px">
               <b>PROMISE_GUARD_TASK_REQUIRED (422)</b>
-              <span>選用了 FOLLOW_UP_PROMISE 承諾跟進模板，但目前沒有未完成 Follow-up Task。必須先建立 Task 方可結案。</span>
-              <button type="button" class="btn btn-secondary btn-xs" style="align-self:flex-start;margin-top:4px" onclick="cxCreateTaskForLog('${l.id}')">+ 建立跟進 Task 解鎖</button>
+              <span>FOLLOW_UP_PROMISE selected but no open Task — closing blocked.</span>
+              <button type="button" class="btn btn-secondary btn-xs" style="align-self:flex-start;margin-top:4px" onclick="cxCreateTaskForLog('${l.id}')">+ Add Task to Unlock</button>
             </div>
           ` : CRMXS.drawerClosingTpl === 'FOLLOW_UP_PROMISE' ? `
-            <div class="alert alert-green" style="margin-bottom:8px"><b>Promise Guard 已通過</b><span>已連結 ${l.openTasks} 個未完成 Task，可安全發送結案。</span></div>
+            <div class="alert alert-green" style="margin-bottom:8px"><b>Promise Guard passed</b><span>${l.openTasks} open follow-up Task(s) linked — safe to close.</span></div>
           ` : ''}
           <textarea class="textarea" rows="4" style="width:100%;background:var(--bg)" readonly>${cxEsc(previewMsg)}</textarea>
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
-            <button type="button" class="btn btn-primary btn-sm" ${promiseBlocked?'disabled':''} onclick="cxCloseLogWithMsg('${l.id}')">發送 Closing Msg 並結案</button>
+            <button type="button" class="btn btn-primary btn-sm" ${promiseBlocked?'disabled':''} onclick="cxCloseLogWithMsg('${l.id}')">Send & Close</button>
           </div>
         </div>
       </div>
       <div class="drawer-foot" style="justify-content:space-between">
         <button type="button" class="btn btn-secondary" onclick="cxCloseDrawer()">Close</button>
-        <button type="button" class="btn btn-primary" onclick="cxOpenLogFull('${l.id}')">⤢ Full-Screen 工作台</button>
+        <button type="button" class="btn btn-primary" onclick="cxOpenLogFull('${l.id}')">⤢ Full-Screen Workbench</button>
       </div>
     `;
     return;
@@ -2437,7 +2437,7 @@ function cxRenderDrawer() {
               <span style="flex:1;text-decoration:${tk.done?'line-through':'none'};color:${tk.done?'var(--subtle)':'var(--text)'}">${cxEsc(tk.text)}</span>
               <span class="cell-sub num">${cxEsc(tk.due)}</span>
             </label>
-          `).join('') : '<div class="cell-sub">尚未建立跟進 Task。</div>'}
+          `).join('') : '<div class="cell-sub">No follow-up Task yet.</div>'}
         </div>
 
         <div class="section-box">
@@ -2511,8 +2511,8 @@ function cxRenderCreateTicketModal() {
   document.getElementById('crmx-modal-box').innerHTML = `
     <div class="modal-head">
       <div style="min-width:0">
-        <h3 style="font-size:15.5px;font-weight:700">${d.fromConflict ? '+ 強制開新議題 Ticket（確認與現有工單不同）' : '+ Create Ticket（Jira 工單建立）'}</h3>
-        <div class="cell-sub">透過獨立 Search Contact Popup 篩選聯絡人 · 支援 Core & Custom Fields、Watchers 及拖拉上傳附件</div>
+        <h3 style="font-size:15.5px;font-weight:700">${d.fromConflict ? '+ Force new Ticket (confirmed different issue)' : '+ Create Ticket'}</h3>
+        <div class="cell-sub">Pick a contact in the Search Contact popup · Core & Custom Fields, Watchers and drag-and-drop attachments supported.</div>
       </div>
       <button type="button" class="icon-btn" onclick="CRMXS.createDraft=null;document.getElementById('crmx-modal-box').classList.remove('modal-lg');cxCloseModal()">${CXIC.close}</button>
     </div>
@@ -2531,29 +2531,29 @@ function cxRenderCreateTicketModal() {
                 </select>
               </div>
               <div class="field">
-                <label>Subject 主題 *</label>
-                <input class="input" id="crmx-nt-subject" required value="${cxEsc(d.subject)}" oninput="CRMXS.createDraft.subject=this.value" placeholder="例如：Stripe refund receipt mismatch" />
+                <label>Subject *</label>
+                <input class="input" id="crmx-nt-subject" required value="${cxEsc(d.subject)}" oninput="CRMXS.createDraft.subject=this.value" placeholder="e.g. Stripe refund receipt mismatch" />
               </div>
             </div>
 
             <!-- Contact Field -> Independent Search Contact Popup -->
             <div class="field">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-                <label>Contact 聯絡人</label>
+                <label>Contact</label>
                 <label style="display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#92400e;font-size:11.5px;cursor:pointer">
                   <input type="checkbox" ${d.isOrphan?'checked':''} onchange="CRMXS.createDraft.isOrphan=this.checked;cxRenderCreateTicketModal()" />
-                  建立未關聯工單
+                  Create as unlinked
                 </label>
               </div>
               ${d.isOrphan ? `
                 <div style="display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:8px">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-                    <div style="font-size:11.5px;color:#92400e"><b>未關聯工單模式（未綁定 Contact）</b> — 必須填寫來源渠道及原因。</div>
-                    <button type="button" class="btn btn-xs btn-secondary" onclick="cxOpenContactSearchPopup()">${CXIC.search} 搜尋聯絡人</button>
+                    <div style="font-size:11.5px;color:#92400e"><b>Unlinked mode (no Contact bound)</b> — Source channel and reason are required.</div>
+                    <button type="button" class="btn btn-xs btn-secondary" onclick="cxOpenContactSearchPopup()">${CXIC.search} Search contacts</button>
                   </div>
                   <div class="field-row">
                     <div class="field"><label>source_channel *</label><select class="select" id="crmx-nt-orphan-ch" onchange="CRMXS.createDraft.orphanChannel=this.value">${['WhatsApp','Web Chat','Instagram','Facebook','Email'].map(ch => `<option ${d.orphanChannel===ch?'selected':''}>${ch}</option>`).join('')}</select></div>
-                    <div class="field"><label>未關聯原因 *</label><input class="input" id="crmx-nt-orphan-reason" value="${cxEsc(d.orphanReason)}" oninput="CRMXS.createDraft.orphanReason=this.value" placeholder="例如：匿名訪客未驗證身份" /></div>
+                    <div class="field"><label>Unlinked Reason *</label><input class="input" id="crmx-nt-orphan-reason" value="${cxEsc(d.orphanReason)}" oninput="CRMXS.createDraft.orphanReason=this.value" placeholder="e.g. anonymous visitor, identity not verified" /></div>
                   </div>
                 </div>
               ` : selC ? `
@@ -2569,39 +2569,39 @@ function cxRenderCreateTicketModal() {
                       <div class="cp-card-meta">
                         <span class="num">${cxEsc(selC.phone)}</span>
                         <span>${cxEsc(selC.email)}</span>
-                        <span>${cxEsc(selC.lastTouch.channel)} · 最近互動 ${cxEsc(selC.lastTouch.at)}</span>
+                        <span>${cxEsc(selC.lastTouch.channel)} · Last interaction ${cxEsc(selC.lastTouch.at)}</span>
                       </div>
                     </div>
                   </div>
                   <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-                    <button type="button" class="btn btn-sm btn-primary" onclick="cxOpenContactSearchPopup()">${CXIC.search} 更換</button>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="cxOpenContactSearchPopup()">${CXIC.search} Change</button>
                   </div>
                 </div>
               ` : `
                 <div class="contact-picker-trigger empty">
-                  <div class="cell-sub">尚未選擇聯絡人，請點擊右側按鈕搜尋 Name / Phone / Email。</div>
-                  <button type="button" class="btn btn-sm btn-primary" onclick="cxOpenContactSearchPopup()">${CXIC.search} 搜尋聯絡人 / 選擇 Contact</button>
+                  <div class="cell-sub">No contact selected — use the button to search by Name / Phone / Email.</div>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="cxOpenContactSearchPopup()">${CXIC.search} Search / select Contact</button>
                 </div>
               `}
             </div>
 
             <!-- Rich Description -->
             <div class="field">
-              <label>Description 詳細描述</label>
+              <label>Description</label>
               <div class="rich-toolbar">
                 <button type="button" onclick="cxWrapDesc('**','**')" title="Bold"><b>B</b></button>
                 <button type="button" onclick="cxWrapDesc('\n• ','')" title="Bullet">• List</button>
                 <button type="button" onclick="cxWrapDesc('\`','\`')" title="Code">&lt;/&gt;</button>
-                <button type="button" onclick="cxInsertDescTemplate()" style="margin-left:auto;color:var(--primary)">+ 插入排查模板</button>
+                <button type="button" onclick="cxInsertDescTemplate()" style="margin-left:auto;color:var(--primary)">+ Insert triage template</button>
               </div>
-              <textarea class="textarea rich-area" id="crmx-nt-desc" rows="4" oninput="CRMXS.createDraft.description=this.value" placeholder="描述客戶問題、重現步驟、受影響訂單與初步判斷...">${cxEsc(d.description)}</textarea>
+              <textarea class="textarea rich-area" id="crmx-nt-desc" rows="4" oninput="CRMXS.createDraft.description=this.value" placeholder="Describe the issue, repro steps, affected orders and first assessment...">${cxEsc(d.description)}</textarea>
             </div>
 
             <!-- Attachments Drag & Drop -->
             <div class="field">
-              <label>Attachments 附件（拖拉或揀檔 · 支援圖片 / PDF / Log）</label>
+              <label>Attachments (drag & drop or pick files · images / PDF / Log)</label>
               <div class="dropzone" id="crmx-nt-dropzone" onclick="document.getElementById('crmx-nt-file-input').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="cxHandleDraftDrop(event)">
-                ${CXIC.paperclip} 拖放檔案至此或 <b>點擊選擇檔案</b>（PNG / PDF / LOG / JSON）
+                ${CXIC.paperclip} Drop files here or <b>click to choose</b>（PNG / PDF / LOG / JSON）
                 <input id="crmx-nt-file-input" type="file" multiple style="display:none" onchange="cxHandleDraftFiles(this.files)" />
               </div>
               ${d.attachments.length ? `
@@ -2610,7 +2610,7 @@ function cxRenderCreateTicketModal() {
                     <div class="att-card">
                       <div class="att-thumb" onclick="cxPreviewAttachmentObj('${cxEsc(att.name)}','${cxEsc(att.size)}','${cxEsc(att.url||'')}')">${att.url ? `<img src="${att.url}" alt="${cxEsc(att.name)}" />` : cxEsc((att.name.split('.').pop()||'FILE').toUpperCase().slice(0,4))}</div>
                       <div class="att-meta"><div class="att-name">${cxEsc(att.name)}</div><div class="att-size">${cxEsc(att.size)}</div></div>
-                      <div class="att-actions"><button type="button" onclick="CRMXS.createDraft.attachments.splice(${idx},1);cxRenderCreateTicketModal()" title="移除">×</button></div>
+                      <div class="att-actions"><button type="button" onclick="CRMXS.createDraft.attachments.splice(${idx},1);cxRenderCreateTicketModal()" title="Remove">×</button></div>
                     </div>
                   `).join('')}
                 </div>
@@ -2620,7 +2620,7 @@ function cxRenderCreateTicketModal() {
             <!-- Collapsible Custom Fields -->
             <div class="section-box" style="background:#fafbfc;padding:10px 12px">
               <button type="button" style="display:flex;align-items:center;justify-content:space-between;width:100%;font-size:12px;font-weight:700;color:var(--text)" onclick="CRMXS.createDraft.customOpen=!CRMXS.createDraft.customOpen;cxRenderCreateTicketModal()">
-                <span>Custom Fields（Tenant 擴充欄位）</span>
+                <span>Custom Fields (tenant fields)</span>
                 <span>${d.customOpen ? '▾' : '▸'}</span>
               </button>
               ${d.customOpen ? `
@@ -2648,21 +2648,21 @@ function cxRenderCreateTicketModal() {
               </div>
             </div>
             <div class="field">
-              <label>Creator / Reporter（預設當前用戶）</label>
+              <label>Creator / Reporter (defaults to you)</label>
               <input class="input" value="${cxEsc(d.creator)}" readonly style="background:var(--bg);color:var(--muted)" />
             </div>
             <div class="field">
               <div style="display:flex;justify-content:space-between;align-items:center">
-                <label>Assignee 負責人（可搜尋）</label>
+                <label>Assignee (searchable)</label>
                 <button type="button" class="btn-ghost" style="font-size:11px" onclick="CRMXS.createDraft.owner=CXCURRENT_USER;CRMXS.createDraft.assigneeQuery='';cxRenderCreateTicketModal()">Assign to me</button>
               </div>
-              <input class="input" placeholder="篩選隊友..." value="${cxEsc(d.assigneeQuery)}" oninput="cxFilterAssigneeSelect(this.value)" style="margin-bottom:4px" />
+              <input class="input" placeholder="Filter teammates..." value="${cxEsc(d.assigneeQuery)}" oninput="cxFilterAssigneeSelect(this.value)" style="margin-bottom:4px" />
               <select class="select" id="crmx-nt-assignee-sel" onchange="CRMXS.createDraft.owner=this.value">
                 ${matchedOwners.map(o => `<option ${d.owner===o?'selected':''} value="${cxEsc(o)}">${cxEsc(o)}</option>`).join('')}
               </select>
             </div>
             <div class="field">
-              <label>Followers / Watchers（可多選）</label>
+              <label>Followers / Watchers (multi-select)</label>
               <div class="chip-picker">
                 ${CXTEAM.map(o => {
                   const on = d.watchers.includes(o);
@@ -2675,12 +2675,12 @@ function cxRenderCreateTicketModal() {
               <select class="select" onchange="CRMXS.createDraft.slaPolicy=this.value">${CXSLA_POLICIES.map(s => `<option ${d.slaPolicy===s?'selected':''} value="${cxEsc(s)}">${cxEsc(s)}</option>`).join('')}</select>
             </div>
             <div class="field">
-              <label>Due Date 目標期限</label>
+              <label>Due Date</label>
               <input class="input" value="${cxEsc(d.dueDate)}" oninput="CRMXS.createDraft.dueDate=this.value" />
             </div>
             <label style="display:flex;align-items:flex-start;gap:8px;padding:9px 10px;background:var(--red-soft);border:1px solid var(--red-border);border-radius:7px;font-size:12px;cursor:pointer;color:#991b1b">
               <input type="checkbox" style="margin-top:2px" ${d.isComplaint?'checked':''} onchange="CRMXS.createDraft.isComplaint=this.checked" />
-              <span><b>Complaint Flag（投訴標記）</b><div style="font-size:11px;opacity:.85">啟用後將觸發 Open Complaint Pause 護欄，暫停促銷廣播。</div></span>
+              <span><b>Complaint Flag</b><div style="font-size:11px;opacity:.85">When on, triggers the Open Complaint Pause guard and pauses promotional broadcasts.</div></span>
             </label>
           </div>
         </div>
@@ -2728,11 +2728,11 @@ function cxRenderContactPopupResultsHtml() {
   if (!list.length) {
     return `
       <div style="padding:26px 16px;text-align:center;border:1px dashed var(--border);border-radius:8px;background:#fafbfc">
-        <div style="font-weight:600;color:var(--text);margin-bottom:4px">找不到相符聯絡人</div>
-        <div class="cell-sub" style="margin-bottom:10px">找不到相符聯絡人，可放寬 Name / Phone / Email 條件，或直接建立未關聯工單。</div>
+        <div style="font-weight:600;color:var(--text);margin-bottom:4px">No matching contacts</div>
+        <div class="cell-sub" style="margin-bottom:10px">No matching contacts. Widen the Name / Phone / Email criteria, or create as unlinked.</div>
         <div style="display:flex;justify-content:center;gap:8px">
-          <button type="button" class="btn btn-sm btn-secondary" onclick="cxResetContactPopupFilters()">清除條件</button>
-          <button type="button" class="btn btn-sm btn-amber" onclick="cxSwitchOrphanFromPopup()">建立未關聯工單</button>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="cxResetContactPopupFilters()">Clear</button>
+          <button type="button" class="btn btn-sm btn-amber" onclick="cxSwitchOrphanFromPopup()">Create as unlinked</button>
         </div>
       </div>
     `;
@@ -2754,14 +2754,14 @@ function cxRenderContactPopupResultsHtml() {
               <span>${cxEsc(c.email)}</span>
             </div>
             <div class="cp-card-meta">
-              <span>最近互動：${cxEsc(c.lastTouch.at)}</span>
+              <span>Last interaction: ${cxEsc(c.lastTouch.at)}</span>
               ${(c.tags||[]).length ? `<span>Tags: ${cxEsc(c.tags.join(', '))}</span>` : ''}
             </div>
           </div>
         </div>
         <div class="cp-card-right">
           <span class="badge b-blue">${cxEsc(c.lifecycle)}</span>
-          <span class="cell-sub num">${sel ? '✓ 目前已選' : '點擊選定'}</span>
+          <span class="cell-sub num">${sel ? '✓ Selected' : 'Click to select'}</span>
         </div>
       </button>
     `;
@@ -2776,41 +2776,41 @@ function cxRenderContactSearchPopup() {
   box.innerHTML = `
     <div class="modal-head">
       <div>
-        <h3 style="font-size:15.5px;font-weight:700">搜尋聯絡人（Search Contact）</h3>
-        <div class="cell-sub">可同時或分開輸入 Name、Mobile/Phone、Email、Contact ID / Tag，點擊卡片即回填至工單表單</div>
+        <h3 style="font-size:15.5px;font-weight:700">Search Contact</h3>
+        <div class="cell-sub">Enter Name, Mobile/Phone, Email, Contact ID / Tag together or separately; click a card to fill the ticket form.</div>
       </div>
       <button type="button" class="icon-btn" onclick="cxCloseContactSearchPopup()">${CXIC.close}</button>
     </div>
     <div class="modal-body" style="flex:1;overflow-y:auto">
       <div class="cp-criteria-grid">
         <div class="field">
-          <label>Name 姓名 / 公司</label>
-          <input class="input" id="crmx-cp-q-name" value="${cxEsc(f.name)}" oninput="cxFilterContactPopup('name',this.value)" placeholder="例如：SML-MUI / Samuel" />
+          <label>Name / Company</label>
+          <input class="input" id="crmx-cp-q-name" value="${cxEsc(f.name)}" oninput="cxFilterContactPopup('name',this.value)" placeholder="e.g. SML-MUI / Samuel" />
         </div>
         <div class="field">
-          <label>Mobile / Phone 電話</label>
-          <input class="input" id="crmx-cp-q-phone" value="${cxEsc(f.phone)}" oninput="cxFilterContactPopup('phone',this.value)" placeholder="例如：+852 9531" />
+          <label>Mobile / Phone</label>
+          <input class="input" id="crmx-cp-q-phone" value="${cxEsc(f.phone)}" oninput="cxFilterContactPopup('phone',this.value)" placeholder="e.g. +852 9531" />
         </div>
         <div class="field">
-          <label>Email 電郵</label>
-          <input class="input" id="crmx-cp-q-email" value="${cxEsc(f.email)}" oninput="cxFilterContactPopup('email',this.value)" placeholder="例如：@crufex.com" />
+          <label>Email</label>
+          <input class="input" id="crmx-cp-q-email" value="${cxEsc(f.email)}" oninput="cxFilterContactPopup('email',this.value)" placeholder="e.g. @crufex.com" />
         </div>
         <div class="field">
           <label>Contact ID / Tag</label>
-          <input class="input" id="crmx-cp-q-id" value="${cxEsc(f.idOrTag)}" oninput="cxFilterContactPopup('idOrTag',this.value)" placeholder="例如：vip / 612259810" />
+          <input class="input" id="crmx-cp-q-id" value="${cxEsc(f.idOrTag)}" oninput="cxFilterContactPopup('idOrTag',this.value)" placeholder="e.g. vip / 612259810" />
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-        <span class="cell-sub" id="crmx-cp-count">顯示 ${list.length} / ${CRMXS.contacts.length} 位聯絡人</span>
+        <span class="cell-sub" id="crmx-cp-count">Showing ${list.length} / ${CRMXS.contacts.length} contacts</span>
         <div style="display:flex;gap:7px">
-          <button type="button" class="btn btn-xs btn-secondary" onclick="cxResetContactPopupFilters()">清除／重設</button>
-          <button type="button" class="btn btn-xs btn-amber" onclick="cxSwitchOrphanFromPopup()">建立未關聯工單</button>
+          <button type="button" class="btn btn-xs btn-secondary" onclick="cxResetContactPopupFilters()">Clear / Reset</button>
+          <button type="button" class="btn btn-xs btn-amber" onclick="cxSwitchOrphanFromPopup()">Create as unlinked</button>
         </div>
       </div>
       <div class="crmx-cp-results" id="crmx-cp-results">${cxRenderContactPopupResultsHtml()}</div>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-secondary" onclick="cxCloseContactSearchPopup()">取消</button>
+      <button type="button" class="btn btn-secondary" onclick="cxCloseContactSearchPopup()">Cancel</button>
     </div>
   `;
 }
@@ -2821,7 +2821,7 @@ function cxFilterContactPopup(key, val) {
   const res = document.getElementById('crmx-cp-results');
   const cnt = document.getElementById('crmx-cp-count');
   if (res) res.innerHTML = cxRenderContactPopupResultsHtml();
-  if (cnt) cnt.textContent = `顯示 ${cxGetFilteredPopupContacts().length} / ${CRMXS.contacts.length} 位聯絡人`;
+  if (cnt) cnt.textContent = `Showing ${cxGetFilteredPopupContacts().length} / ${CRMXS.contacts.length} contacts`;
 }
 
 function cxResetContactPopupFilters() {
@@ -2837,7 +2837,7 @@ function cxPickPopupContact(contactId) {
   cxCloseContactSearchPopup();
   cxRenderCreateTicketModal();
   const c = cxGetContact(contactId);
-  if (c) cxToast(`已選擇聯絡人：${c.name}`, 'green');
+  if (c) cxToast(`Selected contact: ${c.name}`, 'green');
 }
 
 function cxSwitchOrphanFromPopup() {
@@ -2872,14 +2872,14 @@ function cxWrapDesc(prefix, suffix) {
   const ta = document.getElementById('crmx-nt-desc');
   if (!ta) return;
   const s = ta.selectionStart || 0, e = ta.selectionEnd || 0;
-  const sel = ta.value.slice(s, e) || '重點';
+  const sel = ta.value.slice(s, e) || 'Key point';
   ta.value = ta.value.slice(0, s) + prefix + sel + suffix + ta.value.slice(e);
   CRMXS.createDraft.description = ta.value;
   ta.focus();
 }
 
 function cxInsertDescTemplate() {
-  const tpl = '【問題背景】\n\n【重現步驟】\n• 渠道：\n• 訂單 / 交易編號：\n\n【預期下一步】\n';
+  const tpl = '[Issue background]\n\n[Repro steps]\n• Channel:\n• Order / transaction ID:\n\n[Expected next step]\n';
   CRMXS.createDraft.description = (CRMXS.createDraft.description ? CRMXS.createDraft.description + '\n' : '') + tpl;
   cxRenderCreateTicketModal();
 }
@@ -2911,9 +2911,9 @@ function cxSubmitCreateTicket(e) {
   const d = CRMXS.createDraft;
   if (!d) return;
   const subject = (d.subject || document.getElementById('crmx-nt-subject')?.value || '').trim();
-  if (!subject) return cxToast('請填寫工單主題 Subject', 'amber');
+  if (!subject) return cxToast('Enter a ticket Subject', 'amber');
   if (d.isOrphan && !(d.orphanReason || '').trim()) {
-    cxToast('未關聯工單必須填寫原因', 'amber');
+    cxToast('Unlinked tickets require a reason', 'amber');
     return;
   }
   const newId = 'CASE-' + cxTodayStamp() + '-' + String(108 + CRMXS.tickets.length).padStart(4, '0');
@@ -2935,13 +2935,13 @@ function cxSubmitCreateTicket(e) {
     isComplaint: d.isComplaint,
     linkedLogs: [], linkedDeals: [],
     customFields: { orderId: d.orderId || '—', paymentRef: d.paymentRef || '—', storeCode: d.storeCode || '—', affectedChannel: d.affectedChannel || d.orphanChannel, customNote: d.customNote || '' },
-    description: d.description.trim() || '新建工單，待進一步排查與補充紀錄。',
-    descriptionHtml: cxPlainToRichHtml(d.description.trim() || '新建工單，待進一步排查與補充紀錄。'),
+    description: d.description.trim() || 'New ticket — pending triage and further records.',
+    descriptionHtml: cxPlainToRichHtml(d.description.trim() || 'New ticket — pending triage and further records.'),
     attachments: [...d.attachments],
     comments: [],
     remarks: [],
     history: [
-      { actor: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: `建立工單 ${newId} · Mode: ${d.mode} · Priority: ${d.priority} · Assignee: ${d.owner}${d.isOrphan?' (未關聯工單)':''}` }
+      { actor: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: `Created ticket ${newId} · Mode: ${d.mode} · Priority: ${d.priority} · Assignee: ${d.owner}${d.isOrphan?' (Unlinked)':''}` }
     ]
   };
   CRMXS.tickets.unshift(tkt);
@@ -2956,7 +2956,7 @@ function cxSubmitCreateTicket(e) {
   CRMXS.createDraft = null;
   document.getElementById('crmx-modal-box').classList.remove('modal-lg');
   cxCloseModal();
-  cxToast(tkt.isOrphan ? `找不到相符聯絡人，已建立未關聯工單 ${tkt.id}` : `已建立工單 ${tkt.id}`, 'green');
+  cxToast(tkt.isOrphan ? `No matching contacts — created as unlinked ${tkt.id}` : `Ticket ${tkt.id} created`, 'green');
   if (openFull) {
     cxOpenTicketFull(tkt.id);
   } else {
@@ -2972,12 +2972,12 @@ function cxOpenConflictModal(existingTicketId, contactId) {
     <div class="modal-head" style="background:var(--amber-soft);border-color:var(--amber-border)">
       <div style="display:flex;align-items:center;gap:8px">
         <span class="badge b-amber">HTTP 409 Conflict</span>
-        <h3 style="font-size:15px;font-weight:700;color:#92400e">防重複開票護欄觸發</h3>
+        <h3 style="font-size:15px;font-weight:700;color:#92400e">Duplicate-ticket guard triggered</h3>
       </div>
       <button class="icon-btn" onclick="cxCloseModal()">${CXIC.close}</button>
     </div>
     <div class="modal-body">
-      <p style="color:var(--text-2);font-size:12.5px">系統偵測到 <b>${c ? cxEsc(c.name) : '此聯絡人'}</b> 已有進行中之工單。建議直接開啟現有工單合併跟進，避免重複派工及雙重計算 SLA。</p>
+      <p style="color:var(--text-2);font-size:12.5px"><b>${c ? cxEsc(c.name) : 'this contact'}</b> already has an open ticket. Open the existing ticket instead to avoid duplicate assignment and double SLA counting.</p>
       <div class="section-box" style="background:#fafbfc">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex-wrap:wrap;gap:6px">
           <span class="mono-id">${cxEsc(existing.id)}</span>
@@ -2987,16 +2987,16 @@ function cxOpenConflictModal(existingTicketId, contactId) {
           </div>
         </div>
         <div style="font-weight:700;color:var(--text);margin-bottom:6px;font-size:13.5px">${cxEsc(existing.subject)}</div>
-        <div class="kv"><span class="kv-k">建立時間</span><span class="kv-v num">${cxEsc(existing.createdAt || existing.updated)}</span></div>
-        <div class="kv"><span class="kv-k">Assignee 負責人</span><span class="kv-v">${cxEsc(existing.owner)}</span></div>
-        <div class="kv"><span class="kv-k">SLA 狀態</span><span class="kv-v num" style="color:${existing.slaOverdue?'var(--red)':'var(--text)'}">${cxEsc(existing.slaLabel)}</span></div>
+        <div class="kv"><span class="kv-k">Created</span><span class="kv-v num">${cxEsc(existing.createdAt || existing.updated)}</span></div>
+        <div class="kv"><span class="kv-k">Assignee</span><span class="kv-v">${cxEsc(existing.owner)}</span></div>
+        <div class="kv"><span class="kv-k">SLA status</span><span class="kv-v num" style="color:${existing.slaOverdue?'var(--red)':'var(--text)'}">${cxEsc(existing.slaLabel)}</span></div>
       </div>
     </div>
     <div class="modal-foot" style="justify-content:space-between;flex-wrap:wrap">
-      <button class="btn btn-secondary" onclick="cxOpenCreateTicketModal('${cxEsc(existing.contactId || contactId)}', true)">+ 強制開新議題</button>
+      <button class="btn btn-secondary" onclick="cxOpenCreateTicketModal('${cxEsc(existing.contactId || contactId)}', true)">+ Force new ticket</button>
       <div style="display:flex;gap:7px">
         <button class="btn btn-secondary" onclick="cxCloseModal();cxOpenDrawer('ticket','${cxEsc(existing.id)}')">Quick Drawer</button>
-        <button class="btn btn-primary" onclick="cxCloseModal();cxOpenTicketFull('${cxEsc(existing.id)}')">${CXIC.expandFull} 開啟現有工單</button>
+        <button class="btn btn-primary" onclick="cxCloseModal();cxOpenTicketFull('${cxEsc(existing.id)}')">${CXIC.expandFull} Open existing ticket</button>
       </div>
     </div>
   `);
@@ -3116,8 +3116,8 @@ function cxSetTicketStatus(id, st) {
     t.slaLabel = 'Met (' + st + ')';
     t.subStatus = '';
   }
-  cxLogHistory(t, CXCURRENT_USER, `更新 Status: ${old} → ${st}`);
-  cxToast(`${t.id} 狀態已更新為 ${st}`, 'green');
+  cxLogHistory(t, CXCURRENT_USER, `Status updated: ${old} → ${st}`);
+  cxToast(`${t.id} status updated to ${st}`, 'green');
   cxRender();
   if (CRMXS.drawer) cxRenderDrawer();
 }
@@ -3128,7 +3128,7 @@ function cxSetTicketSubStatus(id, ss) {
   const old = t.subStatus || 'None';
   t.subStatus = ss;
   if (ss === 'Waiting Customer') t.slaPaused = true;
-  cxLogHistory(t, CXCURRENT_USER, `更新 Sub-status: ${old} → ${ss || 'None'}${ss==='Waiting Customer'?'（SLA 自動 Paused）':''}`);
+  cxLogHistory(t, CXCURRENT_USER, `Sub-status updated: ${old} → ${ss || 'None'}${ss==='Waiting Customer'?' (SLA auto-paused)':''}`);
   cxToast(`${t.id} Sub-status: ${ss || 'None'}`);
   cxRender();
 }
@@ -3141,8 +3141,8 @@ function cxAddLogInternalNote(logId) {
   if (!l) return;
   if (!l.internalNotes) l.internalNotes = [];
   l.internalNotes.unshift({ id: 'ln-' + Date.now(), author: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: txt });
-  l.messages.push({ role: 'internal', sender: CXCURRENT_USER, time: cxNowTime(), text: txt + '（不重置 Idle 計時）' });
-  cxToast('已寫入 Internal Note — Idle 計時器維持不變', 'amber');
+  l.messages.push({ role: 'internal', sender: CXCURRENT_USER, time: cxNowTime(), text: txt + ' (No idle reset)' });
+  cxToast('Internal Note posted — idle timer unchanged', 'amber');
   if (CRMXS.route === 'log-detail' && CRMXS.logViewId === logId) {
     cxRenderLogTranscriptSectionOnly(logId);
     cxRenderLogActivitySectionOnly(logId);
@@ -3159,8 +3159,8 @@ function cxVerifyLogAi(logId, src) {
   l.confState = 'HUMAN_VERIFIED';
   l.aiConf = 1.00;
   if (!l.assignmentHistory) l.assignmentHistory = [];
-  l.assignmentHistory.unshift({ actor: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: `AI 分類修正為 ${l.aiCategory} (HUMAN_VERIFIED)` });
-  cxToast(`${l.id} AI 分類已修正並標記為 HUMAN_VERIFIED`, 'green');
+  l.assignmentHistory.unshift({ actor: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: `AI category corrected to ${l.aiCategory} (HUMAN_VERIFIED)` });
+  cxToast(`${l.id} AI category corrected and marked HUMAN_VERIFIED`, 'green');
   if (CRMXS.route === 'log-detail' && CRMXS.logViewId === logId) {
     cxRenderLogSideSectionOnly(logId);
     cxRenderLogActivitySectionOnly(logId);
@@ -3175,8 +3175,8 @@ function cxCreateTaskForLog(logId) {
   if (!l) return;
   l.openTasks += 1;
   if (!l.assignmentHistory) l.assignmentHistory = [];
-  l.assignmentHistory.unshift({ actor: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: `已建立 Follow-up Task（Open Tasks: ${l.openTasks}）· Promise Guard 已解除` });
-  cxToast('已建立 Follow-up Task — Promise Guard 阻擋已解除！', 'green');
+  l.assignmentHistory.unshift({ actor: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: `Follow-up Task created (Open Tasks: ${l.openTasks}) · Promise Guard lifted` });
+  cxToast('Follow-up Task created — Promise Guard unblocked', 'green');
   if (CRMXS.route === 'log-detail' && CRMXS.logViewId === logId) {
     cxRenderLogSideSectionOnly(logId);
     cxRenderLogActivitySectionOnly(logId);
@@ -3188,7 +3188,7 @@ function cxCloseLogWithMsg(logId) {
   const l = CRMXS.serviceLogs.find(x => x.id === logId);
   if (!l) return;
   if (CRMXS.drawerClosingTpl === 'FOLLOW_UP_PROMISE' && l.openTasks === 0) {
-    cxToast('PROMISE_GUARD_TASK_REQUIRED (422) — 請先建立 Follow-up Task', 'red');
+    cxToast('PROMISE_GUARD_TASK_REQUIRED (422) — Create a Follow-up Task first', 'red');
     return;
   }
   const ts = cxNowTime();
@@ -3196,11 +3196,11 @@ function cxCloseLogWithMsg(logId) {
   l.closedAt = 'Today ' + ts;
   l.lastActivityAt = 'Today ' + ts;
   l.idleLabel = 'Closed ' + ts;
-  l.messages.push({ role: 'out', sender: CXCURRENT_USER, time: ts, read: false, text: '[Closing Msg · ' + CRMXS.drawerClosingTpl + '] 已發送結案訊息並結束本次 Session。' });
+  l.messages.push({ role: 'out', sender: CXCURRENT_USER, time: ts, read: false, text: '[Closing Msg · ' + CRMXS.drawerClosingTpl + '] Closing message sent; session ended.' });
   l.messages.push({ role: 'sys', sender: 'System', time: ts, text: 'Session CLOSED_MANUAL by ' + CXCURRENT_USER });
   if (!l.assignmentHistory) l.assignmentHistory = [];
-  l.assignmentHistory.unshift({ actor: CXCURRENT_USER, time: 'Today ' + ts, text: `發送 Closing Msg (${CRMXS.drawerClosingTpl}) 並標記 CLOSED_MANUAL` });
-  cxToast(`${l.id} 已發送結案訊息並標記 CLOSED_MANUAL`, 'green');
+  l.assignmentHistory.unshift({ actor: CXCURRENT_USER, time: 'Today ' + ts, text: `Closing Msg sent (${CRMXS.drawerClosingTpl}); marked CLOSED_MANUAL` });
+  cxToast(`${l.id} closing message sent; marked CLOSED_MANUAL`, 'green');
   if (CRMXS.route === 'log-detail' && CRMXS.logViewId === logId) cxRender();
   else cxRender();
   if (CRMXS.drawer && CRMXS.drawer.type === 'log' && CRMXS.drawer.id === logId) cxRenderDrawer();
@@ -3371,7 +3371,7 @@ function cxLogDealCall(dealId) {
   const note = (document.getElementById('call-note').value || '').trim() || '無額外備註';
   d.calls.unshift({ time: 'Today ' + cxNowTime(), outcome, note, by: 'Samuel Lai' });
   d.stalledDays = 0;
-  d.nextAction = outcome === '約定回電' ? 'Callback Scheduled' : 'Followed Up';
+  d.nextAction = outcome === 'Callback' ? 'Callback Scheduled' : 'Followed Up';
   if (d.contactId) {
     CRMXS.timeline.unshift({
       id: 'tl-' + Date.now(), contactId: d.contactId, type: 'Calls', channel: 'Phone',
@@ -3388,7 +3388,7 @@ function cxVerifyDealAi(dealId) {
   d.aiCat = document.getElementById('kb-ai-cat').value;
   d.aiState = 'HUMAN_VERIFIED';
   d.aiConf = 1.00;
-  cxToast(`${d.id} AI 建議已標記 HUMAN_VERIFIED`, 'green');
+  cxToast(`${d.id} AI suggestion marked verified`, 'green');
   cxRender();
 }
 function cxQuickAddDealTask(dealId) {
@@ -3447,7 +3447,7 @@ function cxPreviewAttachmentObj(name, size, url) {
       `}
     </div>
     <div class="modal-foot">
-      <button class="btn btn-secondary" onclick="cxToast('已下載檔案 ${cxEsc(name)}（示範）','green')">${CXIC.download} 下載</button>
+      <button class="btn btn-secondary" onclick="cxToast('Downloaded file ${cxEsc(name)} (demo)','green')">${CXIC.download} Download</button>
       <button class="btn btn-primary" onclick="cxCloseModal()">Close</button>
     </div>
   `);
@@ -3482,8 +3482,8 @@ function cxBuildJiraDescInnerHtml(t) {
       ${CRMXS.jiraEditingDesc ? `
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <div class="seg" role="tablist" aria-label="Editor mode">
-            <button type="button" class="${!CRMXS.jiraDescPreview ? 'active' : ''}" onclick="cxRteSetPreview(false,'${t.id}',event)">Edit 編輯</button>
-            <button type="button" class="${CRMXS.jiraDescPreview ? 'active' : ''}" onclick="cxRteSetPreview(true,'${t.id}',event)">Preview 預覽</button>
+            <button type="button" class="${!CRMXS.jiraDescPreview ? 'active' : ''}" onclick="cxRteSetPreview(false,'${t.id}',event)">Edit</button>
+            <button type="button" class="${CRMXS.jiraDescPreview ? 'active' : ''}" onclick="cxRteSetPreview(true,'${t.id}',event)">Preview</button>
           </div>
           <button type="button" class="btn btn-xs btn-secondary" onclick="cxCancelJiraDescEditor('${t.id}',event)">Cancel</button>
           <button type="button" class="btn btn-xs btn-primary" onclick="cxSaveJiraDescription('${t.id}',event)">Save</button>
@@ -3509,23 +3509,23 @@ function cxBuildJiraDescInnerHtml(t) {
               <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="cxRteExec('undo',null,event)" title="Undo">↶</button>
               <button type="button" class="rte-btn" onmousedown="event.preventDefault()" onclick="cxRteExec('redo',null,event)" title="Redo">↷</button>
             </div>
-            <span class="cell-sub" style="font-size:11px">支援 HTML 安全消毒</span>
+            <span class="cell-sub" style="font-size:11px">HTML sanitised for safety</span>
           </div>
           <div class="crmx-rte-link-bar" id="crmx-rte-link-bar">
-            <input class="input" id="crmx-rte-link-url" style="flex:1;min-width:180px;height:26px" placeholder="https://example.com 或 mailto:..." />
-            <input class="input" id="crmx-rte-link-text" style="width:140px;height:26px" placeholder="顯示文字（選填）" />
-            <button type="button" class="btn btn-xs btn-primary" onclick="cxRteApplyLink(event)">插入連結</button>
-            <button type="button" class="btn btn-xs btn-secondary" onclick="cxRteToggleLinkBar(event)">取消</button>
+            <input class="input" id="crmx-rte-link-url" style="flex:1;min-width:180px;height:26px" placeholder="https://example.com or mailto:..." />
+            <input class="input" id="crmx-rte-link-text" style="width:140px;height:26px" placeholder="Display text (optional)" />
+            <button type="button" class="btn btn-xs btn-primary" onclick="cxRteApplyLink(event)">Insert link</button>
+            <button type="button" class="btn btn-xs btn-secondary" onclick="cxRteToggleLinkBar(event)">Cancel</button>
           </div>
-          <div id="crmx-jira-desc-editor" class="rte-editor" contenteditable="true" data-placeholder="輸入工單詳細描述、重現步驟或截圖說明..." oninput="CRMXS.jiraDescDraftHtml=this.innerHTML">${CRMXS.jiraDescDraftHtml || cxGetTicketDescHtml(t)}</div>
+          <div id="crmx-jira-desc-editor" class="rte-editor" contenteditable="true" data-placeholder="Enter ticket details, repro steps or screenshot notes..." oninput="CRMXS.jiraDescDraftHtml=this.innerHTML">${CRMXS.jiraDescDraftHtml || cxGetTicketDescHtml(t)}</div>
         ` : `
           <div class="rte-toolbar">
-            <span class="cell-sub"><b>預覽模式</b> — 儲存後將以以下樣式顯示於工單詳情</span>
+            <span class="cell-sub"><b>Preview mode</b> — After saving, it will appear like this on the ticket detail</span>
           </div>
-          <div class="rte-preview jira-desc-body">${previewHtml || '<span style="color:var(--subtle)">（尚未輸入內容）</span>'}</div>
+          <div class="rte-preview jira-desc-body">${previewHtml || '<span style="color:var(--subtle)">(Nothing entered yet)</span>'}</div>
         `}
       </div>
-    ` : `<div class="jira-desc-body">${cxGetTicketDescHtml(t) || '<span style="color:var(--subtle)">暫無描述</span>'}</div>`}
+    ` : `<div class="jira-desc-body">${cxGetTicketDescHtml(t) || '<span style="color:var(--subtle)">No description yet</span>'}</div>`}
   `;
 }
 
@@ -3546,21 +3546,21 @@ function cxBuildJiraLogsInnerHtml(t, c) {
       <div style="min-width:0;display:flex;flex-direction:column;gap:4px">
         <div class="jira-card-title">
           <span>Linked Service Logs (${logs.length})</span>
-          <span class="badge b-gray num">${totalMsgs} 則訊息</span>
+          <span class="badge b-gray num">${totalMsgs} messages</span>
           ${channels.map(ch => `<span class="badge b-blue">${cxEsc(ch)}</span>`).join('')}
         </div>
         <div class="logs-collapse-meta">
           ${logs.length ? `
-            <span>最新訊息：<b class="num" style="color:var(--text-2)">${cxEsc(latestTime || '—')}</b></span>
+            <span>Latest:<b class="num" style="color:var(--text-2)">${cxEsc(latestTime || '—')}</b></span>
             <span>·</span>
-            <span>展開後支援按 LOG-xxxx 分頁、關鍵字搜尋及檢視 Internal Note（不重置 Idle 計時）</span>
-          ` : '<span>此工單暫未關聯 Service Log 對話紀錄。</span>'}
+            <span>When expanded: paged by LOG-xxxx, keyword search, and Internal Notes (No idle reset).</span>
+          ` : '<span>No linked Service Logs for this ticket yet.</span>'}
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
         ${c && CRMXS.jiraLogsExpanded ? `<button type="button" class="btn btn-xs btn-secondary" onclick="CRMXS.selectedInboxContactId='${c.id}';cxNavigate('inbox')">Open in Inbox →</button>` : ''}
         <button type="button" class="btn btn-xs ${CRMXS.jiraLogsExpanded ? 'btn-secondary' : 'btn-primary'}" onclick="cxToggleJiraLogsExpanded('${t.id}',event)" ${!logs.length ? 'disabled' : ''}>
-          ${CRMXS.jiraLogsExpanded ? '收起 Transcript ▴' : '展開 Transcript ▾'}
+          ${CRMXS.jiraLogsExpanded ? 'Collapse Transcript ▴' : 'Expand Transcript ▾'}
         </button>
       </div>
     </div>
@@ -3568,22 +3568,22 @@ function cxBuildJiraLogsInnerHtml(t, c) {
       <div class="logs-expanded-body">
         <div class="transcript-toolbar">
           <div class="tabs">
-            <button type="button" class="tab-btn ${CRMXS.jiraLogTab==='merged'?'active':''}" onclick="cxSwitchJiraLogTab('merged','${t.id}',event)">全部合併 (${totalMsgs})</button>
+            <button type="button" class="tab-btn ${CRMXS.jiraLogTab==='merged'?'active':''}" onclick="cxSwitchJiraLogTab('merged','${t.id}',event)">All combined (${totalMsgs})</button>
             ${logs.map(l => `<button type="button" class="tab-btn ${CRMXS.jiraLogTab===l.id?'active':''}" onclick="cxSwitchJiraLogTab('${l.id}','${t.id}',event)">${cxEsc(l.id)} · ${cxEsc(l.channel)} (${l.messages.length})</button>`).join('')}
           </div>
-          <input class="input" style="width:190px;height:27px" placeholder="搜尋對話關鍵字..." value="${cxEsc(CRMXS.jiraLogQuery)}" oninput="CRMXS.jiraLogQuery=this.value;cxRenderJiraTranscriptOnly('${t.id}')" />
+          <input class="input" style="width:190px;height:27px" placeholder="Search messages..." value="${cxEsc(CRMXS.jiraLogQuery)}" oninput="CRMXS.jiraLogQuery=this.value;cxRenderJiraTranscriptOnly('${t.id}')" />
         </div>
         <div class="transcript-scroll" id="crmx-jira-transcript-scroll">
           ${filteredMsgs.length ? filteredMsgs.map(m => `
             <div class="t-msg ${m.role}">
               <div class="t-msg-head">
                 <span>${cxEsc(m.sender || (m.role==='in'?'Customer':m.role==='out'?'Agent':m.role==='internal'?'Internal Note':'System'))} ${CRMXS.jiraLogTab==='merged' ? `· ${cxEsc(m.logId)} (${cxEsc(m.channel)})` : ''}</span>
-                <span class="num">${cxEsc(m.time)}${m.role==='internal' ? ' · 🔒 不重置 Idle 計時' : ''}</span>
+                <span class="num">${cxEsc(m.time)}${m.role==='internal' ? ' · 🔒 No idle reset' : ''}</span>
               </div>
               <div>${cxHighlightQuery(m.text, CRMXS.jiraLogQuery)}</div>
               ${m.attachment ? `<button type="button" class="t-att" onclick="cxPreviewAttachmentObj('${cxEsc(m.attachment)}','Linked File','${cxEsc((t.attachments.find(a=>a.name===m.attachment)||{}).url||'')}')">${CXIC.paperclip} ${cxEsc(m.attachment)}</button>` : ''}
             </div>
-          `).join('') : '<div style="text-align:center;color:var(--muted);padding:18px;font-size:12px">找不到包含此關鍵字的對話訊息。</div>'}
+          `).join('') : '<div style="text-align:center;color:var(--muted);padding:18px;font-size:12px">No messages match this keyword.</div>'}
         </div>
       </div>
     ` : ''}
@@ -3598,8 +3598,8 @@ function cxBuildJiraActivityInnerHtml(t) {
   return `
     <div class="activity-tabs-bar">
       <div class="tabs" role="tablist" aria-label="Ticket activity">
-        <button type="button" role="tab" aria-selected="${CRMXS.jiraActivityTab==='comments'}" class="tab-btn ${CRMXS.jiraActivityTab==='comments'?'active':''}" onclick="cxSwitchJiraActivityTab('comments','${t.id}',event)">Comments 對外回覆 (${comments.length})</button>
-        <button type="button" role="tab" aria-selected="${CRMXS.jiraActivityTab==='remarks'}" class="tab-btn ${CRMXS.jiraActivityTab==='remarks'?'active':''}" onclick="cxSwitchJiraActivityTab('remarks','${t.id}',event)">Internal Remarks 內部備註 (${remarks.length})</button>
+        <button type="button" role="tab" aria-selected="${CRMXS.jiraActivityTab==='comments'}" class="tab-btn ${CRMXS.jiraActivityTab==='comments'?'active':''}" onclick="cxSwitchJiraActivityTab('comments','${t.id}',event)">Comments (${comments.length})</button>
+        <button type="button" role="tab" aria-selected="${CRMXS.jiraActivityTab==='remarks'}" class="tab-btn ${CRMXS.jiraActivityTab==='remarks'?'active':''}" onclick="cxSwitchJiraActivityTab('remarks','${t.id}',event)">Internal Notes (${remarks.length})</button>
         <button type="button" role="tab" aria-selected="${CRMXS.jiraActivityTab==='history'}" class="tab-btn ${CRMXS.jiraActivityTab==='history'?'active':''}" onclick="cxSwitchJiraActivityTab('history','${t.id}',event)">History / Audit Log (${history.length})</button>
       </div>
     </div>
@@ -3614,7 +3614,7 @@ function cxBuildJiraActivityInnerHtml(t) {
             </div>
             <div class="act-body">${cxHighlightMentions(cm.text)}</div>
           </div>
-        `).join('') : '<div class="cell-sub">尚未有對外回覆紀錄。</div>'}
+        `).join('') : '<div class="cell-sub">No customer replies yet.</div>'}
       ` : CRMXS.jiraActivityTab === 'remarks' ? `
         ${remarks.length ? remarks.map(rm => `
           <div class="act-item remark">
@@ -3624,7 +3624,7 @@ function cxBuildJiraActivityInnerHtml(t) {
             </div>
             <div class="act-body">${cxHighlightMentions(rm.text)}</div>
           </div>
-        `).join('') : '<div class="cell-sub">尚未有內部備註。</div>'}
+        `).join('') : '<div class="cell-sub">No internal notes yet.</div>'}
       ` : `
         <div>
           ${history.length ? history.map(h => `
@@ -3636,7 +3636,7 @@ function cxBuildJiraActivityInnerHtml(t) {
               </div>
               <span class="cell-sub num" style="flex-shrink:0">${cxEsc(h.time)}</span>
             </div>
-          `).join('') : '<div class="cell-sub">暫無操作紀錄。</div>'}
+          `).join('') : '<div class="cell-sub">No activity yet.</div>'}
         </div>
       `}
     </div>
@@ -3646,19 +3646,19 @@ function cxBuildJiraActivityInnerHtml(t) {
         <div class="crmx-mention-dd" id="crmx-mention-dd">
           ${CXTEAM.map(o => `<button type="button" onclick="cxInsertMention('${cxEsc(o)}')"><span>@${cxEsc(o)}</span><span class="cell-sub">Team</span></button>`).join('')}
         </div>
-        <textarea id="crmx-jira-composer-input" placeholder="${isRemarkTab ? '輸入內部排查備註（輸入 @ 可 mention 隊友）...' : '輸入對外回覆紀錄 Comment（輸入 @ 可 mention 隊友）...'}" oninput="cxHandleComposerInput(this.value)">${cxEsc(CRMXS.jiraComposerDraft)}</textarea>
+        <textarea id="crmx-jira-composer-input" placeholder="${isRemarkTab ? 'Write an internal note (@ to mention a teammate)...' : 'Write a customer-visible comment (@ to mention a teammate)...'}" oninput="cxHandleComposerInput(this.value)">${cxEsc(CRMXS.jiraComposerDraft)}</textarea>
         <div class="composer-foot">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
             <button type="button" class="btn btn-xs btn-secondary" onclick="document.getElementById('crmx-mention-dd').classList.toggle('open')">@ Mention</button>
             <select class="select" style="height:24px;font-size:11px" onchange="if(this.value){cxInsertCannedReply(this.value);this.value=''}">
-              <option value="">插入罐頭回覆...</option>
+              <option value="">Insert canned reply...</option>
               ${CXCANNED_REPLIES.map((r, i) => `<option value="${i}">${cxEsc(r.label)}</option>`).join('')}
             </select>
-            <button type="button" class="btn btn-xs btn-secondary" onclick="document.getElementById('crmx-jira-att-input').click()">${CXIC.paperclip} 附件</button>
-            <button type="button" class="btn btn-xs btn-secondary" onclick="cxToast('草稿已暫存於本地狀態')">儲存草稿</button>
+            <button type="button" class="btn btn-xs btn-secondary" onclick="document.getElementById('crmx-jira-att-input').click()">${CXIC.paperclip} Attachment</button>
+            <button type="button" class="btn btn-xs btn-secondary" onclick="cxToast('Draft saved locally')">Save draft</button>
           </div>
           <button type="button" class="btn btn-sm ${isRemarkTab?'btn-amber':'btn-primary'}" onclick="cxSubmitJiraActivity('${t.id}')">
-            ${isRemarkTab ? '新增 Internal Remark' : '發送 Comment'}
+            ${isRemarkTab ? 'Add Internal Note' : 'Send Comment'}
           </button>
         </div>
       </div>
@@ -3686,7 +3686,7 @@ function cxRenderTicketDetailView() {
           <select class="select" style="height:28px;font-weight:600" onchange="cxUpdateTicketField('${t.id}','priority',this.value)">
             ${['P1','P2','P3','P4'].map(p => `<option ${t.priority===p?'selected':''} value="${p}">${p}</option>`).join('')}
           </select>
-          ${t.isOrphan ? '<span class="badge b-amber">Unlinked 未關聯工單</span>' : ''}
+          ${t.isOrphan ? '<span class="badge b-amber">Unlinked</span>' : ''}
           ${t.isComplaint ? '<span class="badge b-red">Complaint</span>' : ''}
         </div>
         <div class="jira-top-right">
@@ -3696,7 +3696,7 @@ function cxRenderTicketDetailView() {
           <select class="select" style="height:28px" onchange="cxSetTicketSubStatus('${t.id}',this.value)" title="Sub-status">
             ${subStatuses.map(ss => `<option ${t.subStatus===ss?'selected':''} value="${cxEsc(ss)}">${ss ? ss : 'Sub-status: None'}</option>`).join('')}
           </select>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="cxCopyText('https://console.crufex.com/#/cases/${cxEsc(t.id)}','已複製工單連結')">Copy Link</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="cxCopyText('https://console.crufex.com/#/cases/${cxEsc(t.id)}','Ticket link copied')">Copy Link</button>
           <button type="button" class="btn btn-amber btn-sm" onclick="cxOpenConflictModal('${t.id}','${t.contactId || 'c-sml'}')">409 Conflict Demo</button>
         </div>
       </div>
@@ -3705,7 +3705,7 @@ function cxRenderTicketDetailView() {
       <div class="jira-grid">
         <div class="jira-main">
           ${t.isComplaint && t.status !== 'Resolved' && t.status !== 'Closed' ? `
-            <div class="alert alert-red" style="flex-shrink:0"><b>Open Complaint Pause Active</b><span>此工單設有 Complaint Flag，系統已暫停向 ${c ? cxEsc(c.name) : '此聯絡人'} 發送促銷廣播，直至工單標記 Resolved / Closed。</span></div>
+            <div class="alert alert-red" style="flex-shrink:0"><b>Open Complaint Pause Active</b><span>This ticket has a Complaint Flag. Promotional broadcasts to ${c ? cxEsc(c.name) : 'this contact'} are paused until the ticket is Resolved / Closed.</span></div>
           ` : ''}
 
           <!-- 1. Header & Rich Text Description -->
@@ -3730,13 +3730,13 @@ function cxRenderTicketDetailView() {
                       <div class="att-size">${cxEsc(att.size)} · ${cxEsc(att.uploadedBy || 'Team')}</div>
                     </div>
                     <div class="att-actions">
-                      <button type="button" onclick="cxPreviewAttachmentObj('${cxEsc(att.name)}','${cxEsc(att.size)}','${cxEsc(att.url||'')}')" title="預覽">👁</button>
-                      <button type="button" onclick="cxRemoveTicketAttachment('${t.id}',${idx})" title="移除">×</button>
+                      <button type="button" onclick="cxPreviewAttachmentObj('${cxEsc(att.name)}','${cxEsc(att.size)}','${cxEsc(att.url||'')}')" title="Preview">👁</button>
+                      <button type="button" onclick="cxRemoveTicketAttachment('${t.id}',${idx})" title="Remove">×</button>
                     </div>
                   </div>
                 `).join('')}
               </div>
-            ` : '<div class="cell-sub">暫無附件，可點擊上方按鈕上傳圖片、PDF 或 Log 檔。</div>'}
+            ` : '<div class="cell-sub">No attachments yet — use the button above to upload images, PDF or log files.</div>'}
           </div>
 
           <!-- 3. Linked Service Logs (Default Collapsed) -->
@@ -3758,14 +3758,14 @@ function cxRenderTicketDetailView() {
               </div>
               <button class="btn btn-xs btn-secondary" onclick="cxToggleTicketSlaPause('${t.id}')">${t.slaPaused ? 'Resume' : 'Pause'}</button>
             </div>
-            <div class="cell-sub" style="margin-top:6px">${t.slaPaused ? '已暫停計時（通常因等待客戶回覆）。' : '計時進行中，內部備註不會重置 FRT/Idle。'}</div>
+            <div class="cell-sub" style="margin-top:6px">${t.slaPaused ? 'Timer paused (usually while awaiting customer reply).' : 'Timer running. Internal notes do not reset FRT/Idle.'}</div>
           </div>
 
           <!-- People: Assignee, Creator, Watchers -->
           <div class="insp-sec">
             <div class="insp-sec-title"><span>People</span><button class="btn-ghost" style="font-size:11px;text-transform:none" onclick="cxAssignTicketToMe('${t.id}')">Assign to me</button></div>
             <div class="field" style="margin-bottom:8px">
-              <label style="font-size:11px;color:var(--muted)">Assignee 負責人</label>
+              <label style="font-size:11px;color:var(--muted)">Assignee</label>
               <select class="select" onchange="cxUpdateTicketField('${t.id}','owner',this.value)">
                 ${CXTEAM.map(o => `<option ${t.owner===o?'selected':''} value="${cxEsc(o)}">${cxEsc(o)}</option>`).join('')}
               </select>
@@ -3799,9 +3799,9 @@ function cxRenderTicketDetailView() {
               <div class="kv"><span class="kv-k">Lead Score</span><span class="kv-v num" style="color:${cxScoreColor(c.leadScore)}">${c.leadScore} / 100</span></div>
             ` : `
               <div class="alert alert-amber" style="font-size:11.5px">
-                <b>Unlinked 未關聯工單（未綁定聯絡人）</b>
+                <b>Unlinked (no linked contact)</b>
                 <span>${cxEsc(t.orphanLabel || 'Unknown')} · ${cxEsc(t.sourceChannel)}</span>
-                <span>原因：${cxEsc(t.orphanReason)}</span>
+                <span>Reason: ${cxEsc(t.orphanReason)}</span>
               </div>
             `}
           </div>
@@ -3846,7 +3846,7 @@ function cxRenderTicketDetailView() {
                 <div style="font-weight:600;color:var(--text);font-size:12px;margin-top:2px">${cxEsc(d.title)}</div>
                 <div class="num" style="font-weight:700;color:var(--primary);font-size:12px">${cxFmtMoney(d.value)}</div>
               </div>
-            `).join('') : '<div class="cell-sub">無關聯 Sales 商機（Support 獨立計數）</div>'}
+            `).join('') : '<div class="cell-sub">No linked Sales deal (Support counted separately)</div>'}
           </div>
         </div>
       </div>
@@ -3871,12 +3871,12 @@ function cxRenderJiraTranscriptOnly(ticketId) {
     <div class="t-msg ${m.role}">
       <div class="t-msg-head">
         <span>${cxEsc(m.sender || m.role)} ${CRMXS.jiraLogTab==='merged' ? `· ${cxEsc(m.logId)} (${cxEsc(m.channel)})` : ''}</span>
-        <span class="num">${cxEsc(m.time)}${m.role==='internal' ? ' · 🔒 不重置 Idle 計時' : ''}</span>
+        <span class="num">${cxEsc(m.time)}${m.role==='internal' ? ' · 🔒 No idle reset' : ''}</span>
       </div>
       <div>${cxHighlightQuery(m.text, CRMXS.jiraLogQuery)}</div>
       ${m.attachment ? `<button class="t-att" onclick="cxPreviewAttachmentObj('${cxEsc(m.attachment)}','Linked File','')">${CXIC.paperclip} ${cxEsc(m.attachment)}</button>` : ''}
     </div>
-  `).join('') : '<div style="text-align:center;color:var(--muted);padding:18px;font-size:12px">找不到包含此關鍵字的對話訊息。</div>';
+  `).join('') : '<div style="text-align:center;color:var(--muted);padding:18px;font-size:12px">No messages match this keyword.</div>';
 }
 
 function cxUpdateTicketField(id, field, val) {
@@ -3884,8 +3884,8 @@ function cxUpdateTicketField(id, field, val) {
   if (!t) return;
   const old = t[field];
   t[field] = val;
-  cxLogHistory(t, CXCURRENT_USER, `修改 ${field === 'owner' ? 'Assignee' : field}: ${old} → ${val}`);
-  cxToast(`已更新 ${field === 'owner' ? 'Assignee' : field} 為 ${val}`, 'green');
+  cxLogHistory(t, CXCURRENT_USER, `Updated ${field === 'owner' ? 'Assignee' : field}: ${old} → ${val}`);
+  cxToast(`${field === 'owner' ? 'Assignee' : field} updated to ${val}`, 'green');
   cxRender();
 }
 
@@ -3900,10 +3900,10 @@ function cxToggleTicketWatcher(id, name) {
   const idx = t.watchers.indexOf(name);
   if (idx >= 0) {
     t.watchers.splice(idx, 1);
-    cxLogHistory(t, CXCURRENT_USER, `移除 Watcher: ${name}`);
+    cxLogHistory(t, CXCURRENT_USER, `Removed watcher: ${name}`);
   } else {
     t.watchers.push(name);
-    cxLogHistory(t, CXCURRENT_USER, `加入 Watcher: ${name}`);
+    cxLogHistory(t, CXCURRENT_USER, `Watcher added: ${name}`);
   }
   cxRender();
 }
@@ -3912,8 +3912,8 @@ function cxToggleTicketSlaPause(id) {
   const t = CRMXS.tickets.find(x => x.id === id);
   if (!t) return;
   t.slaPaused = !t.slaPaused;
-  cxLogHistory(t, CXCURRENT_USER, `SLA 計時狀態 → ${t.slaPaused ? 'Paused（暫停計時）' : 'Resumed（恢復計時）'}`);
-  cxToast(t.slaPaused ? 'SLA 已暫停計時' : 'SLA 已恢復計時', 'amber');
+  cxLogHistory(t, CXCURRENT_USER, `SLA timer → ${t.slaPaused ? 'Paused' : 'Resumed'}`);
+  cxToast(t.slaPaused ? 'SLA timer paused' : 'SLA timer resumed', 'amber');
   cxRender();
 }
 
@@ -4030,7 +4030,7 @@ function cxRteApplyLink(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   const url = (document.getElementById('crmx-rte-link-url')?.value || '').trim();
   const label = (document.getElementById('crmx-rte-link-text')?.value || '').trim();
-  if (!url) return cxToast('請輸入連結網址', 'amber');
+  if (!url) return cxToast('Enter a link URL', 'amber');
   const safeUrl = /^(https?:\/\/|mailto:)/i.test(url) ? url : 'https://' + url;
   const ed = document.getElementById('crmx-jira-desc-editor');
   if (!ed) return;
@@ -4044,7 +4044,7 @@ function cxRteApplyLink(e) {
   try { document.execCommand('insertHTML', false, linkHtml); } catch (err) { ed.innerHTML += linkHtml; }
   CRMXS.jiraDescDraftHtml = ed.innerHTML;
   document.getElementById('crmx-rte-link-bar')?.classList.remove('open');
-  cxToast('已插入超連結', 'green');
+  cxToast('Link inserted', 'green');
 }
 
 function cxRteSetPreview(flag, id, e) {
@@ -4067,8 +4067,8 @@ function cxSaveJiraDescription(id, e) {
   CRMXS.jiraEditingDesc = false;
   CRMXS.jiraDescPreview = false;
   CRMXS.jiraDescDraftHtml = '';
-  cxLogHistory(t, CXCURRENT_USER, '更新工單描述 Description（Rich Editor）');
-  cxToast('已儲存 Description 並寫入 History', 'green');
+  cxLogHistory(t, CXCURRENT_USER, 'Updated ticket Description (Rich Editor)');
+  cxToast('Description saved and logged to History', 'green');
   cxRenderJiraDescSectionOnly(id);
   cxRenderJiraActivitySectionOnly(id);
 }
@@ -4085,8 +4085,8 @@ function cxSaveJiraFields(id) {
   t.customFields.storeCode = document.getElementById('crmx-jf-store').value.trim();
   t.customFields.affectedChannel = document.getElementById('crmx-jf-ch').value.trim();
   CRMXS.jiraEditingFields = false;
-  cxLogHistory(t, CXCURRENT_USER, `Inline Edit 更新欄位（Order: ${t.customFields.orderId} · Store: ${t.customFields.storeCode}）`);
-  cxToast('已儲存 Core & Custom Fields 並寫入 History', 'green');
+  cxLogHistory(t, CXCURRENT_USER, `Inline Edit: fields updated (Order: ${t.customFields.orderId} · Store: ${t.customFields.storeCode})`);
+  cxToast('Core & Custom Fields saved and logged to History', 'green');
   cxRender();
 }
 
@@ -4099,14 +4099,14 @@ function cxUploadTicketAttachment(id, fileList) {
     const isImg = f.type.startsWith('image/');
     const att = { id: 'att-' + Date.now() + Math.random().toString(36).slice(2,5), name: f.name, type: isImg ? 'image' : (f.name.endsWith('.pdf')?'pdf':'log'), size: cxFmtBytes(f.size), uploadedBy: CXCURRENT_USER, at: 'Today ' + cxNowTime(), url: '' };
     t.attachments.push(att);
-    cxLogHistory(t, CXCURRENT_USER, `新增附件 ${f.name} (${att.size})`);
+    cxLogHistory(t, CXCURRENT_USER, `Attachment added: ${f.name} (${att.size})`);
     if (isImg) {
       const r = new FileReader();
       r.onload = () => { att.url = String(r.result || ''); cxRender(); };
       r.readAsDataURL(f);
     }
   });
-  cxToast(`已上傳 ${files.length} 個附件並寫入 History`, 'green');
+  cxToast(`${files.length} attachment(s) uploaded and logged to History`, 'green');
   cxRender();
 }
 
@@ -4114,8 +4114,8 @@ function cxRemoveTicketAttachment(id, idx) {
   const t = CRMXS.tickets.find(x => x.id === id);
   if (!t || !t.attachments[idx]) return;
   const removed = t.attachments.splice(idx, 1)[0];
-  cxLogHistory(t, CXCURRENT_USER, `移除附件 ${removed.name}`);
-  cxToast(`已移除附件 ${removed.name}`, 'amber');
+  cxLogHistory(t, CXCURRENT_USER, `Removed attachment ${removed.name}`);
+  cxToast(`Removed attachment ${removed.name}`, 'amber');
   cxRender();
 }
 
@@ -4149,17 +4149,17 @@ function cxInsertCannedReply(idx) {
 function cxSubmitJiraActivity(id) {
   const t = CRMXS.tickets.find(x => x.id === id);
   const txt = (document.getElementById('crmx-jira-composer-input')?.value || CRMXS.jiraComposerDraft || '').trim();
-  if (!t || !txt) return cxToast('請先輸入留言或內部備註內容', 'amber');
+  if (!t || !txt) return cxToast('Enter a comment or internal note first', 'amber');
   if (CRMXS.jiraActivityTab === 'remarks') {
     if (!t.remarks) t.remarks = [];
     t.remarks.push({ id: 'rm-' + Date.now(), author: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: txt });
-    cxLogHistory(t, CXCURRENT_USER, '新增內部備註 Internal Remark');
-    cxToast('已新增 Internal Remark（僅團隊可見）', 'green');
+    cxLogHistory(t, CXCURRENT_USER, 'Internal note added');
+    cxToast('Internal Note added (team only)', 'green');
   } else {
     if (!t.comments) t.comments = [];
     t.comments.push({ id: 'cm-' + Date.now(), author: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: txt });
-    cxLogHistory(t, CXCURRENT_USER, '新增對外回覆 Comment');
-    cxToast('已發送 Comment 並寫入 History', 'green');
+    cxLogHistory(t, CXCURRENT_USER, 'Added customer-visible comment');
+    cxToast('Comment sent and logged to History', 'green');
   }
   CRMXS.jiraComposerDraft = '';
   if (document.getElementById('crmx-jira-activity-card')) cxRenderJiraActivitySectionOnly(id);
@@ -4220,9 +4220,9 @@ function cxRenderCallCardHtml(call) {
           <button type="button" class="sl-play-btn ${isPlaying ? 'playing' : ''}" onclick="cxToggleCallAudio('${call.id}',event)" title="${isPlaying ? 'Pause' : 'Play'}">${isPlaying ? '❚❚' : '▶'}</button>
           <div class="sl-wave">${cxBuildWaveBars(call.id, isPlaying)}</div>
           <span class="num" style="font-size:11px;color:var(--muted);flex-shrink:0">${isPlaying ? 'Playing · ' : ''}${cxEsc(call.duration)}</span>
-          <button type="button" class="btn btn-xs btn-secondary" onclick="cxToast('已下載通話錄音 ${cxEsc(call.recordingName)}（示範）','green')">${CXIC.download} 下載</button>
+          <button type="button" class="btn btn-xs btn-secondary" onclick="cxToast('Downloaded call recording ${cxEsc(call.recordingName)} (demo)','green')">${CXIC.download} Download</button>
         </div>
-      ` : `<div class="cell-sub">無錄音檔（未接通 / 系統已發送回電提醒）</div>`}
+      ` : `<div class="cell-sub">No recording file (Not connected / callback reminder sent)</div>`}
     </div>
   `;
 }
@@ -4263,12 +4263,12 @@ function cxBuildLogTranscriptInnerHtml(l) {
 
   return `
     <div class="jira-card-head" style="margin-bottom:8px">
-      <span class="jira-card-title">連串對話、通話與事件 Transcript</span>
-      <input class="input" style="width:210px;height:28px" placeholder="搜尋對話、通話摘要或附件..." value="${cxEsc(CRMXS.logTranscriptQuery)}" oninput="CRMXS.logTranscriptQuery=this.value;cxRenderLogTranscriptListOnly('${l.id}')" />
+      <span class="jira-card-title">Conversation, calls & events transcript</span>
+      <input class="input" style="width:210px;height:28px" placeholder="Search messages, call summaries or attachments..." value="${cxEsc(CRMXS.logTranscriptQuery)}" oninput="CRMXS.logTranscriptQuery=this.value;cxRenderLogTranscriptListOnly('${l.id}')" />
     </div>
     ${!w.open ? `
       <div class="sl-window-banner">
-        <span><b>24h Messaging Window 已關閉</b>（${cxEsc(w.remaining)}）— 如需主動聯絡客戶，請改用已審批 WhatsApp Template 訊息或電郵回覆。</span>
+        <span><b>24h Messaging Window closed</b>（${cxEsc(w.remaining)}）— To reach out, use an approved WhatsApp Template message or email instead.</span>
         <span class="badge b-amber">Template Only</span>
       </div>
     ` : ''}
@@ -4282,7 +4282,7 @@ function cxBuildLogTranscriptInnerHtml(l) {
 }
 
 function cxRenderLogTranscriptItemsHtml(l, items) {
-  if (!items.length) return '<div style="text-align:center;color:var(--muted);padding:20px;font-size:12px">找不到符合目前篩選或關鍵字的紀錄。</div>';
+  if (!items.length) return '<div style="text-align:center;color:var(--muted);padding:20px;font-size:12px">No records match the current filters or keyword.</div>';
   return items.map(m => {
     if (m.role === 'call') {
       const call = (l.calls || []).find(x => x.id === m.callId);
@@ -4293,7 +4293,7 @@ function cxRenderLogTranscriptItemsHtml(l, items) {
         <div class="t-msg-head">
           <span>${cxEsc(m.sender || (m.role==='in'?'Customer':m.role==='out'?'Agent':m.role==='internal'?'Internal Note':'System'))}</span>
           <span class="num" style="display:inline-flex;align-items:center;gap:6px">
-            ${m.role==='internal' ? '🔒 不重置 Idle 計時 · ' : ''}${cxEsc(m.time)}
+            ${m.role==='internal' ? '🔒 No idle reset · ' : ''}${cxEsc(m.time)}
             ${m.role==='out' ? `<span class="sl-read" style="color:${m.read?'var(--primary)':'var(--subtle)'}">${m.read ? '✓✓ Read' : '✓ Sent'}</span>` : ''}
           </span>
         </div>
@@ -4338,11 +4338,11 @@ function cxBuildLogActivityInnerHtml(l) {
   return `
     <div class="activity-tabs-bar">
       <div class="tabs" role="tablist" aria-label="Session notes and activity">
-        <button type="button" role="tab" aria-selected="${tab==='notes'}" class="tab-btn ${tab==='notes'?'active':''}" onclick="cxSwitchLogActTab('notes','${l.id}',event)">Internal Notes 內部備註 (${notes.length})</button>
+        <button type="button" role="tab" aria-selected="${tab==='notes'}" class="tab-btn ${tab==='notes'?'active':''}" onclick="cxSwitchLogActTab('notes','${l.id}',event)">Internal Notes (${notes.length})</button>
         <button type="button" role="tab" aria-selected="${tab==='comments'}" class="tab-btn ${tab==='comments'?'active':''}" onclick="cxSwitchLogActTab('comments','${l.id}',event)">Comments / Follow-up (${comments.length})</button>
         <button type="button" role="tab" aria-selected="${tab==='history'}" class="tab-btn ${tab==='history'?'active':''}" onclick="cxSwitchLogActTab('history','${l.id}',event)">Assignment History (${hist.length})</button>
       </div>
-      ${isNote ? '<span class="badge b-amber">🔒 不重置 Idle 計時</span>' : ''}
+      ${isNote ? '<span class="badge b-amber">🔒 No idle reset</span>' : ''}
     </div>
 
     <div class="activity-list">
@@ -4355,7 +4355,7 @@ function cxBuildLogActivityInnerHtml(l) {
             </div>
             <div class="act-body">${cxHighlightMentions(n.text)}</div>
           </div>
-        `).join('') : '<div class="cell-sub">尚未有內部備註。</div>'
+        `).join('') : '<div class="cell-sub">No internal notes yet.</div>'
       ) : tab === 'comments' ? (
         comments.length ? comments.map(cm => `
           <div class="act-item">
@@ -4365,7 +4365,7 @@ function cxBuildLogActivityInnerHtml(l) {
             </div>
             <div class="act-body">${cxHighlightMentions(cm.text)}</div>
           </div>
-        `).join('') : '<div class="cell-sub">尚未有 Follow-up Comment。</div>'
+        `).join('') : '<div class="cell-sub">No follow-up comments yet.</div>'
       ) : `
         <div>
           ${hist.length ? hist.map(h => `
@@ -4374,7 +4374,7 @@ function cxBuildLogActivityInnerHtml(l) {
               <div style="flex:1;min-width:0;overflow-wrap:anywhere"><b style="color:var(--text)">${cxEsc(h.actor)}</b> <span style="color:var(--text-2)">— ${cxEsc(h.text)}</span></div>
               <span class="cell-sub num" style="flex-shrink:0">${cxEsc(h.time)}</span>
             </div>
-          `).join('') : '<div class="cell-sub">暫無指派紀錄。</div>'}
+          `).join('') : '<div class="cell-sub">No assignment history yet.</div>'}
         </div>
       `}
     </div>
@@ -4384,13 +4384,13 @@ function cxBuildLogActivityInnerHtml(l) {
         <div class="crmx-mention-dd" id="crmx-log-mention-dd">
           ${CXTEAM.map(o => `<button type="button" onclick="cxInsertLogMention('${cxEsc(o)}')"><span>@${cxEsc(o)}</span><span class="cell-sub">Team</span></button>`).join('')}
         </div>
-        <textarea id="crmx-log-composer-input" placeholder="${isNote ? '輸入內部備註（不重置 Idle 計時，輸入 @ 可 mention 隊友）...' : '輸入 Follow-up Comment（輸入 @ 可 mention 隊友）...'}" oninput="cxHandleLogComposerInput(this.value)">${cxEsc(CRMXS.logComposerDraft)}</textarea>
+        <textarea id="crmx-log-composer-input" placeholder="${isNote ? 'Add an internal note (no idle reset, @ to mention)...' : 'Add a follow-up comment (@ to mention)...'}" oninput="cxHandleLogComposerInput(this.value)">${cxEsc(CRMXS.logComposerDraft)}</textarea>
         <div class="composer-foot">
           <div style="display:flex;align-items:center;gap:6px">
             <button type="button" class="btn btn-xs btn-secondary" onclick="document.getElementById('crmx-log-mention-dd').classList.toggle('open')">@ Mention</button>
-            <span class="cell-sub">${isNote ? '寫入後 Idle 計時器維持不變' : '紀錄於本 Session 跟進摘要'}</span>
+            <span class="cell-sub">${isNote ? 'Idle timer unchanged after posting' : "Logged in this session's follow-up summary"}</span>
           </div>
-          <button type="button" class="btn btn-sm ${isNote?'btn-amber':'btn-primary'}" onclick="cxSubmitLogActivity('${l.id}')">${isNote ? '新增 Internal Note' : '新增 Comment'}</button>
+          <button type="button" class="btn btn-sm ${isNote?'btn-amber':'btn-primary'}" onclick="cxSubmitLogActivity('${l.id}')">${isNote ? 'Add Internal Note' : 'Add Comment'}</button>
         </div>
       </div>
     ` : ''}
@@ -4406,7 +4406,7 @@ function cxBuildLogSideInnerHtml(l) {
   const previewMsg = tpl.body
     .replace('{{owner}}', c ? c.owner : (l.assignee || 'Samuel Lai'))
     .replace('{{phone}}', c ? c.phone : (l.orphanLabel || '+852 9111 1111'))
-    + (openTkts.length ? `\n\n[注意：您仍有進行中工單 ${openTkts.map(x=>x.id).join(', ')} 正在跟進中，此訊息不會關閉上述工單。]` : '');
+    + (openTkts.length ? `\n\n[Note: You still have active ticket(s) ${openTkts.map(x=>x.id).join(', ')} in progress. This message will not close them.]` : '');
   const promiseBlocked = CRMXS.drawerClosingTpl === 'FOLLOW_UP_PROMISE' && l.openTasks === 0;
 
   return `
@@ -4416,12 +4416,12 @@ function cxBuildLogSideInnerHtml(l) {
       <div class="kv"><span class="kv-k">Picked Up By</span><span class="kv-v">${cxEsc(l.pickedUpBy || '—')}</span></div>
       <div class="kv"><span class="kv-k">Pickup At</span><span class="kv-v num">${cxEsc(l.pickupAt || '—')}</span></div>
       <div class="field" style="margin-top:8px">
-        <label style="font-size:11px;color:var(--muted)">Current Assignee 負責人</label>
+        <label style="font-size:11px;color:var(--muted)">Current Assignee</label>
         <select class="select" onchange="cxAssignLogOwner('${l.id}',this.value)">
           ${CXTEAM.map(o => `<option ${l.assignee===o?'selected':''} value="${cxEsc(o)}">${cxEsc(o)}</option>`).join('')}
         </select>
       </div>
-      <div class="cell-sub" style="margin-top:6px">轉派負責人不會重置 Idle 計時器。</div>
+      <div class="cell-sub" style="margin-top:6px">Reassigning does not reset the idle timer.</div>
     </div>
 
     <!-- AI Intelligence: Category + Sentiment -->
@@ -4438,7 +4438,7 @@ function cxBuildLogSideInnerHtml(l) {
       <select id="crmx-log-full-ai-cat" class="select" style="width:100%;margin-bottom:7px">
         ${CXCATEGORIES.map(cat => `<option ${l.aiCategory===cat?'selected':''} value="${cxEsc(cat)}">${cxEsc(cat)}</option>`).join('')}
       </select>
-      <button type="button" class="btn btn-primary btn-sm" style="width:100%" onclick="cxVerifyLogAi('${l.id}','full')">標記 HUMAN_VERIFIED</button>
+      <button type="button" class="btn btn-primary btn-sm" style="width:100%" onclick="cxVerifyLogAi('${l.id}','full')">Mark Verified</button>
       <div class="kv" style="margin-top:9px"><span class="kv-k">Detected Language</span><span class="kv-v">${cxEsc(l.detectedLang || '—')}</span></div>
       ${(l.keyTopics || []).length ? `<div class="sl-topics">${l.keyTopics.map(tp => `<span class="badge b-gray">${cxEsc(tp)}</span>`).join('')}</div>` : ''}
     </div>
@@ -4454,7 +4454,7 @@ function cxBuildLogSideInnerHtml(l) {
           </div>
           <div style="font-size:12px;font-weight:600;color:var(--text);margin-top:2px">${cxEsc(tk.subject)}</div>
         </div>
-      `).join('') : '<div class="cell-sub" style="margin-bottom:6px">無關聯工單（簡單查詢免開票）</div>'}
+      `).join('') : '<div class="cell-sub" style="margin-bottom:6px">No linked ticket (simple inquiry)</div>'}
       ${linkedDeals.map(d => `
         <div style="padding:7px 9px;border:1px solid var(--purple-border);background:var(--purple-soft);border-radius:6px;margin-bottom:6px;cursor:pointer" onclick="cxOpenDrawer('deal','${d.id}')">
           <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono-id" style="font-size:11px">${cxEsc(d.id.slice(-9))}</span><span class="badge ${cxStatusBadgeClass(d.stage)}">${cxEsc(d.stage)}</span></div>
@@ -4467,21 +4467,21 @@ function cxBuildLogSideInnerHtml(l) {
     <div class="insp-sec">
       <div class="insp-sec-title"><span>Closing Msg & Promise Guard</span><span class="badge ${l.openTasks>0?'b-green':'b-gray'}">Tasks: ${l.openTasks}</span></div>
       <div class="field" style="margin-bottom:7px">
-        <label style="font-size:11px">結案模板</label>
+        <label style="font-size:11px">Closing template</label>
         <select class="select" onchange="CRMXS.drawerClosingTpl=this.value;cxRenderLogSideSectionOnly('${l.id}')">
           ${Object.entries(CXCLOSING_TEMPLATES).map(([k,v]) => `<option ${CRMXS.drawerClosingTpl===k?'selected':''} value="${k}">${cxEsc(v.label)}</option>`).join('')}
         </select>
       </div>
-      ${openTkts.length ? `<div class="alert alert-blue" style="margin-bottom:7px;font-size:11.5px"><b>防誤導提示</b><span>自動帶入：${openTkts.map(x=>cxEsc(x.id)).join(', ')}</span></div>` : ''}
+      ${openTkts.length ? `<div class="alert alert-blue" style="margin-bottom:7px;font-size:11.5px"><b>Anti-confusion note</b><span>Auto-filled: ${openTkts.map(x=>cxEsc(x.id)).join(', ')}</span></div>` : ''}
       ${promiseBlocked ? `
         <div class="alert alert-amber" style="margin-bottom:7px;font-size:11.5px">
           <b>PROMISE_GUARD (422)</b>
-          <span>選用 FOLLOW_UP_PROMISE 但無未完成 Task，已阻擋結案。</span>
-          <button type="button" class="btn btn-secondary btn-xs" style="align-self:flex-start;margin-top:3px" onclick="cxCreateTaskForLog('${l.id}')">+ 建立跟進 Task 解鎖</button>
+          <span>FOLLOW_UP_PROMISE selected but no open Task — closing blocked.</span>
+          <button type="button" class="btn btn-secondary btn-xs" style="align-self:flex-start;margin-top:3px" onclick="cxCreateTaskForLog('${l.id}')">+ Add Task to Unlock</button>
         </div>
-      ` : CRMXS.drawerClosingTpl === 'FOLLOW_UP_PROMISE' ? `<div class="alert alert-green" style="margin-bottom:7px;font-size:11.5px"><b>Promise Guard 已通過</b><span>已有 ${l.openTasks} 個跟進 Task。</span></div>` : ''}
+      ` : CRMXS.drawerClosingTpl === 'FOLLOW_UP_PROMISE' ? `<div class="alert alert-green" style="margin-bottom:7px;font-size:11.5px"><b>Promise Guard passed</b><span>${l.openTasks} follow-up Task(s) on file.</span></div>` : ''}
       <textarea class="textarea" rows="3" style="width:100%;background:var(--bg);font-size:11.5px" readonly>${cxEsc(previewMsg)}</textarea>
-      <button type="button" class="btn btn-primary btn-sm" style="width:100%;margin-top:8px" ${promiseBlocked?'disabled':''} onclick="cxCloseLogWithMsg('${l.id}')">發送 Closing Msg 並結案</button>
+      <button type="button" class="btn btn-primary btn-sm" style="width:100%;margin-top:8px" ${promiseBlocked?'disabled':''} onclick="cxCloseLogWithMsg('${l.id}')">Send & Close</button>
     </div>
   `;
 }
@@ -4507,8 +4507,8 @@ function cxRenderLogDetailView() {
           <span class="badge ${cxStatusBadgeClass(l.status)}">${cxEsc(l.status)}</span>
         </div>
         <div class="jira-top-right">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="cxStepLogFull(-1)" ${!hasPrev?'disabled':''}>‹ 上一筆</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="cxStepLogFull(1)" ${!hasNext?'disabled':''}>下一筆 ›</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="cxStepLogFull(-1)" ${!hasPrev?'disabled':''}>‹ Prev</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="cxStepLogFull(1)" ${!hasNext?'disabled':''}>Next ›</button>
           ${c ? `<button type="button" class="btn btn-primary btn-sm" onclick="CRMXS.selectedInboxContactId='${c.id}';cxNavigate('inbox')">Open in Inbox →</button>` : ''}
         </div>
       </div>
@@ -4519,7 +4519,7 @@ function cxRenderLogDetailView() {
           <div class="jira-card">
             <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap">
               <div>
-                <div class="cell-sub" style="margin-bottom:2px">${c ? `${cxEsc(c.phone)} · ${cxEsc(c.email)} · ${cxEsc(c.lifecycle)}` : `Unlinked 未綁定聯絡人 · ${cxEsc(l.channel)}`}</div>
+                <div class="cell-sub" style="margin-bottom:2px">${c ? `${cxEsc(c.phone)} · ${cxEsc(c.email)} · ${cxEsc(c.lifecycle)}` : `Unlinked contact · ${cxEsc(l.channel)}`}</div>
                 <h1 class="jira-subject">${c ? cxEsc(c.name) : cxEsc(l.orphanLabel || 'Unlinked Visitor')} — Session Workbench</h1>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -4531,7 +4531,7 @@ function cxRenderLogDetailView() {
               <div class="sl-lc-step">
                 <span class="sl-lc-k">Inbound At</span>
                 <span class="sl-lc-v">${cxEsc(l.inboundAt)}</span>
-                <span class="sl-lc-s">Session 開始</span>
+                <span class="sl-lc-s">Session start</span>
               </div>
               <div class="sl-lc-step">
                 <span class="sl-lc-k">Pickup At</span>
@@ -4546,17 +4546,17 @@ function cxRenderLogDetailView() {
               <div class="sl-lc-step">
                 <span class="sl-lc-k">Last Activity</span>
                 <span class="sl-lc-v">${cxEsc(l.lastActivityAt || '—')}</span>
-                <span class="sl-lc-s">最近互動</span>
+                <span class="sl-lc-s">Last activity</span>
               </div>
               <div class="sl-lc-step ${l.status==='IDLE_WARNING'?'warn':(l.closedAt?'muted':'')}">
                 <span class="sl-lc-k">Idle / Closed</span>
                 <span class="sl-lc-v">${cxEsc(l.idleLabel)}</span>
-                <span class="sl-lc-s">${l.closedAt ? cxEsc(l.closedAt) : '計時進行中'}</span>
+                <span class="sl-lc-s">${l.closedAt ? cxEsc(l.closedAt) : 'Timer running'}</span>
               </div>
               <div class="sl-lc-step done">
                 <span class="sl-lc-k">Total Duration</span>
                 <span class="sl-lc-v">${cxEsc(l.totalDuration || '—')}</span>
-                <span class="sl-lc-s">${cs.total} 通話 · ${(l.messages||[]).length} 事件</span>
+                <span class="sl-lc-s">${cs.total} calls · ${(l.messages||[]).length} events</span>
               </div>
             </div>
           </div>
@@ -4627,9 +4627,9 @@ function cxAssignLogOwner(id, owner) {
   const old = l.assignee || 'Unassigned';
   l.assignee = owner;
   if (!l.assignmentHistory) l.assignmentHistory = [];
-  l.assignmentHistory.unshift({ actor: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: `轉派負責人：${old} → ${owner}（不重置 Idle 計時）` });
-  l.messages.push({ role: 'sys', sender: 'System', time: cxNowTime(), text: `Assigned to ${owner} by ${CXCURRENT_USER}（內部轉派不重置 Idle 計時）` });
-  cxToast(`已將 ${id} 指派予 ${owner}（Idle 計時不變）`, 'green');
+  l.assignmentHistory.unshift({ actor: CXCURRENT_USER, time: 'Today ' + cxNowTime(), text: `Reassigned: ${old} → ${owner} (No idle reset)` });
+  l.messages.push({ role: 'sys', sender: 'System', time: cxNowTime(), text: `Assigned to ${owner} by ${CXCURRENT_USER} (internal reassign, No idle reset)` });
+  cxToast(`Reassigned ${id} owner to ${owner} (idle timer unchanged)`, 'green');
   cxRenderLogSideSectionOnly(id);
   cxRenderLogActivitySectionOnly(id);
   cxRenderLogTranscriptSectionOnly(id);
@@ -4656,18 +4656,18 @@ function cxInsertLogMention(name) {
 function cxSubmitLogActivity(id) {
   const l = CRMXS.serviceLogs.find(x => x.id === id);
   const txt = (document.getElementById('crmx-log-composer-input')?.value || CRMXS.logComposerDraft || '').trim();
-  if (!l || !txt) return cxToast('請先輸入內容', 'amber');
+  if (!l || !txt) return cxToast('Enter something first', 'amber');
   const ts = cxNowTime();
   if (CRMXS.logActTab === 'notes') {
     if (!l.internalNotes) l.internalNotes = [];
     l.internalNotes.unshift({ id: 'ln-' + Date.now(), author: CXCURRENT_USER, time: 'Today ' + ts, text: txt });
-    l.messages.push({ role: 'internal', sender: CXCURRENT_USER, time: ts, text: txt + '（不重置 Idle 計時）' });
-    cxToast('已新增 Internal Note（不重置 Idle 計時）', 'amber');
+    l.messages.push({ role: 'internal', sender: CXCURRENT_USER, time: ts, text: txt + ' (No idle reset)' });
+    cxToast('Internal Note added (no idle reset)', 'amber');
     cxRenderLogTranscriptSectionOnly(id);
   } else {
     if (!l.comments) l.comments = [];
     l.comments.unshift({ id: 'lc-' + Date.now(), author: CXCURRENT_USER, time: 'Today ' + ts, text: txt });
-    cxToast('已新增 Follow-up Comment', 'green');
+    cxToast('Follow-up Comment added', 'green');
   }
   CRMXS.logComposerDraft = '';
   cxRenderLogActivitySectionOnly(id);
