@@ -64,7 +64,7 @@
     { key: 'broadcasts', label: 'Broadcast', icon: 'broadcast', page: 'broadcasts', sub: 'list' },
     { key: 'automation', label: 'Automation', icon: 'bolt', page: 'workflows', sub: 'rules' },
     { key: 'workflows', label: 'Workflows', icon: 'workflow', page: 'workflows', sub: 'builder' },
-    { key: 'kb', label: 'Knowledge Base', icon: 'book', page: 'ai', sub: 'kb' },
+    { key: 'kb', label: 'Knowledge Base', icon: 'book', page: 'kb' },
     { key: 'ai', label: 'AI Agents', icon: 'spark', page: 'ai', sub: 'main' },
     { key: 'analytics', label: 'Usage & Costs', icon: 'chart', page: 'analytics', sub: 'kpi' },
     { key: 'settings', label: 'Settings', icon: 'sliders', page: 'settings', sub: 'org' },
@@ -656,6 +656,7 @@
   }
 
   function go(page, sub) {
+    if (page === 'ai' && sub === 'kb') { page = 'kb'; sub = ''; } // KB is a standalone page (#/kb) since 2027-01-02; old links redirect
     state.page = page;
     if (sub) state.sub = sub;
     if (page === 'contacts' && sub === 'profile') state.contacts.view = 'profile';
@@ -677,9 +678,9 @@
       else if (sub === 'hours') { state.workflows.tab = 'hours'; state.navKey = 'automation'; }
       else if (sub === 'builder') { state.workflows.tab = 'builder'; state.navKey = 'workflows'; }
       else if (state.navKey !== 'automation') state.navKey = 'workflows';
-    } else if (page === 'ai') {
-      if (sub === 'kb') { state.ai.view = 'kb'; state.navKey = 'kb'; }
-      else if (sub === 'create') { state.ai.view = 'template'; state.navKey = 'ai'; }
+    } else if (page === 'kb') state.navKey = 'kb';
+    else if (page === 'ai') {
+      if (sub === 'create') { state.ai.view = 'template'; state.navKey = 'ai'; }
       else if (state.navKey !== 'kb') state.navKey = 'ai';
     } else if (page === 'analytics') {
       state.navKey = 'analytics';
@@ -719,7 +720,7 @@
     const crumbMap = {
       dashboard: 'Home', inbox: 'Inbox', contacts: 'Contacts', tickets: 'Cases / Tickets', logs: 'Service Logs', deals: 'Deals / Leads', pipeline: 'Sales Pipeline', broadcasts: state.broadcasts.view === 'templates' ? 'Templates' : 'Broadcasts',
       workflows: state.workflows.tab === 'rules' ? 'Automation' : 'Workflows',
-      ai: state.ai.view === 'kb' ? 'Knowledge Base' : 'AI Agents',
+      ai: 'AI Agents', kb: 'Knowledge Base',
       analytics: 'Analytics & Reports', channels: 'Channels', catalog: 'Catalog & Ecommerce',
       'calls-ads': 'Calls & Ads', onboarding: 'Onboarding',
       settings: state.settings.tab === 'security' ? 'Security' : (state.settings.tab === 'admin' ? 'Admin' : 'Settings'),
@@ -1170,7 +1171,7 @@
 
     renderFlowBar();
     const h = (location.hash || '').replace(/^#\/?/, '');
-    const valid = ['dashboard','inbox','contacts','tickets','logs','deals','pipeline','broadcasts','workflows','ai','analytics','channels','catalog','calls-ads','settings','academy','public','onboarding','auth'];
+    const valid = ['dashboard','inbox','manager','contacts','tickets','logs','deals','pipeline','broadcasts','workflows','ai','kb','analytics','channels','catalog','calls-ads','settings','academy','public','onboarding','auth'];
     go(valid.includes(h) ? h : 'dashboard');
   }
 

@@ -4449,3 +4449,79 @@ body.show-fn-refs .fn-ref { display: inline-flex; align-items: center; }
     .kbase-kpi-strip { grid-template-columns: 1fr; }
     .kbase-form-grid { grid-template-columns: 1fr; }
   }
+
+/* ========== Scrollbar coverage (2027-01-02, SML: all pages follow the Inbox thin scrollbar) ========== */
+.crmx-root .content,
+.crmx-root .kanban-scroll,
+.crmx-root .kb-cards,
+.crmx-root .nav-scroll,
+.crmx-root .c-tabs,
+.crmx-root .c-tabs-scroll,
+.crmx-root .inspector-grid,
+.crmx-root .jira-main,
+.crmx-root .jira-side,
+.crmx-root .search-dd,
+.mgrv-root,
+.wfe-root .dryrun-list,
+.wfe-root .insp-body,
+.wfe-root .picker-list,
+.wfe-root .picker-tabs,
+.wfe-root .fp-body,
+.wfe-root .modal-body,
+.kbase-table-wrap,
+.kbase-drawer-body,
+.kbase-scroll-list {
+  min-width: 0;
+  min-height: 0;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 250ms ease;
+}
+.crmx-root .content:hover, .crmx-root .content:focus-within,
+.crmx-root .kanban-scroll:hover, .crmx-root .kanban-scroll:focus-within,
+.crmx-root .kb-cards:hover, .crmx-root .kb-cards:focus-within,
+.crmx-root .nav-scroll:hover, .crmx-root .nav-scroll:focus-within,
+.crmx-root .c-tabs:hover, .crmx-root .c-tabs:focus-within,
+.crmx-root .c-tabs-scroll:hover, .crmx-root .c-tabs-scroll:focus-within,
+.crmx-root .inspector-grid:hover, .crmx-root .inspector-grid:focus-within,
+.crmx-root .jira-main:hover, .crmx-root .jira-main:focus-within,
+.crmx-root .jira-side:hover, .crmx-root .jira-side:focus-within,
+.crmx-root .search-dd:hover, .crmx-root .search-dd:focus-within,
+.mgrv-root:hover, .mgrv-root:focus-within,
+.wfe-root .dryrun-list:hover, .wfe-root .dryrun-list:focus-within,
+.wfe-root .insp-body:hover, .wfe-root .insp-body:focus-within,
+.wfe-root .picker-list:hover, .wfe-root .picker-list:focus-within,
+.wfe-root .picker-tabs:hover, .wfe-root .picker-tabs:focus-within,
+.wfe-root .fp-body:hover, .wfe-root .fp-body:focus-within,
+.wfe-root .modal-body:hover, .wfe-root .modal-body:focus-within,
+.kbase-table-wrap:hover, .kbase-table-wrap:focus-within,
+.kbase-drawer-body:hover, .kbase-drawer-body:focus-within,
+.kbase-scroll-list:hover, .kbase-scroll-list:focus-within {
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+:is(.crmx-root .content, .crmx-root .kanban-scroll, .crmx-root .kb-cards, .crmx-root .nav-scroll, .crmx-root .c-tabs, .crmx-root .c-tabs-scroll, .crmx-root .inspector-grid, .crmx-root .jira-main, .crmx-root .jira-side, .crmx-root .search-dd, .mgrv-root, .wfe-root .dryrun-list, .wfe-root .insp-body, .wfe-root .picker-list, .wfe-root .picker-tabs, .wfe-root .fp-body, .wfe-root .modal-body, .kbase-table-wrap, .kbase-drawer-body, .kbase-scroll-list)::-webkit-scrollbar { width: 8px; height: 8px; }
+:is(.crmx-root .content, .crmx-root .kanban-scroll, .crmx-root .kb-cards, .crmx-root .nav-scroll, .crmx-root .c-tabs, .crmx-root .c-tabs-scroll, .crmx-root .inspector-grid, .crmx-root .jira-main, .crmx-root .jira-side, .crmx-root .search-dd, .mgrv-root, .wfe-root .dryrun-list, .wfe-root .insp-body, .wfe-root .picker-list, .wfe-root .picker-tabs, .wfe-root .fp-body, .wfe-root .modal-body, .kbase-table-wrap, .kbase-drawer-body, .kbase-scroll-list)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+:is(.crmx-root .content, .crmx-root .kanban-scroll, .crmx-root .kb-cards, .crmx-root .nav-scroll, .crmx-root .c-tabs, .crmx-root .c-tabs-scroll, .crmx-root .inspector-grid, .crmx-root .jira-main, .crmx-root .jira-side, .crmx-root .search-dd, .mgrv-root, .wfe-root .dryrun-list, .wfe-root .insp-body, .wfe-root .picker-list, .wfe-root .picker-tabs, .wfe-root .fp-body, .wfe-root .modal-body, .kbase-table-wrap, .kbase-drawer-body, .kbase-scroll-list)::-webkit-scrollbar-track { background: transparent; }
+:is(.crmx-root .content, .crmx-root .kanban-scroll, .crmx-root .kb-cards, .crmx-root .nav-scroll, .crmx-root .c-tabs, .crmx-root .c-tabs-scroll, .crmx-root .inspector-grid, .crmx-root .jira-main, .crmx-root .jira-side, .crmx-root .search-dd, .mgrv-root, .wfe-root .dryrun-list, .wfe-root .insp-body, .wfe-root .picker-list, .wfe-root .picker-tabs, .wfe-root .fp-body, .wfe-root .modal-body, .kbase-table-wrap, .kbase-drawer-body, .kbase-scroll-list)::-webkit-scrollbar-thumb { background-color: transparent; border: 2px solid transparent; border-radius: 9999px; background-clip: content-box; transition: background-color 250ms ease; }
+:is(.crmx-root .content, .crmx-root .kanban-scroll, .crmx-root .kb-cards, .crmx-root .nav-scroll, .crmx-root .c-tabs, .crmx-root .c-tabs-scroll, .crmx-root .inspector-grid, .crmx-root .jira-main, .crmx-root .jira-side, .crmx-root .search-dd, .mgrv-root, .wfe-root .dryrun-list, .wfe-root .insp-body, .wfe-root .picker-list, .wfe-root .picker-tabs, .wfe-root .fp-body, .wfe-root .modal-body, .kbase-table-wrap, .kbase-drawer-body, .kbase-scroll-list):hover::-webkit-scrollbar-thumb,
+:is(.crmx-root .content, .crmx-root .kanban-scroll, .crmx-root .kb-cards, .crmx-root .nav-scroll, .crmx-root .c-tabs, .crmx-root .c-tabs-scroll, .crmx-root .inspector-grid, .crmx-root .jira-main, .crmx-root .jira-side, .crmx-root .search-dd, .mgrv-root, .wfe-root .dryrun-list, .wfe-root .insp-body, .wfe-root .picker-list, .wfe-root .picker-tabs, .wfe-root .fp-body, .wfe-root .modal-body, .kbase-table-wrap, .kbase-drawer-body, .kbase-scroll-list):focus-within::-webkit-scrollbar-thumb { background-color: var(--scrollbar-thumb); }
+:is(.crmx-root .content, .crmx-root .kanban-scroll, .crmx-root .kb-cards, .crmx-root .nav-scroll, .crmx-root .c-tabs, .crmx-root .c-tabs-scroll, .crmx-root .inspector-grid, .crmx-root .jira-main, .crmx-root .jira-side, .crmx-root .search-dd, .mgrv-root, .wfe-root .dryrun-list, .wfe-root .insp-body, .wfe-root .picker-list, .wfe-root .picker-tabs, .wfe-root .fp-body, .wfe-root .modal-body, .kbase-table-wrap, .kbase-drawer-body, .kbase-scroll-list)::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-thumb-hover); }
+@media (hover: none) {
+  .crmx-root .content, .crmx-root .kanban-scroll, .crmx-root .kb-cards, .crmx-root .nav-scroll, .crmx-root .c-tabs, .crmx-root .c-tabs-scroll, .crmx-root .inspector-grid, .crmx-root .jira-main, .crmx-root .jira-side, .crmx-root .search-dd, .mgrv-root, .wfe-root .dryrun-list, .wfe-root .insp-body, .wfe-root .picker-list, .wfe-root .picker-tabs, .wfe-root .fp-body, .wfe-root .modal-body, .kbase-table-wrap, .kbase-drawer-body, .kbase-scroll-list { scrollbar-color: var(--scrollbar-thumb-touch) transparent; }
+  :is(.crmx-root .content, .crmx-root .kanban-scroll, .crmx-root .kb-cards, .crmx-root .nav-scroll, .crmx-root .c-tabs, .crmx-root .c-tabs-scroll, .crmx-root .inspector-grid, .crmx-root .jira-main, .crmx-root .jira-side, .crmx-root .search-dd, .mgrv-root, .wfe-root .dryrun-list, .wfe-root .insp-body, .wfe-root .picker-list, .wfe-root .picker-tabs, .wfe-root .fp-body, .wfe-root .modal-body, .kbase-table-wrap, .kbase-drawer-body, .kbase-scroll-list)::-webkit-scrollbar-thumb { background-color: var(--scrollbar-thumb-touch); }
+}
+
+/* Scrollbar coverage addendum: CRMX mount (outer scroller for Tickets / Logs / Deals pages) */
+#crmx-mount { scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: transparent transparent; transition: scrollbar-color 250ms ease; }
+#crmx-mount:hover, #crmx-mount:focus-within { scrollbar-color: var(--scrollbar-thumb) transparent; }
+#crmx-mount::-webkit-scrollbar { width: 8px; height: 8px; }
+#crmx-mount::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+#crmx-mount::-webkit-scrollbar-track { background: transparent; }
+#crmx-mount::-webkit-scrollbar-thumb { background-color: transparent; border: 2px solid transparent; border-radius: 9999px; background-clip: content-box; transition: background-color 250ms ease; }
+#crmx-mount:hover::-webkit-scrollbar-thumb, #crmx-mount:focus-within::-webkit-scrollbar-thumb { background-color: var(--scrollbar-thumb); }
+#crmx-mount::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-thumb-hover); }
+@media (hover: none) {
+  #crmx-mount { scrollbar-color: var(--scrollbar-thumb-touch) transparent; }
+  #crmx-mount::-webkit-scrollbar-thumb { background-color: var(--scrollbar-thumb-touch); }
+}

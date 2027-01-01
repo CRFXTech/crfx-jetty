@@ -304,7 +304,7 @@ function renderKbaseView() {
           <p class="kbase-sub">File uploads are available (4 MB max). Website crawling, sitemap sync, priority ordering, and resync are live.</p>
         </div>
         <div class="kbase-head-actions">
-          <button type="button" class="btn btn-secondary" onclick="window.CRFX.state.ai.view='main';window.CRFX.renderScreen()">Back to Agents</button>
+          <button type="button" class="btn btn-secondary" onclick="window.CRFX.go('ai')">Back to Agents</button>
           <button type="button" class="btn btn-primary" onclick="openKbaseAddModal()" style="display:inline-flex;align-items:center;gap:6px">
             ${KB_IC.plus}
             <span>Add KB Source</span>
@@ -1637,4 +1637,9 @@ function kbaseSaveWebSettings(e, id) {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && KB_S.kbaseDrawerSourceId) closeKbaseChunksDrawer();
 });
+window.CRFX_SCREENS = window.CRFX_SCREENS || {};
+window.CRFX_SCREENS.kb = function (root) {
+  root.innerHTML = window.KBASE.mount();
+  window.KBASE.afterRender();
+};
 Object.assign(window, { kbaseBuildWebsiteChunks, kbaseNowLabel, kbaseShortDate, kbaseGetSource, kbaseGetStats, kbaseFilteredSources, kbaseFilteredEntries, renderKbaseView, kbasePriorityCounts, kbasePagedSources, renderKbaseSourcesTableRows, renderKbaseSourcesFooterHtml, renderKbaseSourcesTab, renderKbaseEntriesListHtml, renderKbaseEntriesTab, kbaseHighlightTerms, renderKbaseRagResultsHtml, renderKbaseRetrievalTab, kbaseSwitchTab, kbaseSetSourceQuery, kbaseResetSourceFilters, kbaseSetPage, kbaseSetPageSize, kbaseSortByPriority, kbaseSetPriority, kbaseDragStart, kbaseDragOver, kbaseDragLeave, kbaseDrop, kbaseDragEnd, kbaseToggleBulkDemo, kbaseToggleSourceEnabled, kbaseResyncSource, kbaseResyncAll, openKbaseDeleteModal, kbaseConfirmDeleteSource, kbaseGetFilteredChunks, kbaseRenderChunkCardsHtml, kbaseRenderDrawerFooterHtml, renderKbaseChunksDrawerContent, kbaseRefreshChunksDrawer, openKbaseChunksDrawer, closeKbaseChunksDrawer, kbaseSetChunkQuery, kbaseSetChunkPage, kbaseSetChunkPageSize, kbaseScrollChunks, kbaseJumpToChunk, kbaseToggleChunkExpand, kbaseCopyChunk, kbaseTestChunkInRetrieval, kbaseSetEntryFilter, kbaseSetEntryQuery, kbaseToggleEntryEnabled, kbaseHandleAddEntry, openKbaseEditEntryModal, kbaseSaveEditEntry, kbaseDeleteEntry, kbaseScoreText, kbaseQuickSearch, kbaseHandleTestSearch, kbaseRunSearch, renderKbaseAddModalBody, openKbaseAddModal, kbaseToggleAdvCrawl, kbaseHandleDrop, kbaseHandleFilePick, kbaseHandleUploadFile, kbaseHandleAddWebsite, openKbaseWebSettingsModal, kbaseSaveWebSettings });
