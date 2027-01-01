@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 11:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 12:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-01 11:52 HKT｜Live <b>v-235</b>（本輪新 deploy：v-229 Usage 片二／v-230 Broadcast 片二／v-231 KB 片二／v-232 Contacts 片二／v-233 QA-D-06 顯示包／v-234 Workflows 片二／v-235 Inbox 範本 popup）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2027-01-01 12:52 HKT｜Live <b>v-238</b>（本輪新 deploy：v-236 Workflows 片三 Editor／v-237 Workflows 片四治理／v-238 Workflows 片五 Rules・Hours・Log）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -253,7 +253,7 @@
    "barCls": "red",
    "rows": [
     "片二四包判緊 — Usage v-229／Broadcast v-230／KB v-231／Contacts v-232 已落地，QA-D-20270101-10 已派＋前線判緊，判錄未返（owner：QA）",
-    "Workflows 片一判緊 — v-228 已落地，QA-D-20270101-08 已派，判錄未返（owner：QA）",
+    "Workflows 片五判緊 — v-238 已落地，QA-D-20270101-16 已派＋前線已 ACK 開判，判錄未返（owner：QA）",
     "#239 Variable 2 人話標籤 — Non-blocker、已入 backlog，等 Product 補範本標籤對照（owner：Product）",
     "後端 params 閘 scope-out item goal_58828eccc649 — Inbox POST /messages 後端閘未定補唔補，等 Product／QA 決定（owner：Product／QA）",
     "包 5 真發送面 Not run — 要開 R2＋設定文案＋冇 agent 在線入站三件齊，等 conduct 窗補判（owner：QA）",
@@ -269,6 +269,8 @@
    "barCls": "yellow",
    "rows": [
     "QA-D-10 片二四包判緊 — Usage／Broadcast／KB／Contacts 片二逐包判緊（圖待補：判錄未返）",
+    "Workflows 片五判緊 — v-238 Rules／Hours／Log 三 tab，QA-D-20270101-16 已開判（圖待補：判錄未返）",
+    "Workflow Executor 片一開發中 — 骨幹整合中，node 子線 38/38＋紀錄子線 42/42 已交，交包約 15:45（圖待補：交包未到）",
     "包 3 片二未派 — header 動作行歸位＋Reply/Note 切換形，scan 已定範圍（圖：~/workspace/qa-cdp-158/inbox-live-vs-demo-v6-scan-20270101.md）",
     "全站 v6 對版餘下頁 — 甲組片二判緊；乙組等 SML 排優先（見 Blocker 等 SML）（圖待補：乙組未起 code）"
    ]
@@ -277,9 +279,14 @@
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "Workflows 片四 Pass（全格）— v-237、QA-D-20270101-15 Pass ratify：Publish modal／History 真數／Rollback 真回退／Dry-Run 零真發零落枱、GATED 裁示 (a) 逐格成立（圖：~/workspace/qa-cdp-158/gwf4-history.png）",
+    "Workflows 片三 Editor Pass — v-236、QA-D-20270101-14 Pass ratify：Top Bar＋canvas＋Inspector、目錄 GA 13／GATED 2／PLANNED 3＋nodes 21、Save／DIRTY／409 全通（圖：~/workspace/qa-cdp-158/gwf3-editor.png）",
+    "Enabled switch round-trip 補判 Pass — QA-D-12 嗰格喺片四判嗰陣由 QA 自己行一次 ON→true／OFF→false，Not run 正式銷帳（圖：~/workspace/qa-cdp-158/gwf4-history.png）",
+    "Workflows 片五已落地 v-238 — Rules／Hours／Log 三 tab，run 53090557828 success、CDP 23/23，QA-D-16 已派判緊（圖待補：證據喺 Infra 線）",
+    "Executor 片二三預備料完成 — PREP-WIRING 接線位核實齊＋三格裁示已出，片一接口落地後即開工（圖待補：正本 pr-feat-workflow-executor/prep23/PREP-WIRING.md）",
     "Inbox 範本 popup＋#236 閘 Pass close case — v-235、QA-D-20270101-13 Retest Pass：未齊 Send disabled、真發對 payload、零跳頁（圖：~/workspace/qa-cdp-158/g236-sent.png）",
     "#237／#238 Pass close case — v-233、QA-D-20270101-11 Retest Pass（圖：~/workspace/qa-cdp-158/g237-header.png）",
-    "Workflows 片二 Pass — v-234、QA-D-20270101-12 Pass ratify，Enabled switch round-trip Not run 照名（圖：~/workspace/qa-cdp-158/gwf2-builder.png）",
+    "Workflows 片二 Pass — v-234、QA-D-20270101-12 Pass ratify，Enabled switch round-trip 其後已喺片四補判 Pass（圖：~/workspace/qa-cdp-158/gwf2-builder.png）",
     "片二四包全落地 — Usage v-229／Broadcast v-230／KB v-231／Contacts v-232（圖待補：證據喺 Infra 線）",
     "Inbox Live vs demo v6 scan 完成 — QA-D-20270101-09：30 項（對齊 14／形唔同 9／未起 2／待核實 5）（圖：~/workspace/qa-cdp-158/inbox-live-vs-demo-v6-scan-20270101.md）",
     "QA 全批判齊 8/8 Pass — QA-D-20270101-05、QA 總部 ratify、零 Fail、零新缺口（圖：判錄截圖喺 QA 線）",
@@ -300,6 +307,6 @@
   "6 包：完成 2 包（包 1、包 4）／部分 4 包（包 2／3／5／6 — 片一已 Pass、包本體未判齊）",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（片二判語係 v6 對版範圍，唔改 STAGE2 全範圍數）",
-  "同上輪（2027-01-01 10:52、v-228）對比：Live 升 v-235（片二四包 v-229–v-232 全落地＋v-233 顯示包＋v-234 Workflows 片二＋v-235 範本 popup）；#236 Blocker Retest Pass close case、#237／#238 Pass close case、Workflows 片二 Pass（Enabled round-trip Not run 照名）；片二四包由已交包等組成 → 已落地等判；新 #239 Non-blocker 入 backlog；Inbox scan 定案 Summarize／Custom Inbox 未起未排；#13 Coexistence 冇新回覆；包完成數不變（完成 2／部分 4）"
+  "同上輪（2027-01-01 11:52、v-235）對比：Live 升 v-238（Workflows 片三 v-236＋片四 v-237＋片五 v-238）；片三 Editor Pass、片四治理 Pass（全格）、QA-D-12 Enabled round-trip 補判 Pass（Not run 銷帳）、GATED 裁示 (a) 實測成立；片五已落地判緊（QA-D-16）；Executor 片一開發中（交包約 15:45）、片二三預備料＋裁示齊；片二四包 QA-D-10 判錄仍未返；#13 Coexistence 冇新回覆；包完成數不變（完成 2／部分 4）"
  ]
 }
