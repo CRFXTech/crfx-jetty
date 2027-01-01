@@ -96,6 +96,9 @@ const CRMXS = {
   selectedContactId: 'c-sml',
   selectedInboxContactId: 'c-sml',
   contactTab: 'service-record',
+  contactPreset: 'neutral',
+  expandedOrderIds: {},
+  newTagSource: 'Manual',
   tlFilter: 'All',
   tlChannel: 'All',
   tlHideSystem: false,
@@ -172,6 +175,45 @@ const CRMXS = {
       optIn: { wa: true, email: true, sms: false, ig: true },
       freqCapOk: true,
       tags: ['vip', 'hk-retail'],
+      tagSources: { 'vip': 'Manual', 'hk-retail': 'AI' },
+      segments: ['HK Retail VIP', 'High Intent Q4', '30-Store Expansion'],
+      orders: [
+        {
+          id: 'ORD-2026-8902', date: '29 Dec 2026', status: 'Processing', total: 6400, discount: 400,
+          paymentMethod: 'FPS (HSBC Instant)', paymentRef: 'FPS-20261229-902', carrier: 'SF Express', trackingNo: 'SF1492803122HK',
+          shippingAddr: 'Unit 1208, Harbour Centre, Tsim Sha Tsui, Kowloon',
+          items: [
+            { sku: 'CRFX-POS-KIT', name: 'TST POS Coexistence Kit', qty: 1, unitPrice: 5200 },
+            { sku: 'CRFX-SIM-EC', name: 'Store SIM & Webhook Adapter', qty: 2, unitPrice: 800 }
+          ]
+        },
+        {
+          id: 'ORD-2026-8841', date: '24 Dec 2026', status: 'Completed', total: 8100, discount: 900,
+          paymentMethod: 'Stripe · Visa •••• 4242', paymentRef: 'ch_3Q9xLmCRFX8841B', carrier: 'Digital Provisioning', trackingNo: 'AUTO-PROV-8841',
+          shippingAddr: 'Digital License · HK-TST-01',
+          items: [
+            { sku: 'CRFX-ANN-ADDON', name: 'HK Retail Annual Add-on Pack', qty: 1, unitPrice: 7500 },
+            { sku: 'CRFX-AI-5K', name: 'AI Auto-Classifier Quota (5,000 sessions)', qty: 1, unitPrice: 1500 }
+          ]
+        },
+        {
+          id: 'ORD-2026-8790', date: '10 Nov 2026', status: 'Completed', total: 12500, discount: 0,
+          paymentMethod: 'Bank Transfer (HSBC)', paymentRef: 'TT-20261110-790', carrier: 'Digital Provisioning', trackingNo: 'AUTO-PROV-8790',
+          shippingAddr: 'Digital License · HQ',
+          items: [
+            { sku: 'CRFX-WA-SEAT', name: 'WhatsApp Agent Seat Expansion', qty: 5, unitPrice: 2500 }
+          ]
+        }
+      ],
+      loyaltyHistory: [
+        { date: '24 Dec 2026', event: 'Order #ORD-2026-8841 completed', delta: '+420 pts', balance: '2,450 pts', by: 'System' },
+        { date: '10 Nov 2026', event: 'Order #ORD-2026-8790 completed', delta: '+625 pts', balance: '2,030 pts', by: 'System' },
+        { date: '18 Oct 2026', event: 'Redeemed Priority Onboarding Credit', delta: '-500 pts', balance: '1,405 pts', by: 'Samuel Lai' }
+      ],
+      surveys: [
+        { id: 'SRV-401', type: 'CSAT', score: '5 / 5', rating: 'positive', channel: 'WhatsApp', date: '24 Dec 2026', ref: 'LOG-9040', comment: '回應非常快，WhatsApp 同 IG 對話整合得好順暢。' },
+        { id: 'SRV-388', type: 'NPS', score: '9 / 10', rating: 'promoter', channel: 'Email', date: '12 Nov 2026', ref: 'ORD-2026-8790', comment: '多店客服效率提升明顯，會推薦俾其他零售團隊。' }
+      ],
       firstTouch: { channel: 'WhatsApp Ads', sourceRef: 'WA_CTWA_2612_HK', campaign: 'Year-End Coexistence Promo', adId: 'AD-9841203', at: '12 Aug 2026 11:04' },
       lastTouch: { channel: 'IG Lead Form', sourceRef: 'IG_LEAD_RETAIL_Q4', campaign: 'Winter Catalog Retarget', adId: 'AD-9910442', at: '31 Dec 2026 09:42' }
     },
@@ -186,6 +228,24 @@ const CRMXS = {
       optIn: { wa: true, email: true, sms: true, ig: false },
       freqCapOk: true,
       tags: ['enterprise', 'fps-buyer'],
+      tagSources: { 'enterprise': 'Manual', 'fps-buyer': 'AI' },
+      segments: ['Enterprise Direct', 'FPS Auto-Reconcile'],
+      orders: [
+        {
+          id: 'ORD-2026-8910', date: '29 Dec 2026', status: 'Completed', total: 24000, discount: 1000,
+          paymentMethod: 'FPS Enterprise Transfer', paymentRef: 'FPS-ENT-2910', carrier: 'Digital Provisioning', trackingNo: 'AUTO-PROV-8910',
+          shippingAddr: 'Digital License · Direct',
+          items: [
+            { sku: 'CRFX-FPS-ENT', name: 'FPS Auto-Reconcile Enterprise Module', qty: 1, unitPrice: 25000 }
+          ]
+        }
+      ],
+      loyaltyHistory: [
+        { date: '29 Dec 2026', event: 'Order #ORD-2026-8910 completed', delta: '+1,200 pts', balance: '6,120 pts', by: 'System' }
+      ],
+      surveys: [
+        { id: 'SRV-399', type: 'CSAT', score: '5 / 5', rating: 'positive', channel: 'WhatsApp', date: '29 Dec 2026', ref: 'LOG-9039', comment: 'FPS 對帳流程快好多，財務同事非常滿意。' }
+      ],
       firstTouch: { channel: 'QR Code', sourceRef: 'QR_HK_EXPO_B12', campaign: 'HK Retail Tech Expo', adId: 'OFFLINE-B12', at: '04 Mar 2026 15:18' },
       lastTouch: { channel: 'WhatsApp Ads', sourceRef: 'WA_CTWA_ENT_FPS', campaign: 'FPS Auto-Reconcile', adId: 'AD-9902180', at: '30 Dec 2026 16:22' }
     },
@@ -200,6 +260,24 @@ const CRMXS = {
       optIn: { wa: true, email: true, sms: false, ig: true },
       freqCapOk: true,
       tags: ['coexistence', 'meta-api'],
+      tagSources: { 'coexistence': 'AI', 'meta-api': 'Manual' },
+      segments: ['Coexistence Partner', 'Meta API'],
+      orders: [
+        {
+          id: 'ORD-2026-8812', date: '18 Dec 2026', status: 'Completed', total: 18000, discount: 0,
+          paymentMethod: 'Bank Transfer', paymentRef: 'TT-20261218-812', carrier: 'Digital Provisioning', trackingNo: 'AUTO-PROV-8812',
+          shippingAddr: 'HK HQ · Digital Provisioning',
+          items: [
+            { sku: 'CRFX-META-COEX', name: 'Meta Coexistence Onboarding Pack', qty: 1, unitPrice: 18000 }
+          ]
+        }
+      ],
+      loyaltyHistory: [
+        { date: '18 Dec 2026', event: 'Partner renewal bonus', delta: '+900 pts', balance: '1,800 pts', by: 'System' }
+      ],
+      surveys: [
+        { id: 'SRV-392', type: 'CSAT', score: '4 / 5', rating: 'positive', channel: 'WhatsApp', date: '18 Dec 2026', ref: 'LOG-9041', comment: 'Coexistence setup 整體順利，期待 Meta case 盡快結案。' }
+      ],
       firstTouch: { channel: 'WhatsApp Ads', sourceRef: 'WA_META_PARTNER', campaign: 'Meta Coexistence Launch', adId: 'AD-9711022', at: '19 Sep 2026 10:11' },
       lastTouch: { channel: 'WhatsApp Ads', sourceRef: 'WA_META_PARTNER_V2', campaign: 'Coexistence Migration Q4', adId: 'AD-9930118', at: '31 Dec 2026 10:02' }
     },
@@ -208,12 +286,19 @@ const CRMXS = {
       lifecycle: 'Qualified', lifecycleLocked: false, lifecycleLockBy: '',
       owner: 'Mia Chan', phone: '+1 555-010-7998', email: 'slai.qa@crufex.com', country: 'United States',
       language: 'English', birthday: '—', gender: '—', joined: '01 Dec 2026', store: 'QA Allowlist',
-      ltv: 12200, yoy: '—', aov: 6100, ordersCompleted: 2, ordersProcessing: 0, ordersCancelled: 0,
-      points: 450, lastOrderDate: '28 Dec 2026', csat: '4.7 / 5.0', nps: '+55', leadScore: 64,
+      ltv: 0, yoy: '—', aov: 0, ordersCompleted: 0, ordersProcessing: 0, ordersCancelled: 0,
+      points: 0, lastOrderDate: '—', csat: '4.7 / 5.0', nps: '+55', leadScore: 64,
       channels: { wa: '+1 555-010-7998', fb: '', ig: '', email: 'slai.qa@crufex.com', sms: '+1 555-010-7998' },
       optIn: { wa: true, email: true, sms: true, ig: false },
       freqCapOk: true,
       tags: ['qa-test', 'allowlist'],
+      tagSources: { 'qa-test': 'Manual', 'allowlist': 'Manual' },
+      segments: ['QA Allowlist', 'Support Only'],
+      orders: [],
+      loyaltyHistory: [],
+      surveys: [
+        { id: 'SRV-375', type: 'CSAT', score: '5 / 5', rating: 'positive', channel: 'Email', date: '28 Dec 2026', ref: 'LOG-9034', comment: 'Sandbox allowlist test passed cleanly.' }
+      ],
       firstTouch: { channel: 'QR Code', sourceRef: 'QR_QA_SANDBOX', campaign: 'Internal Sandbox Test', adId: 'QA-001', at: '01 Dec 2026 09:00' },
       lastTouch: { channel: 'WhatsApp Ads', sourceRef: 'WA_ALLOWLIST_131030', campaign: 'Template Allowlist Check', adId: 'QA-131', at: '28 Dec 2026 10:05' }
     },
@@ -228,6 +313,24 @@ const CRMXS = {
       optIn: { wa: true, email: true, sms: false, ig: true },
       freqCapOk: false,
       tags: ['vip', 'multi-store', 'hk-retail'],
+      tagSources: { 'vip': 'Manual', 'multi-store': 'AI', 'hk-retail': 'AI' },
+      segments: ['HK Retail VIP', 'Multi-Store HK'],
+      orders: [
+        {
+          id: 'ORD-2026-8890', date: '27 Dec 2026', status: 'Processing', total: 42000, discount: 2000,
+          paymentMethod: 'Corporate Cheque / Bank', paymentRef: 'PO-HRG-2026-19', carrier: 'SF Express', trackingNo: 'SF1492801190HK',
+          shippingAddr: '18/F Harbour Plaza, Causeway Bay, Hong Kong',
+          items: [
+            { sku: 'CRFX-POS-SYNC', name: 'Multi-Store POS Sync License (Annual)', qty: 10, unitPrice: 4400 }
+          ]
+        }
+      ],
+      loyaltyHistory: [
+        { date: '27 Dec 2026', event: 'Multi-store tier bonus', delta: '+1,500 pts', balance: '8,900 pts', by: 'System' }
+      ],
+      surveys: [
+        { id: 'SRV-394', type: 'NPS', score: '8 / 10', rating: 'passive', channel: 'WhatsApp', date: '26 Dec 2026', ref: 'LOG-9037', comment: '機能好齊全，希望 Broadcast 頻率提醒更早彈出。' }
+      ],
       firstTouch: { channel: 'IG Lead Forms', sourceRef: 'IG_LEAD_MULTISTORE', campaign: 'Multi-Store POS Sync', adId: 'AD-8829104', at: '11 Jan 2026 14:15' },
       lastTouch: { channel: 'WhatsApp Ads', sourceRef: 'WA_CTWA_UPGRADE', campaign: 'Enterprise Annual Renewal', adId: 'AD-9942001', at: '30 Dec 2026 11:30' }
     }
@@ -1413,7 +1516,7 @@ function cxRenderContactsListView(onlyOrdered) {
             <th>Phone / Email</th>
             <th>Lifecycle Stage</th>
             <th>Lead Score</th>
-            <th>Owner</th>
+            <th>Salesperson</th>
             <th class="r">Total Spend (LTV)</th>
             <th class="r">Orders</th>
             <th>Guardrails</th>
@@ -1454,91 +1557,256 @@ function cxRenderContactsListView(onlyOrdered) {
 
 function cxRenderContactProfileView() {
   const c = cxGetContact(CRMXS.selectedContactId) || CRMXS.contacts[0];
+  const preset = CRMXS.contactPreset || 'neutral'; // 'neutral' | 'sales' | 'support'
+  const activeTab = (CRMXS.contactTab === 'profile' || CRMXS.contactTab === 'channels') ? 'profile-consent' : (CRMXS.contactTab || 'service-record');
   const openComplaint = cxGetOpenComplaintForContact(c.id);
-  const contactDeals = CRMXS.deals.filter(d => d.contactId === c.id && d.stage !== 'Closed-Lost');
-  const contactTickets = CRMXS.tickets.filter(t => t.contactId === c.id);
-  const allOptOk = c.optIn.wa || c.optIn.email;
 
-  const tlTypes = ['All', 'Service Logs', 'Messages', 'Deals', 'Tickets', 'Tasks', 'Orders', 'Lifecycle', 'Notes', 'Calls', 'System'];
-  const contactTl = CRMXS.timeline.filter(item => item.contactId === c.id);
-  const filteredTl = contactTl.filter(item => {
-    if (CRMXS.tlFilter !== 'All' && item.type !== CRMXS.tlFilter) return false;
-    if (CRMXS.tlChannel !== 'All' && item.channel !== CRMXS.tlChannel) return false;
-    if (CRMXS.tlHideSystem && item.isSystem) return false;
-    return true;
-  });
+  // Scoped datasets for separated tabs (zero duplication)
+  const contactLogs = CRMXS.serviceLogs.filter(l => l.contactId === c.id);
+  const contactTickets = CRMXS.tickets.filter(t => t.contactId === c.id);
+  const contactDealsAll = CRMXS.deals.filter(d => d.contactId === c.id);
+  const activeDeals = contactDealsAll.filter(d => d.stage !== 'Closed-Lost' && d.stage !== 'Closed-Won');
+  const openSupportCnt = contactTickets.filter(t => t.mode !== 'sales_lead' && t.status !== 'Resolved' && t.status !== 'Closed').length;
+  const openLeadCnt = contactTickets.filter(t => t.mode === 'sales_lead' && t.status !== 'Resolved' && t.status !== 'Closed').length + activeDeals.length;
+  const openTaskCnt = contactLogs.reduce((s, l) => s + (l.openTasks || 0), 0) + contactDealsAll.reduce((s, d) => s + (d.tasks || []).filter(tk => !tk.done).length, 0);
+  const contactOrders = c.orders || [];
+  const contactSurveys = c.surveys || [];
+  const contactLoyalty = c.loyaltyHistory || [];
+  const contactNotes = CRMXS.timeline.filter(item => item.contactId === c.id && item.type === 'Notes');
+  const allOptOk = c.optIn.wa || c.optIn.email;
+  const hasCommerce = (c.ltv > 0) || (c.ordersCompleted > 0) || (c.ordersProcessing > 0) || (c.points > 0) || contactOrders.length > 0;
+  const showCommercial = preset === 'sales' || (preset === 'neutral' && hasCommerce);
+
+  // Relationship Pulse derived metrics
+  const latestLog = contactLogs[0] || null;
+  const chCounts = {};
+  contactLogs.forEach(l => { chCounts[l.channel] = (chCounts[l.channel] || 0) + 1; });
+  const primaryChannel = Object.entries(chCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || (c.channels.wa ? 'WhatsApp' : c.channels.email ? 'Email' : '—');
+  const openWinLog = contactLogs.find(l => l.window24h && l.window24h.open);
+  const win24Open = !!openWinLog;
+
+  // Session-only filter for Service Records tab (collapsed by default)
+  const filteredLogs = contactLogs.filter(l => CRMXS.tlChannel === 'All' || l.channel === CRMXS.tlChannel);
+  const logStatusLabel = { ACTIVE: 'Active', IDLE_WARNING: 'Idle Warning', CLOSED_IDLE: 'Closed · Idle', CLOSED_MANUAL: 'Closed · Manual' };
+  const getTagSource = (tag) => (c.tagSources && c.tagSources[tag]) || 'Manual';
 
   const tabs = [
-    { id: 'service-record', label: `Service Record (${contactTl.length})` },
-    { id: 'profile', label: 'Profile' },
-    { id: 'channels', label: 'Channels & Consent' },
-    { id: 'orders', label: `Orders (${c.ordersCompleted})` },
+    { id: 'service-record', label: `Service Records (${contactLogs.length})` },
+    { id: 'tickets', label: `Tickets (${contactTickets.length})` },
+    { id: 'orders', label: `Orders (${contactOrders.length})` },
     { id: 'loyalty', label: 'Loyalty & Points' },
-    { id: 'surveys', label: 'Surveys (1)' }
+    { id: 'surveys', label: `Surveys (${contactSurveys.length})` },
+    { id: 'profile-consent', label: 'Profile & Consent' }
   ];
 
   let midBody = '';
-  if (CRMXS.contactTab === 'service-record') {
+  if (activeTab === 'service-record') {
     midBody = `
-      <div class="pill-row">
-        ${tlTypes.map(t => {
-          const cnt = t === 'All' ? contactTl.length : contactTl.filter(x => x.type === t).length;
-          return `<button class="f-pill ${CRMXS.tlFilter===t?'active':''}" onclick="CRMXS.tlFilter='${t}';cxRender()">${cxEsc(t)}${cnt?` <span style="opacity:.7">${cnt}</span>`:''}</button>`;
-        }).join('')}
-      </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px;padding-bottom:10px;border-bottom:1px solid var(--border-soft)">
-        <div style="display:flex;align-items:center;gap:8px">
-          <select class="select" onchange="CRMXS.tlChannel=this.value;cxRender()">
-            <option value="All">渠道: All Channels</option>
-            ${['WhatsApp','Instagram','Email','Phone','Web','Internal','System'].map(ch => `<option ${CRMXS.tlChannel===ch?'selected':''} value="${ch}">${ch}</option>`).join('')}
-          </select>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border-soft)">
+        <div>
+          <div style="font-size:12.5px;font-weight:700;color:var(--text)">Session-level contact records (collapsed by default)</div>
+          <div class="cell-sub">Only LOG-xxxx conversation Sessions are listed here, to avoid duplicating the Tickets / Deals tabs. Click a row to expand details.</div>
         </div>
-        <label class="switch-wrap">
-          <input type="checkbox" ${CRMXS.tlHideSystem?'checked':''} onchange="CRMXS.tlHideSystem=this.checked;cxRender()" />
-          <span class="switch"></span>
-          <span>Hide system auto-records</span>
-        </label>
+        <select class="select" onchange="CRMXS.tlChannel=this.value;cxRender()">
+          <option value="All">Channel: All Channels</option>
+          ${['WhatsApp','Instagram','Facebook','Email','Phone'].map(ch => `<option ${CRMXS.tlChannel===ch?'selected':''} value="${ch}">${ch}</option>`).join('')}
+        </select>
       </div>
 
-      <div style="display:flex;gap:8px;margin-bottom:12px;align-items:flex-end">
-        <textarea id="inline-note-input" class="textarea" rows="2" style="flex:1" placeholder="Add Internal Note (does not reset the Service Log idle timer)..."></textarea>
-        <button class="btn btn-primary" onclick="cxAddInlineNote('${c.id}')">Add Note</button>
-      </div>
-
-      ${filteredTl.length ? filteredTl.map(item => {
-        const exp = !!CRMXS.expandedTlIds[item.id];
-        const hasDetails = item.meta && Object.keys(item.meta).length > 0;
+      ${filteredLogs.length ? filteredLogs.map(l => {
+        const exp = !!CRMXS.expandedTlIds[l.id];
+        const callCnt = (l.calls || []).length;
+        const noteCnt = (l.internalNotes || []).length;
+        const firstIn = (l.messages || []).find(m => m.role === 'in');
+        const summary = firstIn ? firstIn.text : (l.sentimentNote || '');
         return `
-          <div class="tl-item">
-            <div class="tl-head" onclick="cxToggleTlExpand('${item.id}')">
-              <div class="tl-type">
-                <span>${cxEsc(item.title)}</span>
-                <span class="badge b-gray">${cxEsc(item.channel)}</span>
-                ${item.isSystem ? '<span class="badge b-purple">System</span>' : ''}
+          <div class="tl-item" style="margin-bottom:8px">
+            <div class="tl-head" onclick="cxToggleTlExpand('${l.id}')" style="cursor:pointer">
+              <div class="tl-type" style="flex-wrap:wrap">
+                <span class="mono-id" style="font-weight:700">${cxEsc(l.id)}</span>
+                <span class="badge b-gray">${cxEsc(l.channel)}</span>
+                <span class="badge ${cxStatusBadgeClass(l.status)}">${cxEsc(logStatusLabel[l.status] || l.status)}</span>
+                ${callCnt ? `<span class="badge b-purple">${callCnt} Call${callCnt>1?'s':''}</span>` : ''}
+                ${l.aiSentiment ? cxSentimentBadgeHtml(l.aiSentiment) : ''}
               </div>
-              <div class="tl-time">${cxEsc(item.time)} ${hasDetails ? (exp ? '▾' : '▸') : ''}</div>
+              <div class="tl-time" style="white-space:nowrap">${cxEsc(l.lastActivityAt || l.inboundAt || '—')} <span style="margin-left:4px">${exp ? '▾' : '▸'}</span></div>
             </div>
-            <div class="tl-body">${cxEsc(item.body)}</div>
-            ${exp && hasDetails ? `
+            <div class="tl-body" style="color:var(--text-2);font-size:12px">${cxEsc(summary)}</div>
+            ${exp ? `
               <div class="tl-expand">
                 <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--text-2)">
-                  ${item.meta.frt ? `<span><b>FRT:</b> <span class="num">${cxEsc(item.meta.frt)}</span></span>` : ''}
-                  ${item.meta.closure ? `<span><b>Idle / Closed:</b> ${cxEsc(item.meta.closure)}</span>` : ''}
-                  ${item.meta.aiCat ? `<span><b>AI Category:</b> ${cxEsc(item.meta.aiCat)}</span>` : ''}
-                  ${item.meta.note ? `<span style="color:var(--amber)"><b>Note:</b> ${cxEsc(item.meta.note)}</span>` : ''}
+                  <span><b>Inbound:</b> <span class="num">${cxEsc(l.inboundAt || '—')}</span></span>
+                  <span><b>FRT:</b> <span class="num">${cxEsc(l.frt || '—')}</span></span>
+                  <span><b>Picked Up:</b> ${cxEsc(l.pickedUpBy || '—')}</span>
+                  <span><b>AI Category:</b> ${cxEsc(l.aiCategory)} <span class="cell-sub">(${Math.round((l.aiConf||0)*100)}% · ${cxEsc(l.confState)})</span></span>
+                  <span><b>Internal Notes:</b> ${noteCnt}</span>
                 </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap">
-                  ${item.meta.logId ? `<button class="btn btn-xs btn-secondary" onclick="event.stopPropagation();cxOpenDrawer('log','${item.meta.logId}')">檢視 ${cxEsc(item.meta.logId)}</button>` : ''}
-                  ${item.meta.ticketId ? `<button class="btn btn-xs btn-secondary" onclick="event.stopPropagation();cxOpenDrawer('ticket','${item.meta.ticketId}')">開啟 Ticket ${cxEsc(item.meta.ticketId.slice(-4))}</button>` : ''}
-                  ${item.meta.dealId ? `<button class="btn btn-xs btn-secondary" onclick="event.stopPropagation();cxOpenDrawer('deal','${item.meta.dealId}')">查看 Deal ${cxEsc(item.meta.dealId.slice(-4))}</button>` : ''}
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+                  <button type="button" class="btn btn-xs btn-primary" onclick="event.stopPropagation();cxOpenLogFull('${l.id}')">⤢ Full-Screen Session</button>
+                  <button type="button" class="btn btn-xs btn-secondary" onclick="event.stopPropagation();cxOpenDrawer('log','${l.id}')">View in Drawer</button>
                 </div>
               </div>
             ` : ''}
           </div>
         `;
-      }).join('') : `<div style="padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:7px">目前篩選條件下沒有紀錄。</div>`}
+      }).join('') : `<div style="padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:7px">No Session records under the current channel filter.</div>`}
+
+      <div class="divider" style="margin:14px 0"></div>
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:8px">Internal Notes (${contactNotes.length})</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;align-items:flex-end">
+        <textarea id="inline-note-input" class="textarea" rows="2" style="flex:1" placeholder="Add Internal Note (does not reset the Service Log idle timer)..."></textarea>
+        <button type="button" class="btn btn-primary btn-sm" onclick="cxAddInlineNote('${c.id}')">Add Note</button>
+      </div>
+      ${contactNotes.map(n => `
+        <div class="c360-row-card" style="background:#fffdf5;border-color:var(--amber-border)">
+          <div class="c360-row-head" style="margin-bottom:3px">
+            <span style="font-size:12px;font-weight:600;color:#92400e">${CXIC.lock} ${cxEsc(n.title)}</span>
+            <span class="cell-sub num">${cxEsc(n.time)}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-2)">${cxEsc(n.body)}</div>
+        </div>
+      `).join('')}
     `;
-  } else if (CRMXS.contactTab === 'profile') {
+  } else if (activeTab === 'tickets') {
+    midBody = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--text)">Linked Tickets (${contactTickets.length})</div>
+          <div class="cell-sub">Support SLA and Sales Lead tickets are kept strictly separate, with one-click full-screen Jira workbench access.</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="cxOpenCreateTicketModal('${c.id}')">+ Create Ticket</button>
+      </div>
+      ${contactTickets.length ? contactTickets.map(t => `
+        <div class="c360-row-card">
+          <div class="c360-row-head">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="mono-id" style="font-weight:700">${cxEsc(t.id)}</span>
+              <span class="badge ${t.mode==='sales_lead'?'b-purple':'b-blue'}">${t.mode==='sales_lead'?'Sales Lead':'Support SLA'}</span>
+              <span class="badge ${cxPriBadgeClass(t.priority)}">${cxEsc(t.priority)}</span>
+              <span class="badge ${cxStatusBadgeClass(t.status)}">${cxEsc(t.status)}</span>
+              ${t.isComplaint ? '<span class="badge b-red">Complaint</span>' : ''}
+            </div>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-xs btn-primary" onclick="cxOpenTicketFull('${t.id}')">⤢ Full-Screen</button>
+              <button type="button" class="btn btn-xs btn-secondary" onclick="cxOpenDrawer('ticket','${t.id}')">Drawer</button>
+            </div>
+          </div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-top:6px">${cxEsc(t.subject)}</div>
+          <div class="cell-sub" style="margin-top:3px;display:flex;gap:12px;flex-wrap:wrap">
+            <span>Category: ${cxEsc(t.category)}</span>
+            <span>Assignee: ${cxEsc(t.owner)}</span>
+            <span style="color:${t.slaOverdue?'var(--red)':'var(--muted)'}">SLA: ${cxEsc(t.slaLabel)}</span>
+            <span>Logs: ${(t.linkedLogs||[]).length}</span>
+          </div>
+        </div>
+      `).join('') : `<div style="padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:7px">No tickets linked to this contact yet.</div>`}
+    `;
+  } else if (activeTab === 'orders') {
+    midBody = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--text)">Orders (${contactOrders.length})</div>
+          <div class="cell-sub">Click any order row to expand SKU, unit price, discount, payment method and tracking number, or open the right-side Drawer.</div>
+        </div>
+      </div>
+      ${contactOrders.length ? contactOrders.map(o => {
+        const exp = !!CRMXS.expandedOrderIds[o.id];
+        return `
+          <div class="c360-row-card">
+            <div class="c360-row-head" style="cursor:pointer" onclick="cxToggleOrderExpand('${o.id}')">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="mono-id" style="font-weight:700">${cxEsc(o.id)}</span>
+                <span class="badge ${o.status==='Completed'?'b-green':o.status==='Processing'?'b-blue':'b-amber'}">${cxEsc(o.status)}</span>
+                <span class="cell-sub num">${cxEsc(o.date)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span class="num" style="font-size:14px;font-weight:700">${cxFmtMoney(o.total)}</span>
+                <button type="button" class="btn btn-xs btn-secondary" onclick="event.stopPropagation();cxOpenDrawer('order','${c.id}::${o.id}')">Details Drawer</button>
+                <span class="cell-sub">${exp ? '▾' : '▸'}</span>
+              </div>
+            </div>
+            <div class="cell-sub" style="margin-top:4px">${cxEsc(o.items.map(it => `${it.name} ×${it.qty}`).join(' · '))}</div>
+            ${exp ? `
+              <div class="c360-order-detail">
+                <table class="c360-sku-table">
+                  <thead><tr><th>SKU</th><th>Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Unit Price</th><th style="text-align:right">Subtotal</th></tr></thead>
+                  <tbody>
+                    ${o.items.map(it => `
+                      <tr>
+                        <td class="mono-id">${cxEsc(it.sku)}</td>
+                        <td style="color:var(--text)">${cxEsc(it.name)}</td>
+                        <td style="text-align:right" class="num">${it.qty}</td>
+                        <td style="text-align:right" class="num">${cxFmtMoney(it.unitPrice)}</td>
+                        <td style="text-align:right" class="num"><b>${cxFmtMoney(it.qty * it.unitPrice)}</b></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:4px;font-size:11.5px;color:var(--text-2)">
+                  <span><b>Payment method:</b> ${cxEsc(o.paymentMethod)} · <span class="mono-id">${cxEsc(o.paymentRef)}</span></span>
+                  <span><b>Discount:</b> <span class="num">${o.discount ? '-' + cxFmtMoney(o.discount) : '—'}</span></span>
+                  <span><b>Tracking:</b> ${cxEsc(o.carrier)} · <span class="mono-id">${cxEsc(o.trackingNo)}</span></span>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('') : `<div style="padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:7px">No orders for this contact yet.</div>`}
+    `;
+  } else if (activeTab === 'loyalty') {
+    midBody = hasCommerce || contactLoyalty.length ? `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--border);border-radius:7px;background:var(--bg);margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <div>
+          <div style="font-size:12px;color:var(--muted)">Available Balance</div>
+          <div class="kpi-val blue">${c.points.toLocaleString()} pts</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="cxAdjustPointsPrompt('${c.id}')">Adjust Points</button>
+      </div>
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:6px">Points Ledger</div>
+      ${contactLoyalty.length ? contactLoyalty.map(row => `
+        <div class="c360-pt-row">
+          <div>
+            <div style="font-weight:600;color:var(--text)">${cxEsc(row.event)}</div>
+            <div class="cell-sub">${cxEsc(row.date)} · by ${cxEsc(row.by)}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="num" style="font-weight:700;color:${row.delta.startsWith('+')?'var(--green)':'var(--red)'}">${cxEsc(row.delta)}</div>
+            <div class="cell-sub num">Balance ${cxEsc(row.balance)}</div>
+          </div>
+        </div>
+      `).join('') : '<div class="cell-sub">No points activity yet.</div>'}
+    ` : `<div style="padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:7px">This contact has no transactions or points history yet — no empty points account is created automatically.</div>`;
+  } else if (activeTab === 'surveys') {
+    midBody = `
+      <div class="c360-survey-kpi">
+        <div class="c360-survey-box">
+          <div class="cell-sub">CSAT Score</div>
+          <div class="kpi-val" style="color:var(--green);margin-top:4px">${cxEsc(c.csat)}</div>
+          <div class="cell-sub">Consolidated here — no longer repeated in the right rail.</div>
+        </div>
+        <div class="c360-survey-box">
+          <div class="cell-sub">NPS Score</div>
+          <div class="kpi-val" style="color:var(--primary);margin-top:4px">${cxEsc(c.nps)}</div>
+          <div class="cell-sub">Net Promoter Score</div>
+        </div>
+      </div>
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:8px">Survey Responses (${contactSurveys.length})</div>
+      ${contactSurveys.length ? contactSurveys.map(sv => `
+        <div class="c360-row-card">
+          <div class="c360-row-head" style="margin-bottom:5px">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="mono-id">${cxEsc(sv.id)}</span>
+              <span class="badge ${sv.type==='CSAT'?'b-green':'b-blue'}">${cxEsc(sv.type)} ${cxEsc(sv.score)}</span>
+              <span class="badge b-gray">${cxEsc(sv.channel)}</span>
+              <span class="cell-sub">Ref: <span class="mono-id">${cxEsc(sv.ref)}</span></span>
+            </div>
+            <span class="cell-sub num">${cxEsc(sv.date)}</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-2)">"${cxEsc(sv.comment)}"</div>
+        </div>
+      `).join('') : '<div class="cell-sub">No survey responses yet.</div>'}
+    `;
+  } else {
     midBody = `
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
         <h3 style="font-size:14px;font-weight:700">Basic Information</h3>
@@ -1554,71 +1822,62 @@ function cxRenderContactProfileView() {
         <div class="field"><label>Birthday</label><input class="input" value="${cxEsc(c.birthday)}" /></div>
         <div class="field"><label>Gender</label><input class="input" value="${cxEsc(c.gender)}" /></div>
         <div class="field"><label>Lifecycle</label><input class="input" value="${cxEsc(c.lifecycle)}" readonly /></div>
-        <div class="field"><label>Owner</label><input class="input" value="${cxEsc(c.owner)}" readonly /></div>
+        <div class="field"><label>Salesperson</label><input class="input" value="${cxEsc(c.owner)}" readonly /></div>
         <div class="field"><label>Store</label><input class="input" value="${cxEsc(c.store)}" readonly /></div>
         <div class="field"><label>Joined</label><input class="input" value="${cxEsc(c.joined)}" readonly /></div>
       </div>
-      <button class="btn btn-primary btn-sm" onclick="cxSaveProfileEdits('${c.id}')">Save Changes</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="cxSaveProfileEdits('${c.id}')">Save Changes</button>
+
       <div class="divider" style="margin:16px 0"></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <h3 style="font-size:13.5px;font-weight:700">Custom CRM Fields</h3>
-        <button class="btn btn-secondary btn-xs" onclick="cxCopyText('segment=${c.tier};store=${c.store}','Copied CRM fields')">Copy</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <div>
+          <h3 style="font-size:13.5px;font-weight:700">Consent & Marketing Opt-in Channels</h3>
+          <div class="cell-sub">Toggling a switch syncs instantly with the Opt-in Quick Status on the left and Compliance & Guardrails on the right.</div>
+        </div>
       </div>
-      <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:7px;font-size:12px;color:var(--text-2);display:flex;gap:18px;flex-wrap:wrap">
-        <span><b>First Source Ref:</b> ${cxEsc(c.firstTouch.sourceRef)}</span>
-        <span><b>Last Ad ID:</b> ${cxEsc(c.lastTouch.adId)}</span>
-        <span><b>Tier:</b> ${cxEsc(c.tier)}</span>
-      </div>
-      <div class="divider" style="margin:16px 0"></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <h3 style="font-size:13.5px;font-weight:700">Saved Addresses</h3>
-        <button class="btn btn-secondary btn-xs" onclick="cxToast('已開啟新增地址表單 (demo)')">+ Add Address</button>
-      </div>
-      <div style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:7px;font-size:12px;color:var(--muted)">
-        Unit 1208, Harbour Centre, Tsim Sha Tsui, Kowloon, Hong Kong (Default Shipping)
-      </div>
-    `;
-  } else if (CRMXS.contactTab === 'channels') {
-    midBody = `
-      <h3 style="font-size:14px;font-weight:700;margin-bottom:10px">Consent & Marketing Opt-in History</h3>
       <div class="table-wrap" style="min-width:0">
         <table style="min-width:0">
-          <thead><tr><th>Channel</th><th>Status</th><th>Updated</th><th>Source</th></tr></thead>
+          <thead><tr><th>Channel</th><th>Opt-in Status</th><th style="width:120px">On / Off</th><th>Updated</th><th>Source</th></tr></thead>
           <tbody>
-            <tr><td>WhatsApp</td><td><span class="badge ${c.optIn.wa?'b-green':'b-amber'}">${c.optIn.wa?'OPTED_IN':'OPTED_OUT'}</span></td><td>Today 09:58</td><td>${cxEsc(c.firstTouch.sourceRef)}</td></tr>
-            <tr><td>Email</td><td><span class="badge ${c.optIn.email?'b-green':'b-amber'}">${c.optIn.email?'OPTED_IN':'OPTED_OUT'}</span></td><td>24 Dec 2026</td><td>Order Checkout</td></tr>
-            <tr><td>SMS Marketing</td><td><span class="badge ${c.optIn.sms?'b-green':'b-amber'}">${c.optIn.sms?'OPTED_IN':'OPTED_OUT'}</span></td><td>12 Aug 2026</td><td>Default Guardrail</td></tr>
-            <tr><td>Instagram DM</td><td><span class="badge ${c.optIn.ig?'b-green':'b-amber'}">${c.optIn.ig?'OPTED_IN':'OPTED_OUT'}</span></td><td>31 Dec 2026</td><td>IG Lead Form</td></tr>
+            ${[
+              { key: 'wa', label: 'WhatsApp', updated: 'Today 09:58', source: c.firstTouch.sourceRef },
+              { key: 'email', label: 'Email', updated: '24 Dec 2026', source: 'Order Checkout' },
+              { key: 'sms', label: 'SMS Marketing', updated: '12 Aug 2026', source: 'Default Guardrail' },
+              { key: 'ig', label: 'Instagram DM', updated: '31 Dec 2026', source: 'IG Lead Form' }
+            ].map(ch => {
+              const on = !!c.optIn[ch.key];
+              return `
+                <tr>
+                  <td style="font-weight:600;color:var(--text)">${ch.label}</td>
+                  <td><span class="badge ${on?'b-green':'b-amber'}" style="font-weight:700">${on?'OPTED_IN':'OPTED_OUT'}</span></td>
+                  <td>
+                    <label class="switch-wrap opt-in-sw" aria-label="${ch.label} opt-in toggle">
+                      <input type="checkbox" ${on?'checked':''} onchange="cxToggleOptIn('${c.id}','${ch.key}')" />
+                      <span class="switch"></span>
+                      <span style="font-weight:700;font-size:11px;color:${on?'#15803d':'var(--muted)'}">${on?'ON':'OFF'}</span>
+                    </label>
+                  </td>
+                  <td class="num">${ch.updated}</td>
+                  <td>${cxEsc(ch.source)}</td>
+                </tr>
+              `;
+            }).join('')}
           </tbody>
         </table>
       </div>
-    `;
-  } else if (CRMXS.contactTab === 'orders') {
-    midBody = `
-      <div class="table-wrap" style="min-width:0">
-        <table style="min-width:0">
-          <thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Status</th><th class="r">Total</th></tr></thead>
-          <tbody>
-            <tr><td class="mono-id">ORD-2026-8841</td><td>24 Dec 2026</td><td>HK Retail Annual Add-on</td><td><span class="badge b-green">Completed</span></td><td class="r num">$8,100</td></tr>
-            <tr><td class="mono-id">ORD-2026-8790</td><td>10 Nov 2026</td><td>WhatsApp Seat Expansion (x5)</td><td><span class="badge b-green">Completed</span></td><td class="r num">$12,500</td></tr>
-            <tr><td class="mono-id">ORD-2026-8902</td><td>29 Dec 2026</td><td>TST POS Coexistence Kit</td><td><span class="badge b-blue">Processing</span></td><td class="r num">$6,400</td></tr>
-          </tbody>
-        </table>
+
+      <div class="divider" style="margin:16px 0"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <h3 style="font-size:13.5px;font-weight:700">Custom CRM Fields & Saved Addresses</h3>
+        <button type="button" class="btn btn-secondary btn-xs" onclick="cxCopyText('segment=${(c.segments||[]).join(',')};store=${c.store}','Copied CRM fields')">Copy</button>
       </div>
-    `;
-  } else if (CRMXS.contactTab === 'loyalty') {
-    midBody = `
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--border);border-radius:7px;background:var(--bg);margin-bottom:12px">
-        <div><div style="font-size:12px;color:var(--muted)">Available Balance</div><div class="kpi-val blue">${c.points.toLocaleString()} pts</div></div>
-        <button class="btn btn-primary btn-sm" onclick="cxAdjustPointsPrompt('${c.id}')">Adjust Points</button>
-      </div>
-      <div class="cell-sub">最近變動：24 Dec 2026 · +420 pts (Order #ORD-2026-8841)</div>
-    `;
-  } else {
-    midBody = `
-      <div class="section-box">
-        <div class="section-box-title"><span>Post-Service CSAT Survey</span><span class="badge b-green">${cxEsc(c.csat)}</span></div>
-        <div style="font-size:12.5px;color:var(--text-2)">"回應非常快，WhatsApp 同 IG 對話整合得好順暢。" — 24 Dec 2026</div>
+      <div style="padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:7px;font-size:12px;color:var(--text-2);display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <span><b>First Source Ref:</b> ${cxEsc(c.firstTouch.sourceRef)}</span>
+          <span><b>Last Ad ID:</b> ${cxEsc(c.lastTouch.adId)}</span>
+          <span><b>Tier:</b> ${cxEsc(c.tier)}</span>
+        </div>
+        <div class="cell-sub">Default Shipping: Unit 1208, Harbour Centre, Tsim Sha Tsui, Kowloon, Hong Kong</div>
       </div>
     `;
   }
@@ -1627,14 +1886,14 @@ function cxRenderContactProfileView() {
     <div class="c360-top">
       <div class="c360-head">
         <div class="c360-id">
-          <button class="btn btn-secondary btn-sm" onclick="cxNavigate('contacts')">← Back to Contacts</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="cxNavigate('contacts')">← Back to Contacts</button>
           <div class="c-avatar">${cxEsc(c.initials)}<span class="dot dot-green"></span></div>
           <div>
             <div class="c360-name-row">
               <span class="c360-name">${cxEsc(c.name)}</span>
               <span class="badge b-blue">Tier ${cxEsc(c.tier)}</span>
               <span class="badge ${c.lifecycle==='Customer'?'b-green':c.lifecycle==='Hot Lead'?'b-amber':'b-gray'}">${cxEsc(c.lifecycle)}</span>
-              <button class="lock-btn ${c.lifecycleLocked?'locked':''}" onclick="cxToggleLifecycleLock('${c.id}')" title="Manual Override Lock: 防止自動化腳本覆寫 Lifecycle Stage">
+              <button type="button" class="lock-btn ${c.lifecycleLocked?'locked':''}" onclick="cxToggleLifecycleLock('${c.id}')" title="Manual Override Lock: prevents automation scripts from overwriting the Lifecycle Stage">
                 ${c.lifecycleLocked ? CXIC.lock : CXIC.unlock}
                 <span>${c.lifecycleLocked ? 'Manual Override Lock' : 'Auto Unlocked'}</span>
               </button>
@@ -1643,28 +1902,40 @@ function cxRenderContactProfileView() {
           </div>
         </div>
         <div class="head-actions">
-          <button class="btn btn-primary btn-sm" onclick="CRMXS.selectedInboxContactId='${c.id}';cxNavigate('inbox')">Open in Inbox</button>
-          <button class="btn btn-secondary btn-sm" onclick="CRMXS.contactTab='profile';cxRender()">Edit Profile</button>
-          <button class="btn btn-secondary btn-sm" onclick="CRMXS.contactTab='service-record';cxRender();setTimeout(()=>document.getElementById('inline-note-input')?.focus(),50)">Add Note</button>
-          <button class="btn btn-secondary btn-sm" onclick="cxAdjustPointsPrompt('${c.id}')">Adjust Points</button>
-          <button class="btn btn-secondary btn-sm" onclick="cxToast('已開啟重複聯絡人合併工具 (Merge Demo)')">Merge</button>
-          <button class="btn btn-danger-outline btn-sm" onclick="cxToast('已開啟封鎖確認（示範模式未實際封鎖）','amber')">Block</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="CRMXS.selectedInboxContactId='${c.id}';cxNavigate('inbox')">Open in Inbox</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="CRMXS.contactTab='profile-consent';cxRender()">Edit Profile</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="CRMXS.contactTab='service-record';cxRender();setTimeout(()=>document.getElementById('inline-note-input')?.focus(),50)">Add Note</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="cxAdjustPointsPrompt('${c.id}')">Adjust Points</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="cxToast('Merge contacts tool opened (Merge Demo)')">Merge</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" onclick="cxToast('Block confirmation opened (demo mode — not actually blocked)','amber')">Block</button>
         </div>
       </div>
-      <div class="c360-meta">
-        <span>Store <b style="color:var(--text)">${cxEsc(c.store)}</b></span>
-        <span>Joined <b style="color:var(--text)">${cxEsc(c.joined)}</b></span>
-        <span>Opt-in <b style="color:${c.optIn.wa?'var(--green)':'var(--amber)'}">${c.optIn.wa?'WhatsApp Active':'WhatsApp Off'}</b></span>
-        ${c.lifecycleLocked ? `<span style="color:var(--purple)">${CXIC.lock} Locked by ${cxEsc(c.lifecycleLockBy)}</span>` : ''}
+      <div class="c360-meta" style="justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span>Store <b style="color:var(--text)">${cxEsc(c.store)}</b></span>
+          <span>Joined <b style="color:var(--text)">${cxEsc(c.joined)}</b></span>
+          <span>Opt-in <b style="color:${c.optIn.wa?'var(--green)':'var(--amber)'}">${c.optIn.wa?'WhatsApp Active':'WhatsApp Off'}</b></span>
+          ${c.lifecycleLocked ? `<span style="color:var(--purple)">${CXIC.lock} Locked by ${cxEsc(c.lifecycleLockBy)}</span>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:7px">
+          <span class="cell-sub" style="font-weight:600">Profile Preset:</span>
+          <div class="preset-switch" role="group" aria-label="Contact 360 profile preset">
+            ${[
+              { id: 'neutral', label: 'Neutral' },
+              { id: 'sales', label: 'Sales & Retail' },
+              { id: 'support', label: 'Support' }
+            ].map(p => `<button type="button" class="preset-btn ${preset===p.id?'active':''}" onclick="cxSetContactPreset('${p.id}')">${p.label}</button>`).join('')}
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="c360-grid">
-      <!-- Left Column: Basic & Attribution -->
+      <!-- Left Column: Salesperson, Channels, Tags, Segments & Attribution -->
       <div class="c360-col">
         <div class="side-card">
-          <div class="side-title"><span>Owner</span></div>
-          <select class="select" style="width:100%;margin-bottom:10px" onchange="cxChangeContactOwner('${c.id}',this.value)">
+          <div class="side-title" style="margin-bottom:2px"><span>Salesperson</span></div>
+          <select class="select" style="width:100%;margin-top:5px;margin-bottom:10px" onchange="cxChangeContactOwner('${c.id}',this.value)">
             ${CXOWNERS.map(o => `<option ${c.owner===o?'selected':''} value="${cxEsc(o)}">${cxEsc(o)}</option>`).join('')}
           </select>
           <div class="kv"><span class="kv-k">Phone</span><span class="kv-v num">${cxEsc(c.phone)}</span></div>
@@ -1675,7 +1946,7 @@ function cxRenderContactProfileView() {
           <div class="kv"><span class="kv-k">Gender</span><span class="kv-v">${cxEsc(c.gender)}</span></div>
 
           <div class="divider"></div>
-          <div class="side-title"><span>Connected Channels</span><button class="btn-ghost" style="font-size:11.5px" onclick="CRMXS.contactTab='channels';cxRender()">Manage</button></div>
+          <div class="side-title"><span>Connected Channels</span><button type="button" class="btn-ghost" style="font-size:11.5px" onclick="CRMXS.contactTab='profile-consent';cxRender()">Manage</button></div>
           <div class="kv"><span class="kv-k">WhatsApp<div class="cell-sub num">${cxEsc(c.channels.wa||'—')}</div></span><span class="badge ${c.channels.wa?'b-blue':'b-gray'}">${c.channels.wa?'Linked':'Not linked'}</span></div>
           <div class="kv"><span class="kv-k">Facebook<div class="cell-sub">${cxEsc(c.channels.fb||'—')}</div></span><span class="badge ${c.channels.fb?'b-blue':'b-gray'}">${c.channels.fb?'Linked':'Not linked'}</span></div>
           <div class="kv"><span class="kv-k">Instagram<div class="cell-sub">${cxEsc(c.channels.ig||'—')}</div></span><span class="badge ${c.channels.ig?'b-blue':'b-gray'}">${c.channels.ig?'Linked':'Not linked'}</span></div>
@@ -1685,25 +1956,38 @@ function cxRenderContactProfileView() {
           <div class="divider"></div>
           <div class="side-title"><span>Opt-in Quick Status</span></div>
           <div class="opt-grid">
-            <button class="opt-btn ${c.optIn.wa?'in':'out'}" onclick="cxToggleOptIn('${c.id}','wa')">● WA ${c.optIn.wa?'IN':'OUT'}</button>
-            <button class="opt-btn ${c.optIn.email?'in':'out'}" onclick="cxToggleOptIn('${c.id}','email')">● Email ${c.optIn.email?'IN':'OUT'}</button>
-            <button class="opt-btn ${c.optIn.sms?'in':'out'}" onclick="cxToggleOptIn('${c.id}','sms')">● SMS ${c.optIn.sms?'IN':'OUT'}</button>
-            <button class="opt-btn ${c.optIn.ig?'in':'out'}" onclick="cxToggleOptIn('${c.id}','ig')">● IG ${c.optIn.ig?'IN':'OUT'}</button>
+            <button type="button" class="opt-btn ${c.optIn.wa?'in':'out'}" onclick="cxToggleOptIn('${c.id}','wa')">● WA ${c.optIn.wa?'IN':'OUT'}</button>
+            <button type="button" class="opt-btn ${c.optIn.email?'in':'out'}" onclick="cxToggleOptIn('${c.id}','email')">● Email ${c.optIn.email?'IN':'OUT'}</button>
+            <button type="button" class="opt-btn ${c.optIn.sms?'in':'out'}" onclick="cxToggleOptIn('${c.id}','sms')">● SMS ${c.optIn.sms?'IN':'OUT'}</button>
+            <button type="button" class="opt-btn ${c.optIn.ig?'in':'out'}" onclick="cxToggleOptIn('${c.id}','ig')">● IG ${c.optIn.ig?'IN':'OUT'}</button>
           </div>
-          <div class="cell-sub" style="margin-top:6px">切換會即時更新右欄 Marketing Guardrails</div>
+          <div class="cell-sub" style="margin-top:6px">Toggles sync instantly with Profile & Consent and Compliance & Guardrails.</div>
 
           <div class="divider"></div>
-          <div class="side-title"><span>Tags</span></div>
+          <div class="side-title"><span>Tags</span><span class="cell-sub" style="font-weight:500">Manual / AI</span></div>
           <div class="tag-list">
-            ${c.tags.map((tg, idx) => `<span class="tag-chip">${cxEsc(tg)} <button onclick="cxRemoveContactTag('${c.id}',${idx})" title="Remove">×</button></span>`).join('')}
+            ${c.tags.map((tg, idx) => {
+              const src = getTagSource(tg);
+              return `<span class="tag-chip">${cxEsc(tg)} <span class="tag-src ${src==='AI'?'ai':'manual'}" title="Tag source: ${src}">${src}</span> <button type="button" onclick="cxRemoveContactTag('${c.id}',${idx})" title="Remove">×</button></span>`;
+            }).join('')}
           </div>
-          <div style="display:flex;gap:6px">
+          <div style="display:flex;gap:5px;margin-top:6px">
             <input id="new-tag-input" class="input" style="flex:1;min-width:0" placeholder="Add tag..." onkeydown="if(event.key==='Enter') cxAddContactTag('${c.id}')" />
-            <button class="btn btn-secondary btn-sm" onclick="cxAddContactTag('${c.id}')">Add</button>
+            <select class="select" style="width:74px;padding:0 5px;font-size:11px" onchange="CRMXS.newTagSource=this.value" title="Tag source">
+              <option value="Manual" ${CRMXS.newTagSource==='Manual'?'selected':''}>Manual</option>
+              <option value="AI" ${CRMXS.newTagSource==='AI'?'selected':''}>AI</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="cxAddContactTag('${c.id}')">Add</button>
+          </div>
+
+          <div class="divider"></div>
+          <div class="side-title"><span>Segments</span><span class="badge b-gray">Read-only</span></div>
+          <div class="seg-list">
+            ${(c.segments && c.segments.length) ? c.segments.map(seg => `<span class="seg-badge">${cxEsc(seg)}</span>`).join('') : '<span class="cell-sub">Not in any Segment yet</span>'}
           </div>
         </div>
 
-        <!-- NEW: Attribution Cards -->
+        <!-- Attribution (Read-Only) -->
         <div class="side-card">
           <div class="side-title"><span>Attribution (Read-Only)</span><span class="badge b-gray">Locked</span></div>
           <div class="attr-card">
@@ -1719,102 +2003,52 @@ function cxRenderContactProfileView() {
             <div class="cell-sub num">${cxEsc(c.lastTouch.at)}</div>
           </div>
         </div>
-
-        <!-- NEW: Lead Score Gauge -->
-        <div class="side-card">
-          <div class="side-title"><span>Lead Score</span><span class="num" style="font-size:15px;font-weight:700;color:${cxScoreColor(c.leadScore)}">${c.leadScore} / 100</span></div>
-          <div class="score-bar"><div class="score-fill" style="width:${c.leadScore}%;background:${cxScoreColor(c.leadScore)}"></div></div>
-          <div class="cell-sub">歸因意圖 + 報價互動 + 多渠道回覆速度綜合計算</div>
-        </div>
       </div>
 
-      <!-- Middle Column: Service Record -->
+      <!-- Middle Column: Separated Tabs (Zero Duplication) -->
       <div class="c360-col">
         <div class="card" style="overflow:hidden">
-          <div class="c-tabs">
-            ${tabs.map(t => `<button class="c-tab ${CRMXS.contactTab===t.id?'active':''}" onclick="CRMXS.contactTab='${t.id}';cxRender()">${cxEsc(t.label)}</button>`).join('')}
+          <div class="c-tabs-scroll" role="tablist" aria-label="Contact 360 sections">
+            ${tabs.map(t => `<button type="button" role="tab" aria-selected="${activeTab===t.id}" class="c-tab ${activeTab===t.id?'active':''}" onclick="CRMXS.contactTab='${t.id}';cxRender()">${cxEsc(t.label)}</button>`).join('')}
           </div>
           <div class="c-tab-body">${midBody}</div>
         </div>
       </div>
 
-      <!-- Right Column: Summary & Guardrails -->
+      <!-- Right Column: Neutral + Conditional Summary -->
       <div class="c360-col">
         <div class="side-card">
-          <div class="side-title"><span>Total Spend (LTV)</span></div>
-          <div class="kpi-val" style="margin-bottom:6px">${cxFmtMoney(c.ltv)}</div>
-          <div class="kv"><span class="kv-k">YoY</span><span class="kv-v num" style="color:var(--green)">${cxEsc(c.yoy)}</span></div>
-          <div class="kv"><span class="kv-k">AOV</span><span class="kv-v num">${cxFmtMoney(c.aov)}</span></div>
-        </div>
-
-        <div class="side-card">
-          <div class="side-title"><span>Order Counts</span></div>
-          <div class="kv"><span class="kv-k">Completed</span><span class="kv-v num">${c.ordersCompleted}</span></div>
-          <div class="kv"><span class="kv-k">Processing</span><span class="kv-v num">${c.ordersProcessing}</span></div>
-          <div class="kv"><span class="kv-k">Cancelled / Refunded</span><span class="kv-v num">${c.ordersCancelled}</span></div>
-        </div>
-
-        <div class="side-card">
-          <div class="kv" style="padding:0"><span class="kv-k">Loyalty Points</span><span class="kv-v num" style="font-size:15px;font-weight:700">${c.points.toLocaleString()}</span></div>
+          <div class="side-title"><span>Relationship Pulse</span><span class="badge ${win24Open?'b-green':'b-gray'}">${win24Open?'24h Open':'24h Closed'}</span></div>
+          <div class="kv"><span class="kv-k">Last interaction</span><span class="kv-v num">${cxEsc(latestLog ? (latestLog.lastActivityAt || latestLog.inboundAt) : '—')}</span></div>
+          <div class="kv"><span class="kv-k">Primary channel</span><span class="kv-v">${cxEsc(primaryChannel)}</span></div>
+          <div class="kv"><span class="kv-k">Total Sessions</span><span class="kv-v num">${contactLogs.length}</span></div>
+          <div class="kv"><span class="kv-k">24h window</span><span class="kv-v">${win24Open ? `<span style="color:var(--green);font-weight:600">${cxEsc(openWinLog.window24h.remaining || 'Reply instantly')}</span>` : '<span style="color:var(--muted)">Template message required</span>'}</span></div>
           <div class="divider"></div>
-          <div class="kv" style="padding:0"><span class="kv-k">Last Order Date</span><span class="kv-v num">${cxEsc(c.lastOrderDate)}</span></div>
-        </div>
-
-        <div class="side-card">
-          <div class="side-title"><span>Lifecycle Stage</span>${c.lifecycleLocked ? `<span class="badge b-purple">${CXIC.lock} Locked</span>` : ''}</div>
+          <div class="side-title" style="margin-bottom:5px"><span>Lifecycle Stage</span>${c.lifecycleLocked ? `<span class="badge b-purple">${CXIC.lock} Locked</span>` : ''}</div>
           <select class="select" style="width:100%" onchange="cxChangeLifecycleStage('${c.id}',this.value)">
             ${['Subscriber','Qualified','Active Lead','Hot Lead','Customer','Churned'].map(st => `<option ${c.lifecycle===st?'selected':''} value="${st}">${st}</option>`).join('')}
           </select>
-          <div class="cell-sub" style="margin-top:5px">手動切換將自動啟用 Manual Override Lock 防自動化覆寫。</div>
+          <div class="cell-sub" style="margin-top:5px">Manual changes auto-enable the Manual Override Lock, so automation cannot overwrite it.</div>
         </div>
 
         <div class="side-card">
-          <div class="side-title"><span>CSAT / NPS</span></div>
-          <div class="num" style="font-size:15px;font-weight:700">${cxEsc(c.csat)} <span style="color:var(--muted);font-weight:500">· NPS ${cxEsc(c.nps)}</span></div>
+          <div class="side-title"><span>Open Work Summary</span></div>
+          <button type="button" class="c360-work-row" onclick="CRMXS.contactTab='tickets';cxRender()">
+            <span>Support Tickets</span>
+            <b class="num">${openSupportCnt || '—'}</b>
+          </button>
+          <button type="button" class="c360-work-row" onclick="cxNavigate('deals')">
+            <span>Sales Lead / Deals</span>
+            <b class="num">${openLeadCnt || '—'}</b>
+          </button>
+          <button type="button" class="c360-work-row" onclick="CRMXS.contactTab='service-record';cxRender()">
+            <span>Open Tasks</span>
+            <b class="num">${openTaskCnt || '—'}</b>
+          </button>
         </div>
 
-        <!-- NEW: Active Deals -->
         <div class="side-card">
-          <div class="side-title"><span>Active Deals (${contactDeals.length})</span><button class="btn-ghost" style="font-size:11.5px" onclick="cxNavigate('pipeline')">Kanban</button></div>
-          ${contactDeals.length ? contactDeals.map(d => `
-            <div style="padding:7px 8px;border:1px solid var(--border);border-radius:6px;margin-bottom:6px;cursor:pointer" onclick="cxOpenDrawer('deal','${d.id}')">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
-                <span style="font-weight:600;font-size:12px;color:var(--text)">${cxEsc(d.title)}</span>
-              </div>
-              <div style="display:flex;justify-content:space-between;margin-top:3px;font-size:11.5px">
-                <span class="num" style="font-weight:700">${cxFmtMoney(d.value)}</span>
-                <span class="badge ${cxStatusBadgeClass(d.stage)}">${cxEsc(d.stage)}</span>
-              </div>
-            </div>
-          `).join('') : '<div class="cell-sub">無進行中商機</div>'}
-        </div>
-
-        <!-- NEW: Linked Tickets -->
-        <div class="side-card">
-          <div class="side-title"><span>Linked Tickets (${contactTickets.length})</span></div>
-          ${contactTickets.map(t => `
-            <div style="padding:7px 8px;border:1px solid var(--border);border-radius:6px;margin-bottom:6px;cursor:pointer" onclick="cxOpenDrawer('ticket','${t.id}')">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px">
-                <span class="mono-id" style="font-size:11px">${cxEsc(t.id.slice(-9))}</span>
-                <span class="badge b-blue">Support SLA</span>
-              </div>
-              <div class="cell-sub" style="color:var(--text-2)">${cxEsc(t.subject)}</div>
-            </div>
-          `).join('')}
-          ${contactDeals.slice(0,1).map(d => `
-            <div style="padding:7px 8px;border:1px solid var(--border);border-radius:6px;cursor:pointer" onclick="cxOpenDrawer('deal','${d.id}')">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px">
-                <span class="mono-id" style="font-size:11px">${cxEsc(d.id.slice(-9))}</span>
-                <span class="badge b-purple">Sales Lead</span>
-              </div>
-              <div class="cell-sub" style="color:var(--text-2)">${cxEsc(d.title)}</div>
-            </div>
-          `).join('')}
-        </div>
-
-        <!-- NEW: Marketing Guardrails -->
-        <div class="side-card">
-          <div class="side-title"><span>Marketing Guardrails</span></div>
+          <div class="side-title"><span>Compliance & Guardrails</span></div>
           <div class="guard-row">
             <span style="display:flex;align-items:center;gap:7px"><span class="dot ${allOptOk?'dot-green':'dot-red'}"></span>Opt-in Active</span>
             <span class="badge ${allOptOk?'b-green':'b-red'}">${allOptOk?'OK':'Blocked'}</span>
@@ -1829,18 +2063,38 @@ function cxRenderContactProfileView() {
           </div>
           ${openComplaint ? `
             <div class="alert alert-amber" style="margin-top:8px;font-size:11.5px">
-              <b>已暫停促銷廣播</b>
-              <span>因存在未結案投訴工單 ${cxEsc(openComplaint.id)}。</span>
-              <button class="btn btn-xs btn-secondary" style="align-self:flex-start;margin-top:2px" onclick="cxOpenDrawer('ticket','${openComplaint.id}')">檢視投訴 Ticket</button>
+              <b>Promotional broadcasts paused</b>
+              <span>Due to an open complaint ticket ${cxEsc(openComplaint.id)}.</span>
+              <button type="button" class="btn btn-xs btn-secondary" style="align-self:flex-start;margin-top:2px" onclick="cxOpenTicketFull('${openComplaint.id}')">View Complaint Ticket</button>
             </div>
           ` : ''}
         </div>
+
+        ${showCommercial ? `
+          <div class="side-card">
+            <div class="side-title"><span>Commercial Summary</span><span class="badge ${preset==='sales'?'b-blue':'b-gray'}">${preset==='sales'?'Sales & Retail':'Conditional'}</span></div>
+            <div class="kv"><span class="kv-k">Total Spend (LTV)</span><span class="kv-v num" style="font-size:14px;font-weight:700">${cxFmtMoney(c.ltv)}</span></div>
+            <div class="kv"><span class="kv-k">YoY / AOV</span><span class="kv-v num">${cxEsc(c.yoy)} · ${cxFmtMoney(c.aov)}</span></div>
+            <div class="kv"><span class="kv-k">Orders</span><span class="kv-v num"><span>${c.ordersCompleted} Completed</span> / <span>${c.ordersProcessing} Processing</span></span></div>
+            <div class="kv"><span class="kv-k">Loyalty Points</span><span class="kv-v num" style="font-weight:700;color:var(--primary)">${c.points.toLocaleString()} pts</span></div>
+            <div class="kv"><span class="kv-k">Last Order Date</span><span class="kv-v num">${cxEsc(c.lastOrderDate)}</span></div>
+            ${preset === 'sales' ? `
+              <div class="divider"></div>
+              <div class="side-title" style="margin-bottom:5px"><span>Lead Score</span><span class="num" style="font-size:13px;font-weight:700;color:${cxScoreColor(c.leadScore)}">${c.leadScore} / 100</span></div>
+              <div class="score-bar"><div class="score-fill" style="width:${c.leadScore}%;background:${cxScoreColor(c.leadScore)}"></div></div>
+            ` : ''}
+          </div>
+        ` : `
+          <div class="c360-hint">
+            ${preset === 'support'
+              ? '<b>Support view</b>: commercial and points cards are hidden automatically, so the focus stays on contact context, open work and compliance guardrails. All data is preserved.'
+              : 'This contact has no transactions or points history, so <b>Commercial Summary</b> is hidden automatically to avoid empty deal or points boxes.'}
+          </div>
+        `}
       </div>
     </div>
   `;
 }
-
-
 function cxRenderDealsView() {
   const totalVal = CRMXS.deals.reduce((s, d) => s + d.value, 0);
   const activeDeals = CRMXS.deals.filter(d => d.stage !== 'Closed-Won' && d.stage !== 'Closed-Lost');
@@ -2450,6 +2704,62 @@ function cxRenderDrawer() {
       </div>
       <div class="drawer-foot">
         <button class="btn btn-secondary" onclick="cxCloseDrawer();cxNavigate('pipeline')">在 Kanban 開啟</button>
+        <button class="btn btn-primary" onclick="cxCloseDrawer()">Done</button>
+      </div>
+    `;
+  }
+
+  if (type === 'order') {
+    const parts = String(id).split('::');
+    const oc = cxGetContact(parts[0]);
+    const o = oc && (oc.orders || []).find(x => x.id === parts[1]);
+    if (!oc || !o) return cxCloseDrawer();
+    const subTotal = o.items.reduce((s, it) => s + it.qty * it.unitPrice, 0);
+    el.innerHTML = `
+      <div class="drawer-head">
+        <div style="min-width:0">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap">
+            <span class="mono-id">${cxEsc(o.id)}</span>
+            <span class="badge ${o.status==='Completed'?'b-green':o.status==='Processing'?'b-blue':'b-amber'}">${cxEsc(o.status)}</span>
+          </div>
+          <h2 style="font-size:16px;font-weight:700">Order Details · ${cxEsc(oc.name)}</h2>
+        </div>
+        <button class="icon-btn" onclick="cxCloseDrawer()" aria-label="Close">${CXIC.close}</button>
+      </div>
+      <div class="drawer-body">
+        <div class="section-box">
+          <div class="section-box-title">Line Items (SKU Breakdown)</div>
+          <table class="c360-sku-table">
+            <thead><tr><th>SKU</th><th>Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Unit Price</th><th style="text-align:right">Subtotal</th></tr></thead>
+            <tbody>
+              ${o.items.map(it => `
+                <tr>
+                  <td class="mono-id">${cxEsc(it.sku)}</td>
+                  <td style="color:var(--text)">${cxEsc(it.name)}</td>
+                  <td style="text-align:right" class="num">${it.qty}</td>
+                  <td style="text-align:right" class="num">${cxFmtMoney(it.unitPrice)}</td>
+                  <td style="text-align:right" class="num"><b>${cxFmtMoney(it.qty * it.unitPrice)}</b></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <div class="divider"></div>
+          <div class="kv"><span class="kv-k">Subtotal</span><span class="kv-v num">${cxFmtMoney(subTotal)}</span></div>
+          <div class="kv"><span class="kv-k">Discount</span><span class="kv-v num">${o.discount ? '-' + cxFmtMoney(o.discount) : '—'}</span></div>
+          <div class="kv"><span class="kv-k"><b>Order Total</b></span><span class="kv-v num" style="font-size:15px;font-weight:700">${cxFmtMoney(o.total)}</span></div>
+        </div>
+        <div class="section-box">
+          <div class="section-box-title">Payment & Fulfillment</div>
+          <div class="kv"><span class="kv-k">Order Date</span><span class="kv-v num">${cxEsc(o.date)}</span></div>
+          <div class="kv"><span class="kv-k">Payment Method</span><span class="kv-v">${cxEsc(o.paymentMethod)}</span></div>
+          <div class="kv"><span class="kv-k">Payment Ref</span><span class="kv-v mono-id">${cxEsc(o.paymentRef)}</span></div>
+          <div class="kv"><span class="kv-k">Carrier</span><span class="kv-v">${cxEsc(o.carrier)}</span></div>
+          <div class="kv"><span class="kv-k">Tracking No.</span><span class="kv-v mono-id">${cxEsc(o.trackingNo)}</span></div>
+          <div class="kv"><span class="kv-k">Shipping</span><span class="kv-v" style="text-align:right">${cxEsc(o.shippingAddr || '—')}</span></div>
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button class="btn btn-secondary" onclick="cxCopyText('${cxEsc(o.trackingNo)}','Tracking number copied')">Copy Tracking No.</button>
         <button class="btn btn-primary" onclick="cxCloseDrawer()">Done</button>
       </div>
     `;
@@ -3220,14 +3530,14 @@ function cxAddInlineNote(contactId) {
     title: 'Internal Note · Samuel Lai', time: 'Today ' + cxNowTime(),
     body: txt, meta: { note: '內部備註不重置 Service Log Idle 計時' }, isSystem: false
   });
-  cxToast('已新增 Internal Note 至 Service Record', 'green');
+  cxToast('Internal Note added to Service Records', 'green');
   cxRender();
 }
 function cxToggleOptIn(contactId, ch) {
   const c = cxGetContact(contactId);
   if (!c) return;
   c.optIn[ch] = !c.optIn[ch];
-  cxToast(`${ch.toUpperCase()} Opt-in 已切換為 ${c.optIn[ch] ? 'IN' : 'OUT'}（已同步 Guardrails）`);
+  cxToast(`${ch.toUpperCase()} opt-in is now ${c.optIn[ch] ? 'IN' : 'OUT'} (synced with Compliance & Guardrails)`);
   cxRender();
 }
 function cxChangeContactOwner(contactId, owner) {
@@ -3236,10 +3546,10 @@ function cxChangeContactOwner(contactId, owner) {
   c.owner = owner;
   CRMXS.timeline.unshift({
     id: 'tl-' + Date.now(), contactId, type: 'System', channel: 'System',
-    title: 'system · Owner Reassigned', time: 'Today ' + cxNowTime(),
-    body: `Owner changed to ${owner}（不重置 Idle 計時）`, meta: {}, isSystem: true
+    title: 'system · Salesperson Reassigned', time: 'Today ' + cxNowTime(),
+    body: `Salesperson changed to ${owner} (does not reset the idle timer)`, meta: {}, isSystem: true
   });
-  cxToast(`已重新指派 Owner 為 ${owner}`);
+  cxToast(`Salesperson reassigned to ${owner}`);
   cxRender();
 }
 function cxChangeLifecycleStage(contactId, stage) {
@@ -3251,9 +3561,9 @@ function cxChangeLifecycleStage(contactId, stage) {
   CRMXS.timeline.unshift({
     id: 'tl-' + Date.now(), contactId, type: 'Lifecycle', channel: 'System',
     title: `Lifecycle Stage → ${stage} (Locked)`, time: 'Today ' + cxNowTime(),
-    body: '手動切換觸發 Manual Override Lock，防止自動化腳本蓋過。', meta: {}, isSystem: false
+    body: 'Manual change triggered the Manual Override Lock to prevent automation overwrites.', meta: {}, isSystem: false
   });
-  cxToast(`Lifecycle 已更新為 ${stage} 並啟用 Manual Override Lock`, 'green');
+  cxToast(`Lifecycle updated to ${stage} and Manual Override Lock enabled`, 'green');
   cxRender();
 }
 function cxToggleLifecycleLock(contactId) {
@@ -3261,7 +3571,7 @@ function cxToggleLifecycleLock(contactId) {
   if (!c) return;
   c.lifecycleLocked = !c.lifecycleLocked;
   c.lifecycleLockBy = c.lifecycleLocked ? 'Samuel Lai · Today ' + cxNowTime() : '';
-  cxToast(c.lifecycleLocked ? '已鎖定 Manual Override Lock' : '已解除鎖定，允許自動化更新');
+  cxToast(c.lifecycleLocked ? 'Manual Override Lock enabled' : 'Manual Override Lock released — automation may update again');
   cxRender();
 }
 function cxAddContactTag(contactId) {
@@ -3269,13 +3579,19 @@ function cxAddContactTag(contactId) {
   const val = (inp?.value || '').trim();
   if (!val) return;
   const c = cxGetContact(contactId);
-  if (c && !c.tags.includes(val)) c.tags.push(val);
+  if (!c) return;
+  if (!c.tagSources) c.tagSources = {};
+  if (!c.tags.includes(val)) {
+    c.tags.push(val);
+    c.tagSources[val] = CRMXS.newTagSource || 'Manual';
+  }
   cxRender();
 }
 function cxRemoveContactTag(contactId, idx) {
   const c = cxGetContact(contactId);
   if (!c) return;
-  c.tags.splice(idx, 1);
+  const removed = c.tags.splice(idx, 1)[0];
+  if (removed && c.tagSources) delete c.tagSources[removed];
   cxRender();
 }
 function cxSaveProfileEdits(contactId) {
@@ -3286,7 +3602,7 @@ function cxSaveProfileEdits(contactId) {
   c.email = document.getElementById('pf-email').value.trim() || c.email;
   c.country = document.getElementById('pf-country').value.trim() || c.country;
   c.language = document.getElementById('pf-lang').value.trim() || c.language;
-  cxToast('聯絡人資料已儲存', 'green');
+  cxToast('Contact profile saved', 'green');
   cxRender();
 }
 function cxAdjustPointsPrompt(contactId) {
@@ -3294,14 +3610,25 @@ function cxAdjustPointsPrompt(contactId) {
   if (!c) return;
   cxOpenModal(`
     <div class="modal-head"><h3 style="font-size:15px;font-weight:700">Adjust Loyalty Points</h3><button class="icon-btn" onclick="cxCloseModal()">${CXIC.close}</button></div>
-    <form onsubmit="event.preventDefault();const delta=Number(document.getElementById('pts-delta').value||0);const c=cxGetContact('${c.id}');c.points=Math.max(0,c.points+delta);cxCloseModal();cxToast('已調整積分 '+delta+' pts','green');cxRender();">
+    <form onsubmit="event.preventDefault();const delta=Number(document.getElementById('pts-delta').value||0);const c=cxGetContact('${c.id}');c.points=Math.max(0,c.points+delta);if(!c.loyaltyHistory)c.loyaltyHistory=[];c.loyaltyHistory.unshift({date:'Today',event:'Manual points adjustment',delta:(delta>=0?'+':'')+delta.toLocaleString()+' pts',balance:c.points.toLocaleString()+' pts',by:CXCURRENT_USER});cxCloseModal();cxToast('Points adjusted: '+(delta>=0?'+':'')+delta.toLocaleString()+' pts','green');cxRender();">
       <div class="modal-body">
-        <div class="cell-sub">目前結餘：<b class="num">${c.points.toLocaleString()} pts</b></div>
-        <div class="field"><label>調整數值（可輸入正數或負數）</label><input id="pts-delta" class="input" type="number" value="500" /></div>
+        <div class="cell-sub">Current balance: <b class="num">${c.points.toLocaleString()} pts</b></div>
+        <div class="field"><label>Adjustment (positive or negative number)</label><input id="pts-delta" class="input" type="number" value="500" /></div>
       </div>
       <div class="modal-foot"><button type="button" class="btn btn-secondary" onclick="cxCloseModal()">Cancel</button><button type="submit" class="btn btn-primary">Apply</button></div>
     </form>
   `);
+}
+
+function cxSetContactPreset(preset) {
+  CRMXS.contactPreset = preset;
+  const label = preset === 'sales' ? 'Sales & Retail' : preset === 'support' ? 'Support' : 'Neutral';
+  cxToast(`Contact 360 view switched to ${label} (data unchanged)`);
+  cxRender();
+}
+function cxToggleOrderExpand(id) {
+  CRMXS.expandedOrderIds[id] = !CRMXS.expandedOrderIds[id];
+  cxRender();
 }
 
 // ========== Kanban Drag & Drop + Inspector Actions ==========
@@ -4711,7 +5038,7 @@ function cxRender() {
   cxLangSync();
 }
 
-// ---------- UI language (multi-language proof: Cases/Tickets + Service Logs) ----------
+// ---------- UI language (multi-language proof: Cases/Tickets + Service Logs + Contact 360) ----------
 // Dictionary pairs were extracted from the zh original (commit 78f8716) against
 // the English sweep (5204abb), aligned with the Haeta thread-102 short forms.
 // PHRASE entries replace as substrings inside a text node (long, distinctive
@@ -4814,12 +5141,27 @@ var CX_I18N_PHRASE = [
   [' comments', ' 留言'],
   [' calls · ', ' 通話 · '],
   [' events', ' 事件'],
-  ['(demo)', '（示範）']
+  ['(demo)', '（示範）'],
+  ['Survey Responses (', '問卷回覆明細 ('],
+  ['Contact 360 view switched to', 'Contact 360 視角已切換為'],
+  ['(data unchanged)', '（不搬動資料）'],
+  ['Salesperson reassigned to', '已重新指派跟進業務代表（Salesperson）為'],
+  ['Lifecycle updated to', 'Lifecycle 已更新為'],
+  ['and Manual Override Lock enabled', '並啟用 Manual Override Lock'],
+  ['opt-in is now', 'Opt-in 已切換為'],
+  ['(synced with Compliance & Guardrails)', '（已同步 Compliance & Guardrails）'],
+  ['Points adjusted:', '已調整積分'],
+  ['Due to an open complaint ticket', '因存在未結案投訴工單'],
+  [': commercial and points cards are hidden automatically, so the focus stays on contact context, open work and compliance guardrails. All data is preserved.', '：已自動隱藏商務／積分卡，集中顯示聯絡脈絡、未完工作及合規護欄（資料完整保留）。'],
+  ['This contact has no transactions or points history, so', '此聯絡人無交易或積分紀錄，已按條件自動隱藏'],
+  ['is hidden automatically to avoid empty deal or points boxes.', '，避免出現空白商機或積分框。']
 ];
 var CX_I18N_REGEX = [
   [/^Showing (\d+) \/ (\d+) contacts$/, '顯示 $1 / $2 位聯絡人'],
   [/^Showing (\d+) \/ (\d+)$/, '顯示 $1 / $2 宗'],
-  [/^(\d+) messages$/, '$1 則訊息']
+  [/^(\d+) messages$/, '$1 則訊息'],
+  [/^(\d+) Completed$/, '$1 完成'],
+  [/^(\d+) Processing$/, '$1 處理中']
 ];
 var CX_I18N_EXACT = {
   'Hide unlinked': '隱藏未關聯工單',
@@ -4977,7 +5319,55 @@ var CX_I18N_EXACT = {
   'e.g. @crufex.com': '例如：@crufex.com',
   'e.g. vip / 612259810': '例如：vip / 612259810',
   'e.g. Stripe refund receipt mismatch': '例如：Stripe refund receipt mismatch',
-  'e.g. anonymous visitor, identity not verified': '例如：匿名訪客未驗證身份'
+  'e.g. anonymous visitor, identity not verified': '例如：匿名訪客未驗證身份',
+  'Salesperson': '跟進業務代表（Salesperson）',
+  'Primary channel': '常用渠道',
+  '24h window': '24h 窗口',
+  'Template message required': '需模板訊息',
+  'Promotional broadcasts paused': '已暫停促銷廣播',
+  'View Complaint Ticket': '檢視投訴 Ticket',
+  'Support view': 'Support 視角',
+  'Channel: All Channels': '渠道: All Channels',
+  'Session-level contact records (collapsed by default)': 'Session 級接觸紀錄（預設收起）',
+  'Only LOG-xxxx conversation Sessions are listed here, to avoid duplicating the Tickets / Deals tabs. Click a row to expand details.': '僅列 LOG-xxxx 對話 Session，避免與 Tickets / Deals 分頁重複；點擊列展開明細。',
+  'No Session records under the current channel filter.': '目前渠道條件下沒有 Session 紀錄。',
+  '⤢ Full-Screen Session': '⤢ 全螢幕開啟 Session',
+  'View in Drawer': '右側 Drawer 檢視',
+  'Support SLA and Sales Lead tickets are kept strictly separate, with one-click full-screen Jira workbench access.': '嚴格區分 Support SLA 與 Sales Lead，支援一鍵全螢幕開啟 Jira 工單。',
+  'No tickets linked to this contact yet.': '此聯絡人目前沒有關聯工單。',
+  'Click any order row to expand SKU, unit price, discount, payment method and tracking number, or open the right-side Drawer.': '點擊任何訂單列展開 SKU、單價、折扣、付款方式與物流單號，或開啟右側 Drawer。',
+  'Details Drawer': '詳情 Drawer',
+  'Item': '品項',
+  'Qty': '數量',
+  'Unit Price': '單價',
+  'Subtotal': '小計',
+  'Payment method:': '付款方式：',
+  'Discount:': '折扣：',
+  'Tracking:': '物流單號：',
+  'No orders for this contact yet.': '此聯絡人目前沒有訂單紀錄。',
+  'Balance': '結餘',
+  'No points activity yet.': '暫無積分異動紀錄。',
+  'This contact has no transactions or points history yet — no empty points account is created automatically.': '此聯絡人尚未有交易或會員積分紀錄（不自動建立空白積分帳戶）。',
+  'Consolidated here — no longer repeated in the right rail.': '已收斂至此 Tab，右欄不再重複顯示',
+  'No survey responses yet.': '暫無問卷回覆。',
+  'Not in any Segment yet': '尚未歸入任何 Segment',
+  'Toggling a switch syncs instantly with the Opt-in Quick Status on the left and Compliance & Guardrails on the right.': '開啟或關閉開關會與左欄 Opt-in Quick Status 及右欄 Compliance & Guardrails 雙向即時同步。',
+  'Toggles sync instantly with Profile & Consent and Compliance & Guardrails.': '已與 Profile & Consent 分頁及右欄 Guardrails 雙向同步',
+  'Manual changes auto-enable the Manual Override Lock, so automation cannot overwrite it.': '手動切換將自動啟用 Manual Override Lock 防自動化覆寫。',
+  'Internal Note added to Service Records': '已新增 Internal Note 至 Service Records',
+  'Contact profile saved': '聯絡人資料已儲存',
+  'Manual Override Lock enabled': '已鎖定 Manual Override Lock',
+  'Manual Override Lock released — automation may update again': '已解除鎖定，允許自動化更新',
+  'Current balance:': '目前結餘：',
+  'Adjustment (positive or negative number)': '調整數值（可輸入正數或負數）',
+  'Copy Tracking No.': '複製物流單號',
+  'Tracking number copied': '已複製物流單號',
+  'Merge contacts tool opened (Merge Demo)': '已開啟重複聯絡人合併工具 (Merge Demo)',
+  'Block confirmation opened (demo mode — not actually blocked)': '已開啟封鎖確認（示範模式未實際封鎖）',
+  'Manual Override Lock: prevents automation scripts from overwriting the Lifecycle Stage': 'Manual Override Lock: 防止自動化腳本覆寫 Lifecycle Stage',
+  'Tag source': '標籤來源',
+  'Tag source: Manual': '標籤來源: Manual',
+  'Tag source: AI': '標籤來源: AI'
 };
 CX_I18N_PHRASE.sort(function (a, b) { return b[0].length - a[0].length; });
 
@@ -5034,7 +5424,7 @@ var cxLangObserver = null;
 function cxLangSync() {
   if (cxLangObserver) { cxLangObserver.disconnect(); cxLangObserver = null; }
   var root = document.querySelector('.crmx-root');
-  var inScope = ['cases', 'logs', 'ticket-detail', 'log-detail'].indexOf(CRMXS.route) >= 0;
+  var inScope = ['cases', 'logs', 'ticket-detail', 'log-detail', 'contact-profile'].indexOf(CRMXS.route) >= 0;
   if (!root || !inScope || cxUiLang() !== 'zh') return;
   cxTranslateTree(root);
   cxLangObserver = new MutationObserver(function () {
