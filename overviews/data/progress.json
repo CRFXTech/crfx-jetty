@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 09:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 10:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-01 09:52 HKT｜Live <b>v-227</b>（本輪新 deploy：v-217 至 v-227 — Workflow Builder 片一／片二、衝版包 6／5／2／3、KB／Contacts／Customers／Usage／Broadcast v6 對版片一）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2027-01-01 10:52 HKT｜Live <b>v-228</b>（本輪新 deploy：v-228 Workflows 片一 — 新枱 crfx-whatsapp-workflow-definitions 落地、CF 補 /workflows*＋/workflow-templates* 34→36 條、CFN role 核實 Pass、公網 round-trip 全通）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -10,12 +10,12 @@
    "items": "4 項：#46／#47／#49／#50（套 MondayStudy v3 版面）",
    "pillCls": "chg",
    "pillLabel": "完成",
-   "noteHtml": "功能半：全格 Pass（QA 總部 ratify、124 COMPLETE）<br>樣半：對 v3 mockup Pass、#186 Retest Pass close case<br><b>本輪跳格：Contacts v6 對版片一（v-224、#227）已落地等判 → Pass</b>（QA-D-20270101-05 判錄 1/8：欄序逐字對 demo v6、全闊單表成形、後端三格在場；截圖 ~/workspace/qa-cdp-158/g224-contacts-list.png）<br>包 1 兩半判語齊 Pass、維持完成；詳情 360 全頁化係片二、唔喺片一"
+   "noteHtml": "功能半：全格 Pass（QA 總部 ratify、124 COMPLETE）<br>樣半：對 v3 mockup Pass、#186 Retest Pass close case<br><b>本輪跳格：Contacts v6 對版片二（360 全頁骨架）開發中 → 已交包等組成</b>（commit e02020e0、branch pr-fix-contacts-v6-align-s2、後端 12/12＋CDP 30/30、片一 CDP 24/25 唯一 Fail 係 E1 期望更新已記低）<br>包 1 兩半判語齊 Pass、維持完成；片二未落地未判，唔計入包本體"
   },
   {
    "name": "包 2 — 入口／開戶",
    "items": "6 項：#2／#3／#55／#6／#5／#1（#24 散入包 2／3）",
-   "pillCls": "chg",
+   "pillCls": "part",
    "pillLabel": "部分",
    "noteHtml": "樣半：片一 Pass（#/admin/registry 頁面成形、對 Onboarding v2）｜功能半：片一 Pass（#55／#24）、其餘項 scenario 未判齊<br><b>本輪跳格：包 2 入口片一（v-221）未排期 → 已落地 Pass（片一）</b>（QA-D-20270101-05 判錄 7/8、QA 總部 ratify：#24 每渠道 canonical label、「Disconnected」全站絕跡；#55 Registry 真出 13 條真登記、八欄齊、follow-up 五態在場；截圖 ~/workspace/qa-cdp-158/g221-registry.png）<br>包本體未完成：#2／#3／#6／#1 未判齊、#5 等判維持、follow-up 真寄信欠定義唔喺本包"
   },
@@ -24,19 +24,19 @@
    "items": "3 項：#38／#40／#41（#24 散入）",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（Close modal＋Snippet Topic 面）｜功能半：片一 Pass（#38／#41）、#40 未判齊<br><b>本輪跳格：包 3 Inbox 片一（v-222）未排期 → 已落地 Pass（片一）</b>（QA-D-20270101-05 判錄 6/8、QA 總部 ratify：#38 守衛 422 齊、真 Close 200、status_history 帶齊 category＋note＋by、Reopen 還原；#41 probe 兩條證到 topic chip ×2＋標籤、probe 已刪）<br>照名未判面：#38 modal 本體面係企包 CDP 證據、前線核既係背後契約＋紀錄面；包本體未完成"
+   "noteHtml": "樣半：片一 Pass（Close modal＋Snippet Topic 面）｜功能半：片一 Pass（#38／#41）、#40 未判齊<br><b>本輪跳格：新增 Blocker 級缺陷 — Inbox 範本發送缺變數驗證</b>（QA-D-20270101-07 定案 Verified：SML 真機實發 out_of_hours_reply 得 1／4 個參數出街、Meta 132000 拒絕；唔係舊 data；截圖 ~/workspace/qa-cdp-158/g132-varform.png）<br><b>合併改版包已交 Product：</b>SML 指令 — send a template popup 照 demo v6 改版（兩欄＋人話變數標籤＋填實預覽）＋變數未齊 Send 唔俾㩒＋全程 Inbox 當頁 popup 完成零跳頁，同 132000 缺陷合併一包，未有 commit<br>包本體未完成"
   },
   {
    "name": "包 4 — Broadcast／追擊",
    "items": "8 項：#66／#60／#61／#63／#67／#69／#174／#161",
    "pillCls": "chg",
    "pillLabel": "完成",
-   "noteHtml": "功能半：8 項逐項全 Pass（#66／#60／#63／#67／#69／#174／#161／#61）<br>樣半：跟 Broadcast 定版、#60 範本 editor 手機 preview 八形 Pass<br><b>本輪跳格：Broadcast v6 對版片一（v-227、#228）已落地等判 → Pass</b>（QA-D-20270101-05 判錄 2/8：註冊表九欄逐字對版、左 Status rail 真數據計數齊；截圖 ~/workspace/qa-cdp-158/g227-broadcast-list.png）<br>包 4 維持完成；相鄰未完格照名 — broadcast-flag／66-reconcile 未驗未落地（owner：生產線）；#193 send-block 深半等 approved template fixture"
+   "noteHtml": "功能半：8 項逐項全 Pass（#66／#60／#63／#67／#69／#174／#161／#61）<br>樣半：跟 Broadcast 定版、#60 範本 editor 手機 preview 八形 Pass<br><b>本輪跳格：Broadcast v6 對版片二（Edit 頁＋360 drawer＋Sent By）已交包等組成</b>（commit e31b6846、CDP 45/0、片一重跑 36/1 唯一 Fail 係已換走頁底卡斷言）<br>包 4 維持完成；片二未落地未判；相鄰未完格照名 — broadcast-flag／66-reconcile 未驗未落地（owner：生產線）；#193 send-block 深半等 approved template fixture"
   },
   {
    "name": "包 5 — 自動回應",
    "items": "2 項：#76／#77",
-   "pillCls": "chg",
+   "pillCls": "part",
    "pillLabel": "部分",
    "noteHtml": "樣半：片一 Pass（Automation 頁出「No agent online」設定卡）｜功能半：片一 Pass（可判面）、真發送面 Not run<br><b>本輪跳格：包 5 自動回應片一（v-220）未排期 → 已落地 Pass（可判面）</b>（QA-D-20270101-05 判錄 8/8、QA 總部 ratify：R2 行在場 no_agent_online、守衛空 config 422／重複 409；截圖 ~/workspace/qa-cdp-158/g220-automation.png）<br>照名：真發送要開 R2＋設定文案＋冇 agent 在線入站三件齊、今輪冇 staging 面、等 conduct 窗補判；包本體未完成"
   },
@@ -45,7 +45,7 @@
    "items": "2 項：#111／#120",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（v-219 判錄）｜功能半：片一 Pass、其餘 scenario 未判齊<br><b>本輪跳格：包 6 結果（v-219）未排期 → 已落地 Pass（片一）</b>（QA 總部 02:09 已判 Pass、本輪補入匯報：#120 label 維度誠實格 by_label pending_data、FE 出「— 待接資料」；#111 查實零殘格）<br>包本體未完成：#111／#120 全 scenario 未判齊；183 後端 Pass、182 等判維持"
+   "noteHtml": "樣半：片一 Pass（v-219 判錄）｜功能半：片一 Pass、其餘 scenario 未判齊<br><b>本輪跳格：Usage v6 對版片二（上期＋Delta）已交包等組成</b>（commit 9b482e42、後端 24/0＋CDP 14/0）<br>包本體未完成：#111／#120 全 scenario 未判齊；183 後端 Pass、182 等判維持"
   }
  ],
  "coexistenceHtml": "#13 Coexistence 外部閘：case 30106467712370246 維持 Open／In progress、Meta 最後實質回覆仍係 12-24；本輪冇新回覆；唔入版內數、今版開客行全新號碼路線（#12 已有）。",
@@ -58,7 +58,7 @@
      "title": "#46 自訂欄位",
      "pillCls": "done",
      "pillLabel": "有",
-     "note": "Pass（124 功能半＋168 載入態＋166 registry；樣半 #186 close case；Contacts v6 片一 v-224 欄序對版 Pass）"
+     "note": "Pass（124 功能半＋168 載入態＋166 registry；樣半 #186 close case；片一 v-224 Pass；片二 360 全頁已交包 e02020e0 等組成）"
     },
     {
      "title": "#47 聯絡人屬性",
@@ -136,7 +136,7 @@
      "title": "#40 Composer 工具列",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格 176／189／#216／214／#219 維持 Pass close case；#226／Call History／Tooltip Pass close case 維持；P1-B 成包 Pass close case；Scrollbar 全站補包已落地 v-216、Retest Pass（25 支清單全中、缺口三支補齊；Contacts 7 支清單在場未逐支實碌）；包 brief 未出、未排期"
+     "note": "支撐格維持 Pass close case；本輪新增：Inbox 範本發送缺變數驗證 Blocker 缺陷（QA-D-20270101-07）＋popup 改版合併包已交 Product、未有 commit"
     },
     {
      "title": "#41 Snippets",
@@ -154,7 +154,7 @@
      "title": "#66 真排程補完",
      "pillCls": "done",
      "pillLabel": "有",
-     "note": "Pass（排程 fixture＋detail board 實讀＋167 時間格；Broadcast v6 片一 v-227 註冊表九欄對版 Pass）"
+     "note": "Pass（排程 fixture＋detail board 實讀＋167 時間格；片一 v-227 Pass；片二 Edit／drawer 已交包 e31b6846 等組成）"
     },
     {
      "title": "#60 範本 editor＋預覽",
@@ -226,7 +226,7 @@
      "title": "#111 Dashboard KPI",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一查實零殘格（v-219 包嗰半零改）；支撐格 176 Pass、183 後端 Pass、182 落地 v-165 等判；全 scenario 未判齊"
+     "note": "片一查實零殘格（v-219）；Usage 片二（上期＋Delta）已交包 9b482e42 等組成；支撐格 176 Pass、183 後端 Pass、182 等判；全 scenario 未判齊"
     },
     {
      "title": "#120 Broadcast 報告",
@@ -251,37 +251,44 @@
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "Workflow route 公網面 — CF behaviour /workflows*＋/workflow-templates* 未補核，route 面判據未齊（owner：Infra；Notebook 瀏覽器離線、script 備好等機返）",
+    "包 3 Inbox 範本發送 Blocker 缺陷＋popup 改版合併包 — 已交 Product、未有 commit（owner：Product／生產線；QA-D-20270101-07 定案、驗收點齊）",
+    "Workflows 片一 v-228 已落地等判 — CF／CFN 閘已全開，判錄未返（owner：QA）",
     "包 5 真發送面 Not run — 要開 R2＋設定文案＋冇 agent 在線入站三件齊，等 conduct 窗補判（owner：QA）",
-    "包 3 #38 modal 本體面 — 前線今輪核契約＋紀錄面，本體面係企包 CDP 證據，照名分開（owner：QA）",
+    "包 3 #38 modal 本體面 — 前線核契約＋紀錄面，本體面係企包 CDP 證據，照名分開（owner：QA）",
     "Bootstrap（v-214）／#73（v-215）— QA-D-20270101-01 已派、判錄未返（owner：QA）",
     "Audit 餘格 — providers 枱待補判；crm 枱 Not run（冇真觸發）（owner：QA）",
     "外部閘 — Login-as Leg D 等連線 API 實物；Meta case 30106467712370246 維持 Open、冇新回覆（owner：公司 Channel 連線）",
     "#193 send-block 深半 — 目標 tenant 從未綁 WABA、冇 fixture 存在，唔喺團隊手（owner：QA／外部）",
-    "broadcast-flag／66-reconcile 兩包 — 未有測試數、未驗未落地（owner：生產線補數）"
+    "broadcast-flag／66-reconcile 兩包 — 未有測試數、未驗未落地（owner：生產線補數）",
+    "Customers 片二未排期 — 等 Q1／Q4 裁決（詳情去向＋跨面讀正本）（owner：Product）"
    ]
   },
   {
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "片二接返 — 全批 8 包判齊 Pass 後，生產線全線可以接返片二（Contacts 詳情 360／Broadcast 搬位等），待 Product 派工（圖待補：片二未開工、未有圖）",
-    "全站 v6 對版餘下頁 — 甲組片一全 Pass；乙組等 SML 排優先（見 Blocker 等 SML）（圖待補：乙組未起 code）"
+    "片二等組成 — Contacts 片二 e02020e0／Broadcast 片二 e31b6846／KB 片二 2fa725fb／Usage 片二 9b482e42 四包已交包，等 Infra 組成落地（圖待補：組成未落地、未有 live 圖）",
+    "包 3 popup 改版＋132000 fix 合併包 — 已交 Product 定 AC、未有 commit（圖待補：未開工、未有圖）",
+    "全站 v6 對版餘下頁 — 甲組片二等組成；乙組等 SML 排優先（見 Blocker 等 SML）（圖待補：乙組未起 code）"
    ]
   },
   {
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
-    "QA 全批判齊 8/8 Pass — QA-D-20270101-05、QA 總部 ratify、零 Fail、零新缺口；照名未判面兩格：包 3 modal 本體（企包證據）、包 5 真發送（等 conduct 窗）（圖：判錄截圖喺 QA 線）",
-    "包 2 入口片一 Pass — v-221：#24 label 統一（Disconnected 絕跡）＋#55 Registry 真出 13 條登記（圖：~/workspace/qa-cdp-158/g221-registry.png）",
+    "Workflows 片一落地 v-228 — run 53077425021 success、新枱落地、公網 round-trip 全通（GET templates 200／POST 201／讀回 200）（圖待補：證據喺 Infra 線）",
+    "CloudFront 補格完成 — /workflows*＋/workflow-templates* 已加、34 → 36 條；CFN role 核實 Pass（policy 正本讀回）（圖待補：證據喺 Infra 線）",
+    "QA-D-20270101-07 定案 — Inbox 範本發送缺變數驗證係功能 bug（Blocker 級）、唔係舊 data（圖：~/workspace/qa-cdp-158/g132-varform.png）",
+    "QA-D-20270101-06 補格核實 — template link 真開揀選 modal、Internal note 窗口關閉照落到（圖：~/workspace/qa-cdp-158/gban-template-picker.png）",
+    "QA 全批判齊 8/8 Pass — QA-D-20270101-05、QA 總部 ratify、零 Fail、零新缺口（圖：判錄截圖喺 QA 線）",
+    "包 2 入口片一 Pass — v-221：#24 label 統一＋#55 Registry 真出 13 條登記（圖：~/workspace/qa-cdp-158/g221-registry.png）",
     "包 3 Inbox 片一 Pass — v-222：#38 Close 契約＋紀錄面齊、#41 Topic chip probe 證到（圖待補：判錄喺 QA 線）",
     "包 5 自動回應片一 Pass（可判面）— v-220：R2 行在場、守衛 422／409 齊（圖：~/workspace/qa-cdp-158/g220-automation.png）",
-    "Contacts 片一 Pass — v-224、#227：欄序逐字對 demo v6、全闊單表成形（圖：~/workspace/qa-cdp-158/g224-contacts-list.png）",
-    "Broadcast 片一 Pass — v-227、#228：註冊表九欄對版、Status rail 真數據計數齊（圖：~/workspace/qa-cdp-158/g227-broadcast-list.png）",
-    "Customers 片一 Pass — v-225、#230：8 欄表對版、Guardrails 真三態出到（圖：~/workspace/qa-cdp-158/g225-customers-list.png）",
-    "Usage 片一 Pass — v-226、#231：KPI 表 Current 真數同 Dashboard 讀數逐字一致（圖：~/workspace/qa-cdp-158/g226-usage.png）",
-    "KB 片一 Pass — v-223：文件＋網站來源合表、去重真行、真數據 7 行（圖：~/workspace/qa-cdp-158/g223-kb.png）"
+    "Contacts 片一 Pass — v-224、#227：欄序逐字對 demo v6（圖：~/workspace/qa-cdp-158/g224-contacts-list.png）",
+    "Broadcast 片一 Pass — v-227、#228：註冊表九欄對版（圖：~/workspace/qa-cdp-158/g227-broadcast-list.png）",
+    "Customers 片一 Pass — v-225、#230（圖：~/workspace/qa-cdp-158/g225-customers-list.png）",
+    "Usage 片一 Pass — v-226、#231（圖：~/workspace/qa-cdp-158/g226-usage.png）",
+    "KB 片一 Pass — v-223（圖：~/workspace/qa-cdp-158/g223-kb.png）"
    ]
   }
  ],
@@ -289,7 +296,7 @@
   "<b>合計</b>",
   "6 包：完成 2 包（包 1、包 4）／部分 4 包（包 2／3／5／6 — 片一已 Pass、包本體未判齊）",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
-  "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（片一判語係 v6 對版／包片一範圍，唔改 STAGE2 全範圍數）",
-  "同上輪（2026-12-31 23:52、v-216）對比：Live 升 v-227（v-217 至 v-227 共 11 版）；包 6（v-219）／包 5（v-220）／包 2（v-221）／包 3（v-222）片一由未排期 → Pass（片一）；Contacts（v-224）／Broadcast（v-227）片一 Pass；QA 全批 8/8 判齊、零 Fail；#13 Coexistence 冇新回覆；包完成數不變（完成 2／部分 4）"
+  "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（片一／片二判語係 v6 對版範圍，唔改 STAGE2 全範圍數）",
+  "同上輪（2027-01-01 09:52、v-227）對比：Live 升 v-228（Workflows 片一落地、CF 34→36 條、閘全開）；包 3 新增 Blocker 缺陷（Inbox 範本變數驗證）＋popup 改版合併包已交 Product；片二四包（Contacts／Broadcast／KB／Usage）由開發中 → 已交包等組成；#13 Coexistence 冇新回覆；包完成數不變（完成 2／部分 4）"
  ]
 }
