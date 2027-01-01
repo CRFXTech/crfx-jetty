@@ -1120,7 +1120,7 @@
             <div>
               <p class="page-kicker">KNOWLEDGE BASE ${fn(90)}</p>
               <h1 class="page-title">Knowledge Sources</h1>
-              <p class="page-sub">File uploads are available (4 MB max). Website crawling, sitemap sync, and resync are pending.</p>
+              <p class="page-sub">File uploads are available (4 MB max). Website crawling, sitemap sync, and resync are live.</p>
             </div>
             <div style="display:flex;gap:8px;">
               <button class="btn" onclick="window.CRFX.state.ai.view='main';window.CRFX.renderScreen()">Back to Agents</button>

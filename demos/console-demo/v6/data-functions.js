@@ -206,7 +206,7 @@ window.CRFX_FLOW_STEPS = [
   { step: 4, phase: 'Onboarding', label: 'Choose your industry', cat: '③', sys: 'Industry presets and an auto-generated demo bot are pending.', page: 'onboarding', sub: 'survey' },
   { step: 5, phase: 'Onboarding', label: 'Start with the included setup', cat: '②', sys: 'Seeded: 15 templates, 7 lifecycle stages, 7 labels, 4 saved replies, and 21 attributes.', page: 'contacts', sub: 'fields' },
   { step: 6, phase: 'Onboarding', label: 'Invite a teammate', cat: '①', sys: 'Invite, redemption, email verification, and resend are available.', page: 'settings', sub: 'users' },
-  { step: 7, phase: 'Onboarding', label: 'Add knowledge sources', cat: '①', sys: 'File uploads are available. Website crawling, sitemap sync, and resync are pending.', page: 'ai', sub: 'kb' },
+  { step: 7, phase: 'Onboarding', label: 'Add knowledge sources', cat: '①', sys: 'File uploads are available. Website crawling, sitemap sync, and resync are live.', page: 'ai', sub: 'kb' },
   { step: 8, phase: 'Onboarding', label: 'Set your AI tone and boundaries', cat: '③', sys: 'Guided setup and bring-your-own-key configuration are pending.', page: 'ai', sub: 'create' },
   { step: 9, phase: 'Onboarding', label: 'Send your first broadcast', cat: '①', sys: 'Broadcasts are available. Seeded templates may require approval in your WABA.', page: 'broadcasts', sub: 'edit' },
   { step: 10, phase: 'Onboarding', label: 'Work from Inbox and review reports', cat: '②', sys: 'Inbox, Contacts, and Broadcasts are available. Some reports and the weekly recap are pending.', page: 'dashboard', sub: 'done' },

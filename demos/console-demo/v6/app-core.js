@@ -409,7 +409,7 @@
       kbSources: [
         { id: 'k1', type: 'File', name: 'shipping_policy_hk.pdf', size: '1.2 MB', status: 'Indexed', priority: 1 },
         { id: 'k2', type: 'File', name: 'faq_general_2026.docx', size: '0.8 MB', status: 'Indexed', priority: 2 },
-        { id: 'k3', type: 'Website', name: 'https://crufex.com/help (Pending crawler)', size: '—', status: 'Not live', priority: 3 }
+        { id: 'k3', type: 'Website', name: 'https://crufex.com', size: '55 chunks', status: 'Indexed', priority: 3 }
       ],
       skills: [
         { id: 's1', name: 'Escalate FPS Payment', rule: 'When a customer mentions FPS or bank transfer, assign to John Lai and add an internal note.', on: true },
