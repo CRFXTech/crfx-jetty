@@ -8,6 +8,7 @@
   // Crisp outline SVGs (15px / 16px, zero emojis in headings!)
   const ICONS = {
     grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>',
+    monitor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
     inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M4 4h16v16H4z"/><path d="M4 13h4l2 3h4l2-3h4"/></svg>',
     users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
@@ -51,6 +52,7 @@
   const NAV_ITEMS = [
     { key: 'dashboard', label: 'Dashboard', icon: 'grid', page: 'dashboard' },
     { key: 'inbox', label: 'Inbox', icon: 'inbox', page: 'inbox', badgeFn: () => unreadOpenCount() },
+    { key: 'manager', label: 'Manager View', icon: 'monitor', page: 'manager' },
     { key: 'contacts', label: 'Contacts', icon: 'users', page: 'contacts' },
     { key: 'customers', label: 'Customers (Ordered)', icon: 'user', page: 'contacts', sub: 'customers-ordered', alias: 'contacts' },
     { key: 'tickets', label: 'Cases / Tickets', icon: 'briefcase', page: 'tickets' },
