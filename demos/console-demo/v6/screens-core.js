@@ -14,6 +14,90 @@
   const esc = C.escapeHtml;
   const fn = C.fnTag;
   /* ---------------- Send Template popup (SML 2027-01-01: popup version of Broadcasts template section) ---------------- */
+
+  /* ---------------- In-thread Catalog popup (Product HQ 2027-01-01: complete in-page, no jump to Catalog) ---------------- */
+  window.CATPOP = {
+    s: null,
+    PRODUCTS: [
+      { sku: 'ST-204', name: 'Studio Starter Kit', price: 1240, stock: 'In stock', desc: 'Complete starter bundle for new retail setups.' },
+      { sku: 'AC-118', name: 'Travel Organizer', price: 430, stock: 'In stock', desc: 'Compact organizer, fits carry-on.' },
+      { sku: 'HD-077', name: 'Herbal Shampoo Bar', price: 88, stock: 'In stock', desc: 'Single bar, salon formula.' },
+      { sku: 'BT-310', name: 'Bluetooth Speaker Mini', price: 399, stock: 'Low stock', desc: 'Portable speaker, 12h battery.' },
+      { sku: 'SK-025', name: 'Skincare Trial Set', price: 260, stock: 'In stock', desc: '3-piece trial set for sensitive skin.' },
+      { sku: 'TP-140', name: 'TST Pickup Bundle', price: 1499, stock: 'Out of stock', desc: 'Pickup-only bundle at TST store.' }
+    ],
+    conv() { const ib = window.CRFX.state.inbox; return ib.conversations.find(c => c.id === ib.selectedId) || ib.conversations[0]; },
+    open() { this.s = { sel: 'ST-204', q: '', qty: 1 }; window.CRFX.renderScreen(); },
+    close() { this.s = null; window.CRFX.renderScreen(); },
+    prod() { return this.PRODUCTS.find(x => x.sku === this.s.sel); },
+    setQ(v) { this.s.q = v; const el = document.getElementById('catpop-grid'); if (el) el.innerHTML = this.gridHtml(); },
+    select(sku) { this.s.sel = sku; window.CRFX.renderScreen(); },
+    setQty(d) { this.s.qty = Math.max(1, Math.min(99, this.s.qty + d)); const el = document.getElementById('catpop-qty'); if (el) el.textContent = this.s.qty; const t = document.getElementById('catpop-total'); if (t) t.textContent = 'HK$' + (this.prod().price * this.s.qty).toLocaleString('en-US'); },
+    gridHtml() {
+      const q = (this.s.q || '').toLowerCase();
+      return this.PRODUCTS.filter(x => !q || x.name.toLowerCase().includes(q) || x.sku.toLowerCase().includes(q)).map(x => `
+        <div onclick="window.CATPOP.select('${x.sku}')" style="border:1px solid ${x.sku === this.s.sel ? '#2f72f6' : 'var(--border)'};${x.sku === this.s.sel ? 'box-shadow:0 0 0 2px rgba(47,114,246,.15);' : ''}border-radius:10px;padding:10px;cursor:pointer;background:#fff;">
+          <div style="height:64px;border-radius:6px;background:var(--bg-subtle);display:grid;place-items:center;color:var(--text-muted);font-size:10px;margin-bottom:8px;">${x.sku}</div>
+          <div style="font-size:12px;font-weight:600;line-height:1.35;">${x.name}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;"><span style="font-size:12px;font-weight:700;">HK$${x.price.toLocaleString('en-US')}</span><span class="pill" style="font-size:9.5px;${x.stock === 'Out of stock' ? 'background:#fdecec;color:#b91c1c;' : x.stock === 'Low stock' ? 'background:#fdf3e0;color:#7a5410;' : 'background:#e8f7ee;color:#15803d;'}">${x.stock}</span></div>
+        </div>`).join('') || '<div class="muted" style="font-size:12px;">No products match.</div>';
+    },
+    send() {
+      const x = this.prod(); if (!x || x.stock === 'Out of stock') return;
+      const conv = this.conv(); const now = new Date(); const hh = String(now.getHours()).padStart(2, '0'), mm = String(now.getMinutes()).padStart(2, '0');
+      conv.messages.push({ type: 'out', text: '', product: { sku: x.sku, name: x.name, price: x.price, qty: this.s.qty }, time: hh + ':' + mm, status: 'Sent' });
+      conv.windowClosed = false; conv.lastTime = hh + ':' + mm;
+      this.s = null; window.CRFX.renderScreen(); window.CRFX.toast('Product card sent to ' + conv.name);
+    },
+    html() {
+      if (!this.s) return '';
+      const x = this.prod();
+      return `
+      <div class="modal-bg open" onclick="if(event.target===this)window.CATPOP.close()">
+        <div class="modal-card" style="max-width:880px;width:94vw;max-height:92vh;display:flex;flex-direction:column;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+            <div>
+              <div class="muted" style="font-size:10px;letter-spacing:.08em;font-weight:700;">CATALOG / SEND PRODUCT</div>
+              <h3 style="margin:4px 0 2px;font-size:17px;">Send a Product</h3>
+              <div class="muted" style="font-size:11.5px;">Pick a product and send its card straight into this conversation — no page change.</div>
+            </div>
+            <button class="icon-btn" onclick="window.CATPOP.close()" aria-label="Close">✕</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 300px;gap:16px;margin-top:14px;min-height:0;flex:1;">
+            <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+              <input type="text" placeholder="Search products or SKU..." value="${this.s.q}" oninput="window.CATPOP.setQ(this.value)">
+              <div id="catpop-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow-y:auto;padding-right:2px;">${this.gridHtml()}</div>
+            </div>
+            <div>
+              <div class="muted" style="font-size:10px;letter-spacing:.08em;font-weight:700;margin-bottom:6px;">PREVIEW — WHATSAPP PRODUCT CARD</div>
+              <div style="background:#e7f3e4;border-radius:10px;padding:12px;">
+                <div style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08);">
+                  <div style="height:110px;background:var(--bg-subtle);display:grid;place-items:center;color:var(--text-muted);font-size:11px;">${x.sku} · product image</div>
+                  <div style="padding:10px 12px;">
+                    <div style="font-size:13px;font-weight:700;">${x.name}</div>
+                    <div class="muted" style="font-size:11.5px;margin-top:2px;">${x.desc}</div>
+                    <div style="font-size:13px;font-weight:700;margin-top:6px;">HK$${x.price.toLocaleString('en-US')}</div>
+                    <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px;text-align:center;color:#2f72f6;font-size:12px;font-weight:600;">View product</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;">
+                <span style="font-size:12px;font-weight:600;">Quantity</span>
+                <span style="display:flex;align-items:center;gap:8px;"><button class="btn btn-sm" onclick="window.CATPOP.setQty(-1)">−</button><strong id="catpop-qty">${this.s.qty}</strong><button class="btn btn-sm" onclick="window.CATPOP.setQty(1)">+</button></span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;"><span class="muted" style="font-size:12px;">Total</span><strong id="catpop-total">HK$${(x.price * this.s.qty).toLocaleString('en-US')}</strong></div>
+              ${x.stock === 'Out of stock' ? '<div class="notice-bar" style="font-size:11px;margin-top:10px;">Out of stock — this product cannot be sent.</div>' : ''}
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+            <button class="btn" onclick="window.CATPOP.close()">Cancel</button>
+            <button class="btn btn-primary" ${x.stock === 'Out of stock' ? 'disabled style="opacity:.55;"' : ''} onclick="window.CATPOP.send()">Send to Conversation</button>
+          </div>
+        </div>
+      </div>`;
+    }
+  };
+
   window.TPLPOP = {
     s: null,
     TPLS: [
@@ -434,7 +518,7 @@
                 ? `<div class="muted recent-orders-empty">No orders match "${esc(recentOrderQuery)}". <button class="link-btn" onclick="window.CRFX.state.inbox.recentOrderSearch='';window.CRFX.renderScreen()">Clear</button></div>`
                 : allRecentOrders.length
                   ? '<div class="muted recent-orders-empty">No orders match this filter.</div>'
-                  : '<div class="muted recent-orders-empty">No orders linked yet · Order sync API pending (#124)<br><button class="link-btn" onclick="window.CRFX.go(\'catalog\',\'orders\')">Search orders in Catalog</button></div>')}
+                  : '<div class="muted recent-orders-empty">No orders linked yet · Order sync API pending (#124)</div>' + window.CRFX._orderLinkHtml(activeConv))}
             <div class="recent-orders-actions">
               <button class="link-btn" onclick="window.CRFX.openContactProfile('${esc(activeConv.id)}','orders')">View all in CRM</button>
             </div>
@@ -597,7 +681,7 @@
                   </div>
                   <div class="muted" style="font-size:11px;">${esc(activeConv.phone)} &middot; ${esc(activeConv.channel)}</div>
                 </div>
-                <button class="icon-btn thread-catalog-trigger" data-tooltip="Catalog" aria-label="Open catalog" onclick="window.CRFX.state.catalog.tab='products';window.CRFX.go('catalog')">${C.ICONS.bag}</button>
+                <button class="icon-btn thread-catalog-trigger" data-tooltip="Send product" aria-label="Send a product" onclick="window.CATPOP.open()">${C.ICONS.bag}</button>
               </div>
               <div class="thread-actions" role="group" aria-label="Conversation actions">
                 <select class="flow-select thread-action-drawer" data-tooltip="Drawer mode" aria-label="Drawer mode" onchange="window.CRFX._setDrawerMode(this.value)">
@@ -627,6 +711,7 @@
                   ${!out ? `<span class="avatar sm ${activeConv.tone}">${esc(activeConv.initials)}</span>` : ''}
                   <div>
                     <div class="msg-bubble ${m.error ? 'failed-box' : ''}">
+                      ${m.product ? `<div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;min-width:210px;"><div style="height:74px;background:var(--bg-subtle);display:grid;place-items:center;color:var(--text-muted);font-size:10px;">${esc(m.product.sku)} &middot; product image</div><div style="padding:8px 10px;background:#fff;"><div style="font-size:12px;font-weight:700;">${esc(m.product.name)}</div><div class="muted" style="font-size:11px;">Qty ${esc(String(m.product.qty || 1))} &middot; HK$${Number(m.product.price || 0).toLocaleString('en-US')}</div><div style="border-top:1px solid var(--border);margin-top:6px;padding-top:6px;text-align:center;color:#2f72f6;font-size:11.5px;font-weight:600;">View product</div></div></div>` : ''}
                       ${esc(m.text)}
                       ${m.error ? `<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:11px;color:var(--danger-text);display:flex;align-items:center;gap:5px;">${dot('red')} ${esc(m.error)}</div>` : ''}
                     </div>
@@ -678,6 +763,7 @@
           <button class="icon-btn ${ib.drawerOpen && ib.drawerTab === 'history' ? 'active' : ''}" data-tooltip="History" aria-label="History" onclick="window.CRFX._toggleIbDrawer('history')">${C.ICONS.clock}</button>
         </div>
       ${window.TPLPOP.html()}
+      ${window.CATPOP.html()}
       </div>`;
   };
 

@@ -1204,6 +1204,26 @@
     requestCloseCreateContact,
     openCreateContactModal,
     getContactById,
+    _orderLinkHtml(conv) {
+      const q = (state.inbox.orderLinkQ || '').trim().toLowerCase();
+      const pool = (window.CRFX_SEED.crmOrders || []).filter(o => o.contactId !== conv.contactId);
+      const hits = q ? pool.filter(o => o.orderId.toLowerCase().includes(q) || (o.customerName || '').toLowerCase().includes(q)).slice(0, 5) : [];
+      return `<div style="margin-top:8px;">
+        <input class="search-input" placeholder="Link an order — search order no. or customer..." value="${escapeHtml(state.inbox.orderLinkQ || '')}" oninput="window.CRFX.state.inbox.orderLinkQ=this.value;window.CRFX.renderScreen()" />
+        ${q ? (hits.length ? hits.map(o => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--border);"><span style="font-size:11.5px;"><strong>${escapeHtml(o.orderId)}</strong> <span class="muted">${escapeHtml(o.customerName || '')} &middot; ${escapeHtml(o.status)}</span></span><span style="display:flex;align-items:center;gap:6px;"><span class="num" style="font-size:11.5px;">${escapeHtml(o.currency)} ${Number(o.total).toLocaleString('en-US')}</span><button class="btn btn-sm btn-primary" onclick="window.CRFX._linkOrder('${o.id}')">Link</button></span></div>`).join('') : '<div class="muted" style="font-size:11.5px;padding:6px 2px;">No matching orders in the order pool.</div>') : '<div class="muted" style="font-size:11px;padding-top:5px;">Search the synced order pool and link it to this contact without leaving the Inbox.</div>'}
+      </div>`;
+    },
+    _linkOrder(orderId) {
+      const conv = state.inbox.conversations.find(c => c.id === state.inbox.selectedId) || state.inbox.conversations[0];
+      const order = (window.CRFX_SEED.crmOrders || []).find(o => o.id === orderId);
+      if (!conv || !order) return;
+      order.contactId = conv.contactId;
+      state.inbox.orderLinkQ = '';
+      conv.activities = conv.activities || [];
+      conv.activities.unshift({ group: 'Orders', text: `Order ${order.orderId} linked to this contact`, time: 'Just now' });
+      renderScreen();
+      toast(`Order ${order.orderId} linked`);
+    },
     getContactOrders,
     sanitizeTimelineText,
     getContactCrmProfile,
