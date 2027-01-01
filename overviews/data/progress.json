@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 19:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 20:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-01 19:52 HKT｜Live <b>v-256</b>（本輪冇新落地版本）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2027-01-01 20:52 HKT｜Live <b>v-257</b>（Broadcast 對版修包已落地、run 53136091220）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -29,9 +29,9 @@
   {
    "name": "包 4 — Broadcast／追擊",
    "items": "8 項：#66／#60／#61／#63／#67／#69／#174／#161",
-   "pillCls": "chg",
-   "pillLabel": "部分",
-   "noteHtml": "功能半：8 項逐項全 Pass 不變（#66／#60／#63／#67／#69／#174／#161／#61）<br>樣半：片一＋片二 <b>降格「已放行／待深判」</b> — QA-D-20270101-37 carpet audit 裁定：QA-D-10 當日判既係功能／在場、冇逐位對 demo v6 格式<br>本輪跳格：包 4 完成 → 部分 — SML 19:41 親自捉到 5 格（Scheduled／Details 樣、New Broadcast 樣+位置+format、Send Test 形+文案、Calendar 冇跟）全部成立、缺陷表共 17 行（B1–B17、正本 broadcast-carpet-audit-20270101.md）、Blocker 級冇（Send Test 去向有定義、冇發錯地方證據）<br>修包已開工：pr-fix-broadcast-v6-carpet、基底 deploy/rname-v256（Infra 19:46 清單：pages-core 26758933／app.js 99e5dad4／app.css 8cd19442／api_v2 e77add4a）；等修包落地＋逐位 Retest 先恢復完成"
+   "pillCls": "done",
+   "pillLabel": "完成",
+   "noteHtml": "功能半：8 項逐項全 Pass 不變（#66／#60／#63／#67／#69／#174／#161／#61）<br>樣半：<b>恢復 Pass</b> — QA-D-20270101-38 Retest 17 行判齊、QA 總部 ratify（20:5x）<br>本輪跳格：包 4 部分 → 完成 — 修包已落地 v-257（run 53136091220、pages-core 38a559e7）；SML 點名 5 格全 Pass（Details drawer＋Continue Editing／New Broadcast dropdown＋Test Phone 預填／Send Test 對位／Calendar／B9 create 路）<br>總部裁定：B17 Recurring 摺疊保留照收（Pass-with-deviation）；B4 Labels 全「—」係 Q-05 數據缺口、唔擋恢復；殘留兩小面照名唔擋判（Send Test 成功 toast 未捕獲畫面／Calendar 今日藍圈探針未核實）；B9 後端 content update 路另立 item goal_9e9c5cd5253c、未排期"
   },
   {
    "name": "包 5 — 自動回應",
@@ -154,13 +154,13 @@
      "title": "#66 真排程補完",
      "pillCls": "done",
      "pillLabel": "有",
-     "note": "Pass（功能半）；樣半片二降格待深判（QA-D-37）— Edit／drawer 已落地 v-230、修包 pr-fix-broadcast-v6-carpet 開發中"
+     "note": "Pass（功能半＋樣半）— Edit／drawer 已落地 v-230、對版修包 v-257 Retest Pass（QA-D-38）"
     },
     {
      "title": "#60 範本 editor＋預覽",
      "pillCls": "done",
      "pillLabel": "有",
-     "note": "Pass（功能半：195 落地 v-177、preview 八形）；樣半降格待深判（QA-D-37：Phone Preview 出原始 {{n}} 等 17 行缺陷、修包中）"
+     "note": "Pass（功能半：195 落地 v-177、preview 八形；樣半 v-257 Retest Pass — B14 填齊變數後 preview 全渲染）"
     },
     {
      "title": "#61 變數",
@@ -255,8 +255,9 @@
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "開旗後第一鐘監察中 — 至約 20:20，雙發／誤擋異常即報；租約逐字戳＋workflow_run 存枱原形等 Infra 一次性枱面讀補實（Infra 已收 ACK、卡 AWS 登入卡，喺 Infra 線等 SML 入返 Notebook Chrome 嗰個 AWS 登入）（owner：Infra／生產線）",
-    "Broadcast 對版修包開發中 — 缺陷表 17 行逐行、工夾 pr-fix-broadcast-v6-carpet、基底 deploy/rname-v256 已對版（owner：Product 生產線）",
+    "開旗後監察時段已過（至約 20:20）— 未有雙發／誤擋異常報告；租約逐字戳＋workflow_run 存枱原形仍等 Infra 一次性枱面讀補實，卡 AWS 登入（等 SML 喺 Notebook Chrome 入返 AWS 登入）（owner：Infra）",
+    "Broadcast B9 後端缺路未排期 — content update path（PATCH 淨准 is_test）獨立 item goal_9e9c5cd5253c，owner 生產線，等 Product 排優先（owner：Product／生產線）",
+    "Broadcast 殘留兩小面觀察級 — Send Test 成功 toast 未捕獲畫面／Calendar 今日藍圈探針未核實，唔擋包 4 完成（owner：QA）",
     "#244 顯示名 placeholder 修包已落地等判 — v-256、run 53127980516、20/20，QA-D-20270101-35 已派判緊、判錄未返（owner：QA）",
     "冷卻拆層修訂包判緊 — v-253、QA-D-20270101-32 已派，判錄未返（owner：QA）",
     "#243 待總部核准 close case — conduct Pass 已齊（套件＋真手機），等 QA 總部核准（owner：QA 總部）",
@@ -278,8 +279,8 @@
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "Broadcast 對版修包開發中 — 工人先做 live DOM 普查（連 B15 AI Enhance 未核格）＋demo v6 逐格對位、再逐行 B1–B17 落手（圖：缺陷表 ~/workspace/qa-cdp-158/broadcast-carpet-audit-20270101.md）",
-    "開旗後第一鐘監察中 — 至約 20:20 守台帳，雙發／誤擋異常即報（圖待補：監察未完）",
+    "Ticket 餘下包開發中 — 風獅爺 20:43 已收 PLAN-FORMAL、5 線平行開工，第一實物未返（圖待補：第一實物未出）",
+    "Workflow 陪試待 SML 返嚟 — SML 20:02 話出去食飯、約一個鐘後返嚟一齊試，團隊已備定步驟（圖待補：陪試未開始）",
     "包 5 支撐 — 冷卻拆層修訂包 v-253 判緊（QA-D-20270101-32 已派）（圖待補：判錄未返）",
     "說明中心立項中 — 平台＋網址已定（GitBook 免費版＋help.crufex.com，見 Done），QA 判據稿整理中（圖待補：未起頁）",
     "QA-D-10 片二四包判緊 — Usage／Broadcast／KB／Contacts 片二逐包判緊（圖待補：判錄未返）",
@@ -295,6 +296,10 @@
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "包 4 Broadcast 恢復完成 — QA-D-20270101-38 Retest Pass、QA 總部 ratify：17 行樣／格式面全對返 demo v6、B17 偏差照收、B4 唔擋，19:44 降格解除（圖：~/workspace/qa-cdp-158/broadcast-carpet-audit-20270101.md）",
+    "Broadcast 對版修包已落地 v-257 — run 53136091220 success、組成樹 CDP 30/30＋B4 靜態 PASS、live pages-core 38a559e7 對版（圖待補：證據喺 Infra 線）",
+    "B9 後端缺路已立獨立 item — goal_9e9c5cd5253c「Broadcast 編輯儲存後端路」，owner 生產線、未排期，包 4 close 前照規矩留低追蹤（圖待補：item 喺追蹤冊）",
+    "Ticket 開工阻塞解除 — Infra 20:19 出 v-257 live md5 清單（出貨 commit ec40bd0）＋PLAN-FORMAL 已交，風獅爺 20:43 確認 5 線開工（圖待補：第一實物未返）",
     "開旗完成＋真鏈六格全 Pass — 旗 19:20 已開（SML 本人 PUT 200、flag_enabled=true）；QA-D-20270101-36 總部 ratify：真入站 ts 1798803075、run ts 1798803089 executed、tag 真寫入、出行淨一條冇雙發、031 冇誤擋、fixture disable 讀回（圖待補：判錄喺 QA 線）",
     "Broadcast 缺陷表到齊＋樣半降格 — QA-D-20270101-37 共 17 行、SML 點名 5 格全成立、Blocker 級冇；Broadcast 片一＋片二樣半降格「已放行／待深判」、功能半 Pass 不變，包 4 完成 → 部分（圖：~/workspace/qa-cdp-158/broadcast-carpet-audit-20270101.md）",
     "Broadcast 對版修包已開工 — 生產線 19:46 開工、19:52 回基底出處：deploy/rname-v256、tip 1dce500、出貨 commit 3753b1c、四檔 md5 同 live 清單一致；工夾 pr-fix-broadcast-v6-carpet（圖待補：未起 code 改動）",
@@ -358,9 +363,9 @@
  ],
  "totalsLines": [
   "<b>合計</b>",
-  "6 包：完成 1 包（包 1）／部分 5 包（包 2／3／4／5／6 — 包 4 本輪由完成降返部分、樣半待深判）",
+  "6 包：完成 2 包（包 1／包 4）／部分 4 包（包 2／3／5／6）",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（Ticket／Workflow／仲裁新判語唔改 STAGE2 全範圍數）",
-  "同上輪（2027-01-01 18:52、v-256）對比：Live 維持 v-256、冇新落地版本；包 4 完成 → 部分（QA-D-37 樣半降格、17 行缺陷表、修包已開工）；開旗 團隊執行中 → 已開＋真鏈 QA-D-36 六格全 Pass ratify；Catalog 正本規則 SML 拍板入冊；說明中心平台＋網址定版、Payment／eShop／Catalog 10 格全拍齊（等 SML 清單縮短）；#244 QA-D-35 已派判緊；冷卻拆層 QA-D-32、片二 QA-D-10（餘下三包）、Workflows 片五 QA-D-16 判錄仍未返；#13 Coexistence 冇新回覆"
+  "同上輪（2027-01-01 19:52、v-256）對比：Live v-256 → v-257（Broadcast 修包落地）；包 4 部分 → 完成（QA-D-38 Retest Pass、總部 ratify、B17 照收／B4 唔擋）；B9 後端路另立 item goal_9e9c5cd5253c 未排期；Ticket 餘下包由 Blocked（缺清單）→ 風獅爺 5 線開工；#244 QA-D-35、冷卻 QA-D-32、片二 QA-D-10（餘下）、Workflows 片五 QA-D-16 判錄仍未返；#13 Coexistence 冇新回覆"
  ]
 }
