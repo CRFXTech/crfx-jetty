@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 16:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 17:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-01 16:52 HKT｜Live <b>v-252</b>（本輪冇新 deploy）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2027-01-01 17:52 HKT｜Live <b>v-253</b>（冷卻拆層修訂包已落地、run 53117294688 success）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -38,7 +38,7 @@
    "items": "2 項：#76／#77",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（Automation 頁出「No agent online」設定卡）｜功能半：片一 Pass（可判面）、真發送面 Not run<br>支撐格 #240 Rules engine 行開關第二輪 Retest Pass 全格 25/25（QA-D-20270101-21，前線 Verified）<br>片一已判：包 5 片一（v-220）Pass（可判面）；真發送面仍 Not run、等 conduct 窗；包本體未完成<br>仲裁第 1 步已落地 v-252、QA-D-20270101-30 Pass；本輪跳格：仲裁三數定版 → 冷卻改拆法（見下）<br>仲裁三數：SML 16:36 拍定版（租約 120 秒／一輪 = 一個 inbound 不變）；16:51 再拍冷卻改拆法 — 跨演員短窗 15–30 秒（生產線定 20 秒）＋300 秒長冷卻淨留同類追擊／Sweep；修訂包開發中（連 debounce 合併＋租約提早放手，總部已確認入包）；開旗仍等 SML 今晚 Notebook 用 finance@crufex.com 登入（旗仍 OFF）"
+   "noteHtml": "樣半：片一 Pass（Automation 頁出「No agent online」設定卡）｜功能半：片一 Pass（可判面）、真發送面 Not run<br>支撐格 #240 Rules engine 行開關第二輪 Retest Pass 全格 25/25（QA-D-20270101-21，前線 Verified）<br>片一已判：包 5 片一（v-220）Pass（可判面）；真發送面仍 Not run、等 conduct 窗；包本體未完成<br>仲裁第 1 步已落地 v-252、QA-D-20270101-30 Pass<br>本輪跳格：冷卻拆層修訂包 開發中 → 已落地 v-253 等判 — run 53117294688 success、組成樹 45/45＋第 1 步回歸 56/56、console 200、旗冇掂；短窗 20 秒＋300 秒淨留同類追擊／Sweep＋debounce 2 秒＋租約提早放手；開旗仍等 SML 今晚 Notebook 用 finance@crufex.com 登入（旗仍 OFF）"
   },
   {
    "name": "包 6 — 結果",
@@ -214,7 +214,7 @@
      "title": "#77 內建規則",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一 Pass（可判面，v-220）；支撐格 #240 Rules engine 開關第二輪 Retest Pass 25/25（QA-D-21）；真發送面 Not run、等 conduct 窗；#116 執行 log Pass；仲裁冷卻修訂包開發中（短窗 20 秒＋debounce＋提早放手）"
+     "note": "片一 Pass（可判面，v-220）；支撐格 #240 Rules engine 開關第二輪 Retest Pass 25/25（QA-D-21）；真發送面 Not run、等 conduct 窗；#116 執行 log Pass；仲裁冷卻修訂包已落地 v-253 等判（45/45＋56/56）"
     }
    ]
   },
@@ -243,9 +243,8 @@
    "barCls": "red",
    "rows": [
     "開旗等 SML 今晚登入 — SML 已拍板開旗（automation_v0_enabled ON、主 ws 行先），但開關要 Platform Admin session：等 SML 今晚返到喺 Samsung Notebook 用 finance@crufex.com 登入 Console，團隊即刻㩒開旗＋讀回＋真流程驗證；20:00 提醒已 set；旗而家仍 OFF、冇掂任何設定（圖待補：browser 任務停喺登入頁、冇登入帳戶在場）",
-    "Execution 紀錄留存期未拍 — 海獺師傅 thread 099 第 7 輪反對一刀切 90 日、主張分級（成功 60 日／失敗・被擋・矛盾 180 日／合規審計獨立留），SML 未拍，等 SML 覆「照分級」或「照 90 日」（圖待補：表態原文喺 Product 總部）",
     "Payment／eShop／Catalog 等決定泊至今晚 — SML 話今晚返到一併處理（連開旗登入），團隊已備一頁紙逐格拍（圖待補：一頁紙喺 Product 總部）",
-    "乙組未起 4 頁排優先 — #232 Service Logs（已由 Ticket 包 1／2 落地，待總部對位）／#233 Deals／#234 Sales Pipeline／#235 Case Studies：Case Studies 要 SML 一句定義先起得（圖待補：估算正本 scope-groupb-pages/SCOPE-ESTIMATE.md）",
+    "乙組未起 2 頁排優先 — #233 Deals／#234 Sales Pipeline 邊頁行先，SML 話唔趕、放後；#235 Case Studies 已喺本輪定義銷帳（見 Done）、#232 Service Logs 已由 Ticket 包 1／2 落地（圖待補：估算正本 scope-groupb-pages/SCOPE-ESTIMATE.md）",
     "Payment／eShop／Catalog 未裁 — Payment 四格、eShop 定位、Catalog 正本企邊、兩者共唔共用一套商品底，等 SML 裁（owner：SML 裁決）",
     "Catalog 訂單轉介告示未裁 — 改指去 Contact 360 定收起，等 SML 一句（owner：SML 裁決）",
     "Broadcast 轉化追蹤未裁 — 用邊幾種事件計數，等 SML 揀（owner：SML 裁決）",
@@ -260,6 +259,7 @@
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
+    "冷卻拆層修訂包已落地等判 — v-253、run 53117294688 success、45/45＋56/56，QA 判錄未返（owner：QA）",
     "片二四包判緊 — Usage v-229／Broadcast v-230／KB v-231／Contacts v-232 已落地，QA-D-20270101-10 已派＋前線判緊，判錄未返（owner：QA）",
     "Workflows 片五判緊 — v-238 已落地，QA-D-20270101-16 已派，判錄未返（owner：QA）",
     "Execution Log FE 微包待起 — 4 項缺口已裁開微包，Executor 片四已判完（QA-D-25 Pass），微包可起、未起（owner：Product 生產線）",
@@ -278,20 +278,25 @@
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "包 5 支撐 — 冷卻拆層修訂包開發中：短窗 20 秒（15–30 範圍內）＋300 秒淨留同類追擊／Sweep＋debounce 合併（1–3 秒）＋租約提早放手，三格各自套件＋申報；已派＋ACK 16:54–16:59、工人已開工、基底 deploy/arb1-v252（圖待補：未出包、未有截圖）",
+    "包 5 支撐 — 冷卻拆層修訂包已落地 v-253 等判：短窗 20 秒＋300 秒淨留同類追擊／Sweep＋debounce 2 秒＋租約提早放手，QA 判錄未返（圖待補：判錄未返）",
     "開旗後驗證待命 — 開旗令已派、寫路已核實（PUT /automation/engine/flag、寫後自動讀回＋audit log），等 SML 今晚登入後即行真鏈驗證＋第一個鐘睇雙發／誤擋（圖待補：等登入）",
     "QA-D-10 片二四包判緊 — Usage／Broadcast／KB／Contacts 片二逐包判緊（圖待補：判錄未返）",
     "Workflows 片五判緊 — v-238 Rules／Hours／Log 三 tab，QA-D-20270101-16 已派（圖待補：判錄未返）",
     "Internal Communications 對位中 — BA 對位表已交、海獺師傅 thread 100 已開，等 SML layout 到手再對位開包（圖待補：layout 未到）",
     "Ticket 計劃修訂中 — 堆一裁示已併入 PLAN-FORMAL（包 7／4／8／10／11 已改、包 9 補裁改做 Follow-up Task）（圖待補：正本 PLAN-FORMAL.md）",
     "包 3 片二未派 — header 動作行歸位＋Reply/Note 切換形，scan 已定範圍（圖：~/workspace/qa-cdp-158/inbox-live-vs-demo-v6-scan-20270101.md）",
-    "全站 v6 對版餘下頁 — 甲組片二判緊；乙組等 SML 排優先（見 Blocker 等 SML）（圖待補：乙組未起 code）"
+    "全站 v6 對版餘下頁 — 甲組片二判緊；乙組等 SML 排優先（見 Blocker 等 SML）（圖待補：乙組未起 code）",
+    "Case Studies 案例收集進行中 — QA 接手收集第一批真實商業場景案例、套入系統做 full test，唔起宣傳頁（圖待補：案例未起）"
    ]
   },
   {
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "冷卻拆層修訂包已落地 v-253 — run 53117294688 success、組成樹本包 45/45＋第 1 步回歸 56/56、探針 console 200、旗冇掂；包 tip 3c4de1a7、deploy/arbcool-v253（圖待補：證據喺 Infra／生產線）",
+    "SML 拍板 Execution 紀錄留存分級 — 16:54「照海獺師傅分級」：成功 60 日／失敗・被擋・矛盾 180 日／合規獨立留、清嗰陣轉「已歸檔」摘要；QA 總部已入正本（圖待補：表態喺 QA 總部）",
+    "SML 定義 Case Studies 銷帳 — 16:58 定為 QA 真實商業場景案例測試庫（套入系統驗行唔行得通），唔係宣傳頁、唔使起頁；QA 接手收集案例，Product 總部已通知生產線銷帳（圖待補：定義喺 QA 總部）",
+    "SML 確認今晚一齊試開旗 — 17:40「我今晚返嚟一齊試」：今晚登入後即㩒開關＋真流程行一次，20:00 提醒照出（圖待補：今晚先行）",
     "SML 拍板冷卻改拆法 — 16:51「冷卻照海獺師傅拆法改」：冷卻 300 秒全域格改拆兩層，租約 120 秒＋一輪 = 一個 inbound 維持定版；BA 入冊完成 16:55（對照冊修訂段、MD5 ab1a39d5…）（圖待補：入冊喺 BA 線）",
     "SML 拍板仲裁三數定版 — 16:36「照預設定版」：租約 120 秒／冷卻 300 秒／一輪 = 一個 inbound，QA-D-30「未拍預設」格銷帳（其後冷卻格 16:51 改拆法、見上一行）（圖待補：拍板喺 Product 總部）",
     "仲裁第 1 步 Pass — v-252、QA-D-20270101-30：套件 56/56＋Executor 片一回歸 35/35 重跑 Pass；跨演員雙向擋成立、租約過期自動放行、決策帳三欄真寫入、旗 OFF 零行為改變（圖待補：判錄喺 QA 線）",
@@ -340,6 +345,6 @@
   "6 包：完成 2 包（包 1、包 4）／部分 4 包（包 2／3／5／6 — 片一已 Pass、包本體未判齊）",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（Ticket／Workflow／仲裁新判語唔改 STAGE2 全範圍數）",
-  "同上輪（2027-01-01 15:52、v-252）對比：Live 不變 v-252、冇新 deploy；仲裁三數 16:36 定版（QA-D-30 未拍格銷帳）；冷卻 16:51 改拆法（短窗 15–30 秒、生產線定 20 秒／300 秒淨留追擊・Sweep）；修訂包已派＋ACK、開發中（連 debounce 合併＋租約提早放手）；留存期分級建議新入等 SML 格；片二四包 QA-D-10＋Workflows 片五 QA-D-16 判錄仍未返；#13 Coexistence 冇新回覆；包完成數不變（完成 2／部分 4）"
+  "同上輪（2027-01-01 16:52、v-252）對比：Live v-252 → v-253（冷卻拆層修訂包落地、run 53117294688、45/45＋56/56、旗冇掂）；修訂包 開發中 → 已落地等判；Execution 紀錄留存期 等 SML → 已拍分級（60／180／合規獨立）；#235 Case Studies 等定義 → 已定義銷帳（QA 案例測試庫、唔起頁）；SML 17:40 確認今晚一齊試開旗；片二四包 QA-D-10＋Workflows 片五 QA-D-16 判錄仍未返；#13 Coexistence 冇新回覆；包完成數不變（完成 2／部分 4）"
  ]
 }
