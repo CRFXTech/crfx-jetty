@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-02 19:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-02 20:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-02 19:52 HKT｜Live <b>v-414</b>（node-restore v-413／Sentiment 試用開閘 v-414）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數｜包 5：031 計時 Pass、VA355 v-407 Retest Fail"
+  "subHtml": "基準：2027-01-02 20:52 HKT｜Live <b>v-415</b>（QA-D-81 修包 v-415）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數｜包 5：VA355 round2 已出貨等組成、Workflows carpet 清單 WFC-01…17 定版"
  },
  "packages": [
   {
@@ -38,7 +38,7 @@
    "items": "2 項：#76／#77",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass｜功能半：片一 Pass（可判面）＋真發送 conduct 已判<br>本輪跳格一：<b>node-restore b+ 已落地 v-413＋QA 全 Pass</b> — 舊：已派 Infra 組成 → 新：組成 8ed0c6b2、run 53287142147、F7 全數埋數（18:57 ratify）<br>本輪跳格二：<b>031 回覆延遲 live 計時 Pass、QA 總部 ratify</b> — delay=5 嗰句 11 秒 vs delay=0 嗰句 6 秒、差啱啱好 5 秒（gva32–34）；delay 已還原 1<br>本輪跳格三：<b>VA355 v-407 Retest Fail</b> — 問題出到、AI 冇搶答，但答案入唔返 workflow run（run 泊死 running、零 step）、生產線查 executor 真根因再修"
+   "noteHtml": "樣半：片一 Pass｜功能半：片一 Pass（可判面）＋真發送 conduct 已判<br>本輪跳格一：<b>VA355 round2 修包已出貨</b> — 舊：v-407 Retest Fail 查根因 → 新：根因釘死（遺留 row 遮蔽＋逐行冇隔離＋find_expired Decimal 盲點）、branch pr-fix-va355-round2 tip 76fa177 已派 Infra 等 ACK、自驗新套件 12/12＋chain 31/31＋17/17<br>本輪跳格二：<b>Workflows carpet 重判清單定版 WFC-01…17</b> — SML 20:17 親自捉到細節位、QA 三輪行齊＋總部 ratify；功能級 4 行（WFC-13 enabled 殘留／WFC-14 Duplicate 死掣／WFC-15 Archive 名實不符／WFC-17 Debug 雙重壞）<br>本輪跳格三：<b>WFC 修包三包並行開工</b> — 內容包＋形＋互動包 20:33 開工、功能優先組（WFC-13／14／17）20:46 ACK 開包；WFC-13 核實 executor 雙閘、冇即時觸發風險<br>本輪跳格四：<b>Tab 步數待分類行 close</b> — live 21 係規格正本、demo 19 係過時 seed，入「mockup 待改」、唔係缺陷、唔開修包"
   },
   {
    "name": "包 6 — 結果",
@@ -208,13 +208,13 @@
      "title": "#76 辦公時間分流",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "未判齊（片一 v-220 Pass 可判面）；合併頁 QA-D-75 Pass；真發送 conduct QA-D-43 第三跑 Pass；031 回覆延遲 live 計時 Pass（11 秒 vs 6 秒、差 5 秒）"
+     "note": "未判齊（片一 v-220 Pass 可判面）；031 回覆延遲 live 計時 Pass（11 秒 vs 6 秒、差 5 秒）；Workflows carpet 重判牽連 Rules／Hours 面（WFC-02／16 入修包）"
     },
     {
      "title": "#77 內建規則",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一 Pass（可判面）；v-392／v-393／v-402 Pass；WF 編輯器段一 v-409＋段二 v-411 Retest 全 Pass；node-restore v-413 QA 全 Pass（F7 埋數）；031 live 計時 Pass ratify；VA355 v-407 Retest Fail — 答案入唔返 run、生產線查 executor 根因"
+     "note": "片一 Pass（可判面）；VA355 round2 已出貨等組成（tip 76fa177、根因遺留 row 遮蔽）；Workflows carpet WFC-01…17 定版（補鑊）— 功能級 13／14／15／17、修包三包並行開發中；WFC-15 等 SML 定真 archive 定改名"
     }
    ]
   },
@@ -242,6 +242,8 @@
    "barLabel": "[Blocker] 等 SML",
    "barCls": "red",
    "rows": [
+    "WFC-15 Archive 定性 — 等 SML 拍：起真封存定改名做 Disable（實做係改 status=disabled、行照留清單）；Product 走程序攞海獺師傅意見連呈",
+    "Sentiment Decision 驗證 — 等 SML 俾有效 Gemini API key：現行 key HTTP 400 API_KEY_INVALID、真 call 0、實花 US$0（dry-run 458 call ≈ US$0.073）",
     "範本探路交 Meta — 等 SML 㩒 Facebook device approval：㩒「批核」先入到 WhatsApp Manager 交 3 款探路範本（各 zh_HK／en_US）",
     "細決定四樣（thread 115）— 等 SML 一句：開戶編號／Inbox 徽章同步／成員 Reactivate 掣／Sample data 位置，海獺師傅意見齊、建議照落",
     "Azure OpenAI 開訂閱 — 等 SML 本人開（步驟表已俾）；GitBook 確認 email — 等 SML 撳確認信嗰一下"
@@ -251,8 +253,8 @@
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "包 5 VA355 v-407 Retest Fail 根因 — 答案入唔返等緊既 workflow run（run 泊死 running），生產線查 executor 配對真根因再修，owner：生產線",
-    "QA-D-81 /ai/usage 500 修包組成 — 已出貨派 Infra（branch pr-fix-ai-usage-500 tip 1ca5588、自驗 24/24），等 ACK／落地後 QA 補讀 metering tokens 行，owner：Infra／QA",
+    "包 5 VA355 round2 等組成 — 修包已出貨派 Infra（tip 76fa177），等 ACK／落地後 QA Retest，owner：Infra／QA",
+    "包 5 WFC 修包三包並行開發中（補鑊）— 內容包／形＋互動包／功能優先組（WFC-13／14／17），owner：生產線",
     "包 5 toast 疊 inspector 一項 — 已立 item goal_35522eb71a19（未排期），排到出細包修，owner：生產線",
     "KB 護欄 v-404 Retest ②③判緊（截斷讀回＋409 cooldown），owner：QA 前線",
     "包 3 v-380 全域搜尋空態判緊；包 6 DB-1 v-352／LB R3 v-370 判緊；v-405／v-406 已落地等 QA 判，owner：QA",
@@ -266,19 +268,25 @@
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "QA-D-81 修包等組成 — 已派 Infra、等 ACK／落地（圖待補：未落地）",
-    "包 5 VA355 修包根因調查 — executor 點將 inbound 配返等緊既 run，證據 run 原樣留低（圖待補：判錄喺 QA 線）",
+    "包 5 VA355 round2 — 已派 Infra、等 ACK／組成（圖待補：未落地）",
+    "包 5 WFC 內容包 — 工人交貨自驗 28/28 PASS、家長 port／出貨中（圖待補：申報喺 pr-fix-wfc-content）",
+    "包 5 WFC 形＋互動包／功能優先組 — 開發中、三包並行（圖待補：未出貨）",
     "包 5 WF 編輯器尾入口 v-396 判緊 — 前線次序 v-396 先判（圖待補：判錄未返）",
     "包 1 Contact 360 左欄 v-395 判緊 — 排 v-396 之後（圖待補：判錄未返）",
     "KB 護欄 v-404 Retest ②③判緊 — 已派前線＋ACK（圖待補：判錄未返）",
-    "v-405 Workspace 128-bit／v-406 Analytics chase 已落地 — 等 QA 判（圖待補：判錄未返）",
-    "全站形級重判擴圍 — 成頁內容＋互動細節逐樣落手試，QA 前線照新判法行（圖待補：清單更新未返）"
+    "v-405 Workspace 128-bit／v-406 Analytics chase 已落地 — 等 QA 判（圖待補：判錄未返）"
    ]
   },
   {
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "Live 推到 v-415 — QA-D-81 修包落地（組成 435bb74e、run 53294955772）（圖待補：證據喺 Infra 線）",
+    "QA-D-81 補判全 Pass、close case（AI 第二轉、唔入 6 包數）— /ai/usage 三變體全 200、trial 行 total_tokens 1399／cost_usd 0.00058／priced_rows 1、ledger 照 0（判錄 g415a／b 喺 QA 線）",
+    "包 5 VA355 round2 修包出貨派 Infra — 根因釘死（遺留 row 遮蔽）、tip 76fa177、自驗 12/12＋31/31＋17/17（圖待補：申報喺 branch pr-fix-va355-round2）",
+    "包 5 Workflows carpet 重判清單定版 WFC-01…17（補鑊）— 三輪行齊、QA 總部 ratify、功能級 4 行（判錄 wf-carpet-verdict-20270102.md 喺 QA 線）",
+    "包 5 Tab 步數待分類行 close — live 21 定性規格正本、demo 19 過時 seed 入「mockup 待改」（圖待補：事實表喺生產線）",
+    "包 5 WFC-13 嚴重度核實 — executor 三路雙閘（published＋enabled）、冇即時觸發風險、修法已備入功能優先組（圖待補：code 查證喺生產線）",
     "包 5 031 回覆延遲 live 計時 Pass＋QA 總部 ratify — delay=5 嗰句 11 秒、delay=0 嗰句 6 秒、差啱啱好 5 秒，delay 還原 1（判錄 gva32–34 喺 QA 線）",
     "包 5 node-restore b+ v-413 落地＋QA 全 Pass — 組成 8ed0c6b2、run 53287142147、F7 全數埋數（圖待補：證據喺 Infra／QA 線）",
     "Sentiment 試用開閘 v-414 落地＋判語 ①② Pass ratify（AI 第二轉、唔入 6 包數）— analyze trial_free:true、零扣帳 live 核、v-403 dedupe live Pass；同時開 QA-D-81 /ai/usage 500 缺陷（判錄 g414a–e 喺 QA 線）",
@@ -304,9 +312,9 @@
  ],
  "totalsLines": [
   "<b>合計</b>",
-  "6 包：完成 1 包（包 4）／部分 5 包（包 1／2／3／5／6）— 包 5 node-restore＋031 計時判齊，但 VA355 Fail＋本體 scenario 仍未判齊、唔計完成",
+  "6 包：完成 1 包（包 4）／部分 5 包（包 1／2／3／5／6）— 包 5 VA355 round2 等組成 Retest、WFC 清單 17 行待修包落地 Retest，唔計完成",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44",
-  "同上輪（2027-01-02 18:52、v-412）對比：Live v-412 → v-414；包 5 node-restore v-413 全 Pass、031 live 計時 Pass ratify、VA355 v-407 Retest Fail 轉團隊自解；Sentiment 試用開閘 v-414 ①② Pass＋新缺陷 QA-D-81 修包已派 Infra；#13 Coexistence 冇新回覆"
+  "同上輪（2027-01-02 19:52、v-414）對比：Live v-414 → v-415；QA-D-81 落地＋補判 Pass close case；包 5 VA355 由 Fail 查根因 → round2 已出貨等組成；Workflows carpet WFC-01…17 定版＋修包三包並行、WFC-15 新增等 SML 定性、Tab 步數行 close；Sentiment Decision 新增等 SML 有效 key；#13 Coexistence 冇新回覆"
  ]
 }
