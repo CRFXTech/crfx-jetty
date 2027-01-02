@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-02 22:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-02 23:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-02 22:52 HKT｜Live <b>v-421</b>（WFC-04 修包 v-421）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數｜包 5：WFC-04 v-421 Retest 全 Pass close case、carpet 淨返 WFC-05／15／11＋residue dry-run；VA355 已落地 v-416 等 conduct"
+  "subHtml": "基準：2027-01-02 23:52 HKT｜Live <b>v-421</b>（冇新落地）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數｜包 5：VA355 conduct 已行、未 Pass（答案計左一次、再問冇出，判尾進行中）；thread 123 三包（WFC-15／Inbox 預覽／舊 store usage log）已出貨派組成等 ACK；Sentiment Decision key 阻塞已解除、雙批節流補跑中"
  },
  "packages": [
   {
@@ -22,9 +22,9 @@
   {
    "name": "包 3 — Inbox 收客／回覆",
    "items": "3 項：#38／#40／#41（#24 散入）",
-   "pillCls": "part",
+   "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（Close modal＋Snippet Topic 面）｜功能半：片一 Pass（#38／#41）、#40 未判齊<br>本輪跳格：<b>v-384 IN-R1 全格 Pass 埋數</b> — 舊：v-384 開判 → 新：QA 總部 ratify Pass（位置＋標籤兩半齊）；照名項銷帳：指派名單淨 [Unassigned, SML] 係設計輸出（internal 旗排除、finance@ 旗保留）、唔係 roster 缺口<br>v-380 全域搜尋空態判緊照企；Bot 標示 v-379 判緊照企<br>包本體未完成：#40 全 scenario 未判齊"
+   "noteHtml": "樣半：片一 Pass（Close modal＋Snippet Topic 面）｜功能半：片一 Pass（#38／#41）、#40 未判齊<br>本輪跳格：<b>Inbox 預覽修包已出貨、已派組成等 ACK</b> — 支撐格：清單預覽改用 lastRealMsg（唔再俾交接摘要蓋過真訊息／事件 token 直出），branch pr-fix-inbox-preview、tip f7ad03f、基底 v-421、verify 17/17；照名留低兩項唔入本包（媒體佔位 [image] 原始字串／行排序照舊）<br>前輪：v-384 IN-R1 全格 Pass 埋數照企；v-380 全域搜尋空態判緊；Bot 標示 v-379 判緊<br>包本體未完成：#40 全 scenario 未判齊"
   },
   {
    "name": "包 4 — Broadcast／追擊",
@@ -38,7 +38,7 @@
    "items": "2 項：#76／#77",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass｜功能半：片一 Pass（可判面）＋真發送 conduct 已判<br>本輪跳格：<b>WFC-04 修包 v-421 Retest 全 Pass、close case</b> — 舊：WFC-04 Fail 等修包 → 新：四處全 Pass（名稱格出「Rule」／Detail 人話標籤／衝突段 actor＋贏家真名、raw ID = 0／Trigger 格 humanize）、QA 總部 22:38 ratify（gwf79–80、run 53311301248、組成 3052e345、pages-core 85bc26a4）<br>前輪：VA355 round2 已落地 v-416 等 conduct Retest ③④；WFC 包一 v-417（04 已由 v-421 修好）／包二 v-418 全 Pass／功能包 v-419 全 Pass／WFC-18(b) v-420 Pass<br>carpet 未埋：WFC-05 欠 live 真數行（watcher）／WFC-15 等 SML 拍／WFC-11 QA 自清＋residue dry-run 等 Notebook＋殘面深判兩格"
+   "noteHtml": "樣半：片一 Pass｜功能半：片一 Pass（可判面）＋真發送 conduct 已判<br>本輪跳格：<b>VA355 conduct 已行、未 Pass</b> — 舊：v-416 已落地等 SML conduct → 新：conduct 已開行（fixture wf_89a2d185250c、conv 13）；修好嗰半：Green 有俾 run 食到、計左一次（新行 attempts=1、waiting_answer）；未好嗰半：計完再問嗰句冇出；另一新行 status=failed、attempts=3；QA 總部 23:41 照實報、23:52 列判尾進行中（等前線逐步台帳＋訊息枱兩份讀數到齊先 ratify）<br>本輪跳格：<b>WFC-15 修包已出貨、已派組成等 ACK</b> — 舊：等 SML 拍 Archive 定性 → 新：照「改名做停用＋簡單確認框防呆」起包（branch pr-fix-wfc15-disable、tip 75f48bf、基底 v-421、自驗 18/18＋4/4＋5/5）；落地即判<br>timeout 出口另一格：conv 52 嗰 4 行過期 waiting 行 sweep 冇郁過（Infra 23:40 直讀原值照記）、今晚要分清 sweep 週期定掃唔到，唔撈入 VA355 答錯形判圍<br>前輪：WFC-04 v-421 Retest 全 Pass close case；WFC 包一 v-417／包二 v-418／功能包 v-419／WFC-18(b) v-420 Pass 照企<br>carpet 未埋：WFC-05 欠 live 真數行（watcher）／WFC-11 QA 自清＋residue dry-run 等 Notebook＋殘面深判兩格（Suppression 名單段／Default Rules 枱逐行）"
   },
   {
    "name": "包 6 — 結果",
@@ -136,7 +136,7 @@
      "title": "#40 Composer 工具列",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格跳格：v-384 IN-R1 Pass 全數埋數（指派名單照名項按設計輸出銷帳）；Composer v-381／filters v-382 Pass 照企；全域搜尋空態 v-380 判緊；#40 全 scenario 未判齊"
+     "note": "支撐格：Inbox 預覽修包已派組成等 ACK（lastRealMsg、verify 17/17）；v-384 IN-R1 Pass 埋數；Composer v-381／filters v-382 Pass；全域搜尋空態 v-380 判緊；#40 全 scenario 未判齊"
     },
     {
      "title": "#41 Snippets",
@@ -208,13 +208,13 @@
      "title": "#76 辦公時間分流",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "未判齊（片一 v-220 Pass 可判面）；031 回覆延遲 live 計時 Pass；WFC-16 Pass（v-418）；WFC-18(b) v-420 Pass"
+     "note": "未判齊（片一 v-220 Pass 可判面）；031 回覆延遲 live 計時 Pass；WFC-16 Pass（v-418）；WFC-18(b) v-420 Pass；舊 store usage log 包已派組成等 ACK（tip 705b6ab、連 live retention 核實請求）"
     },
     {
      "title": "#77 內建規則",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一 Pass（可判面）；VA355 round2 已落地 v-416、等 SML conduct Retest ③④；WFC v-417–v-421：包一／包二／功能包／18(b) Pass＋WFC-04 修包 v-421 Retest 全 Pass close case；carpet 未埋 05／15／11＋residue dry-run"
+     "note": "片一 Pass（可判面）；VA355 conduct 已行未 Pass（Green 計左一次 attempts=1、再問冇出，判尾等前線兩份讀數）；WFC-15 修包已派組成等 ACK（改名停用＋確認框）；WFC v-417–v-421 Pass 照企；carpet 未埋 05／11＋residue dry-run＋殘面深判兩格"
     }
    ]
   },
@@ -243,9 +243,6 @@
    "barCls": "red",
    "rows": [
     "WFC-13 存量 residue dry-run — 等 SML 開返 Samsung Notebook＋確認嗰部機 Chrome 仲係 CRFX AWS 登入：Infra 21:50 雙重核實 Notebook 唔在線（dry-run 淨讀、唔會 --apply）",
-    "包 5 VA355 conduct Retest ③④ — 等 SML 講 ready 開 conduct：v-416 已落地、attempts 直讀基線／完場讀法已同 Infra 預約齊",
-    "WFC-15 Archive 定性 — 等 SML 拍：起真封存定改名做 Disable（實做係改 status=disabled、行照留清單）；Product 走程序攞海獺師傅意見連呈",
-    "Sentiment Decision 驗證 — 等 SML 俾有效 Gemini API key：現行 key HTTP 400 API_KEY_INVALID、真 call 0、實花 US$0（dry-run 458 call ≈ US$0.073）",
     "範本探路交 Meta — 等 SML 㩒 Facebook device approval：㩒「批核」先入到 WhatsApp Manager 交 3 款探路範本（各 zh_HK／en_US）",
     "細決定四樣（thread 115）— 等 SML 一句：開戶編號／Inbox 徽章同步／成員 Reactivate 掣／Sample data 位置，海獺師傅意見齊、建議照落",
     "Azure OpenAI 開訂閱 — 等 SML 本人開（步驟表已俾）；GitBook 確認 email — 等 SML 撳確認信嗰一下"
@@ -255,7 +252,9 @@
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "包 5 WFC carpet 未埋（補鑊）— WFC-05 欠 live 真數行（watcher）／WFC-11 QA 自清／存量 residue dry-run 等 Notebook 環境＋殘面深判兩格，owner：QA／Infra（WFC-04 已 v-421 Pass close）",
+    "包 5 VA355 判尾＋跟尾修包 — conduct 未 Pass（再問冇出）；等前線逐步台帳＋訊息枱讀數到齊 QA 先 ratify，跟住生產線起修包；timeout 出口 sweep 行為未明另格跟，owner：QA 總部／生產線",
+    "thread 123 三包等組成 — WFC-15（tip 75f48bf）／Inbox 預覽（tip f7ad03f）／舊 store usage log（tip 705b6ab）已派 Infra、等 ACK＋位次；舊 store 包連 live log retention 核實（template 寫 30 日、建議升 90 日），owner：Infra",
+    "包 5 WFC carpet 未埋（補鑊）— WFC-05 欠 live 真數行（watcher）／WFC-11 QA 自清／residue dry-run 等 Notebook＋殘面深判兩格，owner：QA／Infra（WFC-15 已改行已派組成、唔再喺呢格等 SML）",
     "包 5 全站「待接資料」留低一項 — 已立 tracked item goal_9063a15b723a、隨全站五層逐頁批次跟（Contacts 批先撞先清），owner：Product 總部",
     "包 5 toast 疊 inspector 一項 — 已立 item goal_35522eb71a19（未排期），排到出細包修，owner：生產線",
     "KB 護欄 v-404 Retest ②③判緊（截斷讀回＋409 cooldown），owner：QA 前線",
@@ -263,14 +262,17 @@
     "Master Test Plan 第 4 步（展開到 ~3,000 行）— 真依賴 = BA 224 核實切分，到手即拆數，owner：QA／BA",
     "包 4 範本 P0 9 款修稿 — 海獺師傅淨改第 4 項 URL 變數、改完 QA 淨覆驗嗰項，owner：海獺師傅線／QA",
     "包 4 Broadcast Save 收尾 — QA 喺 live 重行（變數留空、真 mouse 㩒 Save）連全頁截圖見 banner 即收，owner：QA 生產線",
-    "外部閘 — Meta case 30106467712370246 維持 Open、冇新回覆，owner：公司 Channel 連線"
+    "外部閘 — Meta case 30106467712370246 維持 Open、冇新回覆，owner：公司 Channel 連線",
+    "Decision 雙批補跑（AI 第二轉、唔入 6 包數）— 第一轉俾 free-tier 限流截左（429／503、部分數唔准當結果），已加節流＋退避 --resume 補跑欠嗰 201 條，齊數先出三閘判定，owner：生產線"
    ]
   },
   {
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "包 5 VA355 conduct 準備齊 — v-416 已落地、等 SML ready 即開 conduct Retest ③④（圖待補：conduct 未開）",
+    "包 5 VA355 判尾進行中 — conduct 已行、Green 計左一次但再問冇出，等前線兩份讀數到齊 ratify（圖待補：判錄未返）",
+    "thread 123 三包已派組成等 ACK — WFC-15／Inbox 預覽／舊 store usage log，落地即判（圖待補：組成未落地）",
+    "Decision 雙批節流補跑中 — 補返限流欠嗰 201 條，齊數先出判定（圖待補：補跑未齊）",
     "包 5 WFC carpet 未埋行跟進 — WFC-05 watcher 等 live 真數行／WFC-11 QA 自清（圖待補：真數行未出現）",
     "包 5 WF 編輯器尾入口 v-396 判緊 — 前線次序 v-396 先判（圖待補：判錄未返）",
     "包 1 Contact 360 左欄 v-395 判緊 — 排 v-396 之後（圖待補：判錄未返）",
@@ -282,6 +284,11 @@
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "包 5 VA355 conduct 已行（23:11 開、SML 發 Test＋連答 Green）— 結果未 Pass：Green 食到計一次（attempts=1）嗰半修好、再問冇出嗰半未好，判尾進行中（判錄喺 QA 線）",
+    "包 5 WFC-15 修包出貨＋已派組成等 ACK（補鑊）— 改名「停用」＋確認框防呆、branch pr-fix-wfc15-disable tip 75f48bf、自驗 18/18＋4/4＋5/5（圖待補：申報喺 branch docs/shipping/wfc15-disable/）",
+    "包 3 Inbox 預覽修包出貨＋已派組成等 ACK — lastRealMsg 修交接摘要蓋真訊息／token 直出、branch pr-fix-inbox-preview tip f7ad03f、verify 17/17（圖待補：申報喺 branch docs/shipping/inbox-preview/）",
+    "包 5 舊 store usage log 包出貨＋已派組成等 ACK — branch pr-feat-wfstore-usagelog tip 705b6ab、真 dispatch 15/15、連 live retention 核實請求（圖待補：申報喺 branch docs/shipping/wfstore-usagelog/）",
+    "Sentiment Decision key 阻塞解除（AI 第二轉、唔入 6 包數）— SML 已換新 key、總部實測通（LIST_MODELS 200／embed 200）、smoke 1 條兩臂 ok、雙批已開跑（圖待補：數表喺生產線）",
     "包 5 WFC-04 修包 v-421 落地＋Retest 全 Pass＋QA 總部 ratify、close case（補鑊）— 四處全 Pass：名稱格／Detail／衝突段／Trigger 格、raw ID = 0（判錄 gwf79–80 喺 QA 線）",
     "Live 推到 v-421 — WFC-04 修包（組成 3052e345、run 53311301248、pages-core 85bc26a4）（圖待補：證據喺 Infra 線）",
     "包 5 WFC-18(b) v-420 落地＋Retest Pass＋QA 總部 ratify（補鑊）— Default Rules 板註齊、「待接資料」喺 Rules tab = 0、Holidays 兩格照證據級別 Pass（判錄 gwf74–78 喺 QA 線）",
@@ -321,9 +328,9 @@
  ],
  "totalsLines": [
   "<b>合計</b>",
-  "6 包：完成 1 包（包 4）／部分 5 包（包 1／2／3／5／6）— 包 5 VA355 等 conduct、WFC carpet 未埋 WFC-05／15／11＋residue dry-run，唔計完成",
+  "6 包：完成 1 包（包 4）／部分 5 包（包 1／2／3／5／6）— 包 5 VA355 conduct 已行未 Pass、WFC carpet 未埋 WFC-05／11＋residue dry-run＋殘面深判兩格，唔計完成",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44",
-  "同上輪（2027-01-02 21:52、v-420）對比：Live v-420 → v-421；包 5 WFC-04 修包 v-421 Retest 全 Pass、QA 總部 ratify、close case — carpet 未埋由 04／05／15／11 收窄到 05／15／11＋residue dry-run＋殘面深判兩格；其餘 5 包冇跳格；#13 Coexistence 冇新回覆"
+  "同上輪（2027-01-02 22:52、v-421）對比：Live 照舊 v-421（冇新落地）；包 5 VA355：等 conduct → conduct 已行未 Pass（判尾進行中）；WFC-15：等 SML 拍 → 修包已派組成等 ACK；包 3 Inbox 預覽修包＋包 5 舊 store usage log 包同批已派組成；等 SML 清單減三項（VA355 conduct／WFC-15／Sentiment key）；其餘包冇跳格；#13 Coexistence 冇新回覆"
  ]
 }
