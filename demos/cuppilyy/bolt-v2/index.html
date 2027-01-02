@@ -1,13 +1,97 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-HK">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cuppilyy — 用 WhatsApp 傾成每一單生意</title>
+    <title>Cuppilyy — 邊度搵你，都傾成每一單生意｜WhatsApp・IG・FB・LINE 全渠道 AI 客服平台</title>
     <meta
       name="description"
-      content="Cuppilyy 係商戶嘅 WhatsApp 對話銷售工作台：全渠道 Inbox、AI Agent、Broadcast 追擊、Workflow 自動化同收款，一個平台搞定。"
+      content="Cuppilyy 一個平台收晒 WhatsApp、Instagram、Facebook 同 LINE 查詢：AI Agent 自動回覆同跟進、Broadcast 廣播追擊、Workflow 自動化，幫香港中小企將每個查詢傾成生意。早期試用免費，無需信用卡。"
     />
+    <meta
+      name="keywords"
+      content="WhatsApp 商業訊息, WhatsApp Cloud API, AI 客服, 全渠道 Inbox, WhatsApp Broadcast 廣播, 客戶訊息管理, LINE 官方帳號管理, Instagram 客服, Facebook Messenger 客服, 自動回覆, 香港中小企, Cuppilyy"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#2F72F6" />
+    <link rel="canonical" href="https://cuppilyy.com/" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cuppilyy" />
+    <meta property="og:locale" content="zh_HK" />
+    <meta property="og:url" content="https://cuppilyy.com/" />
+    <meta property="og:title" content="Cuppilyy — 邊度搵你，都傾成每一單生意" />
+    <meta
+      property="og:description"
+      content="一個平台收晒 WhatsApp、IG、Facebook 同 LINE 查詢。AI 自動跟進、廣播同派單，唔怕漏客。"
+    />
+    <meta property="og:image" content="https://cuppilyy.com/hero-waves.png" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cuppilyy — 邊度搵你，都傾成每一單生意" />
+    <meta
+      name="twitter:description"
+      content="一個平台收晒 WhatsApp、IG、Facebook 同 LINE 查詢。AI 自動跟進、廣播同派單，唔怕漏客。"
+    />
+    <meta name="twitter:image" content="https://cuppilyy.com/hero-waves.png" />
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://cuppilyy.com/#org",
+          "name": "Cuppilyy",
+          "legalName": "CruFex Limited",
+          "url": "https://cuppilyy.com/"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://cuppilyy.com/#site",
+          "url": "https://cuppilyy.com/",
+          "name": "Cuppilyy",
+          "publisher": { "@id": "https://cuppilyy.com/#org" },
+          "inLanguage": "zh-Hant-HK"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Cuppilyy",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": "https://cuppilyy.com/",
+          "publisher": { "@id": "https://cuppilyy.com/#org" },
+          "description": "全渠道客戶訊息平台：WhatsApp、Instagram、Facebook、LINE 一個 Inbox，AI Agent 自動回覆與跟進、Broadcast 廣播、Workflow 自動化。",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD", "description": "早期試用免費額度，定價待公佈" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "係咪官方 WhatsApp API？安唔安全？",
+              "acceptedAnswer": { "@type": "Answer", "text": "Cuppilyy 建基於官方 WhatsApp Cloud API 整合，唔係外掛。實際帳戶權限、訊息內容同使用方式仍然要跟返 WhatsApp 官方政策。" }
+            },
+            {
+              "@type": "Question",
+              "name": "會唔會俾 WhatsApp 封號？",
+              "acceptedAnswer": { "@type": "Answer", "text": "我哋唔會作出封號風險嘅保證。使用官方 API、跟足訊息模板、同埋只聯絡有合適同意嘅客人，係較穩妥嘅做法；最終仍以 WhatsApp 官方政策同帳戶審核為準。" }
+            },
+            {
+              "@type": "Question",
+              "name": "之後點收費？",
+              "acceptedAnswer": { "@type": "Answer", "text": "正式定價待公佈。公佈前會先通知早期試用用戶，唔會靜靜收費。" }
+            },
+            {
+              "@type": "Question",
+              "name": "試用完會點？",
+              "acceptedAnswer": { "@type": "Answer", "text": "試用期安排同後續選項待公佈。我哋會先通知你，再由你決定是否繼續，唔會未經通知自動收費。" }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,12 +101,9 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F72F6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3Ec%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F72F6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E"
     />
-    <meta property="og:image" content="https://bolt.new/static/og_default.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
-    <script type="module" crossorigin src="./assets/index-CMIEpARM.js"></script>
+    <script type="module" crossorigin src="./assets/index-BqFZApb4.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CinJciUm.css">
   </head>
   <body>
