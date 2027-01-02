@@ -4132,6 +4132,22 @@ body.show-fn-refs .fn-ref { display: inline-flex; align-items: center; }
   .mv-check-row { display: flex; align-items: center; gap: 8px; padding: 6px 7px; border-radius: 6px; font-size: 12.5px; color: #1e293b; cursor: pointer; }
   .mv-check-row:hover { background: #f8fafc; }
   .mv-check-row input { width: 14px; height: 14px; accent-color: #2f72f6; flex-shrink: 0; }
+  .mv-check-row.active { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+  .mv-pop-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; padding: 2px 7px 6px; }
+  .mv-pop-divider { height: 1px; background: #e2e8f0; margin: 5px 4px; }
+  .mv-acct-box { border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; margin-top: 4px; background: #fff; }
+  .mv-acct-search-wrap { position: relative; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+  .mv-acct-search-wrap svg { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; color: #94a3b8; pointer-events: none; }
+  .mv-acct-search { width: 100%; height: 30px; border: none; background: transparent; padding: 0 9px 0 28px; font-size: 12px; color: #0f172a; }
+  .mv-acct-search:focus { outline: none; background: #fff; }
+  .mv-acct-scroll { max-height: 170px; overflow-y: auto; padding: 4px; scrollbar-width: thin; scrollbar-color: rgba(15,23,42,0.2) transparent; }
+  .mv-acct-scroll::-webkit-scrollbar { width: 6px; }
+  .mv-acct-scroll::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.2); border-radius: 99px; }
+  .mv-acct-scroll::-webkit-scrollbar-track { background: transparent; }
+  .mv-active-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mv-fchip { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 99px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; font-size: 11px; font-weight: 600; }
+  .mv-fchip button { font-size: 12px; line-height: 1; color: #2563eb; padding: 0 1px; background: none; border: none; cursor: pointer; }
+  .mv-fchip button:hover { color: #1e40af; }
   .mv-pop-foot { padding: 8px 12px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .mv-ms-pop { width: 230px; padding: 8px; }
   .mv-adv-pop { width: 320px; padding: 12px; }
