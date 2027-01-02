@@ -313,7 +313,7 @@ function mvFilteredConvs() {
   const q = (MGRV_S.mvSearch || '').trim().toLowerCase();
   const list = MV_CONVERSATIONS.filter(c => {
     if (MGRV_S.mvStatuses.length && !MGRV_S.mvStatuses.includes(c.status)) return false;
-    if (MGRV_S.mvSelectedAccounts.length && !MGRV_S.mvSelectedAccounts.includes(c.account)) return false;
+    if (MGRV_S.mvChannelType && MGRV_S.mvChannelType !== 'all' && c.channel !== MGRV_S.mvChannelType) return false;
     if (MGRV_S.mvSkillFilter !== 'All' && !(c.skills || []).includes(MGRV_S.mvSkillFilter)) return false;
     if (MGRV_S.mvAgentFilter !== 'All') {
       const target = MGRV_S.mvAgentFilter;
@@ -341,9 +341,6 @@ function mvFilteredConvs() {
 function mvBuildChannelPopoverHtml() {
   const types = Object.keys(MV_CHANNEL_META);
   const curType = MGRV_S.mvChannelType || 'all';
-  const visibleAccts = curType === 'all'
-    ? types.flatMap(t => MV_CHANNEL_META[t].accounts.map(a => ({ type: t, name: a })))
-    : (MV_CHANNEL_META[curType]?.accounts || []).map(a => ({ type: curType, name: a }));
 
   return `
     <div class="mv-ch-grid">
@@ -361,23 +358,9 @@ function mvBuildChannelPopoverHtml() {
           `;
         }).join('')}
       </div>
-      <div class="mv-ch-accts">
-        <div class="mv-ch-accts-title">${curType === 'all' ? 'All Connected Accounts' : MV_CHANNEL_META[curType].label + ' Accounts'}</div>
-        ${visibleAccts.map(a => {
-          const checked = MGRV_S.mvSelectedAccounts.includes(a.name);
-          const cnt = MV_CONVERSATIONS.filter(c => c.account === a.name).length;
-          return `
-            <label class="mv-check-row">
-              <input type="checkbox" ${checked ? 'checked' : ''} onchange="mvToggleAccount('${window.CRFX.escapeHtml(a.name)}',event)" />
-              <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${window.CRFX.escapeHtml(a.name)}</span>
-              <span style="font-size:11px;color:#64748b;font-variant-numeric:tabular-nums">${cnt}</span>
-            </label>
-          `;
-        }).join('')}
-      </div>
     </div>
     <div class="mv-pop-foot">
-      <span style="font-size:11.5px;color:#64748b">${MGRV_S.mvSelectedAccounts.length ? MGRV_S.mvSelectedAccounts.length + ' account(s) selected' : 'Showing all accounts'}</span>
+      <span style="font-size:11.5px;color:#64748b">${curType === 'all' ? 'Showing all channels' : 'Showing ' + MV_CHANNEL_META[curType].label + ' conversations'}</span>
       <div style="display:flex;gap:6px">
         <button type="button" class="btn btn-xs btn-secondary" onclick="mvClearChannelFilter(event)">Clear</button>
         <button type="button" class="btn btn-xs btn-primary" onclick="mvClosePopovers()">Done</button>
@@ -390,7 +373,7 @@ function renderManagerCardsHtml(list) {
   if (!list.length) {
     return `<div style="grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;border-radius:10px;padding:38px 20px;text-align:center;color:#64748b">
       <div style="font-weight:600;color:#0f172a;margin-bottom:4px">No conversations match your filters</div>
-      <div style="font-size:12.5px;margin-bottom:12px">Try clearing status, channel account, or search criteria.</div>
+      <div style="font-size:12.5px;margin-bottom:12px">Try clearing status, channel, or search criteria.</div>
       <button type="button" class="btn btn-secondary btn-sm" onclick="mvResetAllFilters()">Reset All Filters</button>
     </div>`;
   }
@@ -517,11 +500,11 @@ function renderManagerView() {
 
     <!-- Filter Bar -->
     <div class="mv-toolbar" id="mv-toolbar">
-      <!-- Two-level Channel Filter -->
+      <!-- Channel Filter (by channel type) -->
       <div class="mv-fbtn-wrap">
-        <button type="button" class="mv-fbtn ${MGRV_S.mvSelectedAccounts.length ? 'active' : ''}" onclick="mvTogglePopover('channel',event)">
+        <button type="button" class="mv-fbtn ${MGRV_S.mvChannelType !== 'all' ? 'active' : ''}" onclick="mvTogglePopover('channel',event)">
           ${MGRV_IC.filter}<span>Channel</span>
-          ${MGRV_S.mvSelectedAccounts.length ? `<span class="mv-chip-inline">${MGRV_S.mvSelectedAccounts.length} selected</span>` : ''}
+          ${MGRV_S.mvChannelType !== 'all' ? `<span class="mv-chip-inline">${MV_CHANNEL_META[MGRV_S.mvChannelType].label}</span>` : ''}
         </button>
         <div class="mv-pop mv-ch-pop ${MGRV_S.mvOpenPopover==='channel'?'open':''}" id="mv-pop-channel" onclick="event.stopPropagation()">
           ${mvBuildChannelPopoverHtml()}
@@ -612,7 +595,7 @@ function renderManagerView() {
 
     <div class="mv-active-bar">
       <span>Showing <b style="color:#0f172a">${list.length}</b> of ${MV_CONVERSATIONS.length} conversations${MGRV_S.mvStatuses.length ? ` · Status: <b style="color:#1d4ed8">${MGRV_S.mvStatuses.map(s=>MV_STATUS_META[s].label).join(', ')}</b>` : ''}</span>
-      ${(MGRV_S.mvStatuses.length || MGRV_S.mvSelectedAccounts.length || MGRV_S.mvSearch || advCount) ? `<button type="button" class="btn-ghost" style="font-size:12px;color:#2f72f6;font-weight:600" onclick="mvResetAllFilters()">Clear all filters</button>` : ''}
+      ${(MGRV_S.mvStatuses.length || MGRV_S.mvChannelType !== 'all' || MGRV_S.mvSearch || advCount) ? `<button type="button" class="btn-ghost" style="font-size:12px;color:#2f72f6;font-weight:600" onclick="mvResetAllFilters()">Clear all filters</button>` : ''}
     </div>
 
     <!-- Responsive Conversation Card Grid -->
@@ -651,14 +634,7 @@ function mvToggleStatus(st, e) {
 function mvSetChannelType(type, e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   MGRV_S.mvChannelType = type;
-  const pop = document.getElementById('mv-pop-channel');
-  if (pop) pop.innerHTML = mvBuildChannelPopoverHtml();
-}
-function mvToggleAccount(acct, e) {
-  if (e) e.stopPropagation();
-  const idx = MGRV_S.mvSelectedAccounts.indexOf(acct);
-  if (idx >= 0) MGRV_S.mvSelectedAccounts.splice(idx, 1);
-  else MGRV_S.mvSelectedAccounts.push(acct);
+  MGRV_S.mvOpenPopover = '';
   window.CRFX.renderScreen();
 }
 function mvClearChannelFilter(e) {
@@ -899,7 +875,7 @@ document.addEventListener('keydown', (e) => {
 });
 Object.assign(window, {
   mvTogglePopover, mvClosePopovers, mvQuickStatus, mvToggleStatus, mvSetChannelType,
-  mvToggleAccount, mvClearChannelFilter, mvSetSearch, mvResetAllFilters, mvRefresh,
+  mvClearChannelFilter, mvSetSearch, mvResetAllFilters, mvRefresh,
   mvTakeConversation, copyMvAiHint, openMvPreview, closeMvPreview,
   openMvDispatchModal, openMvReassignModal, mvConfirmReassign
 });

@@ -4120,8 +4120,8 @@ body.show-fn-refs .fn-ref { display: inline-flex; align-items: center; }
   .mv-pop { position: absolute; top: 40px; left: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 12px 28px rgba(15,23,42,0.12); z-index: 40; display: none; }
   .mv-pop.open { display: block; }
   .mv-pop.right { left: auto; right: 0; }
-  .mv-ch-pop { width: 450px; max-width: calc(100vw - 40px); overflow: hidden; }
-  .mv-ch-grid { display: grid; grid-template-columns: 185px minmax(0, 1fr); min-height: 225px; }
+  .mv-ch-pop { width: 264px; max-width: calc(100vw - 40px); overflow: hidden; }
+  .mv-ch-grid { display: grid; grid-template-columns: 1fr; }
   .mv-ch-types { border-right: 1px solid #e2e8f0; background: #f8fafc; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
   .mv-ch-type-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 8px 9px; border-radius: 7px; font-size: 12.5px; font-weight: 500; color: #334155; text-align: left; }
   .mv-ch-type-btn:hover { background: #eef2f7; }
