@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-01 23:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-02 09:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-01 23:52 HKT｜Live <b>v-287</b>（Catalog 接線包 B 已落地、run 53161183101）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
+  "subHtml": "基準：2027-01-02 09:52 HKT｜Live <b>v-346</b>（Catalog 轉態修包已落地、run 53231822319）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數"
  },
  "packages": [
   {
@@ -10,7 +10,7 @@
    "items": "4 項：#46／#47／#49／#50（套 MondayStudy v3 版面）",
    "pillCls": "part",
    "pillLabel": "部分",
-   "noteHtml": "功能半：全格 Pass 不變（QA 總部 ratify、124 COMPLETE）<br>樣半：降格「已放行／待深判」維持 — QA-D-20270101-39 缺陷表 31 行（對 demo v6 最新版），修包組成中、未落地<br>修包：pkg1 sha 56267099／pkg2 sha 0fd4fb9d 已交 Infra 組成中，落地即 Retest 判樣半恢復未<br>支撐格 Consent 線：寫路 v-266＋timeline v-269 已落地、QA 總部 23:29 彙總列 QA-D-20270101-47 已判；FE 接通包（sha 18747b51）組成中未落地、QA-D-20270101-48 落地即判成條線"
+   "noteHtml": "功能半：全格 Pass 不變（QA 總部 ratify、124 COMPLETE）<br>樣半：維持「已放行／待深判」— QA-D-68 Contacts／360 重對：CT-1 清單欄對 demo＋CT-2 360 版面確認再現 → 修包（包甲 C3／C5、包乙 T7／T14）；CT-3 待接資料唔當 Fail；CT-4 Profile &amp; Consent 等 QA-D-48 落地<br>支撐格 Consent 線：寫路 v-266＋timeline v-269 已落地、QA-D-47 已判；FE 接通包組成中未落地"
   },
   {
    "name": "包 2 — 入口／開戶",
@@ -24,28 +24,28 @@
    "items": "3 項：#38／#40／#41（#24 散入）",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（Close modal＋Snippet Topic 面）｜功能半：片一 Pass（#38／#41）、#40 未判齊<br>本輪跳格：QA-D-20270101-53 Inbox 補掃 5 格出齊（I1–I5）→ 修包已交組成：I4 Assign mode select 功能級已通（真切 auto／manual 生效）、U2／I2／I3／I5 照組入包<br><b>I1 銷項</b>：左樹 Incoming Calls 段退役係 SML 2026-12-29 Voice/Calls 正本 spec §1 親定形、唔係缺口、唔入 Fail、Retest 唔使開；Product 總部裁示組成嗰陣剝走 I1 嗰段、其餘即刻組成<br>範本標籤線 #236→#242 全 Pass 待總部核准 close case（不變）<br>包本體未完成：#40 全 scenario 未判齊"
+   "noteHtml": "樣半：片一 Pass（Close modal＋Snippet Topic 面）｜功能半：片一 Pass（#38／#41）、#40 未判齊<br>本輪跳格：Inbox 刷新輪 QA-D-70 Composer＋QA-D-73 Header 覆探補判 <b>Pass 照企</b> — Snooze 唯一閘係 thread 欄 ≥940px container、窄窗收起係設計；切換 link 跟模式轉（Reply→Internal Note／Note→Switch to Reply＋Save Note）真面證實<br>QA-D-53 修包組成中：I4 Assign mode 已通、U2／I2／I3／I5 照組入包；I1 已銷項（SML Voice/Calls 正本形、唔係缺口）<br>包本體未完成：#40 全 scenario 未判齊"
   },
   {
    "name": "包 4 — Broadcast／追擊",
    "items": "8 項：#66／#60／#61／#63／#67／#69／#174／#161",
    "pillCls": "done",
    "pillLabel": "完成",
-   "noteHtml": "功能半：8 項逐項全 Pass 不變（#66／#60／#63／#67／#69／#174／#161／#61）<br>樣半：Pass — QA-D-20270101-38 Retest 17 行判齊、QA 總部 ratify；修包 v-257<br>本輪支撐格：<b>B9 後端路 Pass</b> — QA-D-20270101-51（v-278、套件 38/38 重跑、live PATCH 真路 200＋讀回持久＋422 守衛齊）；FE 編輯表單嗰半未接 PATCH 路、另立 item goal_ebd2d909d8ed 追、唔當成條鏈完成<br>視覺第二輪：Q1–Q4 四格等 SML 裁先 finalise；唔影響包 4 完成判語"
+   "noteHtml": "功能半：8 項逐項全 Pass 不變（#66／#60／#63／#67／#69／#174／#161／#61）<br>樣半：Pass — QA-D-38 Retest 17 行判齊、QA 總部 ratify；修包 v-257<br>本輪跳格：Broadcast 視覺第二輪 <b>形級 Pass</b>（v-335）— Breadcrumb 改 Broadcasts、通知 badge 藍底形對 Inbox、長名截斷機制在場（真截斷未有 fixture、照名）；Templates 搬入 Broadcast＋TP-2 <b>Pass</b>（Approved 行冇 delete 掣）<br>支撐格 B9：後端 Pass（QA-D-51）＋前端半其後成條鏈 Pass（QA 批量對帳）"
   },
   {
    "name": "包 5 — 自動回應",
    "items": "2 項：#76／#77",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（Automation 頁「No agent online」設定卡）｜功能半：片一 Pass（可判面）、真發送面 conduct 押後聽日<br>本輪跳格：conduct 武裝中／等 SML 開火 → <b>Not run（窗口未成立）、押後聽日 conduct 窗</b> — SML 23:21／23:23 真傳兩發，覆嗰句係 AI 轉交文、唔係 R2「冇客服在線」回覆（嗰刻 presence 仍在線、R2 照設計企定）；SML 23:29 改令押後，QA 總部定性<b>唔係 blocker</b><br>還原已齊讀回：平台辦公時間 Mon–Fri 09:00–18:00／通話時間 Mon–Fri 10:00–20:00／R2 enabled=false、監視已停、冇臨時狀態留過夜<br>支撐格：仲裁第 3 步 3c Pass（QA-D-20270101-60、v-284、套件 22/22＋39/39＋89/89＋45/45、申報形）；Automation 模組層 Pass（QA-D-20270101-55、v-281、16/16、未接 host 唔當功能完成）；#240／#243 維持<br>包本體未完成：真發送面聽日重跑先判"
+   "noteHtml": "樣半：片一 Pass｜功能半：片一 Pass（可判面）、真發送面 conduct 未判<br>本輪跳格：合併頁 QA-D-75 <b>Pass</b>（v-324：#/automation 轉 #/workflows?tab=rules、單一入口、四 tab 在場、Business Hours per-tenant 隔離 Pass）→ QA-D-79 編輯器四格 Pass＋深判儲存循環 Pass＋字眼修包 <b>Retest Pass 埋數</b>（v-344、run 53230265379、舊「未接通」字眼 live 0 命中）<br>包本體未完成：真發送 conduct（QA-D-43）押今日 conduct 窗、Not run；四行「mockup 待改」企住、唔入 Fail"
   },
   {
    "name": "包 6 — 結果",
    "items": "2 項：#111／#120",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（v-219 判錄）｜功能半：片一 Pass、其餘 scenario 未判齊<br>本輪跳格：QA-D-20270101-53 Usage 補判出兩格形級差異（U1 頁面合併形／U2 Range 分段掣）→ 已入 QA-D-53 修包組成中（U1 段頭降 section head、U2 改分段掣、真功能冇郁）<br>支撐格：Dashboard 模組層 Pass（QA-D-20270101-56、v-282、35/35；D2 漏斗 chips 缺項已補入接線 v2 包組成中、唔當功能完成）；Usage 片二 v-229 QA-D-10 判緊維持<br>包本體未完成：#111／#120 全 scenario 未判齊"
+   "noteHtml": "樣半：片一 Pass（v-219）｜功能半：片一 Pass、其餘 scenario 未判齊<br>本輪跳格：DB-2 <b>Retest Pass</b> — QA-D-68 嗰格 Open conversations 兩個數打架（5 vs 4）修後 Retest Pass（QA 批量對帳）；DB-1 全頁形仍等 SML 簽核（Dashboard 三段替換並排圖入決定批、Design 等現行 live 全頁截圖）<br>支撐格：Dashboard 模組層 Pass（QA-D-56、v-282）；Usage U1／U2 修包（QA-D-53）組成中<br>包本體未完成：#111／#120 全 scenario 未判齊"
   }
  ],
  "coexistenceHtml": "#13 Coexistence 外部閘：case 30106467712370246 維持 Open／In progress、Meta 最後實質回覆仍係 12-24；本輪冇新回覆；唔入版內數、今版開客行全新號碼路線（#12 已有）。",
@@ -136,7 +136,7 @@
      "title": "#40 Composer 工具列",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格維持 Pass close case；範本標籤線全清待總部核准；Inbox 對位線 QA-D-53：I4 Assign mode 修包組成中（剝 I1）、I1 已銷項唔係缺口"
+     "note": "支撐格維持 Pass；Inbox 刷新輪 -70 Composer／-73 Header 覆探 Pass 照企；QA-D-53 I4 修包組成中（剝 I1）、I1 已銷項"
     },
     {
      "title": "#41 Snippets",
@@ -160,7 +160,7 @@
      "title": "#60 範本 editor＋預覽",
      "pillCls": "done",
      "pillLabel": "有",
-     "note": "Pass（功能半：195 落地 v-177、preview 八形；樣半 v-257 Retest Pass — B14 填齊變數後 preview 全渲染）"
+     "note": "Pass（功能半＋樣半 v-257 Retest）；視覺第二輪形級 Pass（v-335）；Templates 搬入 Broadcast＋TP-2 Pass"
     },
     {
      "title": "#61 變數",
@@ -208,13 +208,13 @@
      "title": "#76 辦公時間分流",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "未判齊（包片一 v-220 已 Pass 可判面）；真發送 conduct QA-D-43 押後聽日、武裝已還原讀回（辦公時間兩本＋R2 disabled）"
+     "note": "未判齊（片一 v-220 Pass 可判面）；合併頁 QA-D-75 Pass；真發送 conduct QA-D-43 押今日 conduct 窗、Not run"
     },
     {
      "title": "#77 內建規則",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一 Pass（可判面）；仲裁 3c Pass（QA-D-60、申報形）；Automation 模組層 Pass（QA-D-55、未接 host）；真發送面 Not run 押後聽日"
+     "note": "片一 Pass（可判面）；QA-D-79 編輯器＋儲存深判＋字眼 Retest 全 Pass 埋數（v-344）；仲裁 3c／3e 機制半 Pass；真發送面 Not run"
     }
    ]
   },
@@ -226,7 +226,7 @@
      "title": "#111 Dashboard KPI",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一查實零殘格（v-219）；Usage 片二 v-229 QA-D-10 判緊；QA-D-53 Usage U1／U2 修包組成中；Dashboard 模組層 Pass（QA-D-56、v-282、唔當功能完成）；全 scenario 未判齊"
+     "note": "片一零殘格（v-219）；DB-2 Retest Pass（數打架已修）；DB-1 全頁形等 SML 簽核；Dashboard 模組層 Pass（QA-D-56、唔當功能完成）；全 scenario 未判齊"
     },
     {
      "title": "#120 Broadcast 報告",
@@ -242,162 +242,53 @@
    "barLabel": "[Blocker] 等 SML",
    "barCls": "red",
    "rows": [
-    "包 5 真發送 conduct 聽日先等 SML 開火 — 今晚兩發已驗（覆嗰句係 AI 轉交文、R2 未出聲）、SML 23:29 改令押後聽日；QA 總部定性唔係 blocker、武裝已還原（圖待補：聽日 conduct 窗）",
-    "KB P0 一格未裁 — Entries／View chunks／Test retrieval 保留定砍，等 SML 裁；裁之前修包唔掂嗰三段（owner：SML 裁決）（圖：QA-D-20270101-50 重對表）",
-    "仲裁 3c 兩個數字未拍 — 順延 cap 3 次／過期窗 7 日係 code default，等 SML 拍（owner：SML 裁決）",
-    "仲裁 3e 首批 3 格未拍 — 首發邊 2–3 包＋SPEAK 主導／B・C tier 綁定／包 B 追擊上限＋冷卻，等 SML 拍（總部嗰半已落、連建議出）",
-    "Live Board 入 SML 批 2 格 — Assigning 處置（建議 v1 隱藏）／AI Suggested Reply 生成時機（建議開 Preview 先生成），等 SML 拍",
-    "Webhooks master switch 未裁 — 對客開啟嗰格入左 SML 決定批（Settings 包淨呈法冇開掣）",
-    "Ticket 包 6+7 接線未裁一格 — Sentiment 每次扣幾多 credit 未定數，等 SML 裁",
-    "Broadcast 視覺第二輪四格未裁 — badge／左欄收起形／Breadcrumb 字眼／長名處理，等 SML 揀（Product 總部已俾建議）",
-    "Broadcast 轉化追蹤未裁 — 用邊幾種事件計數，等 SML 揀（owner：SML 裁決）",
-    "Usage 價表未裁 — gemini-3.8-flash 入唔入價表，等 SML 一句（owner：SML 裁決）",
-    "Internal Communications 新位 — 等 SML 夜啲俾 layout 先對位開包（圖待補：等 SML layout）",
-    "Inbox scan 真空白 2 項未排期 — Summarize 掣／Custom Inbox（VIP Open），等 SML／Product 裁先有包",
-    "KB Q 段＋Contacts Q1–Q13 定義未裁 — 等 SML 裁定義，團隊唔發明（owner：SML 裁決）",
-    "AI Agent 今晚節等 SML — AI Studio 版面＋三個細決定，SML 話今晚嗰節一齊處理（圖待補：今晚先傾）",
-    "乙組未起 2 頁排優先 — #233 Deals／#234 Sales Pipeline 邊頁行先，SML 話唔趕、放後"
+    "包 5 真發送 conduct — 等 SML 開今日 conduct 窗先開火（QA-D-43 R2 真發／QA-D-54 Promise 支／fresh stamp 一批共用嗰窗）（圖待補：conduct 窗未開）",
+    "包 6 DB-1 Dashboard 全頁形未簽 — 三段替換並排圖入決定批，等 SML 簽核（owner：SML 裁決）（圖待補：Design 等現行 live 全頁截圖）",
+    "仲裁 3e 組裝半 3 格未拍 — 首發邊 2–3 包／tier 綁定／追擊上限＋冷卻，等 SML 拍（機制半已 Pass）",
+    "KB P0 一格未裁 — Entries／View chunks／Test retrieval 保留定砍，等 SML 裁；裁之前修包唔掂嗰三段",
+    "Settings Webhooks master switch 未裁 — 入左 SML 決定批",
+    "Ticket Sentiment 扣 credit 個數未定 — 等 SML 裁",
+    "Internal Communications 新位 — 等 SML 俾 layout 先對位開包（圖待補：等 SML layout）"
    ]
   },
   {
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "包 5 conduct 押後聽日 — 武裝三樣已還原＋逐樣讀回（辦公時間兩本／R2 disabled）、監視已停；聽日照舞步重武裝（owner：QA 前線）",
-    "QA-D-39 兩修包組成中 — pkg1／pkg2 已交 Infra（sha 56267099／0fd4fb9d），落地即 Retest 判包 1 樣半（owner：Infra／QA）",
-    "Consent FE 接通包組成中 — sha 18747b51，落地即判 QA-D-48 成條線（owner：Infra／QA）",
-    "QA-D-53 修包組成中 — branch pr-fix-qad53-usage-inbox tip fa62bb8、組成嗰陣剝走 I1 段；落地照 -53 表逐行 Retest（owner：Infra／QA）",
-    "Catalog 接線包 A 未通電 — v-286 已落但 CloudFront /catalog* behaviour 未補，等 Samsung Notebook 上線入 CloudShell＋live 探針，先開成條線 conduct（owner：Infra）",
-    "Catalog 管理頁補包待組成／判 — 風獅爺交包 catalog-admin-page.zip sha 56a8e3ef（PASS 13、未驗真面）；Dynamo 持久化平行在製（owner：風獅爺／Infra／QA）",
-    "KB 修包 A＋仲裁 3b 組成中 — pr-fix-kb-align-a 91221b1（守 K-P0 三段唔掂）／pr-feat-arbitration-s3b 38c0b14（組成序 3c→留存期→3b）（owner：Infra／QA）",
-    "五模組接線 item goal_285bd1dcf07c — Templates／Cases／Automation／Dashboard／Settings 接線包組成中，落地判真面（owner：風獅爺／Infra／QA）",
-    "Ticket 接線包＋包 4 組成中 — 接線 4 包落地判緊；Ticket 包 4（sha b08f3abc）組成中、落地即判（owner：Infra／QA）",
-    "B9 FE 半未接線 — item goal_ebd2d909d8ed（FE 表單改行 PATCH 路），後端嗰半已 Pass（owner：生產線）",
-    "Execution Log FE 微包判緊 — v-258，QA-D-20270101-41 已派、判錄未返（owner：QA）",
-    "仲裁第 2 步前半判緊 — v-259，QA-D-20270101-42 已派；S2-C v-265 已落地等判（owner：QA）",
-    "冷卻拆層修訂包判緊 — v-253，QA-D-20270101-32 已派，判錄未返（owner：QA）",
-    "#244 顯示名 placeholder 修包判緊 — v-256，QA-D-20270101-35 已派、判錄未返（owner：QA）",
-    "#243 待總部核准 close case — conduct Pass 已齊（owner：QA 總部）",
-    "片二判緊 — Usage v-229／KB v-231，QA-D-20270101-10 判錄未返（owner：QA）",
-    "Workflows 片五判緊 — v-238，QA-D-20270101-16 已派，判錄未返（owner：QA）",
-    "外部閘 — Login-as Leg D 等連線 API 實物；Meta case 30106467712370246 維持 Open、冇新回覆（owner：公司 Channel 連線）",
-    "#193 send-block 深半 — 目標 tenant 從未綁 WABA、冇 fixture 存在，唔喺團隊手（owner：QA／外部）"
+    "Catalog 轉態修包已落地 v-346 — FE 真㩒 Retest 未判（㩒下架／刪除 → reload 讀回），owner：QA 前線",
+    "Cases 詳情導航橋修包已派 Infra — branch pr-fix-cases-detail-nav tip eb9c310（followers 非陣列令 renderDetail 斷裂），落地即 Retest，owner：Infra／QA",
+    "包 1 Contacts 修包組成中 — QA-D-39 pkg1／pkg2＋QA-D-68 CT-1／CT-2，落地即 Retest 判樣半，owner：Infra／QA",
+    "Consent FE 接通包組成中 — 落地即判 QA-D-48，owner：Infra／QA",
+    "QA-D-53 修包組成中 — Usage U1／U2＋Inbox I2–I5（剝 I1），落地逐行 Retest，owner：Infra／QA",
+    "Settings Profile／接線 mount 缺口 — Profile 未 mount live、Webhooks 照裁示唔 mount，修包在途，owner：生產線／Infra",
+    "外部閘 — Meta case 30106467712370246 維持 Open、冇新回覆，owner：公司 Channel 連線"
    ]
   },
   {
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "QA-D-53 修包組成中 — Usage U1／U2＋Inbox I2–I5（剝 I1），Infra 組成中（圖待補：落地版本未返）",
-    "Catalog 線組成／判緊 — 接線包 A 未通電企住、包 B 模組層已判、管理頁補包待組成（圖待補：真面未通）",
-    "KB 修包 A＋仲裁 3b 組成中 — 落地即判（圖待補：落地版本未返）",
-    "五模組接線組成中 — Templates／Cases／Automation／Dashboard／Settings（圖待補：落地版本未返）",
-    "仲裁第 3 步餘下組成序 — 3c 已 Pass、留存期 → 3b 排住組成（圖待補：3b 落地未返）",
-    "QA-D-40 全站已完成頁重對收尾 — 逐頁範圍交代已出（QA-D-53）、KB 合併出（QA-D-50）（圖：~/workspace/qa-cdp-158/qa-d40-completed-pages-regrade-20270101.md）",
-    "Ticket 接線＋包 4 組成中 — 風獅爺交齊、Infra 組成中（圖待補：落地版本未返）",
-    "Broadcast 視覺第二輪 summary 階段 — Q1–Q4 裁完先 finalise 成包、未落 code（圖待補：正本 DIFF-SUMMARY.md）",
-    "說明中心立項中 — GitBook 免費版＋help.crufex.com 已定，QA 判據稿整理中（圖待補：未起頁）",
-    "Live Board 對位已出 — 31 格核實（現成 15／差一截 11／真缺 5）、總部已裁 7 格、LB-1 後端讀模型切包待開（圖待補：正本 EVALUATION.md）",
-    "Internal Communications 對位中 — 等 SML layout 到手再對位開包（圖待補：layout 未到）",
-    "Case Studies 案例收集進行中 — QA 接手收集第一批真實商業場景案例做 full test（圖待補：案例未起）"
+    "LB-2 Live Board 前端頁已落地 v-345 — 等 QA conduct 判（功能＋樣＋responsive）（圖待補：判錄未返）",
+    "Catalog 轉態 v-346 FE 真面 Retest 判緊 — API 層探針已 Pass、真㩒嗰半未判（圖待補：判錄未返）",
+    "Cases 導航橋修包組成中 — FE 容忍修＋後端 followers 類型閘根治包排 FE 包之後（圖待補：落地版本未返）",
+    "包 5 conduct 窗一批企住 — QA-D-43／-54／-69／-71／-80 等 SML 開窗（圖待補：窗口未開）",
+    "Dashboard 並排圖製作中 — Design 等 QA 出現行 live 全頁截圖（1280 闊）先出圖入決定批（圖待補：截圖未交）"
    ]
   },
   {
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
-    "Live 推到 v-287 — v-278 B9 後端／v-280 Promise Guard 結案 UI／v-281 QA-D-40 第一批三模組／v-282 Dashboard／v-283 Settings／v-284 仲裁 3c／v-285 Catalog 包5／v-286 Catalog 接線 A（未通電）／v-287 Catalog 接線 B 逐件落地（圖待補：證據喺 Infra 線）",
-    "包 5 conduct 結案今晚嗰輪 — 兩發真傳已驗：覆嗰句係 AI 轉交文、R2 未出聲（presence 在線）；SML 23:29 改令押後聽日、武裝三樣還原＋讀回齊、冇臨時狀態過夜（圖待補：判錄喺 QA 線）",
-    "QA-D-51 Pass — B9 Broadcast 編輯儲存後端路（v-278）：套件 38/38、live PATCH 真路通＋讀回持久＋422 守衛齊；FE 半另立 item（圖待補：判錄喺 QA 線）",
-    "QA-D-52 邏輯層 Pass — latency 模組（v-279、33/33、零 caller 照名唔當完成）（圖待補：判錄喺 QA 線）",
-    "QA-D-54 直結支真面 Pass — Promise Guard 結案 UI（v-280）：真㩒真落、CLOSED_RESOLVED／duration 690s；Promise 支押聽日同 -43 共用新 log（圖待補：判錄喺 QA 線）",
-    "QA-D-55 模組層 Pass ×3 — QA-D-40 第一批（v-281）：Templates 51/51／Cases 48/48／Automation 16/16、唔當功能完成（圖待補：判錄喺 QA 線）",
-    "QA-D-56 模組層 Pass — Dashboard 包（v-282、35/35、D2 chips 缺項照名）（圖待補：判錄喺 QA 線）",
-    "QA-D-59 模組層 Pass — Settings 包（v-283、57/57、淨兩段）（圖待補：判錄喺 QA 線）",
-    "QA-D-60 Pass（申報形）— 仲裁 3c（v-284）：套件 22/22＋39/39＋89/89＋45/45（圖待補：判錄喺 QA 線）",
-    "QA-D-61 邏輯層 Pass — Catalog 包5 AI 引用（v-285）：AI 22/22＋包1 回歸 32/32、cache 拆淨核實（圖待補：判錄喺 QA 線）",
-    "QA-D-62 client 模組層 Pass — Catalog 接線包 B（v-287、27/27）；管理面 Blocked on Missing Test Surface、補包已交（圖待補：判錄喺 QA 線）",
-    "QA-D-50 KB 全頁重對表已出 — SML 截圖五格全核＋併表入 -40 正本；舊 Pass 覆蓋交代齊（判左照留四格半、跟進斷左照實寫）（圖：~/workspace/qa-cdp-158/qa-d40-completed-pages-regrade-20270101.md）",
-    "QA-D-53 逐頁交代＋三頁重對已出 — Usage 新出入 2 格／Workflows 冇新功能缺口／Inbox 補掃 5 格，一批過交入 -40 正本（圖：~/workspace/qa-cdp-158/qa-d40-completed-pages-regrade-20270101.md）",
-    "I1 銷項裁示已落 — Product 總部＋QA 總部照 SML Voice/Calls 正本銷項、Design 將 demo v6 Inbox 嗰段照正本刪返（圖待補：裁示喺 Product／QA 線）",
-    "Catalog 管理頁補包已交 — sha 56a8e3ef、PASS 13、未驗真面照名（圖待補：證據喺風獅爺交包）",
-    "細修包已派 — 「Ask permission to call」掣縮做 icon（SML 23:48 親點、功能零改動），生產線開工（圖待補：第一實物未返）",
-    "Live 推到 v-269 — v-260 Customers 片二（Contact 360 對位片）／v-262 Ticket 線5／v-263 線1／v-264 模組批／v-265 仲裁 S2-C／v-266 Consent 寫路／v-269 Consent timeline 逐件落地（run 53150736961／53151254941／53151604683／53152593339／53153976302）（圖待補：證據喺 Infra 線）",
-    "包 1 樣半降格 — QA-D-20270101-39 缺陷表 31 行交付、QA 總部裁定樣半降「已放行／待深判」（功能半不變），完成數 2 → 1（圖：~/workspace/qa-cdp-158/contacts-servicelogs-carpet-audit-20270101.md）",
-    "QA-D-44 Pass — v-262 線5（包 12 Pickup＋包 13 Calls 計數＋指派 500 修）：套件 24/24、live 真面 assign 回 422 唔再 500、has_calls 篩選 live 行得（圖待補：判錄喺 QA 線）",
-    "QA-D-45 Pass — v-263 線1（包 4 列表擴充＋包 5 指派歷史）：套件 24/24＋8/8、live KPI／行欄齊、出生指派事件真寫入；第 3 處 timeline 接線另立 item goal_5d2b09aeaeff（圖待補：判錄喺 QA 線）",
-    "QA-D-46 邏輯層 Pass — v-264 模組批（包 6–11 本體）：套件 24/24＋25/25＋14/14＋4/4 全綠；照名唔當功能完成，接線 item 三組已立（圖待補：判錄喺 QA 線）",
-    "Ticket 接線 4 包＋Catalog 三包交齊組成 — 風獅爺交包 sha 齊、Product 總部已交 Infra 組成（圖待補：落地版本未返）",
-    "QA-D-39 兩修包交齊 — 風獅爺 pkg1／pkg2 自驗 PASS 57／52、已交 Infra 組成；中途 BLOCKED 缺件（缺陷表／study／基底）已由 Infra 補齊（圖待補：證據喺 Infra 線）",
-    "QA-D-40 重對清單出齊 — 已重對 7 頁（Broadcast／Contacts+360／Service Logs／Inbox／KB／Usage／Workflows）；Customers 清單頁對完冇獨立缺口（圖：~/workspace/qa-cdp-158/qa-d40-completed-pages-regrade-20270101.md）",
-    "Consent 寫路真面驗通 — v-266：POST /contacts/{id}/opt-out 開／關 200＋讀回 True／False 來回通、探針已還原（圖待補：證據喺 Infra 線）",
-    "包 5 conduct 開單 — SML 22:25 令改辦公時間試晒先，QA-D-20270101-43 已派前線、Product 總部 ACK 企位（圖待補：conduct 未開火）",
-    "Execution Log FE 微包已落地 v-258 — run 53147320704 success、組成樹套件 11 PASS／0 fail、live pages-core 058376d9 對版；4 項缺口（workflow 行名 fallback／註腳／running 篩選／Latency 呈法）全修（圖待補：證據喺 Infra 線）",
-    "Customers 片二裁示出齊＋已開工 — Q1 詳情以 Contact 360 全頁（SML confirm 新 mockup 形）做正本、Q4 跨面讀同一 360 記錄、Owner → Salesperson 連 Contacts 清單改名；QA 總部 21:47 入帳銷「等 Q1／Q4」格、生產線工人已派（圖待補：第一實物未返）",
-    "QA-D-36 枱面兩格補齊 close — 租約行原文：actor=ai_agent、state=released、三戳同秒齊、release_reason=lease_released_sent；決策帳 run 行 suppressed_by／reason_code 枱面 ABSENT 更正入帳；六格全第一手證據（圖待補：判錄喺 QA 線）",
-    "Broadcast 視覺第二輪 diff summary 已交 — 純視覺 15 項（V1–V15）／功能-driven 11 項（F1–F11）／Responsive 一段、紅線冇掂；另查實 6 格同 spec 字面出入照名入冊（圖待補：正本 pr-fix-broadcast-visual-r2/DIFF-SUMMARY.md）",
-    "包 4 Broadcast 恢復完成 — QA-D-20270101-38 Retest Pass、QA 總部 ratify：17 行樣／格式面全對返 demo v6、B17 偏差照收、B4 唔擋，19:44 降格解除（圖：~/workspace/qa-cdp-158/broadcast-carpet-audit-20270101.md）",
-    "Broadcast 對版修包已落地 v-257 — run 53136091220 success、組成樹 CDP 30/30＋B4 靜態 PASS、live pages-core 38a559e7 對版（圖待補：證據喺 Infra 線）",
-    "B9 後端缺路已立獨立 item — goal_9e9c5cd5253c「Broadcast 編輯儲存後端路」，owner 生產線、未排期，包 4 close 前照規矩留低追蹤（圖待補：item 喺追蹤冊）",
-    "Ticket 開工阻塞解除 — Infra 20:19 出 v-257 live md5 清單（出貨 commit ec40bd0）＋PLAN-FORMAL 已交，風獅爺 20:43 確認 5 線開工（圖待補：第一實物未返）",
-    "開旗完成＋真鏈六格全 Pass — 旗 19:20 已開（SML 本人 PUT 200、flag_enabled=true）；QA-D-20270101-36 總部 ratify：真入站 ts 1798803075、run ts 1798803089 executed、tag 真寫入、出行淨一條冇雙發、031 冇誤擋、fixture disable 讀回（圖待補：判錄喺 QA 線）",
-    "Broadcast 缺陷表到齊＋樣半降格 — QA-D-20270101-37 共 17 行、SML 點名 5 格全成立、Blocker 級冇；Broadcast 片一＋片二樣半降格「已放行／待深判」、功能半 Pass 不變，包 4 完成 → 部分（圖：~/workspace/qa-cdp-158/broadcast-carpet-audit-20270101.md）",
-    "Broadcast 對版修包已開工 — 生產線 19:46 開工、19:52 回基底出處：deploy/rname-v256、tip 1dce500、出貨 commit 3753b1c、四檔 md5 同 live 清單一致；工夾 pr-fix-broadcast-v6-carpet（圖待補：未起 code 改動）",
-    "Catalog 正本規則 SML 拍板 — 19:42 定：有 Shopify → Shopify 做正本；冇 Shopify → Cuppily 做正本；BA 已入冊 decision-onepager C1 格（19:46）（圖待補：正本喺 BA desk）",
-    "說明中心定版 — GitBook 免費版＋help.crufex.com 已定（功能進度線 19:32 彙總），唔再等 SML 揀平台＋網址（圖待補：未起頁）",
-    "Payment／eShop／Catalog 決定全數拍齊 — 一頁紙 10 格全有裁示入冊（功能進度線 19:32 彙總），唔再泊等 SML（圖待補：正本喺 Product 總部）",
-    "#245 改名包 Pass close case — v-255、QA-D-20270101-34 總部 ratify：Dashboard 兩句出 Cuppily 新名、成頁舊名命中 0、live bundle Koegao 0 次／Cuppily 恰好 2 次、api_v2 冇掂（圖待補：判錄喺 QA 線）",
-    "#243 CSAT conduct Pass — v-254 落地後 SML 真回覆：CASE-20261229-811165 csat_score=5 真落票、入站後零出行零新台帳行，前線判可 close case 待總部核准（圖待補：判錄喺 QA 線）",
-    "#244 顯示名 placeholder 修包已落地 v-256 — run 53127980516 success、組成樹 20/20、console 200；真名 placeholder 兩格全改、後端零預填路查明（圖待補：證據喺 Infra 線）",
-    "#245 改名包已落地 v-255 — run 53127704127 success、組成套件 13/13、live md5 對申報、api_v2 byte-identical（圖待補：證據喺 Infra 線）",
-    "#243 CSAT 修包已落地 v-254 — run 53123508342 一帶落地、QA-D-20270101-33 已派 Retest（圖待補：證據喺 Infra 線）",
-    "SML 登入完成 — 已 reset password＋登入 Console（finance@crufex.com）＋過顯示名閘，開旗嗰格唔再等佢登入（圖待補：今晚開旗場進行中）",
-    "說明中心一頁紙已交 — BA desk 18:57 交 help-center-onepager-20270101.md：平台＋網址決策就緒、第一批清單＋供稿流程同紙齊（圖待補：正本喺 BA desk）",
-    "SML 新指令：開說明中心 — 18:49 定：定版 logic／做法全部寫入「指南與解答＋功能教學」說明中心，之後易搵返；Product＋PM＋QA 三方夾（圖待補：方案待 SML 拍）",
-    "冷卻拆層修訂包已落地 v-253 — run 53117294688 success、組成樹本包 45/45＋第 1 步回歸 56/56、探針 console 200、旗冇掂；包 tip 3c4de1a7、deploy/arbcool-v253（圖待補：證據喺 Infra／生產線）",
-    "SML 拍板 Execution 紀錄留存分級 — 16:54「照海獺師傅分級」：成功 60 日／失敗・被擋・矛盾 180 日／合規獨立留、清嗰陣轉「已歸檔」摘要；QA 總部已入正本（圖待補：表態喺 QA 總部）",
-    "SML 定義 Case Studies 銷帳 — 16:58 定為 QA 真實商業場景案例測試庫（套入系統驗行唔行得通），唔係宣傳頁、唔使起頁；QA 接手收集案例，Product 總部已通知生產線銷帳（圖待補：定義喺 QA 總部）",
-    "SML 確認今晚一齊試開旗 — 17:40「我今晚返嚟一齊試」：今晚登入後即㩒開關＋真流程行一次，20:00 提醒照出（圖待補：今晚先行）",
-    "SML 拍板冷卻改拆法 — 16:51「冷卻照海獺師傅拆法改」：冷卻 300 秒全域格改拆兩層，租約 120 秒＋一輪 = 一個 inbound 維持定版；BA 入冊完成 16:55（對照冊修訂段、MD5 ab1a39d5…）（圖待補：入冊喺 BA 線）",
-    "SML 拍板仲裁三數定版 — 16:36「照預設定版」：租約 120 秒／冷卻 300 秒／一輪 = 一個 inbound，QA-D-30「未拍預設」格銷帳（其後冷卻格 16:51 改拆法、見上一行）（圖待補：拍板喺 Product 總部）",
-    "仲裁第 1 步 Pass — v-252、QA-D-20270101-30：套件 56/56＋Executor 片一回歸 35/35 重跑 Pass；跨演員雙向擋成立、租約過期自動放行、決策帳三欄真寫入、旗 OFF 零行為改變（圖待補：判錄喺 QA 線）",
-    "SML 拍板開旗 — 「而家開旗，Workflow 正式行」（Product 總部 15:32 派開旗令）；開旗執行因要 SML 本人 admin 登入，泊至今晚佢返到做（見 Blocker 等 SML）（圖待補：開旗未執行）",
-    "Ticket 堆二全數收尾 — 7 格全數有裁示、冇欠：轉手／升級兩格照海獺師傅講法（原跟進人唯讀＋轉手預設靜音，SML 15:47 拍）＋等候警告（客人最後一句起計、過設定時間出警告）＋紀錄編號（CASE-日期-編號形、全站一致，SML 15:50 go ahead），BA 已入正本（圖待補：正本 ba-desk/ticket-service-log-requirement-study-20270101.md）",
-    "Executor 片四 Pass — v-247、QA-D-20270101-25：片四套件 40/40＋Gallery 37 真執行 smoke（completed 15／waiting 17／blocked 5 全屬設計閘）＋全回歸綠；Executor 四片全判完（圖待補：判錄喺 QA 線）",
-    "Ticket 包 3 Retest Pass — v-251、QA-D-20270101-29：QA-D-27 Fail（真開單 500）修包後全套 Pass、真開 CASE-20270101-4B61BF、篩選恰好篩走 2 行、fix 套件 24/24＋改名回歸 16/16，前線判可 close case 待總部核准（圖：~/workspace/qa-cdp-158/g251-detail.png）",
-    "Ticket 包 2 Pass — v-250、QA-D-20270101-28：Service Logs 頁 KPI 對真值（Sessions 2／Idle Auto-Close 1／平均 FRT 出「—」冇假數）、Status 出後端原值（圖：~/workspace/qa-cdp-158/g250-servicelogs.png）",
-    "Ticket 包 1 Pass — v-248、QA-D-20270101-26：套件 50/50＋live GET /service-logs 200 真讀 2 條、KPI 對形、待接三格照名（圖待補：判錄喺 QA 線）",
-    "Ticket 包 3 第一判 Fail 已照名出 — v-249、QA-D-20270101-27：齊料開未關聯工單 500 零落行、根因 GSI key 寫 None，其後已修（見 Retest Pass 行）（圖待補：判錄喺 QA 線）",
-    "Ticket 堆一全裁 — SML 親答 5 格（Sentiment on-demand 扣 credit／Idle 淨客人回覆重置／@mention in-app 為本／SLA park／HUMAN_VERIFIED 唔限 role）＋Promise Guard 定案，補裁改做開 Follow-up Task 唔係 ticket，已併入 PLAN-FORMAL（圖待補：正本 PLAN-FORMAL.md）",
-    "仲裁對位完成 — 28 格逐格對位、三步合共 ≈107 粒 timebox、Biz Case 19 格（乾淨答到 12／部分 7／答唔到 0）、now() debt 11 處列齊，等 SML 拍（圖待補：正本 ARBITRATION-ALIGNMENT.md）",
-    "Internal Communications 入冊＋BA 對位交 — 新位 vs Remarks／Comments／@mention／Task 五方分工寫明，海獺師傅 thread 100 已開（圖待補：正本 ba-desk/ticket-service-log-requirement-study-20270101.md）",
-    "Executor 片一 live 成鏈 Pass — QA-D-20270101-17：SML 備用線真入站觸發、workflow_run exec_9d7af4e99ec94f8fac61 executed、contact 多 qa-exec239-seen tag、fixture 已 disable；片一全清（圖待補：判錄喺 QA 線）",
-    "改名包 Pass close case — v-246、QA-D-20270101-24 總部 ratify：7 條字串轉 unlinked ticket(s)、create 全流程照通、is_orphan 零掂（圖待補：判錄喺 QA 線）",
-    "Executor 片二+片三 Pass — v-245、QA-D-20270101-23：套件 12+63+41+35 全 Pass、live 手動入口 202／403／422 齊、tag 真寫入（圖待補：判錄喺 QA 線）",
-    "#242 Retest Pass — v-244、QA-D-20270101-22：16 格轉 Business Name、94 格全量淨 16 變零誤傷（圖待補：判錄喺 QA 線）",
-    "#240 第二輪 Retest Pass 全格 — v-243、QA-D-20270101-21：25/25 翻掣通、種子規則兩條通、邊界照擋（圖待補：判錄喺 QA 線）",
-    "#241 Retest Pass — v-242、QA-D-20270101-20：en_US message to 出返 Business Name、真發 payload 一致（圖：~/workspace/qa-cdp-158/g241-sent.png）",
-    "#239 Retest Pass — v-240、QA-D-20270101-18：英／中語境出 Business Name、真發 payload 一致（圖：~/workspace/qa-cdp-158/g239-sent.png）",
-    "Workflows 片四 Pass（全格）— v-237、QA-D-20270101-15 Pass ratify：Publish modal／History 真數／Rollback 真回退／Dry-Run 零真發零落枱、GATED 裁示 (a) 逐格成立（圖：~/workspace/qa-cdp-158/gwf4-history.png）",
-    "Workflows 片三 Editor Pass — v-236、QA-D-20270101-14 Pass ratify：Top Bar＋canvas＋Inspector、目錄 GA 13／GATED 2／PLANNED 3＋nodes 21、Save／DIRTY／409 全通（圖：~/workspace/qa-cdp-158/gwf3-editor.png）",
-    "Enabled switch round-trip 補判 Pass — QA-D-12 嗰格喺片四判嗰陣由 QA 自己行一次 ON→true／OFF→false，Not run 正式銷帳（圖：~/workspace/qa-cdp-158/gwf4-history.png）",
-    "Workflows 片五已落地 v-238 — Rules／Hours／Log 三 tab，run 53090557828 success、CDP 23/23，QA-D-16 已派判緊（圖待補：證據喺 Infra 線）",
-    "Executor 片二三預備料完成 — PREP-WIRING 接線位核實齊＋三格裁示已出，片一接口落地後即開工（圖待補：正本 pr-feat-workflow-executor/prep23/PREP-WIRING.md）",
-    "Inbox 範本 popup＋#236 閘 Pass close case — v-235、QA-D-20270101-13 Retest Pass：未齊 Send disabled、真發對 payload、零跳頁（圖：~/workspace/qa-cdp-158/g236-sent.png）",
-    "#237／#238 Pass close case — v-233、QA-D-20270101-11 Retest Pass（圖：~/workspace/qa-cdp-158/g237-header.png）",
-    "Workflows 片二 Pass — v-234、QA-D-20270101-12 Pass ratify，Enabled switch round-trip 其後已喺片四補判 Pass（圖：~/workspace/qa-cdp-158/gwf2-builder.png）",
-    "片二四包全落地 — Usage v-229／Broadcast v-230／KB v-231／Contacts v-232（圖待補：證據喺 Infra 線）",
-    "Inbox Live vs demo v6 scan 完成 — QA-D-20270101-09：30 項（對齊 14／形唔同 9／未起 2／待核實 5）（圖：~/workspace/qa-cdp-158/inbox-live-vs-demo-v6-scan-20270101.md）",
-    "QA 全批判齊 8/8 Pass — QA-D-20270101-05、QA 總部 ratify、零 Fail、零新缺口（圖：判錄截圖喺 QA 線）",
-    "包 2 入口片一 Pass — v-221：#24 label 統一＋#55 Registry 真出 13 條登記（圖：~/workspace/qa-cdp-158/g221-registry.png）",
-    "包 3 Inbox 片一 Pass — v-222：#38 Close 契約＋紀錄面齊、#41 Topic chip probe 證到（圖待補：判錄喺 QA 線）",
-    "包 5 自動回應片一 Pass（可判面）— v-220：R2 行在場、守衛 422／409 齊（圖：~/workspace/qa-cdp-158/g220-automation.png）",
-    "Contacts 片一 Pass — v-224、#227：欄序逐字對 demo v6（圖：~/workspace/qa-cdp-158/g224-contacts-list.png）",
-    "Broadcast 片一 Pass — v-227、#228：註冊表九欄對版（圖：~/workspace/qa-cdp-158/g227-broadcast-list.png）",
-    "Customers 片一 Pass — v-225、#230（圖：~/workspace/qa-cdp-158/g225-customers-list.png）",
-    "Usage 片一 Pass — v-226、#231（圖：~/workspace/qa-cdp-158/g226-usage.png）",
-    "KB 片一 Pass — v-223（圖：~/workspace/qa-cdp-158/g223-kb.png）",
-    "Workflows 片一落地 v-228 — run 53077425021 success、新枱落地、公網 round-trip 全通（圖待補：證據喺 Infra 線）"
+    "Live 推到 v-346 — v-343 對帳基線／v-344 字眼修包／v-345 LB-2／v-346 Catalog 轉態修包逐件落地（圖待補：證據喺 Infra 線）",
+    "QA-D-79 成單埋數 — 編輯器四格 Pass＋深判儲存循環 Pass＋字眼修包 Retest Pass（v-344、run 53230265379、舊字眼 live 0 命中）（圖待補：判錄喺 QA 線）",
+    "包 5 合併頁 QA-D-75 Pass — Automation & Workflows 單一入口、四 tab、Business Hours per-tenant 隔離 Pass（圖待補：判錄喺 QA 線）",
+    "包 3 Inbox 刷新輪覆探 Pass 照企 — QA-D-70 Composer 切換 link＋QA-D-73 Header Snooze 940px 閘照設計證實（圖待補：判錄喺 QA 線）",
+    "包 4 Broadcast 視覺第二輪形級 Pass — v-335：Breadcrumb／badge／長名截斷機制齊（圖待補：判錄喺 QA 線）",
+    "Templates 搬入 Broadcast＋TP-2 Pass — Approved 行冇 delete 掣（圖待補：判錄喺 QA 線）",
+    "包 6 DB-2 Retest Pass — Open conversations 兩個數打架嗰格修好（圖待補：判錄喺 QA 線）",
+    "KB 收尾全頁 Pass — #/kb 對 demo、Priority 寫入保存／讀回一致（圖待補：判錄喺 QA 線）",
+    "B9 前端半成條鏈 Pass — Broadcast 編輯儲存後端＋FE 兩半齊（圖待補：判錄喺 QA 線）",
+    "Cases 導航橋根因查實＋修包已派 — followers 非陣列 throw 斷 renderDetail、branch eb9c310 已派 Infra（圖待補：證據喺生產線線）"
    ]
   }
  ],
@@ -405,7 +296,7 @@
   "<b>合計</b>",
   "6 包：完成 1 包（包 4）／部分 5 包（包 1／2／3／5／6）",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
-  "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44（Ticket／Workflow／仲裁／Catalog 新判語唔改 STAGE2 全範圍數）",
-  "同上輪（2027-01-01 22:52、v-269）對比：Live v-269 → v-287（B9／Promise UI／三模組／Dashboard／Settings／仲裁 3c／Catalog 包5＋接線 A・B 逐件落地）；包 5 真發送面：武裝中等開火 → Not run 押後聽日＋還原齊（唔係 blocker）；包 3／包 6：QA-D-53 修包組成中（I1 銷項）；包 4 支撐格 B9 後端 Pass；KB 頁 Pass 宣稱俾 SML 截圖推翻、QA-D-50 全頁重對表已出（唔入 6 包數）；#13 Coexistence 冇新回覆"
+  "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44",
+  "同上輪（2027-01-01 23:52、v-287）對比：Live v-287 → v-346；包 5：QA-D-75 合併頁 Pass＋QA-D-79 全單埋數（真發送 conduct 仍 Not run、包未完成）；包 3：Inbox 刷新輪 -70／-73 Pass 照企；包 4：視覺第二輪 Pass＋Templates 搬位／TP-2 Pass（完成不變）；包 6：DB-2 Retest Pass、DB-1 仍等 SML 簽核；Catalog 轉態修包 v-346 落地等 FE Retest（唔入 6 包數）；#13 Coexistence 冇新回覆"
  ]
 }
