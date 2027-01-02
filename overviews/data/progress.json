@@ -1,8 +1,8 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-02 11:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-02 12:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-02 11:52 HKT｜Live <b>v-356</b>（wf-validate-answer v-355／NC 工作區警告第一包 v-356）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數｜QA-D-68 樣半照 SML 新方法重行、舊截圖 diff 判語凍結"
+  "subHtml": "基準：2027-01-02 12:52 HKT｜Live <b>v-368</b>（Contacts 搜尋修包 v-368／WF 編輯器畫布包二 v-367／畫廊 Governance v-366）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數｜QA-D-68 樣半照 SML 新方法重行、舊截圖 diff 判語凍結"
  },
  "packages": [
   {
@@ -10,7 +10,7 @@
    "items": "4 項：#46／#47／#49／#50（套 MondayStudy v3 版面）",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "功能半：#46–#50 全格 Pass 不變（QA 總部 ratify、124 COMPLETE）<br>樣半：照 SML 新方法重行 — 舊截圖 diff「形已對齊」判語一律凍結、唔再當已驗<br>本輪跳格：Contacts 新方法重行捉到 <b>搜尋框唔篩</b> — 打咩字都全表照出、㩒 Enter 成個表清空 → 入修包<br>支撐格 Consent 線：寫路 v-266＋timeline v-269 已落地、QA-D-47 已判；FE 接通包組成中未落地"
+   "noteHtml": "功能半：#46–#50 全格 Pass 不變（QA 總部 ratify、124 COMPLETE）<br>樣半：照 SML 新方法重行 — 舊截圖 diff「形已對齊」判語一律凍結、唔再當已驗<br>本輪跳格：Contacts 搜尋修包 <b>已落地等判 v-368</b> — 舊：搜尋框唔篩、Enter 清空入修包 → 新：頂欄框真篩＋「Search contacts…」＋Enter 留頁＋離頁回復對話搜尋（run 53250196044、組成樹 27/27＋防漏 6/6）<br>支撐格 Consent 線：寫路 v-266＋timeline v-269 已落地、QA-D-47 已判；FE 接通包組成中未落地"
   },
   {
    "name": "包 2 — 入口／開戶",
@@ -24,28 +24,28 @@
    "items": "3 項：#38／#40／#41（#24 散入）",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（Close modal＋Snippet Topic 面）｜功能半：片一 Pass（#38／#41）、#40 未判齊<br>本輪跳格：QA-D-54 Promise 支 <b>前半 Pass、開 task 半 Fail 入修包</b> — 揀 Promise 跟進 badge→確認結案→出問題→㩒「要」→log 真 closed（resolved），但 Follow-up Task 邊個面都冇出（/tickets 零新行、ticket_id 空、/tasks 404）<br>QA-D-53 修包組成中：I4 Assign mode 已通、U2／I2／I3／I5 照組入包；I1 已銷項<br>包本體未完成：#40 全 scenario 未判齊"
+   "noteHtml": "樣半：片一 Pass（Close modal＋Snippet Topic 面）｜功能半：片一 Pass（#38／#41）、#40 未判齊<br>本輪跳格一：QA-D-54 修包鏈 <b>v-357＋v-361 已落地、Retest 開判</b> — 舊：開 Follow-up Task 半 Fail → 新：Task 有讀路（Service Logs pill＋Contact 360 task 行、ticket_id 唔再恆空）、prompt 改新字眼；SML 12:19 已傳句、QA 行緊結案全程<br>本輪跳格二：Inbox 窮盡式全對 <b>48 行行完出表</b> — 對位為主，新開修包 4 項（Advanced filters 冇反應／全域搜尋無結果冇空態／Composer placeholder＋Summarize 企位／指派 option 形併 IN-R2）；IN-R1 位置修包已派工（SML 12:40 簽：指派掣搬上 header 行）<br>包本體未完成：#40 全 scenario 未判齊"
   },
   {
    "name": "包 4 — Broadcast／追擊",
    "items": "8 項：#66／#60／#61／#63／#67／#69／#174／#161",
    "pillCls": "done",
    "pillLabel": "完成",
-   "noteHtml": "功能半：8 項逐項全 Pass 不變（#66／#60／#63／#67／#69／#174／#161／#61）<br>樣半：新方法重行 — chips 真篩／行入詳情企得；舊截圖 diff 判語照凍結口徑、等新方法表作準<br>本輪跳格：Broadcast <b>Include test 開關待核實</b> — 掣識翻但清單冇變化，分唔到「冇 test 行可出」定「開關冇效」，等 Product 指名一筆已知 test 廣播先分辨<br>支撐格 B9：後端 Pass（QA-D-51）＋前端半其後成條鏈 Pass（QA 批量對帳）"
+   "noteHtml": "功能半：8 項逐項全 Pass 不變（#66／#60／#63／#67／#69／#174／#161／#61）<br>樣半：新方法重行 — chips 真篩／行入詳情企得；舊截圖 diff 判語照凍結口徑、等新方法表作準<br>本輪跳格：#63 種子範本 <b>SML 已拍新方向</b> — 舊：等 SML 拍 T-5 交審定標示 → 新：對照表交件（15 款 vs WATI 30 款：配對 3、逐字一樣 0）＋SML 12:52 令跟 WATI 方向、與海獺師傅至少三轉研究起返成系列 template、先夾返先提交；Include test 開關待核實照企（等 Product 指名 test 廣播）<br>支撐格 B9：後端 Pass（QA-D-51）＋前端半其後成條鏈 Pass（QA 批量對帳）"
   },
   {
    "name": "包 5 — 自動回應",
    "items": "2 項：#76／#77",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass｜功能半：片一 Pass（可判面）＋真發送 conduct 已判<br>本輪跳格：wf-validate-answer（v-355）<b>套件＋code 層 Pass</b> — single_choice 答錯會耗盡重試、基底對照重現死位；真鏈嗰格 fixture 已 Publish 未 Enable、<b>等 SML conduct 窗</b>（嗌「開窗」＋備用號發 4 句、答錯 3 次 green）<br>WF 上限包已出貨：branch pr-feat-wf-caps tip 16e7397、後端 24/24、已派 Infra 等 ACK<br>包本體未完成：QA-D-69 fresh stamp／命名出口真分流今窗 Not run；QA-D-80 修包併入 Presence 線跟 Away 包一齊做；Away 狀態清單等 SML 揀（兩態定連自訂輔助狀態）"
+   "noteHtml": "樣半：片一 Pass｜功能半：片一 Pass（可判面）＋真發送 conduct 已判<br>本輪跳格一：wf-validate-answer 真鏈 conduct <b>SML 已傳句、QA 核實中</b> — 舊：等 SML 嗌「開窗」→ 新：SML 12:19 已用備用號傳句；QA 先行 D-54 結案、再 manual run 探針、核實顏色問題真出喺對話串先嗌 SML 答 green，判錄未返<br>本輪跳格二：WF 上限包 <b>已落地 v-363</b>（舊：已派 Infra 等 ACK）；WF 編輯器畫布包二 <b>已落地等判 v-367</b>（拖 node／pan／zoom demo 款／Curve↔Ortho／Insert Step 彈窗 21 種 step、CDP 35/35、run 53249813653）；仲裁行序修包開發中（AI 步抽出、workflow 評估先行）<br>包本體未完成：QA-D-69 fresh stamp／命名出口真分流今窗 Not run；QA-D-80 修包併入 Presence 線跟 Away 包；Away 狀態清單等 SML 揀"
   },
   {
    "name": "包 6 — 結果",
    "items": "2 項：#111／#120",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（v-219）｜功能半：片一 Pass、其餘 scenario 未判齊<br>本輪跳格：DB-1 Dashboard 三段替換包 <b>已落地 v-352、判緊</b> — branch pr-fix-dashboard-3seg tip e4eb620、run 53236162537、組成樹 CDP 33/33；QA 照 D2／D3／D4 重判（形對 demo／Getting Started 兩態／responsive；斷點跟 live 900px 已申報）；唔再係「等 SML 簽核」<br>支撐格：Settings Plan &amp; Billing 收口包已落地 v-353 — 空池／正常池兩態 live Pass＋Usage 對數格 Pass；見底／爆池兩態 live 半由 Infra 分兩步撥 QA MFA 池（先警告線下、後到零、判完還原 142.00）<br>包本體未完成：#111／#120 全 scenario 未判齊"
+   "noteHtml": "樣半：片一 Pass（v-219）｜功能半：片一 Pass、其餘 scenario 未判齊<br>本輪跳格：LB R2+R3 修包 <b>已落地 v-362、開判</b> — 舊：已派 Infra 等 ACK → 新：LB 名單同 Inbox 對齊（closed 對話入 payload、三桶淨計 open）＋未命名帳號卡面改出 channel 類型名（run 53246913002、後端 22/22＋CDP 15/15＋LB-2 回歸 58/58）<br>DB-1 Dashboard 三段替換包 v-352 判緊照企（形／Getting Started 兩態／responsive）<br>包本體未完成：#111／#120 全 scenario 未判齊"
   }
  ],
  "coexistenceHtml": "#13 Coexistence 外部閘：case 30106467712370246 維持 Open／In progress、Meta 最後實質回覆仍係 12-24；本輪冇新回覆；唔入版內數、今版開客行全新號碼路線（#12 已有）。",
@@ -58,7 +58,7 @@
      "title": "#46 自訂欄位",
      "pillCls": "done",
      "pillLabel": "有",
-     "note": "Pass（功能半）；新方法重行：Contacts 搜尋框唔篩（打字全表照出、Enter 清空）入修包；樣半舊 diff 判語凍結、照新方法重判"
+     "note": "Pass（功能半）；Contacts 搜尋修包已落地等判 v-368（頂欄框真篩、Enter 留頁、離頁回復）；樣半舊 diff 判語凍結、照新方法重判"
     },
     {
      "title": "#47 聯絡人屬性",
@@ -130,13 +130,13 @@
      "title": "#38 Closing notes",
      "pillCls": "done",
      "pillLabel": "有",
-     "note": "Pass（片一 v-222）；支撐格 QA-D-54 Promise 支前半 Pass、開 Follow-up Task 半 Fail 入修包（/tickets 零新行、ticket_id 空）"
+     "note": "Pass（片一 v-222）；QA-D-54 修包鏈 v-357＋v-361 已落地 Retest 開判（Task 讀路＋新 prompt 字眼）、SML 已傳句 QA 行緊結案全程"
     },
     {
      "title": "#40 Composer 工具列",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "支撐格維持 Pass；Inbox 刷新輪 -70 Composer／-73 Header 覆探 Pass 照企；QA-D-53 I4 修包組成中（剝 I1）、I1 已銷項"
+     "note": "支撐格維持 Pass；Inbox 窮盡全對 48 行行完：新修包 Composer placeholder＋Summarize 企位、Advanced filters 冇反應、全域搜尋無結果冇空態；IN-R1 位置修包已派工（指派掣搬 header）"
     },
     {
      "title": "#41 Snippets",
@@ -172,7 +172,7 @@
      "title": "#63 種子範本包",
      "pillCls": "done",
      "pillLabel": "有",
-     "note": "Pass（seed library 實數 15）"
+     "note": "Pass（seed library 實數 15）；SML 新令：跟 WATI 方向＋海獺師傅三轉研究起成系列 template、先夾返先提交（對照表：配對 3／逐字 0）"
     },
     {
      "title": "#67 受眾分眾",
@@ -214,7 +214,7 @@
      "title": "#77 內建規則",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一 Pass（可判面）；QA-D-79 全 Pass 埋數（v-344）；wf-validate-answer v-355 套件＋code Pass、真鏈等 SML conduct 窗；QA-D-69 今窗 Not run；QA-D-80 修包併入 Presence／Away 包"
+     "note": "片一 Pass（可判面）；QA-D-79 全 Pass 埋數（v-344）；wf-validate-answer 真鏈 conduct SML 已傳句、QA 核實顏色問題中、判錄未返；WF 上限包 v-363 已落地；WF 編輯器畫布包二 v-367 等判；QA-D-80 修包併入 Presence／Away 包"
     }
    ]
   },
@@ -226,7 +226,7 @@
      "title": "#111 Dashboard KPI",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一零殘格（v-219）；DB-2 Retest Pass；DB-1 三段替換包已落地 v-352 判緊（形／兩態／responsive）；Dashboard 模組層 Pass（QA-D-56、唔當功能完成）；全 scenario 未判齊"
+     "note": "片一零殘格（v-219）；DB-2 Retest Pass；DB-1 三段替換包 v-352 判緊（形／兩態／responsive）；支撐格 LB R2+R3 已落地 v-362 開判；全 scenario 未判齊"
     },
     {
      "title": "#120 Broadcast 報告",
@@ -242,10 +242,8 @@
    "barLabel": "[Blocker] 等 SML",
    "barCls": "red",
    "rows": [
-    "wf-validate-answer 真鏈 conduct — 等 SML 嗌「開窗」，再用備用號 +852 9531 8452 傳 4 句去 Test Number（觸發 1 句＋答錯 3 次「green」），QA 已佈 fixture、隨時做得",
     "Away 個掣狀態清單 — 等 SML 揀：淨 Online／Away 兩態，定連自訂輔助狀態（食飯／開會，最多 10 個）入第一版；Product 建議入埋，定左 Away 包即刻收尾",
-    "Templates 每週 review — 等 SML 拍：Starter pack 12 款得 1 款啟用、其餘 11 款未證實交審，點跟法未定",
-    "仲裁兩個數 — 等 SML 點頭：順延最多 3 次、過期窗 7 日，係咪照寫死入程式",
+    "仲裁兩個數 — 等 SML 點頭：順延最多 3 次、過期窗 7 日，係咪照寫死入程式（行序修包本身已開發中、唔等呢格）",
     "Azure OpenAI 開訂閱 — 等 SML 本人開（步驟表今朝已俾）；GitBook 確認 email — 等 SML 撳確認信嗰一下"
    ]
   },
@@ -253,12 +251,15 @@
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "QA-D-68 新方法重行新修包 — Contacts 搜尋唔篩／Calls Missed 篩選冇反應／KB Active 勾框唔翻（後端缺口 item 已立），owner：生產線／QA",
+    "包 1 Contacts 搜尋修包已落地 v-368 等判 — QA 照打字即篩／Enter 留頁／離頁回復三格判，owner：QA",
+    "包 3 QA-D-54 Retest 判緊 — v-357＋v-361 已落地、SML 句已到，QA 行結案全程（pill＋360 task 行＋新字眼），owner：QA 生產線／總部",
+    "包 5 wf-validate-answer 真鏈 conduct 核實中 — QA 核實顏色問題真出喺對話串先嗌 SML 答 green，owner：QA 生產線／總部",
+    "包 3 Inbox 新修包 4 項＋IN-R1 位置修包 — Advanced filters／搜尋空態／Composer 企位／指派 option 形；IN-R1 已派工（工人已接），owner：生產線／QA",
+    "全域 switch 包已出貨等組成 — branch pr-fix-switch-global tip c408645（Rules 枱 29＋3 個 switch 塌 0×0）；KB Active 後端缺口照企（唔係塌陷、㩒 label 零請求），owner：生產線／Infra／QA",
+    "Calls Missed 篩選修包已派 Infra 等 ACK — branch pr-fix-calls-missed-filter tip 894ec91、真 mouse 18/18，owner：Infra／QA",
     "包 4 Broadcast Include test 待核實 — 等 Product 指名一筆已知 test 廣播，分辨開關冇效定冇 test 行，owner：Product／QA",
-    "包 3 QA-D-54 開 task 半 Fail 入修包 — 㩒「要」後 Follow-up Task 冇出（/tickets 零新行、ticket_id 空、/tasks 404），owner：生產線／QA",
     "包 5 QA-D-80 轉換紀錄修包 — 併入 Presence 線跟 Away 包一齊做，owner：生產線",
     "Catalog 轉態 v-351 FE Retest 判緊／Cases 詳情導航橋修包已派 Infra（branch pr-fix-cases-detail-nav tip eb9c310），owner：Infra／QA",
-    "包 1 Contacts 修包＋Consent FE 接通包組成中 — 落地即 Retest，owner：Infra／QA",
     "QA-D-53 修包組成中 — Usage U1／U2＋Inbox I2–I5（剝 I1），owner：Infra／QA",
     "Plan & Billing 見底／爆池兩態 live 半 — Infra 分兩步撥 QA MFA 池（警告線下→到零→還原 142.00），owner：Infra／QA",
     "外部閘 — Meta case 30106467712370246 維持 Open、冇新回覆，owner：公司 Channel 連線"
@@ -268,26 +269,29 @@
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "QA-D-68 新方法重行跟進 — 頁單 13 頁已行晒出表、修包行照出口跟（編輯器／Inbox／Live Board 先行）（圖待補：判錄喺 QA 線）",
-    "WF 上限包判前組成 — branch pr-feat-wf-caps tip 16e7397 已派 Infra 等 ACK（圖待補：ACK 未返）",
-    "LB R2+R3 修包組成 — branch pr-fix-liveboard-roster tip e5c7ae1、後端 22/22＋CDP 15/15＋LB-2 回歸 58/58，已派 Infra 等 ACK（圖待補：ACK 未返）",
+    "包 3 QA-D-54 Retest 判緊 — 結案全程行緊（圖待補：判錄未返）",
+    "包 5 wf conduct 核實 — manual run 探針＋對話串核實顏色問題（圖待補：判錄未返）",
+    "包 6 LB R2+R3 判緊 — v-362 真面名單同 Inbox 對數、未命名帳號卡面顯示（圖待補：判錄未返）",
+    "包 5 WF 編輯器畫布包二 v-367 等判 — 拖／拉／連線款／插入三入口逐格判（圖待補：判錄未返）",
     "包 6 DB-1 Dashboard 三段替換 Retest 判緊 — v-352 已落地、照 D2／D3／D4 判形／兩態／responsive（圖待補：判錄未返）",
     "Catalog 轉態 v-351 FE Retest 判緊 — 真㩒下架／上架／刪除／Restore＋reload 讀回（圖待補：判錄未返）",
-    "Presence 手動狀態掣開發中 — 右上角 Online／Away 掣＋自助寫路（Away 清單等 SML 揀嗰格除外）（圖待補：第一粒 commit 未返）"
+    "Presence 手動狀態掣開發中 — 右上角 Online／Away 掣＋自助寫路（Away 清單等 SML 揀嗰格除外）（圖待補：第一粒 commit 未返）",
+    "Templates 成系列研究 — SML 已拍跟 WATI 方向、海獺師傅至少三轉、先夾返先提交（圖待補：第一輪研究未返）"
    ]
   },
   {
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
-    "Live 推到 v-356 — v-355 wf-validate-answer／v-356 NC 工作區警告第一包（run 53243054541、CF /alerts* 39→40 behaviours）（圖待補：證據喺 Infra 線）",
+    "Live 推到 v-368 — v-357 D54 讀路／v-361 字眼／v-362 LB roster／v-363 WF 上限／v-364 channel-filter v2／v-365 wf-list-form／v-366 畫廊 Governance／v-367 WF 編輯器畫布／v-368 Contacts 搜尋（圖待補：證據喺 Infra 線）",
+    "包 3 Inbox 窮盡式全對行完 — 48 行出表：對位為主（排序／Stage／指派三面／草稿／Snooze・結案 modal／24h 提示逐字），新開修包 4 項（圖待補：判錄喺 QA 線）",
+    "Switch 塌陷普查完成 — 中招淨 Workflows Rules 枱 29＋3 個；KB Active 重睇分兩半：唔係塌陷（42×24 㩒得中）、後端零請求照企（圖待補：判錄喺 QA 線）",
+    "包 4 #63 對照表交件 — Starter pack 15 款 vs WATI 種子 30 款：配對 3 款、逐字一樣 0 款、我哋 EN 15/15＋ZH 11/15（圖待補：正本喺 Research／QA 線）",
+    "SML 兩項拍板 — IN-R1 指派掣搬上 header 行（12:40）／Templates 跟 WATI 方向起成系列（12:52）（圖待補：決定喺 QA／Product 線）",
     "NC 工作區警告第一包 API 層 Pass — route 三態（Owner 200／Viewer 403／冇 session 401）、已讀＋已處理循環（p1_open 4→3）、徽章淨計 P0；FE 彈出 body 照名 Not run（圖待補：判錄喺 QA 線）",
     "wf-validate-answer 套件＋code 層 Pass — single_choice 答啱過／答錯拒、執行層答錯留 waiting、基底對照重現死位（圖待補：判錄喺 QA 線）",
-    "QA-D-68 新方法重行頁單完成 — 13 頁主操作＋控制件形逐頁行晒出表（編輯器／Inbox／Live Board／Broadcast／Contacts／Cases／Dashboard／Templates／Settings／Service Logs／Calls／KB／AI Agents）（圖待補：判錄喺 QA 線）",
+    "QA-D-68 新方法重行頁單完成 — 13 頁主操作＋控制件形逐頁行晒出表（圖待補：判錄喺 QA 線）",
     "包 5 QA-D-43 第三跑 Pass 埋數 — R2 真發出（真 wamid、inbound 同一秒）、presence 凍足證實（圖待補：判錄喺 QA 線）",
-    "retention 寫半 Pass＋QA-D-71 FRT live Pass — retention_days 60／180 照 tier；frt_seconds 176、頁面「FRT 02m 56s」（圖待補：判錄喺 QA 線）",
-    "LB-2 手動 Refresh Pass＋QA-D-79 成單埋數＋包 5 合併頁 QA-D-75 Pass（圖待補：判錄喺 QA 線）",
-    "包 4 Broadcast 視覺第二輪形級 Pass（v-335）＋Templates 搬入 Broadcast／TP-2 Pass＋包 6 DB-2 Retest Pass（圖待補：判錄喺 QA 線）",
     "KB 收尾全頁 Pass＋Settings Plan & Billing 空池／正常池兩態 live Pass（v-353）（圖待補：判錄喺 QA 線）"
    ]
   }
@@ -297,6 +301,6 @@
   "6 包：完成 1 包（包 4）／部分 5 包（包 1／2／3／5／6）— 包 4 另有 Include test 一格待核實、未判清前照企",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44",
-  "同上輪（2027-01-02 10:52、v-353）對比：Live v-353 → v-356；QA-D-68 照 SML 新方法重行、舊截圖 diff 樣判凍結、13 頁出表＋新修包（Contacts 搜尋／Calls Missed／KB Active）；包 5：wf-validate-answer 套件＋code Pass、真鏈等 SML conduct 窗；支撐格 NC 警告 API Pass（FE body Not run）、WF 上限包＋LB R2+R3 已派 Infra 等 ACK；#13 Coexistence 冇新回覆"
+  "同上輪（2027-01-02 11:52、v-356）對比：Live v-356 → v-368；包 1 Contacts 搜尋修包已落地等判；包 3 D54 修包鏈落地 Retest 開判＋Inbox 48 行窮盡全對出表＋新修包 4 項；包 5 WF 上限 v-363／編輯器 v-367 落地、conduct SML 已傳句轉 QA 核實；包 6 LB R2+R3 v-362 開判；等 SML 清單減兩項（conduct 已傳句、Templates 已拍方向）；#13 Coexistence 冇新回覆"
  ]
 }
