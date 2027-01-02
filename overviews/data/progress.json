@@ -1,14 +1,14 @@
 {
  "meta": {
-  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-02 17:52 HKT",
+  "docTitle": "CRFX 功能進度 — 衝版清單 v2 六包 — 2027-01-02 18:52 HKT",
   "heading": "CRFX 功能進度 — 衝版清單 v2 六包",
-  "subHtml": "基準：2027-01-02 17:52 HKT｜Live <b>v-410</b>（WF 編輯器形級段一 v-409／Sidebar 包 v-410）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數｜QA-D-68 樣半照 SML 新方法重行（成頁內容＋互動細節）"
+  "subHtml": "基準：2027-01-02 18:52 HKT｜Live <b>v-412</b>（WF 編輯器段二 v-411／Sidebar S2 拆行 v-412）｜主口徑：衝版清單 v2 嗰 6 包（實數 26 項；樣＋功能同包，兩半判語齊 Pass 先計完成）｜AI 元素第二轉，唔入呢 6 包數｜QA-D-68 樣半照 SML 新方法重行（成頁內容＋互動細節）"
  },
  "packages": [
   {
    "name": "包 1 — Contacts",
    "items": "4 項：#46／#47／#49／#50（套 MondayStudy v3 版面）",
-   "pillCls": "chg",
+   "pillCls": "part",
    "pillLabel": "部分",
    "noteHtml": "功能半：#46–#50 全格 Pass 不變（QA 總部 ratify、124 COMPLETE）<br>樣半：照 SML 新方法重行 — 舊截圖 diff 判語凍結<br>本輪跳格：<b>Labels 一池 v-401 前線 Pass</b> — Contacts 360 卡同 Broadcast 清單 cell 開同一個 picker、同一張池，兩邊 API 讀回一致（g401a–m）；reserved 四路 live 冇 fixture、企組成套件＋code 對讀照名記<br>v-395 左欄欄位包判緊照企（排 v-396 之後）"
   },
@@ -38,14 +38,14 @@
    "items": "2 項：#76／#77",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass｜功能半：片一 Pass（可判面）＋真發送 conduct 已判<br>本輪跳格一：<b>WF 編輯器形級段一 v-409 Retest 全 Pass、QA 總部 17:40 ratify（補鑊）</b> — 舊：已出貨等組成 → 新：已落地 v-409＋全 Pass；X1 Trigger 真拖＋Save 讀回 pos {x:240, y:128}、I1 拖背景選字 = 0、F1／F2／F15／F26／F27 等全 Pass（g409a–h＋截圖）；F5／F8／F13 照名企套件 68/68、唔扮直驗<br>本輪跳格二：<b>Editor undo/redo 等 SML 一格已解</b> — SML 17:13 拍：照海獺師傅意見淨做刪 node 可復原、兩掣入 mockup 待改清單；node-restore 細包在製（團隊自解）<br>段二（F16／F18／F21–F25／F28）已派 Infra 組成（branch pr-fix-wf-editor-form2 tip feca9dd、自驗 63/63＋段一回歸 68/68）；VA355 修包已落地 v-407、等 QA conduct Retest"
+   "noteHtml": "樣半：片一 Pass｜功能半：片一 Pass（可判面）＋真發送 conduct 已判<br>本輪跳格一：<b>WF 編輯器形級段二 v-411 Retest 全 Pass、QA 總部 ratify（補鑊）</b> — 舊：已派 Infra 組成 → 新：已落地 v-411＋全 Pass（F16／F18／F21／F22／F24／F25／F28 齊、段一 X1／I1 回歸冇翻樣、g411a–d）；F23 照名「設計上保留 open」唔計 Pass／Fail、GATED 卡冇 live fixture 企套件<br>本輪跳格二：<b>node-restore b+ 細包已派 Infra 組成</b> — branch pr-feat-wf-node-restore tip 6e9658a、自驗 46/46＋段一 68/68＋段二 63/63，等 ACK／落地<br>VA355 修包 v-407 已落地、真鏈 conduct 等 SML 開跑（步驟已俾齊）"
   },
   {
    "name": "包 6 — 結果",
    "items": "2 項：#111／#120",
    "pillCls": "chg",
    "pillLabel": "部分",
-   "noteHtml": "樣半：片一 Pass（v-219）｜功能半：片一 Pass、其餘 scenario 未判齊<br>本輪跳格一：<b>Sidebar 包 v-410 Retest 判齊（補鑊）</b> — S1／S4／S5／tooltip Pass＋總部 ratify（icon 真 glyph、行高 32px、欄寬 224、選中三件齊、tooltip 轉頁冇殘留；g410a–g＋截圖）；<b>S2 一格 Fail</b>：截斷修左、但 Automation／Workflows 拆返兩行未做（live 仍合併一行、demo 源碼係兩行）<br>本輪跳格二：<b>S9 Dashboard 字眼普查 Pass、總部 ratify</b> — 「Cuppilyy」雙 y 命中正正嗰兩句、單 y 殘留 0、Koegao／Lorem／TODO 全零（g410h）<br>S2 修格包已開工：生產線工夾 pr-fix-sidebar-s2-split、基底 v-410（Automation → rules tab／Workflows → builder tab）；LB R3 v-370／DB-1 v-352 判緊照企；包本體未完成：#111／#120 全 scenario 未判齊"
+   "noteHtml": "樣半：片一 Pass（v-219）｜功能半：片一 Pass、其餘 scenario 未判齊<br>本輪跳格：<b>Sidebar S2 拆行 v-412 Retest Pass、QA 總部 18:41 ratify（補鑊）</b> — 舊：S2 Fail、修格包開工 → 新：Automation／Workflows 兩行獨立、標籤冇截斷、㩒路＋選中態齊、回歸 S1／S4 32px／S5／tooltip 全企（g412a、run 53285497049）；路由 #/workflows?tab=rules 照 SML 00:10 合併頁裁示定性、唔係缺陷<br>左欄 S 段到此判齊（S1／S2／S4／S5／S6／S9 Pass；S3／S7／S8 照名定性企住）<br>包本體未完成：#111／#120 全 scenario 未判齊；DB-1 v-352／LB R3 v-370 判緊照企"
   }
  ],
  "coexistenceHtml": "#13 Coexistence 外部閘：case 30106467712370246 維持 Open／In progress、Meta 最後實質回覆仍係 12-24；本輪冇新回覆；唔入版內數、今版開客行全新號碼路線（#12 已有）。",
@@ -214,7 +214,7 @@
      "title": "#77 內建規則",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一 Pass（可判面）；v-392／v-393 Pass；v-402 Pass ratify；WF 編輯器段一 v-409 Retest 全 Pass ratify（補鑊）；段二已派組成 tip feca9dd；undo/redo SML 17:13 已裁（淨刪 node 可復原）、node-restore 細包在製；VA355 修包 v-407 已落地等 conduct Retest"
+     "note": "片一 Pass（可判面）；v-392／v-393／v-402 Pass；WF 編輯器段一 v-409＋段二 v-411 Retest 全 Pass ratify（補鑊、F23 保留 open、GATED 企套件）；node-restore b+ 已派 Infra 組成 tip 6e9658a 等 ACK；VA355 v-407 等 SML 真鏈 conduct"
     }
    ]
   },
@@ -226,7 +226,7 @@
      "title": "#111 Dashboard KPI",
      "pillCls": "part",
      "pillLabel": "部分",
-     "note": "片一零殘格（v-219）；Sidebar v-410：S1／S4／S5／S9／tooltip Pass ratify、S2 拆行 Fail 修格包已開工（pr-fix-sidebar-s2-split）；DB-1 v-352 判緊；全 scenario 未判齊"
+     "note": "片一零殘格（v-219）；Sidebar S 段判齊：v-410 S1／S4／S5／S9／tooltip Pass＋v-412 S2 拆行 Pass ratify（補鑊）；DB-1 v-352 判緊；全 scenario 未判齊"
     },
     {
      "title": "#120 Broadcast 報告",
@@ -243,6 +243,9 @@
    "barCls": "red",
    "rows": [
     "範本探路交 Meta — 等 SML 㩒 Facebook device approval：㩒「批核」先入到 WhatsApp Manager 交 3 款探路範本（各 zh_HK／en_US）",
+    "包 5 VA355 真鏈測試 — 等 SML 開跑：步驟已一次過俾齊（發 Test → 答 green 3 次 → 等 QA 轉設定 → 發指定句 2 次），QA 企位就緒全程判",
+    "細決定四樣（thread 115）— 等 SML 一句：開戶編號／Inbox 徽章同步／成員 Reactivate 掣／Sample data 位置，海獺師傅意見齊、建議照落",
+    "AI Sentiment 定價（AI 第二轉、唔入 6 包數）— 等 SML 定價：成本實數約 US$0.000332／call 已齊",
     "Azure OpenAI 開訂閱 — 等 SML 本人開（步驟表已俾）；GitBook 確認 email — 等 SML 撳確認信嗰一下"
    ]
   },
@@ -250,12 +253,10 @@
    "barLabel": "[Blocker] 團隊自解",
    "barCls": "red",
    "rows": [
-    "包 6 S2 拆行修格包 pr-fix-sidebar-s2-split — 生產線已開工（基底 v-410、Automation／Workflows 各自連 tab），owner：生產線",
-    "包 5 WF 編輯器段二組成 — 已派 Infra（tip feca9dd、自驗 63/63），owner：Infra／生產線",
-    "包 5 VA355 修包已落地 v-407 — 等 QA conduct Retest，owner：QA／生產線",
-    "包 5 Presence 寫入半＋deactivated 新 branch pr-fix-presence-deactivated（tip e87cf78、申報待補），owner：QA／生產線",
+    "包 5 node-restore b+ 細包組成 — 已派 Infra（tip 6e9658a、申報齊），等 ACK／落地，owner：Infra／生產線",
+    "包 5 toast 疊 inspector 一項 — 已立 item goal_35522eb71a19（未排期），排到出細包修，owner：生產線",
     "KB 護欄 v-404 Retest ②③判緊（截斷讀回＋409 cooldown），owner：QA 前線",
-    "包 3 v-380 全域搜尋空態判緊；包 6 DB-1 v-352／LB R3 v-370 判緊，owner：QA",
+    "包 3 v-380 全域搜尋空態判緊；包 6 DB-1 v-352／LB R3 v-370 判緊；v-405／v-406 已落地等 QA 判，owner：QA",
     "Master Test Plan 第 4 步（展開到 ~3,000 行）— 真依賴 = BA 224 核實切分，到手即拆數，owner：QA／BA",
     "包 4 範本 P0 9 款修稿 — 海獺師傅淨改第 4 項 URL 變數、改完 QA 淨覆驗嗰項，owner：海獺師傅線／QA",
     "包 4 Broadcast Save 收尾 — QA 喺 live 重行（變數留空、真 mouse 㩒 Save）連全頁截圖見 banner 即收，owner：QA 生產線",
@@ -266,44 +267,40 @@
    "barLabel": "[In-Progress]",
    "barCls": "yellow",
    "rows": [
-    "包 6 S2 拆行修格包開發中 — 工夾 pr-fix-sidebar-s2-split、基底 v-410 已核（圖待補：未出貨）",
-    "包 5 WF 編輯器段二已派組成 — tip feca9dd、段二 63/63＋段一回歸 68/68（圖待補：未落地）",
+    "包 5 node-restore b+ 細包等組成 — 已派 Infra、等 ACK（圖待補：未落地）",
     "包 5 WF 編輯器尾入口 v-396 判緊 — 前線次序 v-396 先判、判完即砌 Workflows 試步驟俾 SML（圖待補：判錄未返）",
     "包 1 Contact 360 左欄 v-395 判緊 — 排 v-396 之後（圖待補：判錄未返）",
     "KB 護欄 v-404 Retest ②③判緊 — 已派前線＋ACK（圖待補：判錄未返）",
-    "組成位次 v-405／v-406 — Workspace 128-bit 第 1、Analytics chase fallback 第 2，Infra 已 ACK、各自一個 timebox 出 run 號（圖待補：未落地）",
-    "Sentiment 全跑 — 258 條×3 臂＝774 call 行緊、數齊即報 SML（圖待補：結果未返）",
-    "全站形級重判擴圍 — SML 16:22／16:32 令：成頁內容＋互動細節逐樣落手試，QA 前線 16:42 ACK 照新判法行（圖待補：清單更新未返）"
+    "v-405 Workspace 128-bit／v-406 Analytics chase 已落地 — 等 QA 判（圖待補：判錄未返）",
+    "全站形級重判擴圍 — SML 16:22／16:32 令：成頁內容＋互動細節逐樣落手試，QA 前線照新判法行（圖待補：清單更新未返）"
    ]
   },
   {
    "barLabel": "[Done]（07:00 後）",
    "barCls": "green",
    "rows": [
+    "包 5 WF 編輯器段二 v-411 Retest 全 Pass＋總部 ratify（補鑊）— F16／F18／F21／F22／F24／F25／F28 齊、F23 保留 open 照名入錄（判錄 g411a–d 喺 QA 線）",
+    "包 6 Sidebar S2 拆行 v-412 Retest Pass＋總部 ratify（補鑊）— 兩行獨立、冇截斷、選中態跟頁面（判錄 g412a 喺 QA 線）",
+    "Live 推到 v-412 — v-411 編輯器段二（run 53280908213）／v-412 Sidebar S2（run 53285497049）（圖待補：證據喺 Infra 線）",
+    "包 5 node-restore b+ 細包出貨派 Infra — 自驗 46/46＋段一 68/68＋段二 63/63（圖待補：申報喺 branch docs/shipping/wf-node-restore/）",
+    "Sentiment 全跑完成（AI 第二轉、唔入 6 包數）— 774 call：NEW 0.791／OLD 0.140／REF 0.795（圖待補：數表喺生產線）",
     "包 5 WF 編輯器段一 v-409 Retest 全 Pass＋總部 ratify（補鑊）— X1 Trigger 真拖＋讀回 pos、I1 選字 0（截圖 v409-editor-seg1-20270102.png 喺 QA 線）",
-    "包 6 Sidebar v-410 Retest 大部分 Pass＋總部 ratify（補鑊）— S1／S4／S5／tooltip Pass、淨 S2 拆行 Fail 入修格（截圖 v410-sidebar-20270102.png 喺 QA 線）",
+    "包 6 Sidebar v-410 Retest 大部分 Pass＋總部 ratify（補鑊）— S1／S4／S5／tooltip Pass（截圖 v410-sidebar-20270102.png 喺 QA 線）",
     "包 6 S9 Dashboard 字眼普查 Pass＋總部 ratify — Cuppilyy 雙 y 2 處、單 y 殘留 0（圖待補：判錄 g410h 喺 QA 線）",
     "Live 推到 v-410 — v-409 編輯器段一（run 53278609533）／v-410 Sidebar（run 53279037355）（圖待補：證據喺 Infra 線）",
     "包 4／包 1 Labels 寫入路 v-401 前線 Pass — Broadcast cell＋360 卡共用 picker 一池、attach／detach 讀回還原齊（圖待補：截圖 labels-popover 等喺 QA 線）",
     "包 5 v-402 回覆延遲 Retest Pass＋總部 ratify — v-387 Blocker close、未知欄位 422 兩邊埋數（圖待補：判錄 g402a–i 喺 QA 線）",
-    "Live 推到 v-404 — v-402 回覆延遲／v-403 Sentiment 改法／v-404 KB 護欄修包（run 53273062453）（圖待補：證據喺 Infra 線）",
-    "Sentiment 煙霧數到（AI 第二轉、唔入 6 包數）— 新法 accuracy 0.75 vs 舊法 0.083、快 4.5 倍、約 US$0.00035／call；全跑行緊（圖待補：數表喺生產線）",
-    "包 5 WF 編輯器段一已出貨派 Infra（補鑊）— 自驗 68/68、SML 三格全收（並排圖 seg1-sidebyside-1600.png 喺 Product 總部線）",
-    "包 6 qa120 種子家務 close — keep＋標名、唔清（圖待補：證據喺 QA 線）",
-    "包 5 v-392 仲裁順延簡易版 Pass — QA 總部 15:36 ratify（圖待補：判錄喺 QA 線）",
-    "包 5 v-393 Pickup 數據層 Pass — 15:40 ratify（圖待補：判錄喺 QA 線）",
     "包 1 v-394 Contact 360 Opt-out Pass — 15:49 ratify（圖待補：判錄喺 QA 線）",
     "包 3 v-384 IN-R1 Pass 全數埋數（圖待補：判錄喺 QA 線）",
-    "包 6 LB-R2 成行 close — Product 裁甲（圖待補：證據喺 Product／QA 線）",
     "Master Test Plan 第 1–3 步完成 — Summary_Gate Pass 率 94.3%（圖待補：正本喺 Google Sheet）"
    ]
   }
  ],
  "totalsLines": [
   "<b>合計</b>",
-  "6 包：完成 1 包（包 4）／部分 5 包（包 1／2／3／5／6）— 包 4 Labels v-401 前線 Pass、總部 ratify 待返；範本 P0 未全過、探路未交 Meta，嗰格照名企住",
+  "6 包：完成 1 包（包 4）／部分 5 包（包 1／2／3／5／6）— 包 5 編輯器段一＋段二判齊（補鑊）、包 6 左欄 S 段判齊（補鑊），兩包本體 scenario 仍未判齊、唔計完成",
   "逐項分佈（Breakdown 計）：有 15／部分 8／冇 2（逐項清單加總 25 項；衝版清單 v2 更正後實數 26 項、含散入 #24，Breakdown 未獨立列 #24）",
   "177 項背景：有 28／部分 55／冇 94；完成名單 5 項：#32、#90、#28、#31、#44",
-  "同上輪（2027-01-02 16:52、v-404）對比：Live v-404 → v-410；包 5 編輯器段一 v-409 Retest 全 Pass ratify、段二已派組成、undo/redo 等 SML 解左（SML 17:13 裁示）；包 6 Sidebar v-410 S1／S4／S5／S9／tooltip Pass ratify、S2 拆行 Fail 修格包已開工；VA355 修包落地 v-407 等 conduct Retest；#13 Coexistence 冇新回覆"
+  "同上輪（2027-01-02 17:52、v-410）對比：Live v-410 → v-412；包 5 編輯器段二 v-411 Retest 全 Pass ratify（F23 保留 open）、node-restore b+ 已派 Infra 組成；包 6 S2 拆行 v-412 Pass ratify、左欄 S 段判齊；Sentiment 全跑完成 NEW 0.791；#13 Coexistence 冇新回覆"
  ]
 }
