@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuppilyy — 用 WhatsApp 傾成每一單生意</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind utilities generated at build time (official version is self-contained, no CDN runtime) -->
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans TC,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-bottom-5{bottom:-1.25rem}.-left-1{left:-.25rem}.-right-1{right:-.25rem}.-top-5{top:-1.25rem}.right-4{right:1rem}.top-0{top:0}.top-4{top:1rem}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.-mt-6{margin-top:-1.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-3\.5{margin-bottom:.875rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[68px\]{height:68px}.h-full{height:100%}.min-h-\[300px\]{min-height:300px}.w-10{width:2.5rem}.w-12{width:3rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[1100px\]{min-width:1100px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.max-w-\[80\%\]{max-width:80%}.max-w-\[82\%\]{max-width:82%}.max-w-\[86\%\]{max-width:86%}.max-w-\[88\%\]{max-width:88%}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.gap-y-1\.5{row-gap:.375rem}.gap-y-3{row-gap:.75rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-bl-sm{border-bottom-left-radius:.125rem}.rounded-br-sm{border-bottom-right-radius:.125rem}.border{border-width:1px}.border-2{border-width:2px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/70{border-color:rgba(226,232,240,.7)}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-200\/90{border-color:rgba(226,232,240,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/70{background-color:rgba(239,246,255,.7)}.bg-blue-50\/80{background-color:rgba(239,246,255,.8)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-cuppily-blue{--tw-bg-opacity:1;background-color:rgb(47 114 246/var(--tw-bg-opacity,1))}.bg-cuppily-ink{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-cuppily-surface{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/80{background-color:rgba(236,253,245,.8)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-pink-50{--tw-bg-opacity:1;background-color:rgb(253 242 248/var(--tw-bg-opacity,1))}.bg-pink-500{--tw-bg-opacity:1;background-color:rgb(236 72 153/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-100\/90{background-color:rgba(241,245,249,.9)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-50\/90{background-color:rgba(248,250,252,.9)}.bg-slate-900\/40{background-color:rgba(15,23,42,.4)}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-pink-100{--tw-gradient-from:#fce7f3 var(--tw-gradient-from-position);--tw-gradient-to:rgba(252,231,243,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-100{--tw-gradient-from:#e0f2fe var(--tw-gradient-from-position);--tw-gradient-to:rgba(224,242,254,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-blue-100{--tw-gradient-to:#dbeafe var(--tw-gradient-to-position)}.to-indigo-100{--tw-gradient-to:#e0e7ff var(--tw-gradient-to-position)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-20{padding-bottom:5rem}.pb-3{padding-bottom:.75rem}.pt-1{padding-top:.25rem}.pt-12{padding-top:3rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.08\]{line-height:1.08}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.04em\]{letter-spacing:.04em}.tracking-\[0\.06em\]{letter-spacing:.06em}.tracking-\[0\.08em\]{letter-spacing:.08em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-cuppily-blue{--tw-text-opacity:1;color:rgb(47 114 246/var(--tw-text-opacity,1))}.text-cuppily-ink{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-cuppily-slate{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-pink-600{--tw-text-opacity:1;color:rgb(219 39 119/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-violet-600{--tw-text-opacity:1;color:rgb(124 58 237/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.line-through{text-decoration-line:line-through}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-40{opacity:.4}.opacity-80{opacity:.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-blue-500\/25{--tw-shadow-color:rgba(59,130,246,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-slate-200\/50{--tw-shadow-color:rgba(226,232,240,.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-slate-200\/60{--tw-shadow-color:rgba(226,232,240,.6);--tw-shadow:var(--tw-shadow-colored)}.shadow-slate-200\/80{--tw-shadow-color:rgba(226,232,240,.8);--tw-shadow:var(--tw-shadow-colored)}.shadow-slate-900\/10{--tw-shadow-color:rgba(15,23,42,.1);--tw-shadow:var(--tw-shadow-colored)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-lg{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-lg{--tw-backdrop-blur:blur(16px)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.selection\:bg-blue-100 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.selection\:bg-blue-100 ::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.selection\:text-cuppily-blue ::-moz-selection{--tw-text-opacity:1;color:rgb(47 114 246/var(--tw-text-opacity,1))}.selection\:text-cuppily-blue ::selection{--tw-text-opacity:1;color:rgb(47 114 246/var(--tw-text-opacity,1))}.selection\:bg-blue-100::-moz-selection{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.selection\:bg-blue-100::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.selection\:text-cuppily-blue::-moz-selection{--tw-text-opacity:1;color:rgb(47 114 246/var(--tw-text-opacity,1))}.selection\:text-cuppily-blue::selection{--tw-text-opacity:1;color:rgb(47 114 246/var(--tw-text-opacity,1))}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02}.hover\:scale-\[1\.02\]:hover,.hover\:scale-\[1\.03\]:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-\[1\.03\]:hover{--tw-scale-x:1.03;--tw-scale-y:1.03}.hover\:border-cuppily-blue\/40:hover{border-color:rgba(47,114,246,.4)}.hover\:border-emerald-300:hover{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.hover\:bg-cuppily-blueDark:hover{--tw-bg-opacity:1;background-color:rgb(30 90 217/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:text-cuppily-ink:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.hover\:shadow-lg:hover,.hover\:shadow-md:hover{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.focus\:border-cuppily-blue:focus{--tw-border-opacity:1;border-color:rgb(47 114 246/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-blue-500\/30:focus{--tw-ring-color:rgba(59,130,246,.3)}@media (min-width:640px){.sm\:-left-4{left:-1rem}.sm\:-right-4{right:-1rem}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:inline-block{display:inline-block}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.sm\:divide-y-0>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(0px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(0px*var(--tw-divide-y-reverse))}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:pt-0{padding-top:0}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[28px\]{font-size:28px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:flex{display:flex}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:gap-10{gap:2.5rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-24{padding-top:6rem}.lg\:pb-24,.lg\:py-24{padding-bottom:6rem}.lg\:pt-20{padding-top:5rem}.lg\:text-5xl{font-size:3rem;line-height:1}.lg\:text-\[58px\]{font-size:58px}}
+  </style>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display-tight {
+      font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .font-heading {
+      font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Translucent Flowing Rainbow Silk Ribbon Animations */
+    @keyframes ribbonSwayA {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scaleY(1) skewX(0deg);
+      }
+      50% {
+        transform: translate3d(-16px, -10px, 0) scaleY(1.05) skewX(-1.5deg);
+      }
+    }
+
+    @keyframes ribbonSwayB {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scaleY(1);
+      }
+      50% {
+        transform: translate3d(14px, 10px, 0) scaleY(0.96);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes shimmerGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animate-ribbon-a {
+      animation: ribbonSwayA 10s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .animate-ribbon-b {
+      animation: ribbonSwayB 12s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .animate-float-a {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .animate-float-b {
+      animation: floatDelayed 5.2s ease-in-out 0.9s infinite;
+    }
+
+    /* Hero slogan pill — plain hairline border (rainbow converged, thread 112) */
+    .rainbow-pill-border {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid #DBEAFE;
+      border-radius: 9999px;
+      z-index: 1;
+    }
+
+    /* AI Agent Bento Card — plain blue hairline border (rainbow removed, thread 112) */
+    .ai-bento-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid #DBEAFE;
+      border-radius: 1.25rem;
+    }
+
+    /* SleekFlow-style Horizontal Pill Tab with solid brand-blue underline */
+    .sf-tab {
+      position: relative;
+      transition: all 0.25s ease;
+    }
+    .sf-tab.active {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+    }
+    .sf-tab::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 9999px;
+      background: #2F72F6;
+      opacity: 0;
+      transform: scaleX(0.4);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .sf-tab.active::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    /* Cuppilyy wordmark: relaxed tracking, tweak only on the final y (thread 112) */
+    .wordmark {
+      letter-spacing: 0.03em;
+    }
+    .wordmark .yy-last {
+      margin-left: 0.015em;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-cuppily-blue">
+
+  <!-- 1. Sticky Glass Navbar -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between">
+      <!-- Wordmark: plain text typesetting until the logo master library lands (thread 112) -->
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <span class="font-heading font-bold text-xl text-cuppily-ink wordmark">Cuppily<span class="yy-last">y</span></span>
+        <span class="hidden sm:inline-block text-[10px] font-bold text-cuppily-blue bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">by CRFX</span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-cuppily-slate">
+        <a href="#features" class="hover:text-cuppily-ink transition-colors">產品功能</a>
+        <a href="#solutions" class="hover:text-cuppily-ink transition-colors">解決方案</a>
+        <a href="#modules" class="hover:text-cuppily-ink transition-colors">AI Agent</a>
+        <a href="#metrics" class="hover:text-cuppily-ink transition-colors">設計目標</a>
+        <a href="#trial" class="hover:text-cuppily-ink transition-colors">早期試用／方案查詢</a>
+      </nav>
+
+      <!-- Right CTAs -->
+      <div class="hidden md:flex items-center gap-3 shrink-0">
+        <button onclick="openModal('login')" class="px-3.5 py-2 text-sm font-semibold text-cuppily-slate hover:text-cuppily-ink transition-colors">
+          登入
+        </button>
+        <button onclick="openModal('demo')" class="px-4 py-2 text-sm font-semibold text-cuppily-ink bg-white hover:bg-slate-50 border border-slate-200 rounded-full transition-all">
+          預約示範
+        </button>
+        <button onclick="openModal('signup')" class="px-5 py-2 text-sm font-semibold text-white bg-cuppily-blue hover:bg-cuppily-blueDark rounded-full shadow-md shadow-blue-500/25 transition-all hover:scale-[1.03]">
+          免費試用
+        </button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-cuppily-slate hover:bg-slate-100" aria-label="開啟選單">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3">
+      <a href="#features" class="block text-sm font-medium text-cuppily-slate hover:text-cuppily-ink py-1">產品功能</a>
+      <a href="#solutions" class="block text-sm font-medium text-cuppily-slate hover:text-cuppily-ink py-1">解決方案</a>
+      <a href="#modules" class="block text-sm font-medium text-cuppily-slate hover:text-cuppily-ink py-1">AI Agent</a>
+      <a href="#metrics" class="block text-sm font-medium text-cuppily-slate hover:text-cuppily-ink py-1">設計目標</a>
+      <a href="#trial" class="block text-sm font-medium text-cuppily-slate hover:text-cuppily-ink py-1">早期試用／方案查詢</a>
+      <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+        <button onclick="openModal('login')" class="w-full py-2.5 text-sm font-semibold text-cuppily-ink border border-slate-200 rounded-full">登入</button>
+        <button onclick="openModal('demo')" class="w-full py-2.5 text-sm font-semibold text-cuppily-ink bg-slate-50 border border-slate-200 rounded-full">預約示範</button>
+        <button onclick="openModal('signup')" class="w-full py-2.5 text-sm font-semibold text-white bg-cuppily-blue rounded-full">免費試用</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Split-Screen Hero Section (SleekFlow signature layout) -->
+  <section class="relative overflow-hidden bg-white pt-12 pb-20 lg:pt-20 lg:pb-24">
+    <!-- Sweeping Translucent Rainbow Silk Ribbon SVG Background -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden select-none">
+      <svg class="w-full h-full min-w-[1100px] opacity-80" viewBox="0 0 1440 680" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="ribbonPinkOrange" x1="15%" y1="90%" x2="95%" y2="10%">
+            <stop offset="0%" stop-color="#EC4899" stop-opacity="0.24"/>
+            <stop offset="40%" stop-color="#FB923C" stop-opacity="0.22"/>
+            <stop offset="75%" stop-color="#FACC15" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.13"/>
+          </linearGradient>
+          <linearGradient id="ribbonCyanViolet" x1="10%" y1="85%" x2="100%" y2="15%">
+            <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.22"/>
+            <stop offset="45%" stop-color="#2F72F6" stop-opacity="0.23"/>
+            <stop offset="80%" stop-color="#8B5CF6" stop-opacity="0.21"/>
+            <stop offset="100%" stop-color="#EC4899" stop-opacity="0.14"/>
+          </linearGradient>
+          <filter id="ribbonSoftBlur" x="-10%" y="-20%" width="120%" height="140%">
+            <feGaussianBlur stdDeviation="14"/>
+          </filter>
+        </defs>
+
+        <!-- Wide Translucent Silk Swirls behind Right Column -->
+        <g style="mix-blend-mode: multiply;" filter="url(#ribbonSoftBlur)" class="animate-ribbon-a">
+          <path d="M360 640 C 600 440, 820 560, 1080 350 C 1260 205, 1380 240, 1540 40" stroke="url(#ribbonPinkOrange)" stroke-width="76" stroke-linecap="round"/>
+          <path d="M440 680 C 680 540, 860 320, 1140 380 C 1320 420, 1410 180, 1560 110" stroke="url(#ribbonCyanViolet)" stroke-width="64" stroke-linecap="round"/>
+        </g>
+
+        <g style="mix-blend-mode: multiply;" class="animate-ribbon-b" opacity="0.4">
+          <path d="M380 620 C 620 420, 840 540, 1100 330 C 1270 195, 1390 225, 1540 35" stroke="url(#ribbonPinkOrange)" stroke-width="2.5"/>
+          <path d="M460 660 C 700 520, 870 300, 1150 365 C 1330 405, 1415 170, 1560 100" stroke="url(#ribbonCyanViolet)" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex">
+            <div class="rainbow-pill-border px-4 py-1.5 inline-flex items-center gap-2 shadow-sm">
+              <span class="text-xs font-bold tracking-[0.04em] text-cuppily-ink">✨ Built with craft. Scale with AI.</span>
+            </div>
+          </div>
+
+          <h1 class="font-display-tight text-4xl sm:text-5xl lg:text-[58px] font-bold text-cuppily-ink leading-[1.08]">
+            用 WhatsApp<br />
+            傾成每一單生意
+          </h1>
+
+          <p class="text-base sm:text-lg text-cuppily-slate leading-relaxed max-w-xl">
+            專為年輕品牌與網店打造的對話式銷售工作台。將 WhatsApp、Instagram、Facebook 訊息匯聚同一個 Inbox，結合 AI Agent 自動回覆、Broadcast 追擊與即時收款，把每一次對話變成業績。
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <button onclick="openModal('signup')" class="px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-cuppily-blue hover:bg-cuppily-blueDark rounded-full shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.02] flex items-center justify-center gap-2">
+              免費開通帳戶
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <button onclick="openModal('demo')" class="px-7 py-3.5 text-sm sm:text-base font-bold text-cuppily-ink bg-white hover:bg-slate-50 border border-slate-200 rounded-full shadow-sm transition-all flex items-center justify-center gap-2">
+              預約產品示範
+            </button>
+          </div>
+
+          <p class="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1">
+            <span>試用免費額度・無需信用卡</span>
+            <span class="text-slate-300">·</span>
+            <span>精簡引導流程，快速連接已核准渠道</span>
+          </p>
+        </div>
+
+        <!-- Right Column: Stacked Floating UI Mockup -->
+        <div class="lg:col-span-6">
+          <div class="relative">
+          <!-- Floating Chip Top-Right -->
+          <div class="animate-float-a absolute -top-5 -right-1 sm:-right-4 z-20 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl shadow-slate-200/80 border border-slate-200/90 flex items-center gap-2.5">
+            <span class="text-base">💰</span>
+            <div>
+              <div class="text-xs font-bold text-cuppily-ink">Payment Received</div>
+              <div class="text-[11px] font-bold text-emerald-600">HK$1,280 · PayMe</div>
+            </div>
+          </div>
+
+          <!-- Floating Chip Bottom-Left -->
+          <div class="animate-float-b absolute -bottom-5 -left-1 sm:-left-4 z-20 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl shadow-slate-200/80 border border-blue-100 flex items-center gap-2.5">
+            <span class="text-base">🤖</span>
+            <div>
+              <div class="text-xs font-bold text-cuppily-ink">AI Agent 自動跟進中</div>
+              <div class="text-[11px] font-semibold text-cuppily-blue">常見查詢即時自動回覆</div>
+            </div>
+          </div>
+
+          <!-- Main Crisp White Inbox Card -->
+          <div class="relative z-10 bg-white/95 backdrop-blur rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-900/10 overflow-hidden">
+            <!-- Card Header -->
+            <div class="px-5 py-3.5 bg-slate-50/90 border-b border-slate-200/70 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-100 to-blue-100 text-cuppily-blue font-bold text-xs flex items-center justify-center">CY</div>
+                <div>
+                  <div class="text-xs font-bold text-cuppily-ink flex items-center gap-1.5">
+                    Chloe Yip
+                    <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-emerald-50 text-emerald-600">WhatsApp</span>
+                    <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-pink-50 text-pink-600">IG</span>
+                  </div>
+                  <div class="text-[10px] text-slate-500">剛剛活躍 · VIP 潛力客戶</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold text-cuppily-blue bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100">AI 銷售模式</span>
+            </div>
+
+            <!-- Chat Body -->
+            <div class="p-5 space-y-3.5 bg-white">
+              <!-- Customer Msg -->
+              <div class="flex justify-start">
+                <div class="bg-slate-100 text-cuppily-ink text-xs px-3.5 py-2.5 rounded-2xl rounded-bl-sm max-w-[82%] leading-relaxed">
+                  Hi！我喺 IG 見到件霧藍針織連身裙，我 163cm 著 M 碼會唔會太長？仲有無現貨呀？
+                </div>
+              </div>
+
+              <!-- AI Agent Reply -->
+              <div class="flex justify-end">
+                <div class="bg-cuppily-blue text-white text-xs px-3.5 py-2.5 rounded-2xl rounded-br-sm max-w-[86%] leading-relaxed shadow-sm">
+                  Chloe 你好呀 ✨ 163cm 著 M 碼長度啱啱好到小腿中位，顯瘦又好睇！現貨剩最後 2 件，我直接擺咗喺下面俾你落單 👇
+                </div>
+              </div>
+
+              <!-- Embedded Product Catalog + Payment Card -->
+              <div class="ml-auto max-w-[86%] rounded-2xl border border-slate-200 bg-slate-50/70 p-3 flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-100 to-indigo-100 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6 text-cuppily-blue" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                  </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-bold text-cuppily-ink truncate">霧藍針織連身裙 (M)</div>
+                  <div class="text-[11px] font-bold text-cuppily-blue">HK$ 680 <span class="text-slate-400 font-normal line-through ml-1">$780</span></div>
+                </div>
+                <button onclick="openModal('signup')" class="px-3 py-1.5 bg-cuppily-ink text-white text-[10px] font-bold rounded-lg shrink-0 hover:bg-slate-800 transition-colors">
+                  即時付款
+                </button>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <!-- Tiger mascot vignette slot: the drinking-coffee revision is still with 兔哥 — placeholder until the artwork lands (thread 112) -->
+          <div class="relative z-10 mt-12 border-2 border-dashed border-slate-300 rounded-3xl bg-slate-50/60 px-5 py-4 text-center">
+            <p class="text-xs font-bold text-slate-500">Tiger 主視覺位置 — 飲咖啡修訂版待兔哥交圖</p>
+            <p class="text-[11px] text-slate-400 mt-1">吉祥物會喺對話卡旁邊做主角微景；圖到先接入，唔用企定版頂住</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Capability Strip (fake social proof removed — capability / architecture backing only, thread 112) -->
+  <section class="py-10 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-sm font-bold text-cuppily-ink mb-6">
+        建基於已通過 Meta App Review 嘅 WhatsApp Cloud API 整合
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-slate-500">
+        <span class="text-xs font-bold tracking-[0.06em] uppercase">WhatsApp Cloud API</span>
+        <span class="text-slate-200">|</span>
+        <span class="text-xs font-bold tracking-[0.06em] uppercase">Instagram</span>
+        <span class="text-slate-200">|</span>
+        <span class="text-xs font-bold tracking-[0.06em] uppercase">Facebook Messenger</span>
+        <span class="text-slate-200">|</span>
+        <span class="text-xs font-bold tracking-[0.06em] uppercase">多租戶架構</span>
+        <span class="text-slate-200">|</span>
+        <span class="text-xs font-bold tracking-[0.06em] uppercase">AI Agent</span>
+        <span class="text-slate-200">|</span>
+        <span class="text-xs font-bold tracking-[0.06em] uppercase">Broadcast</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Design Goals (outcome numbers removed — real pilot data will replace the TBD slots, thread 112) -->
+  <section id="metrics" class="py-16 bg-cuppily-surface border-b border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-xs font-bold tracking-[0.08em] text-cuppily-blue uppercase mb-8">設計目標</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+        <div class="pt-4 sm:pt-0 px-2">
+          <div class="font-heading text-2xl sm:text-[28px] font-bold text-cuppily-ink leading-snug">回覆 SLA<br />可自行設定</div>
+          <div class="text-sm font-medium text-cuppily-slate mt-2">邊啲對話要幾耐內回覆，由你定規則，系統幫你睇住</div>
+        </div>
+        <div class="pt-6 sm:pt-0 px-2">
+          <div class="font-heading text-2xl sm:text-[28px] font-bold text-cuppily-blue leading-snug">AI 草稿<br />人手確認先發出</div>
+          <div class="text-sm font-medium text-cuppily-slate mt-2">AI 幫手寫好回覆草稿，同事確認先送出，唔會亂答客</div>
+        </div>
+        <div class="pt-6 sm:pt-0 px-2">
+          <div class="font-heading text-2xl sm:text-[28px] font-bold text-cuppily-ink leading-snug">單一 Inbox<br />整合全部對話</div>
+          <div class="text-sm font-medium text-cuppily-slate mt-2">WhatsApp、IG、FB 唔使再逐個 App 跳嚟跳去</div>
+        </div>
+      </div>
+      <p class="text-center mt-10">
+        <span class="inline-block text-[11px] font-bold text-slate-400 border border-dashed border-slate-300 rounded-full px-3 py-1">成效數據 [ TBD — Pilot 實測後公佈 ]</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Interactive Feature Showcase (SleekFlow's signature tabbed split-section) -->
+  <section id="features" class="py-20 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold tracking-[0.08em] text-cuppily-blue uppercase">PLATFORM FEATURES</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-cuppily-ink mt-2">
+          一套工作台，打通吸客、追擊到收款
+        </h2>
+      </div>
+
+      <!-- 4 Sleek Horizontal Pill Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 bg-slate-100/90 p-1.5 rounded-2xl max-w-3xl mx-auto mb-12 border border-slate-200/70">
+        <button class="sf-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600" data-tab="inbox">
+          全渠道 Inbox &amp; Contacts
+        </button>
+        <button class="sf-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600" data-tab="ai">
+          AI Agent 智能銷售
+        </button>
+        <button class="sf-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600" data-tab="broadcast">
+          Broadcast 群發追擊
+        </button>
+        <button class="sf-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600" data-tab="workflow">
+          Workflow &amp; 即時收款
+        </button>
+      </div>
+
+      <!-- Split-Section Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div id="tabTextContainer" class="lg:col-span-5 space-y-5 transition-opacity duration-200"></div>
+
+        <div class="lg:col-span-7 relative">
+          <div id="tabVisualContainer" class="relative z-10 bg-white/95 backdrop-blur rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/60 p-6 sm:p-8 min-h-[300px] flex flex-col justify-center transition-opacity duration-200"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tiger rhythm anchor slot (feature → workflow transition): drinking-coffee revision pending from 兔哥 (thread 112) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 -mt-6">
+    <div class="border-2 border-dashed border-slate-300 rounded-3xl bg-slate-50/60 px-5 py-4 text-center">
+      <p class="text-xs font-bold text-slate-500">Tiger 節奏錨點位置 — 飲咖啡修訂版待兔哥交圖</p>
+      <p class="text-[11px] text-slate-400 mt-1">中段只放呢一處，唔入頂欄、唔入定價區塊、唔逐格重貼</p>
+    </div>
+  </div>
+
+  <!-- 6. 10-Module Bento Grid (All 10 Cuppilyy Console Modules) -->
+  <section id="modules" class="py-20 lg:py-24 bg-cuppily-surface border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold tracking-[0.08em] text-cuppily-blue uppercase">10 MODULES</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-cuppily-ink mt-2">
+          10 大核心功能模組
+        </h2>
+        <p class="text-sm sm:text-base text-cuppily-slate mt-2">
+          從收客、管理、自動化到直接落單收款，中小品牌需要嘅工具一次齊備。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 1. AI Agent (highlighted card with plain blue hairline border, spans 2 cols on lg) -->
+        <div class="ai-bento-card sm:col-span-2 p-7 shadow-sm hover:shadow-lg transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-cuppily-blue flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1L12 3z"/></svg>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-blue-50 text-cuppily-blue border border-blue-100">核心 AI 引擎</span>
+            </div>
+            <h3 class="font-heading text-xl font-bold text-cuppily-ink mb-2">AI Agent</h3>
+            <p class="text-sm text-cuppily-slate leading-relaxed">
+              連接品牌知識庫與商品資料，用自然廣東話／英文 24/7 自動答客、推薦產品，大單即時交由真人跟進。
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Inbox -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-cuppily-blue/40 hover:shadow-md transition-all">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-cuppily-ink flex items-center justify-center mb-3.5">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-3.5l-2 3h-5l-2-3H4"/></svg>
+          </div>
+          <h4 class="font-heading text-lg font-bold text-cuppily-ink mb-1">Inbox</h4>
+          <p class="text-xs text-cuppily-slate leading-relaxed">WhatsApp、IG、FB 全渠道單一收件箱，團隊協作覆客。</p>
+        </div>
+
+        <!-- 3. Contacts (360°) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-cuppily-blue/40 hover:shadow-md transition-all">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-cuppily-ink flex items-center justify-center mb-3.5">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m4-4a4 4 0 110-8 4 4 0 010 8zm6 0a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <h4 class="font-heading text-lg font-bold text-cuppily-ink mb-1">Contacts (360°)</h4>
+          <p class="text-xs text-cuppily-slate leading-relaxed">整合顧客標籤、對話紀錄與消費歷史，一眼睇清 VIP。</p>
+        </div>
+
+        <!-- 4. Ticket -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-cuppily-blue/40 hover:shadow-md transition-all">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-cuppily-ink flex items-center justify-center mb-3.5">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 012 2v3a2 2 0 000 4v3a2 2 0 01-2 2H5a2 2 0 01-2-2v-3a2 2 0 000-4V7a2 2 0 012-2z"/></svg>
+          </div>
+          <h4 class="font-heading text-lg font-bold text-cuppily-ink mb-1">Ticket</h4>
+          <p class="text-xs text-cuppily-slate leading-relaxed">開單追蹤售後問題與預約改期，交接清晰唔會甩漏。</p>
+        </div>
+
+        <!-- 5. Broadcast -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-cuppily-blue/40 hover:shadow-md transition-all">
+          <div class="w-9 h-9 rounded-lg bg-blue-50 text-cuppily-blue flex items-center justify-center mb-3.5">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+          </div>
+          <h4 class="font-heading text-lg font-bold text-cuppily-ink mb-1">Broadcast</h4>
+          <p class="text-xs text-cuppily-slate leading-relaxed">分眾群發 WhatsApp 推廣訊息，主動追擊舊客回購。</p>
+        </div>
+
+        <!-- 6. Template -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-cuppily-blue/40 hover:shadow-md transition-all">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-cuppily-ink flex items-center justify-center mb-3.5">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h4 class="font-heading text-lg font-bold text-cuppily-ink mb-1">Template</h4>
+          <p class="text-xs text-cuppily-slate leading-relaxed">管理 Meta 官方審批訊息範本，一鍵套用追單話術。</p>
+        </div>
+
+        <!-- 7. Workflow -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-cuppily-blue/40 hover:shadow-md transition-all">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-cuppily-ink flex items-center justify-center mb-3.5">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3v12m0 0a3 3 0 103 3m-3-3a3 3 0 013-3h6a3 3 0 003-3V6m0 0a3 3 0 10-3-3 3 3 0 003 3z"/></svg>
+          </div>
+          <h4 class="font-heading text-lg font-bold text-cuppily-ink mb-1">Workflow</h4>
+          <p class="text-xs text-cuppily-slate leading-relaxed">設定自動化規則：自動打標籤、派訊息與追回棄單。</p>
+        </div>
+
+        <!-- 8. Payment -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-emerald-300 hover:shadow-md transition-all">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3.5">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          </div>
+          <h4 class="font-heading text-lg font-bold text-cuppily-ink mb-1">Payment</h4>
+          <p class="text-xs text-cuppily-slate leading-relaxed">對話內直接收 PayMe、FPS、信用卡，免人手對數。</p>
+        </div>
+
+        <!-- 9. eShop -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-cuppily-blue/40 hover:shadow-md transition-all">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 text-cuppily-ink flex items-center justify-center mb-3.5">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h4 class="font-heading text-lg font-bold text-cuppily-ink mb-1">eShop</h4>
+          <p class="text-xs text-cuppily-slate leading-relaxed">連結輕量網店與訂單狀態，隨時掌握銷情。</p>
+        </div>
+
+        <!-- 10. Product Catalog (spans 2 cols on sm/lg for clean balanced grid) -->
+        <div class="bg-white rounded-2xl sm:col-span-2 p-6 border border-slate-200/80 hover:border-cuppily-blue/40 hover:shadow-md transition-all flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-cuppily-blue flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-heading text-lg font-bold text-cuppily-ink mb-1">Product Catalog</h4>
+            <p class="text-xs sm:text-sm text-cuppily-slate leading-relaxed">
+              集中管理商品圖片、規格與庫存。客服或 AI Agent 可以喺 WhatsApp 對話入面直接發送商品卡片，客人一撳即落單。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Industry Solutions (4 Cards) -->
+  <section id="solutions" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold tracking-[0.08em] text-cuppily-blue uppercase">SOLUTIONS</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-cuppily-ink mt-2">
+          專為唔同行業設計嘅轉化場景
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-cuppily-surface rounded-2xl border border-slate-200/80 p-6 hover:bg-white hover:shadow-md transition-all">
+          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 mb-3">Fashion &amp; Retail</span>
+          <h3 class="font-heading text-lg font-bold text-cuppily-ink mb-2">時裝與潮流網店</h3>
+          <p class="text-xs text-cuppily-slate leading-relaxed">IG 問價即時引導去 WhatsApp，自動派尺碼表與商品連結收錢。</p>
+        </div>
+
+        <div class="bg-cuppily-surface rounded-2xl border border-slate-200/80 p-6 hover:bg-white hover:shadow-md transition-all">
+          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-600 mb-3">Beauty &amp; Skincare</span>
+          <h3 class="font-heading text-lg font-bold text-cuppily-ink mb-2">美容與護膚品牌</h3>
+          <p class="text-xs text-cuppily-slate leading-relaxed">AI 介紹療程與試做優惠，到期自動 Broadcast 提醒續購回客。</p>
+        </div>
+
+        <div class="bg-cuppily-surface rounded-2xl border border-slate-200/80 p-6 hover:bg-white hover:shadow-md transition-all">
+          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 mb-3">Education</span>
+          <h3 class="font-heading text-lg font-bold text-cuppily-ink mb-2">教育與課程機構</h3>
+          <p class="text-xs text-cuppily-slate leading-relaxed">自動收集試堂意向與年級，派發報名連結並即時收取留位費。</p>
+        </div>
+
+        <div class="bg-cuppily-surface rounded-2xl border border-slate-200/80 p-6 hover:bg-white hover:shadow-md transition-all">
+          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 mb-3">Services</span>
+          <h3 class="font-heading text-lg font-bold text-cuppily-ink mb-2">生活與預約服務</h3>
+          <p class="text-xs text-cuppily-slate leading-relaxed">用 Ticket 跟進師傅檔期與報價，完工即發送付款連結收尾數。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7b. Early Trial / Pricing Enquiry — honest block, no public price list yet (thread 112) -->
+  <section id="trial" class="py-20 bg-cuppily-surface border-y border-slate-200/70">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-xs font-bold tracking-[0.08em] text-cuppily-blue uppercase">EARLY TRIAL</span>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-cuppily-ink mt-2">早期試用・方案查詢</h2>
+      <p class="text-sm sm:text-base text-cuppily-slate leading-relaxed mt-4">
+        Cuppilyy 而家係早期試用階段：試用期間免費提供體驗額度，無需信用卡。
+        正式定價會喺 AI 功能齊備、實際營運成本校準之後先公佈 — 唔會喺未定案之前開一張價目表出嚟。
+      </p>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <button onclick="openModal('signup')" class="w-full sm:w-auto px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-cuppily-blue hover:bg-cuppily-blueDark rounded-full shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.02]">
+          免費開始試用
+        </button>
+        <button onclick="openModal('demo')" class="w-full sm:w-auto px-7 py-3.5 text-sm sm:text-base font-bold text-cuppily-ink bg-white hover:bg-slate-50 border border-slate-200 rounded-full shadow-sm transition-all">
+          預約了解
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SleekFlow-style High-Impact Closing CTA Banner -->
+  <section id="closing-cta" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-6xl mx-auto relative overflow-hidden rounded-[2rem] border border-slate-200/90 bg-white shadow-xl shadow-slate-200/50 py-16 sm:py-20 px-6 text-center">
+      <!-- Sweeping Animated Translucent Rainbow Ribbon SVG Wave -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden select-none">
+        <svg class="w-full h-full object-cover opacity-40" viewBox="0 0 1200 400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <g style="mix-blend-mode: multiply;" filter="url(#ribbonSoftBlur)" class="animate-ribbon-b">
+            <path d="M-100 360 C 220 210, 520 340, 860 170 C 1060 70, 1180 120, 1340 10" stroke="url(#ribbonPinkOrange)" stroke-width="62" stroke-linecap="round"/>
+            <path d="M-60 400 C 260 280, 560 190, 900 240 C 1100 270, 1210 100, 1340 55" stroke="url(#ribbonCyanViolet)" stroke-width="52" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-2xl mx-auto space-y-5">
+        <h2 class="font-display-tight text-3xl sm:text-4xl lg:text-5xl font-bold text-cuppily-ink leading-tight">
+          Start small. Build with craft. Scale with AI.
+        </h2>
+        <p class="text-sm sm:text-base text-cuppily-slate">
+          立即開始用 Cuppilyy 將對話變成持續增長嘅生意。
+        </p>
+        <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button onclick="openModal('signup')" class="w-full sm:w-auto px-8 py-3.5 text-sm sm:text-base font-bold text-white bg-cuppily-blue hover:bg-cuppily-blueDark rounded-full shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.03]">
+            免費開始試用
+          </button>
+          <button onclick="openModal('demo')" class="w-full sm:w-auto px-8 py-3.5 text-sm sm:text-base font-bold text-cuppily-ink bg-white/95 hover:bg-slate-50 border border-slate-200 rounded-full shadow-sm transition-all">
+            聯絡顧問
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Clean Footer -->
+  <footer class="bg-white border-t border-slate-200/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-heading font-bold text-sm text-cuppily-ink wordmark">Cuppily<span class="yy-last">y</span></span>
+        <span>by CruFex Limited (CRFX)</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="#features" class="hover:text-cuppily-ink transition-colors">產品功能</a>
+        <a href="#solutions" class="hover:text-cuppily-ink transition-colors">解決方案</a>
+        <a href="#modules" class="hover:text-cuppily-ink transition-colors">AI Agent</a>
+        <a href="#trial" class="hover:text-cuppily-ink transition-colors">早期試用／方案查詢</a>
+      </div>
+      <div>© 2027 Cuppilyy by CRFX. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Sign-Up / Demo Request Modal -->
+  <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100" aria-label="關閉">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="modalFormState">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-cuppily-blue flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 id="modalTitle" class="font-heading text-2xl font-bold text-cuppily-ink mb-1">免費開通 Cuppilyy</h3>
+        <p id="modalSubtitle" class="text-sm text-cuppily-slate mb-6">留低資料，我哋會聯絡你開通試用（試用免費額度・無需信用卡）。</p>
+
+        <form id="leadForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-cuppily-ink mb-1.5">品牌 / 公司名稱</label>
+            <input type="text" required placeholder="例如：Lumi Studio HK" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-cuppily-blue">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cuppily-ink mb-1.5">工作電郵</label>
+            <input type="email" required placeholder="hello@yourbrand.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-cuppily-blue">
+          </div>
+          <button type="submit" id="modalSubmitBtn" class="w-full py-3 text-sm font-bold text-white bg-cuppily-blue hover:bg-cuppily-blueDark rounded-full shadow-sm transition-colors">
+            立即開始試用
+          </button>
+        </form>
+      </div>
+
+      <div id="modalSuccessState" class="hidden text-center py-6 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h4 class="font-heading text-xl font-bold text-cuppily-ink">已收到你嘅申請！</h4>
+        <p class="text-sm text-cuppily-slate">我哋會用你留低嘅電郵聯絡你，安排開通早期試用。</p>
+        <button onclick="closeModal()" class="mt-2 px-6 py-2.5 text-sm font-semibold text-cuppily-ink bg-slate-100 hover:bg-slate-200 rounded-full transition-colors">
+          返回首頁
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // SleekFlow-style 4-Tab Interactive Feature Showcase
+    const featureTabsData = {
+      inbox: {
+        tag: 'INBOX • CONTACTS 360°',
+        title: '全渠道對話一處集中，團隊分工零甩漏',
+        desc: '將 WhatsApp、Instagram 同 Facebook 訊息匯聚同一個 Inbox，每位客人的標籤、舊對話同訂單狀態同步顯示。',
+        bullets: [
+          '統一管理多渠道私訊與留言',
+          '自動套用 VIP 與廣告來源標籤',
+          '支援內部筆記同 Ticket 工單協作'
+        ],
+        visual: `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center">WA</span>
+                <div>
+                  <div class="text-xs font-bold text-cuppily-ink">Mandy Chan <span class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-white text-cuppily-blue border border-blue-100">VIP</span></div>
+                  <div class="text-[11px] text-slate-600">「請問春日套裝仲有冇優惠？」</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold text-cuppily-blue">剛剛</span>
+            </div>
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-pink-500 text-white text-xs font-bold flex items-center justify-center">IG</span>
+                <div>
+                  <div class="text-xs font-bold text-cuppily-ink">Jason Ho</div>
+                  <div class="text-[11px] text-slate-600">「想要黑色 L 碼，點樣俾錢？」</div>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-400">2m 前</span>
+            </div>
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">FB</span>
+                <div>
+                  <div class="text-xs font-bold text-cuppily-ink">Suki Lam</div>
+                  <div class="text-[11px] text-slate-600">「已預約星期六 3pm 試做療程」</div>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-400">8m 前</span>
+            </div>
+          </div>`
+      },
+      ai: {
+        tag: 'AI AGENT • KNOWLEDGE BASE',
+        title: 'AI Agent 24/7 自動答客兼促成銷售',
+        desc: '只需上載 FAQ、價目表同送貨規則，AI 就會用自然廣東話或英文秒覆查詢、推薦商品並附上落單連結。',
+        bullets: [
+          '自動同步品牌文件與 Product Catalog',
+          '自然貼地廣東話、繁體中文及英文對話',
+          '識別高意向買家並無縫轉交真人同事'
+        ],
+        visual: `
+          <div class="space-y-3.5">
+            <div class="bg-slate-100 text-cuppily-ink text-xs px-4 py-3 rounded-2xl rounded-bl-sm max-w-[80%]">
+              「請問買滿幾多先包順豐？今日落單聽日寄唔寄到？」
+            </div>
+            <div class="bg-white border-2 border-blue-100 shadow-sm text-xs px-4 py-3.5 rounded-2xl rounded-br-sm max-w-[88%] ml-auto space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold text-cuppily-blue">✨ AI Agent 已根據知識庫回覆</span>
+                <span class="text-[10px] text-slate-400">1.2s</span>
+              </div>
+              <div class="text-cuppily-ink leading-relaxed">
+                「買滿 HK$500 就包順豐智能櫃／順豐站喇！今日 5pm 前完成付款就會聽日寄出～😊」
+              </div>
+            </div>
+          </div>`
+      },
+      broadcast: {
+        tag: 'BROADCAST • TEMPLATE',
+        title: '精準分眾群發，把舊名單變成回頭客',
+        desc: '唔洗再人手逐個 Copy & Paste。按標籤篩選「問價未買」或「VIP 舊客」，一鍵發出 Meta 官方審批優惠訊息。',
+        bullets: [
+          '直連 Meta WhatsApp 官方審批範本',
+          '彈性篩選受眾標籤與排除名單',
+          '實時追蹤送達、開啟與回覆狀態'
+        ],
+        visual: `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div class="text-sm font-bold text-cuppily-ink">新品 VIP 搶先購優惠</div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold">已完成發送</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="font-heading text-base font-bold text-cuppily-ink">已送達</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Delivered</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-blue-50/80 border border-blue-100">
+                <div class="font-heading text-base font-bold text-cuppily-blue">已開啟</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">Opened</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-100">
+                <div class="font-heading text-base font-bold text-emerald-600">已回覆</div>
+                <div class="text-[11px] text-emerald-700 mt-0.5">Replied</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400">介面示範數據（非實際投放結果）</p>
+          </div>`
+      },
+      workflow: {
+        tag: 'WORKFLOW • PAYMENT',
+        title: '自動化追單流程，對話內直接收錢',
+        desc: '設定一次自動化規則，由打標籤、追回未付款訂單到收妥 PayMe / FPS / Stripe 後自動出收據，全部自己郁。',
+        bullets: [
+          '自動觸發棄單提醒與跟進訊息',
+          '內置 PayMe、FPS、Stripe 付款連結',
+          '付款成功自動更新訂單並通知客戶'
+        ],
+        visual: `
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+              <span class="font-semibold text-cuppily-ink">1. 客人發送「想要 A 款」</span>
+              <span class="text-slate-400">觸發</span>
+            </div>
+            <div class="flex justify-center text-cuppily-blue font-bold text-xs">↓</div>
+            <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100 flex items-center justify-between text-xs">
+              <span class="font-semibold text-cuppily-blue">2. 自動發出 Product Card + PayMe 連結</span>
+              <span class="text-cuppily-blue">執行</span>
+            </div>
+            <div class="flex justify-center text-emerald-500 font-bold text-xs">↓</div>
+            <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-100 flex items-center justify-between text-xs">
+              <span class="font-bold text-emerald-700">3. 已收款 HK$680 · 自動發出收據 ✓</span>
+              <span class="text-emerald-600 font-bold">成交</span>
+            </div>
+          </div>`
+      }
+    };
+
+    const tabBtns = document.querySelectorAll('.sf-tab');
+    const tabText = document.getElementById('tabTextContainer');
+    const tabVisual = document.getElementById('tabVisualContainer');
+
+    function renderFeatureTab(key) {
+      const data = featureTabsData[key];
+      tabText.style.opacity = '0';
+      tabVisual.style.opacity = '0';
+      setTimeout(() => {
+        tabText.innerHTML = `
+          <span class="text-xs font-bold tracking-[0.08em] text-cuppily-blue uppercase">${data.tag}</span>
+          <h3 class="font-heading text-2xl sm:text-3xl font-bold text-cuppily-ink leading-snug">${data.title}</h3>
+          <p class="text-sm sm:text-base text-cuppily-slate leading-relaxed">${data.desc}</p>
+          <ul class="space-y-2.5 pt-2">
+            ${data.bullets.map(b => `<li class="flex items-center gap-2.5 text-sm font-semibold text-cuppily-ink"><span class="text-cuppily-blue">✓</span>${b}</li>`).join('')}
+          </ul>
+        `;
+        tabVisual.innerHTML = data.visual;
+        tabText.style.opacity = '1';
+        tabVisual.style.opacity = '1';
+      }, 140);
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFeatureTab(btn.dataset.tab);
+      });
+    });
+
+    renderFeatureTab('inbox');
+
+    // Modal Controls
+    const modal = document.getElementById('demoModal');
+    function openModal(mode) {
+      document.getElementById('modalFormState').classList.remove('hidden');
+      document.getElementById('modalSuccessState').classList.add('hidden');
+      const title = document.getElementById('modalTitle');
+      const subtitle = document.getElementById('modalSubtitle');
+      const submitBtn = document.getElementById('modalSubmitBtn');
+
+      if (mode === 'login') {
+        title.textContent = '登入 Cuppilyy Console';
+        subtitle.textContent = '輸入你嘅工作電郵繼續管理對話與訂單。';
+        submitBtn.textContent = '登入';
+      } else if (mode === 'demo') {
+        title.textContent = '預約產品示範';
+        subtitle.textContent = '留低資料，我哋嘅產品顧問會聯絡你安排 1-on-1 示範。';
+        submitBtn.textContent = '確認預約';
+      } else {
+        title.textContent = '免費開通 Cuppilyy';
+        subtitle.textContent = '留低資料，我哋會聯絡你開通試用（試用免費額度・無需信用卡）。';
+        submitBtn.textContent = '立即開始試用';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.getElementById('leadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('modalFormState').classList.add('hidden');
+      document.getElementById('modalSuccessState').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
