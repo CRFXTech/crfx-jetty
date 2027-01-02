@@ -703,16 +703,6 @@
       state.leftAutoCollapsed = false;
     }
 
-    // Auto-collapse left rail on workflows (canvas needs the room); restore on leave
-    if (page !== 'workflows' && state.leftAutoCollapsedWf) {
-      state.leftCollapsed = false;
-      state.leftAutoCollapsedWf = false;
-    }
-    if (page === 'workflows' && !state.leftCollapsed) {
-      state.leftCollapsed = true;
-      state.leftAutoCollapsedWf = true;
-    }
-
     const shell = document.getElementById('appShell');
     const isFull = page === 'auth' || page === 'public';
     shell.classList.toggle('fullscreen-mode', isFull);
